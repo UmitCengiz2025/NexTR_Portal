@@ -1,0 +1,101 @@
+/* NexTR — 0xCF NexTR Proje Fihristi / Rehberi Modal Stilleri */
+.nx-fihrist-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(128, 138, 154, 0.35);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.nx-fihrist-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nx-fihrist-btn[aria-expanded="true"] { border-color: currentColor; }
+.nx-fihrist-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99980;
+  background: rgba(10, 14, 20, 0.56);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.nx-fihrist-backdrop.is-open { display: flex; }
+.nx-fihrist-dialog {
+  --nx-m-bg: #ffffff;
+  --nx-m-fg: #111827;
+  --nx-m-muted: #4b5563;
+  --nx-m-border: rgba(17, 24, 39, 0.14);
+  --nx-m-hover: rgba(17, 24, 39, 0.04);
+  width: 100%;
+  max-width: 640px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--nx-m-bg);
+  color: var(--nx-m-fg);
+  border: 1px solid var(--nx-m-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+html[data-theme="dark"] .nx-fihrist-dialog,
+html[data-theme="panel"] .nx-fihrist-dialog,
+html.dark .nx-fihrist-dialog {
+  --nx-m-bg: #141920;
+  --nx-m-fg: #edf2f7;
+  --nx-m-muted: #94a3b8;
+  --nx-m-border: rgba(237, 242, 247, 0.14);
+  --nx-m-hover: rgba(237, 242, 247, 0.05);
+}
+.nx-fihrist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--nx-m-border);
+}
+.nx-fihrist-title { font-size: 15px; font-weight: 600; margin: 0; }
+.nx-fihrist-sub { font-size: 12px; color: var(--nx-m-muted); margin: 2px 0 0; }
+.nx-fihrist-close {
+  border: 1px solid var(--nx-m-border);
+  background: transparent;
+  color: var(--nx-m-fg);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nx-fihrist-grp { font-size: 11px; font-weight: 600; color: var(--nx-m-muted); margin: 14px 0 4px; }
+.nx-fihrist-list { display: flex; flex-direction: column; }
+.nx-fihrist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--nx-m-border);
+  text-decoration: none;
+  color: inherit;
+}
+.nx-fihrist-row:hover { background: var(--nx-m-hover); }
+.nx-fihrist-name { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+.nx-fihrist-desc { font-size: 12px; color: var(--nx-m-muted); margin-top: 2px; }
+.nx-fihrist-url { font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--nx-m-muted); white-space: nowrap; }
+.nx-fihrist-tag { font-size: 10.5px; padding: 1px 6px; border: 1px solid var(--nx-m-border); border-radius: 4px; color: var(--nx-m-fg); }

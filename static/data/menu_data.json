@@ -1,0 +1,360 @@
+{
+  "gruplar": [
+    {
+      "id": "finans",
+      "baslik": "Finans ve Piyasa",
+      "ikon": "fa-solid fa-chart-line",
+      "alt_gruplar": [
+        {
+          "id": "mt5_grubu",
+          "baslik": "MT5 İşlemleri",
+          "moduller": [
+            {
+              "ad": "MT5 Canlı Ekran",
+              "yol": "/modul/mt5-kokpit",
+              "ikon": "fa-solid fa-wave-square"
+            },
+            {
+              "ad": "İzci V1 (Makro)",
+              "yol": "/modul/izci",
+              "ikon": "fa-solid fa-wave-square"
+            },
+            {
+              "ad": "ZZ200 Dalga ve Hayalet TP",
+              "yol": "/modul/zigzag-ama",
+              "ikon": "fa-solid fa-bezier-curve"
+            },
+            {
+              "ad": "Backtest ve Parametre Lab",
+              "yol": "/modul/zz200-lab",
+              "ikon": "fa-solid fa-flask"
+            },
+            {
+              "ad": "Risk Kalkanı",
+              "yol": "/modul/kshield",
+              "ikon": "fa-solid fa-shield-halved"
+            }
+          ]
+        },
+        {
+          "id": "kripto_grubu",
+          "baslik": "Kripto İşlemleri",
+          "moduller": [
+            {
+              "ad": "Kripto L2 ve Arbitraj",
+              "yol": "/modul/kripto",
+              "ikon": "fa-solid fa-coins"
+            }
+          ]
+        },
+        {
+          "id": "kasa_grubu",
+          "baslik": "Kasa Defteri",
+          "moduller": [
+            {
+              "ad": "Bağlı Modül Hesapları",
+              "yol": "/modul/kasa",
+              "ikon": "fa-solid fa-wallet"
+            },
+            {
+              "ad": "Mahsuplaşma",
+              "yol": "/modul/mahsuplasma",
+              "ikon": "fa-solid fa-scale-balanced"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spor_yaris",
+      "baslik": "Spor ve Yarış",
+      "ikon": "fa-solid fa-trophy",
+      "alt_gruplar": [
+        {
+          "id": "iddaa_grubu",
+          "baslik": "İddaa Analizi",
+          "moduller": [
+            {
+              "ad": "İddaa Canlı ve Altın Pencere",
+              "yol": "/modul/iddaa-radar",
+              "ikon": "fa-solid fa-satellite-dish"
+            },
+            {
+              "ad": "Skor ve Oran Matrisi",
+              "yol": "/modul/poisson-matris",
+              "ikon": "fa-solid fa-table-cells"
+            },
+            {
+              "ad": "Çoklu Model Görüşü",
+              "yol": "/modul/ai-istisare",
+              "ikon": "fa-solid fa-comments"
+            }
+          ]
+        },
+        {
+          "id": "tjk_grubu",
+          "baslik": "TJK At Yarışı",
+          "moduller": [
+            {
+              "ad": "TJK 6'lı Ganyan",
+              "yol": "/modul/tjk",
+              "ikon": "fa-solid fa-horse-head"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "urunler",
+      "baslik": "Ürünler",
+      "ikon": "fa-solid fa-cubes",
+      "alt_gruplar": [
+        {
+          "id": "urun_platform_tanitim",
+          "baslik": "Platform Tanıtımı",
+          "moduller": [
+            {
+              "ad": "NexTR Platform ve Ürün Tanıtımı",
+              "yol": "/tanitim",
+              "ikon": "fa-solid fa-book-open"
+            }
+          ]
+        },
+        {
+          "id": "urun_kasa",
+          "baslik": "Kasa Defteri (Lisanslı)",
+          "moduller": [
+            {
+              "ad": "Lisanslı Kasa Uygulaması",
+              "yol": "/modul/kasa-uygulama",
+              "ikon": "fa-solid fa-mobile-screen"
+            },
+            {
+              "ad": "Kasa Lisans Merkezi",
+              "yol": "/modul/kasa-admin",
+              "ikon": "fa-solid fa-user-shield"
+            }
+          ]
+        },
+        {
+          "id": "urun_yolar_grubu",
+          "baslik": "YolAr Sürüş Güvenliği",
+          "moduller": [
+            {
+              "ad": "YolAr Çift Kameralı Kopilot",
+              "yol": "/modul/urun-yolar",
+              "ikon": "fa-solid fa-car-burst"
+            }
+          ]
+        },
+        {
+          "id": "urun_akustik_grubu",
+          "baslik": "Akustik Optik (2026/018596)",
+          "moduller": [
+            {
+              "ad": "Pasif Akustik ve 3B Odyoloji",
+              "yol": "/modul/akustik-mercek",
+              "ikon": "fa-solid fa-ear-listen"
+            },
+            {
+              "ad": "İşitme ve Kulaklık Kalibrasyonu",
+              "yol": "/modul/urun-akustik-kalibrasyon",
+              "ikon": "fa-solid fa-sliders"
+            },
+            {
+              "ad": "Kulak İçi Kalıp (Otoskop)",
+              "yol": "/modul/urun-akustik-3d-kalip",
+              "ikon": "fa-solid fa-cube"
+            },
+            {
+              "ad": "Kulak Dışı ve Kepçe Çerçeve",
+              "yol": "/modul/urun-akustik-dis-kalip",
+              "ikon": "fa-solid fa-glasses"
+            },
+            {
+              "ad": "Kulaklık Kalıbı ve Geçmeli Soket",
+              "yol": "/modul/urun-akustik-kulaklik-soket",
+              "ikon": "fa-solid fa-plug"
+            }
+          ]
+        },
+        {
+          "id": "urun_mesajlasma",
+          "baslik": "Toplu Mesajlaşma",
+          "moduller": [
+            {
+              "ad": "Toplu WhatsApp Ürünü",
+              "yol": "/modul/urun-toplu-whatsapp",
+              "ikon": "fa-brands fa-whatsapp"
+            },
+            {
+              "ad": "Toplu Telegram Ürünü",
+              "yol": "/modul/urun-toplu-telegram",
+              "ikon": "fa-brands fa-telegram"
+            }
+          ]
+        },
+        {
+          "id": "urun_sesli_sekreter",
+          "baslik": "Sesli Asistan ve Sekreter",
+          "moduller": [
+            {
+              "ad": "Sesli Konuşma ve Mandala",
+              "yol": "/modul/urun-sesli-tts",
+              "ikon": "fa-solid fa-volume-high"
+            },
+            {
+              "ad": "WhatsApp Karşılayıcı",
+              "yol": "/modul/urun-wp-sekreter",
+              "ikon": "fa-solid fa-headset"
+            },
+            {
+              "ad": "Sesten Sese Canlı Sekreter",
+              "yol": "/modul/urun-canli-sekreter",
+              "ikon": "fa-solid fa-microphone-lines"
+            }
+          ]
+        },
+        {
+          "id": "urun_esp_arge",
+          "baslik": "ESP, Ahilik ve Ar-Ge",
+          "moduller": [
+            {
+              "ad": "ESP ve Ahilik Mahsuplaşma",
+              "yol": "/modul/urun-esp-ahilik",
+              "ikon": "fa-solid fa-handshake"
+            },
+            {
+              "ad": "Ar-Ge, Donanım ve 3B Tasarım",
+              "yol": "/modul/urun-arge-tasarim",
+              "ikon": "fa-solid fa-compass-drafting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yonetim_uyelik",
+      "baslik": "Admin ve Üye",
+      "ikon": "fa-solid fa-users-gear",
+      "alt_gruplar": [
+        {
+          "id": "admin_grubu",
+          "baslik": "Admin Merkezi",
+          "moduller": [
+            {
+              "ad": "Üye Yönetimi",
+              "yol": "/modul/admin-uyeler",
+              "ikon": "fa-solid fa-users"
+            },
+            {
+              "ad": "Lisans Yönetimi",
+              "yol": "/modul/admin-lisanslar",
+              "ikon": "fa-solid fa-key"
+            },
+            {
+              "ad": "Ürün Takibi",
+              "yol": "/modul/admin-urun-takibi",
+              "ikon": "fa-solid fa-boxes-stacked"
+            },
+            {
+              "ad": "Bildirim Yönetimi",
+              "yol": "/modul/admin-bildirimler",
+              "ikon": "fa-solid fa-bell"
+            },
+            {
+              "ad": "WA & TG Bildirim Lisansları",
+              "yol": "/modul/admin-wa-tg-bildirim",
+              "ikon": "fa-brands fa-whatsapp"
+            }
+          ]
+        },
+        {
+          "id": "uye_grubu",
+          "baslik": "Üye Paneli",
+          "moduller": [
+            {
+              "ad": "Hesabım ve Profil",
+              "yol": "/modul/uye-hesabim",
+              "ikon": "fa-solid fa-id-card"
+            },
+            {
+              "ad": "Bağlantılar ve Sistem",
+              "yol": "/modul/uye-baglantilar",
+              "ikon": "fa-solid fa-plug"
+            },
+            {
+              "ad": "Lisanslarım ve Ürünlerim",
+              "yol": "/modul/uye-lisanslarim",
+              "ikon": "fa-solid fa-certificate"
+            },
+            {
+              "ad": "Bildirim ve Destek",
+              "yol": "/modul/uye-bildirimler",
+              "ikon": "fa-solid fa-envelope-open-text"
+            },
+            {
+              "ad": "Sözleşme ve Yasal Metinler",
+              "yol": "/modul/sozlesme",
+              "ikon": "fa-solid fa-file-contract"
+            },
+            {
+              "ad": "WA & TG Aboneliğim",
+              "yol": "/modul/wa-tg-bildirim",
+              "ikon": "fa-brands fa-whatsapp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sistem_arac",
+      "baslik": "Sistem ve Araçlar",
+      "ikon": "fa-solid fa-sliders",
+      "alt_gruplar": [
+        {
+          "id": "altyapi_grubu",
+          "baslik": "Altyapı ve Kayıtlar",
+          "moduller": [
+            {
+              "ad": "Sistem Sağlığı ve WAL",
+              "yol": "/modul/veritabani",
+              "ikon": "fa-solid fa-database"
+            },
+            {
+              "ad": "Bağlantı Köprüsü",
+              "yol": "/modul/ipc-gecidi",
+              "ikon": "fa-solid fa-network-wired"
+            },
+            {
+              "ad": "Donanım Durumu",
+              "yol": "/modul/donanim",
+              "ikon": "fa-solid fa-microchip"
+            }
+          ]
+        },
+        {
+          "id": "kalibrasyon_grubu",
+          "baslik": "Kalibrasyon ve Ayar",
+          "moduller": [
+            {
+              "ad": "Öz-Öğrenme Merkezi",
+              "yol": "/modul/oz-ogrenme",
+              "ikon": "fa-solid fa-brain"
+            },
+            {
+              "ad": "Model Kalibrasyonu",
+              "yol": "/modul/kalibrasyon",
+              "ikon": "fa-solid fa-bullseye"
+            },
+            {
+              "ad": "Genel Ayarlar ve Vault",
+              "yol": "/modul/ayar",
+              "ikon": "fa-solid fa-gear"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
