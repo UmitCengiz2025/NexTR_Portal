@@ -21,11 +21,12 @@
   <style>
     :root {
       --p-bg: #ffffff;
-      --p-card: #f8fafc;
-      --p-border: #e2e8f0;
-      --p-fg: #222222;
-      --p-title: #1e293b;
-      --p-muted: #475569;
+      --p-card: #ffffff;
+      --p-border: #94a3b8;
+      --p-border-soft: #cbd5e1;
+      --p-fg: #000000;
+      --p-title: #000000;
+      --p-muted: #222222;
       --p-hover: #f1f5f9;
     }
 
@@ -35,15 +36,15 @@
 
     html {
       background-color: #ffffff;
-      color: #222222;
+      color: #000000;
     }
 
     body {
       margin: 0;
       background-color: #ffffff;
-      color: #222222;
+      color: #000000;
       font-family: Roboto, Arial, sans-serif;
-      font-size: clamp(15px, 0.28vw + 14px, 16px);
+      font-size: clamp(14.5px, 0.28vw + 13.8px, 16px);
       line-height: 1.65;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -108,7 +109,7 @@
 
     .p-btn:hover {
       background-color: var(--p-card);
-      border-color: #cbd5e1;
+      border-color: #475569;
     }
 
     .p-btn svg {
@@ -153,8 +154,9 @@
     .p-h1 {
       font-size: 18px;
       font-weight: 600;
-      color: var(--p-title);
+      color: #000000;
       line-height: 1.4;
+      text-wrap: balance;
       margin: 0 0 8px;
     }
 
@@ -172,18 +174,21 @@
     .p-sec-title {
       font-size: 17px;
       font-weight: 600;
-      color: var(--p-title);
+      color: #000000;
       line-height: 1.4;
+      text-wrap: balance;
       margin: 0;
     }
 
     .p-desc {
       margin: 0;
-      color: #334155;
+      color: #1a1a1a;
       hyphens: auto;
       -webkit-hyphens: auto;
       text-align: justify;
       text-justify: inter-word;
+      text-wrap: pretty;
+      letter-spacing: -0.011em;
       text-rendering: optimizeLegibility;
     }
 
@@ -209,7 +214,7 @@
       justify-content: space-between;
       gap: 14px;
       padding: 13px 10px;
-      border-bottom: 1px solid var(--p-border);
+      border-bottom: 1px solid var(--p-border-soft);
       text-decoration: none;
       color: inherit;
       border-radius: 5px;
@@ -350,7 +355,7 @@
   <div id="pDrawerBackdrop" class="p-drawer-bd"></div>
   <aside id="pDrawer" class="p-drawer" aria-label="Modül Rehberi">
     <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--p-border)">
-      <strong style="font-size:15px;font-weight:600;color:#1e293b">Modül Rehberi</strong>
+      <strong style="font-size:15px;font-weight:600;color:#000000">Modül Rehberi</strong>
       <button type="button" class="p-btn" id="pDrawerClose" aria-label="Menüyü Kapat">Kapat</button>
     </div>
     <nav id="pDrawerNav"></nav>
