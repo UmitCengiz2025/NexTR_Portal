@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayarlar · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="../static/css/nx_glass_select.css">
+  <script src="../config.js"></script>
+  <script src="../static/js/nx_tema_tekil.js"></script>
+  <script src="../static/js/nx_glass_select.js" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">Ayarlar</span>
+        <span class="nx-a5-subtitle">Görünüm teması ve portal yapılandırması</span>
+      </div>
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="../index.html" onclick="if(history.length>1){history.back();return false;}">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Geri
+      </a>
+      <a class="nx-a5-nav-link" href="../index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        Ana Sayfa
+      </a>
+    </nav>
+  </header>
+    <section class="nx-a5-sec" aria-labelledby="ayar-baslik">
+      <div class="nx-a5-sec-head">
+        <h1 id="ayar-baslik">Görünüm ve Sistem Ayarları</h1>
+        <span class="nx-a5-badge">Tek Merkez</span>
+      </div>
+      <p class="nx-a5-desc">Seçtiğiniz tema tercihi tarayıcınızda saklanır ve tüm <strong>nextr.tr</strong> sayfalarına otomatik uygulanır.</p>
+      <div class="nx-a5-form-grid">
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="nx-portal-tema-sec">Arayüz Teması</label>
+          <div class="nx-glass-select" id="nx-portal-tema-sec" data-name="nx_tema" data-value="light" data-nx-tema-secici="1">
+            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="nx-gs-label">Aydınlık (Varsayılan)</span>
+              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="nx-gs-menu" role="listbox">
+              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="light" data-selected="1">Aydınlık (Varsayılan)</button>
+              <button type="button" class="nx-gs-opt" role="option" data-value="dark">Karanlık</button>
+              <button type="button" class="nx-gs-opt" role="option" data-value="renkli">Renkli</button>
+            </div>
+          </div>
+        </div>
+        <div class="nx-a5-field">
+          <span class="nx-a5-label">Portal Sürümü ve Alan Adı</span>
+          <div class="nx-a5-result" id="nx-portal-bilgi">Yükleniyor...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var el = document.getElementById("nx-portal-bilgi");
+      if (el && window.NEXTR_CONFIG) {
+        el.textContent = (window.NEXTR_CONFIG.SITE_DOMAIN || "nextr.tr") + " · " + (window.NEXTR_CONFIG.VERSION || "v2026");
+      }
+      if (window.NexTRTema && window.NexTRTema.bagla) {
+        window.NexTRTema.bagla();
+      }
+    });
+  </script>
+</body>
+</html>

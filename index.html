@@ -3,598 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dijital Çözüm Merkezi ve Resmi Proje Portalı</title>
+  <title>nextr.tr · Dijital Ekosistem Ana Portalı</title>
   <link rel="icon" type="image/png" href="static/img/logo_aa.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/nx_fihrist_okuma_modu.css">
+  <link rel="stylesheet" href="static/css/nx_a5_tek_standart.css">
   <script src="config.js"></script>
-  <script src="static/js/nx_static_api_shim.js"></script>
-  <script src="static/js/nx_svg_ikonlar.js" defer></script>
-  <script src="static/js/nx_fihrist_okuma_modu.js" defer></script>
-  <script>
-    (function () {
-      document.documentElement.setAttribute("data-theme", "light");
-    })();
-  </script>
-  <style>
-    :root {
-      --p-bg: #ffffff;
-      --p-card: #ffffff;
-      --p-border: #94a3b8;
-      --p-border-soft: #cbd5e1;
-      --p-fg: #000000;
-      --p-title: #000000;
-      --p-muted: #222222;
-      --p-hover: #f1f5f9;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      background-color: #ffffff;
-      color: #000000;
-    }
-
-    body {
-      margin: 0;
-      background-color: #ffffff;
-      color: #000000;
-      font-family: Roboto, Arial, sans-serif;
-      font-size: clamp(14.5px, 0.28vw + 13.8px, 16px);
-      line-height: 1.65;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .p-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: #ffffff;
-      border-bottom: 1px solid var(--p-border);
-    }
-
-    .p-topbar-in {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .p-top-l, .p-top-r {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .p-brand {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      padding: 2px 0;
-    }
-
-    .p-brand-logo {
-      display: block;
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-    }
-
-    .p-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border: 1px solid var(--p-border);
-      border-radius: 6px;
-      background-color: #ffffff;
-      color: var(--p-title);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 500;
-      line-height: 1.3;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .p-btn:hover {
-      background-color: var(--p-card);
-      border-color: #475569;
-    }
-
-    .p-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .p-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 3px 9px;
-      border: 1px solid var(--p-border);
-      border-radius: 5px;
-      background-color: #ffffff;
-      color: var(--p-muted);
-      white-space: nowrap;
-    }
-
-    .p-wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 22px 18px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .p-card {
-      background-color: var(--p-card);
-      border: 1px solid var(--p-border);
-      border-radius: 8px;
-      padding: 18px 20px;
-    }
-
-    .p-h1 {
-      font-size: 18px;
-      font-weight: 600;
-      color: #000000;
-      line-height: 1.4;
-      text-wrap: balance;
-      margin: 0 0 8px;
-    }
-
-    .p-sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-bottom: 10px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid var(--p-border);
-    }
-
-    .p-sec-title {
-      font-size: 17px;
-      font-weight: 600;
-      color: #000000;
-      line-height: 1.4;
-      text-wrap: balance;
-      margin: 0;
-    }
-
-    .p-desc {
-      margin: 0;
-      color: #1a1a1a;
-      hyphens: auto;
-      -webkit-hyphens: auto;
-      text-align: justify;
-      text-justify: inter-word;
-      text-wrap: pretty;
-      letter-spacing: -0.011em;
-      text-rendering: optimizeLegibility;
-    }
-
-    .p-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--p-border);
-    }
-
-    .p-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .p-row-link {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 10px;
-      border-bottom: 1px solid var(--p-border-soft);
-      text-decoration: none;
-      color: inherit;
-      border-radius: 5px;
-    }
-
-    .p-row-link:last-child {
-      border-bottom: 0;
-    }
-
-    .p-row-link:hover {
-      background-color: var(--p-hover);
-    }
-
-    .p-row-main {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .p-row-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--p-title);
-      margin-bottom: 4px;
-    }
-
-    .p-row-side {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .p-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 680px) {
-      .p-grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .p-row-link {
-        flex-direction: column;
-        gap: 8px;
-      }
-    }
-
-    .p-mod-item {
-      background-color: #ffffff;
-      border: 1px solid var(--p-border);
-      border-radius: 6px;
-      padding: 13px 15px;
-    }
-
-    .p-mod-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .p-mod-name {
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--p-title);
-      margin: 0;
-    }
-
-    .p-drawer-bd {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.32);
-      display: none;
-    }
-
-    .p-drawer-bd.is-open {
-      display: block;
-    }
-
-    .p-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      z-index: 61;
-      width: 300px;
-      max-width: 86vw;
-      background-color: #ffffff;
-      border-right: 1px solid var(--p-border);
-      padding: 16px;
-      overflow-y: auto;
-      transform: translateX(-100%);
-      transition: transform 0.18s ease;
-    }
-
-    .p-drawer.is-open {
-      transform: translateX(0);
-    }
-
-    .p-grp-t {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--p-muted);
-      margin: 14px 0 4px;
-    }
-
-    .p-nav-a {
-      display: block;
-      padding: 7px 9px;
-      border-radius: 5px;
-      text-decoration: none;
-      color: var(--p-title);
-      font-size: 14px;
-    }
-
-    .p-nav-a:hover {
-      background-color: var(--p-card);
-    }
-
-    .p-foot {
-      font-size: 13px;
-      color: var(--p-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--p-border);
-    }
-  </style>
+  <script src="static/js/nx_tema_tekil.js"></script>
 </head>
 <body>
-  <div id="pDrawerBackdrop" class="p-drawer-bd"></div>
-  <aside id="pDrawer" class="p-drawer" aria-label="Modül Rehberi">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--p-border)">
-      <strong style="font-size:15px;font-weight:600;color:#000000">Modül Rehberi</strong>
-      <button type="button" class="p-btn" id="pDrawerClose" aria-label="Menüyü Kapat">Kapat</button>
-    </div>
-    <nav id="pDrawerNav"></nav>
-  </aside>
-
-  <header class="p-topbar">
-    <div class="p-topbar-in">
-      <div class="p-top-l">
-        <a class="p-brand" href="index.html" aria-label="Ana Sayfa">
-          <img src="static/img/logo_aa.png" alt="Kurumsal Logo" class="p-brand-logo" width="44" height="44">
-        </a>
-      </div>
-      <div class="p-top-r">
-        <button type="button" class="p-btn" id="pMenuBtn" aria-label="Modül Menüsü">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <span>Modüller</span>
-        </button>
-        <a class="p-btn" href="tanitim/index.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>Platform Tanıtımı</span>
-        </a>
-        <button type="button" class="p-btn" id="pFihristBtn" data-nx-fihrist-toggle="1" aria-expanded="false" title="Proje Fihristi">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22z"/></svg>
-          <span>Fihrist</span>
-        </button>
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="static/img/logo_aa.png" alt="NexTR Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">nextr.tr</span>
+        <span class="nx-a5-subtitle">Dijital Ekosistem Ana Portalı</span>
       </div>
     </div>
   </header>
-
-  <main class="p-wrap">
-    <section class="p-card">
-      <h1 class="p-h1">Dijital Çözüm Merkezi ve Resmi Proje Portalı</h1>
-      <p class="p-desc" id="pStatusLine">
-        Bu portal, aktif web uygulamalarını, klinik cihaz simülasyon konsollarını ve modüler karar sistemlerini tek bir düzenli erişim noktasında toplar. Tüm alan adları doğrudan bağlantılarla erişilebilir durumdadır; sunucu taraflı işlemler ise tek merkezli yapılandırma dosyası üzerinden canlı ortama bağlanmaya hazır olarak çalışır.
-      </p>
-      <div class="p-meta-row">
-        <span class="p-pill" id="pApiModeBadge">Statik Önizleme Modu</span>
-        <span class="p-pill" id="pBackendHint">Backend Bağlantısı: config.js → API_BASE_URL</span>
+    <section class="nx-a5-sec" aria-labelledby="portal-baslik">
+      <div class="nx-a5-sec-head">
+        <h1 id="portal-baslik">Aktif Projeler ve Portal Sayfaları</h1>
+        <span class="nx-a5-badge">A5 · Tek Ekran</span>
+      </div>
+      <div class="nx-a5-list">
+        <a class="nx-a5-row" href="https://odyoloji.nextr.tr">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 4-3 5-3 9a2 2 0 0 1-4 0"/><path d="M10 8a2 2 0 0 1 4 0"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Sudeloji · Odyoloji Platformu</div>
+              <div class="nx-a5-row-sub">Klinik cihaz modülleri (K2), vaka analizleri ve akustik stüdyo</div>
+            </div>
+          </div>
+          <span class="nx-a5-row-sag">odyoloji.nextr.tr →</span>
+        </a>
+        <a class="nx-a5-row" href="https://kasa.nextr.tr">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M16 14h2"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Kasa Defteri (PWA)</div>
+              <div class="nx-a5-row-sub">Çoklu döviz (TRY, USD, EUR) takibi, HES doğrulama ve yedekleme</div>
+            </div>
+          </div>
+          <span class="nx-a5-row-sag">kasa.nextr.tr →</span>
+        </a>
+        <a class="nx-a5-row" href="mimari/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v2h11v-2"/><path d="M12 12v2"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Sistem Mimarisi ve Güvenlik</div>
+              <div class="nx-a5-row-sub">Hibrit statik dağıtım, 2FA/HES duvarı ve WAL bütünlüğü</div>
+            </div>
+          </div>
+          <span class="nx-a5-row-sag">Alt Sayfa →</span>
+        </a>
+        <a class="nx-a5-row" href="tanitim/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8"/><path d="M8 13h6"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Platform Modülleri Özeti</div>
+              <div class="nx-a5-row-sub">NexTR OS karar omurgası, MT5, ESP, Akustik ve Ar-Ge envanteri</div>
+            </div>
+          </div>
+          <span class="nx-a5-row-sag">Alt Sayfa →</span>
+        </a>
+        <a class="nx-a5-row" href="ayarlar/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.82-.33 1.6 1.6 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.6 1.6 0 0 0-1-1.51 1.6 1.6 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.6 1.6 0 0 0 .33-1.82 1.6 1.6 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.6 1.6 0 0 0 1.51-1 1.6 1.6 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.6 1.6 0 0 0 1.82.33H9a1.6 1.6 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.6 1.6 0 0 0 1 1.51 1.6 1.6 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.6 1.6 0 0 0-.33 1.82V9a1.6 1.6 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.6 1.6 0 0 0-1.51 1z"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Ayarlar ve Tema</div>
+              <div class="nx-a5-row-sub">Aydınlık, Karanlık ve Renkli tema seçimi ile portal sürüm bilgisi</div>
+            </div>
+          </div>
+          <span class="nx-a5-row-sag">Ayarlar →</span>
+        </a>
+      </div>
+      <div class="nx-a5-footer">
+        <span>NexTR Ekosistemi · Tek Standart A5 Mimari</span>
+        <span id="nx-cfg-ver">nextr.tr</span>
       </div>
     </section>
-
-    <section id="pModulePreview" class="p-card" style="display:none"></section>
-
-    <section class="p-card">
-      <div class="p-sec-head">
-        <h2 class="p-sec-title">Aktif Web ve Cihaz Projeleri</h2>
-        <span class="p-pill">Doğrudan Erişim Bağlantıları</span>
-      </div>
-      <div class="p-list">
-        <a class="p-row-link" href="https://kasa.nextr.tr" target="_blank" rel="noopener noreferrer">
-          <div class="p-row-main">
-            <div class="p-row-title">Kasa Defteri (PWA)</div>
-            <p class="p-desc">Çoklu döviz (TRY, USD ve EUR) takibi, cihaz HES doğrulaması ve Google Drive senkronizasyonu sunan, çevrimdışı önbelleksiz anlık güncel mobil kasa defteri uygulaması.</p>
-          </div>
-          <div class="p-row-side">
-            <span class="p-pill">kasa.nextr.tr</span>
-          </div>
-        </a>
-
-        <a class="p-row-link" href="https://odyoloji.nextr.tr" target="_blank" rel="noopener noreferrer">
-          <div class="p-row-main">
-            <div class="p-row-title">Sudeloji · Odyoloji Platformu</div>
-            <p class="p-desc">Klinik odyoloji simülasyonlarını, işitsel rehabilitasyon egzersizlerini ve etkileşimli medikal eğitim modüllerini bir araya getiren ana web platformu.</p>
-          </div>
-          <div class="p-row-side">
-            <span class="p-pill">odyoloji.nextr.tr</span>
-          </div>
-        </a>
-
-        <a class="p-row-link" href="https://odyoloji.nextr.tr/cihaz/" target="_blank" rel="noopener noreferrer">
-          <div class="p-row-main">
-            <div class="p-row-title">Sudeloji · Klinik Cihazlar (K2)</div>
-            <p class="p-desc">AC40 klinik odyometre, ABR, OAE, timpanometri, REM-FIT ve vestibüler tanı cihazları için gerçekçi donanım ve ölçüm simülasyon konsolları.</p>
-          </div>
-          <div class="p-row-side">
-            <span class="p-pill">odyoloji.nextr.tr/cihaz/</span>
-          </div>
-        </a>
-
-        <a class="p-row-link" href="https://odyoloji.nextr.tr/akademi/" target="_blank" rel="noopener noreferrer">
-          <div class="p-row-main">
-            <div class="p-row-title">Sudeloji · Akademi &amp; OSCE (K5)</div>
-            <p class="p-desc">Öğrenci vaka arşivi, QR kodlu cihaz eşleştirme ve yapılandırılmış nesnel klinik sınav (OSCE) değerlendirme ile eğitim takip merkezi.</p>
-          </div>
-          <div class="p-row-side">
-            <span class="p-pill">odyoloji.nextr.tr/akademi/</span>
-          </div>
-        </a>
-
-        <a class="p-row-link" href="https://sudeloji.nextr.tr" target="_blank" rel="noopener noreferrer">
-          <div class="p-row-main">
-            <div class="p-row-title">Sudeloji · Yedek Alan Adı</div>
-            <p class="p-desc">Sudeloji odyoloji platformu ve klinik eğitim araçlarına kesintisiz erişim sağlayan alternatif kurumsal alan adı noktası.</p>
-          </div>
-          <div class="p-row-side">
-            <span class="p-pill">sudeloji.nextr.tr</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="p-card">
-      <div class="p-sec-head">
-        <h2 class="p-sec-title">Çekirdek Analitik ve Komuta Modülleri</h2>
-        <a class="p-btn" href="tanitim/index.html">Mimari Kitapçığı</a>
-      </div>
-      <div class="p-grid-2">
-        <div class="p-mod-item">
-          <div class="p-mod-head">
-            <h3 class="p-mod-name">MetaTrader 5 (ZZ200 &amp; AMA)</h3>
-            <span class="p-pill" id="mMt5Durum">Önizleme</span>
-          </div>
-          <p class="p-desc" id="mMt5Not">Canlı MT5 IPC köprüsü üzerinden çoklu parite izleme, yapısal stop ve risk kalkanı yönetimi sunar.</p>
-        </div>
-        <div class="p-mod-item">
-          <div class="p-mod-head">
-            <h3 class="p-mod-name">İddaa Analiz (Dixon-Coles)</h3>
-            <span class="p-pill" id="mIddaaDurum">Önizleme</span>
-          </div>
-          <p class="p-desc" id="mIddaaNot">Dixon-Coles adil oran matrisi ve çoklu istatistiksel model konsensüsü ile olasılık hesaplar.</p>
-        </div>
-        <div class="p-mod-item">
-          <div class="p-mod-head">
-            <h3 class="p-mod-name">Kripto Piyasa (L2 &amp; Arbitraj)</h3>
-            <span class="p-pill" id="mKriptoDurum">Önizleme</span>
-          </div>
-          <p class="p-desc" id="mKriptoNot">Emir defteri derinliği ve borsa farkı takibiyle kalibrasyon kontrollü piyasa izleme sağlar.</p>
-        </div>
-        <div class="p-mod-item">
-          <div class="p-mod-head">
-            <h3 class="p-mod-name">TJK 6'lı Ganyan (Bill Benter)</h3>
-            <span class="p-pill" id="mTjkDurum">Önizleme</span>
-          </div>
-          <p class="p-desc" id="mTjkNot">Koşu bülteni taraması, overlay oran hesabı ve bütçe optimizasyonu katmanlarını yönetir.</p>
-        </div>
-      </div>
-    </section>
-
-    <footer class="p-foot">
-      <span>nextr.tr · Aydınlık Statik Portal Arayüzü</span>
-      <span id="pFootHint">Yapılandırma: config.js → API_BASE_URL</span>
-    </footer>
   </main>
-
   <script>
-    (function () {
-      "use strict";
-      document.documentElement.setAttribute("data-theme", "light");
-
-      var dr = document.getElementById("pDrawer");
-      var bd = document.getElementById("pDrawerBackdrop");
-      function setDrawer(open) {
-        if (dr) dr.classList.toggle("is-open", open);
-        if (bd) bd.classList.toggle("is-open", open);
-      }
-      document.getElementById("pMenuBtn")?.addEventListener("click", function () { setDrawer(true); });
-      document.getElementById("pDrawerClose")?.addEventListener("click", function () { setDrawer(false); });
-      bd?.addEventListener("click", function () { setDrawer(false); });
-
-      document.getElementById("pFihristBtn")?.addEventListener("click", function () {
-        if (window.NxFihristModu && typeof window.NxFihristModu.toggle === "function") {
-          window.NxFihristModu.toggle();
-        }
-      });
-
-      function escHtml(s) {
-        return String(s || "").replace(/[&<>"']/g, function (c) {
-          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
-        });
-      }
-
-      function showModulePreview(slug, title) {
-        var box = document.getElementById("pModulePreview");
-        if (!box) return;
-        var base = window.NexTRPortalApi ? window.NexTRPortalApi.getBaseUrl() : "";
-        box.style.display = "block";
-        box.innerHTML =
-          '<div class="p-sec-head"><h2 class="p-sec-title">' + escHtml(title || slug) + '</h2>' +
-          '<button type="button" class="p-btn" id="pModCloseBtn">Kapat</button></div>' +
-          '<p class="p-desc">Modül yolu: <code>/modul/' + escHtml(slug) + '</code> · ' +
-          (base ? ('Canlı sunucu hedefi: <code>' + escHtml(base) + '/modul/' + escHtml(slug) + '</code>') :
-                  'Statik önizleme modunda çalışmaktadır. Canlı veri bağlantısı için <code>config.js</code> içindeki <code>API_BASE_URL</code> alanını tanımlayın.') +
-          '</p>';
-        document.getElementById("pModCloseBtn")?.addEventListener("click", function () { box.style.display = "none"; });
-      }
-
-      fetch("static/data/menu_data.json").then(function (r) { return r.ok ? r.json() : { gruplar: [] }; }).then(function (data) {
-        var nav = document.getElementById("pDrawerNav");
-        if (!nav) return;
-        var html = "";
-        (data.gruplar || []).forEach(function (g) {
-          html += '<div class="p-grp-t">' + escHtml(g.baslik || "") + '</div>';
-          (g.alt_gruplar || []).forEach(function (alt) {
-            (alt.moduller || []).forEach(function (m) {
-              var yol = String(m.yol || "#");
-              if (yol === "/tanitim") {
-                html += '<a class="p-nav-a" href="tanitim/index.html">' + escHtml(m.ad) + '</a>';
-              } else if (yol === "/modul/kasa-uygulama") {
-                html += '<a class="p-nav-a" href="https://kasa.nextr.tr" target="_blank" rel="noopener noreferrer">' + escHtml(m.ad) + '</a>';
-              } else {
-                var slug = yol.replace(/^\/modul\//, "").replace(/^\//, "");
-                html += '<a class="p-nav-a" href="#modul=' + encodeURIComponent(slug) + '" data-mod-slug="' + escHtml(slug) + '" data-mod-ad="' + escHtml(m.ad) + '">' + escHtml(m.ad) + '</a>';
-              }
-            });
-          });
-        });
-        nav.innerHTML = html;
-        nav.querySelectorAll("[data-mod-slug]").forEach(function (a) {
-          a.addEventListener("click", function () {
-            setDrawer(false);
-            showModulePreview(a.getAttribute("data-mod-slug"), a.getAttribute("data-mod-ad"));
-          });
-        });
-      }).catch(function () {});
-
-      var live = window.NexTRPortalApi && window.NexTRPortalApi.isLive();
-      var badge = document.getElementById("pApiModeBadge");
-      var hint = document.getElementById("pBackendHint");
-      var footHint = document.getElementById("pFootHint");
-      if (live) {
-        var baseUrl = window.NexTRPortalApi.getBaseUrl();
-        if (badge) badge.textContent = "Canlı API Bağlı";
-        if (hint) hint.textContent = "Backend: " + baseUrl;
-        if (footHint) footHint.textContent = "Backend: " + baseUrl;
-      }
-
-      fetch("/api/sistem/canli-ozet").then(function (r) { return r.json(); }).then(function (d) {
-        var m = d && d.moduller ? d.moduller : {};
-        if (m.mt5 && m.mt5.durum) document.getElementById("mMt5Durum").textContent = m.mt5.durum;
-        if (m.iddaa && m.iddaa.durum) document.getElementById("mIddaaDurum").textContent = m.iddaa.durum;
-        if (m.kripto && m.kripto.durum) document.getElementById("mKriptoDurum").textContent = m.kripto.durum;
-        if (m.tjk && m.tjk.durum) document.getElementById("mTjkDurum").textContent = m.tjk.durum;
-      }).catch(function () {});
-
-      if (location.hash && location.hash.indexOf("#modul=") === 0) {
-        var s = decodeURIComponent(location.hash.slice(7));
-        if (s) showModulePreview(s, s);
-      }
-    })();
+    if (window.NEXTR_CONFIG && window.NEXTR_CONFIG.VERSION) {
+      var v = document.getElementById("nx-cfg-ver");
+      if (v) v.textContent = "nextr.tr · " + window.NEXTR_CONFIG.VERSION;
+    }
   </script>
 </body>
 </html>
