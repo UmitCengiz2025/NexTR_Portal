@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satış & Lisanslama · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="../static/css/nx_glass_select.css">
+  <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:10px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;} .nx-a5-table th,.nx-a5-table td{padding:5px 7px;font-size:12px;} .nx-a5-footer{margin-top:8px;padding-top:6px;}</style>
+  <script src="../config.js"></script>
+  <script src="../static/js/nx_tema_tekil.js"></script>
+  <script src="../static/js/nx_glass_select.js"></script>
+  <script src="../static/js/nx_ust_bar.js" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">Satış & Lisanslama</span>
+        <span class="nx-a5-subtitle">Paket kataloğu, sipariş/teklif defteri ve QR aktivasyon akışı</span>
+      </div>
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="../index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span>Geri</span>
+      </a>
+      <a class="nx-a5-nav-link" href="https://nextr.tr">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+    </nav>
+  </header>
+    <section class="nx-a5-sec" aria-labelledby="mod-h1">
+      <div class="nx-a5-sec-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h4l3 11h12l3-8H11"/><circle cx="13" cy="24" r="1.8"/><circle cx="22" cy="24" r="1.8"/></svg>
+          <h1 id="mod-h1">Satış & Lisanslama</h1>
+        </div>
+        <span class="nx-a5-badge" id="modSayiRozet">0 Kayıt</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Lisanslama</div><div style="font-weight:600;font-size:13px;">RSA-2048 KACT2 QR</div></div><div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Paketler</div><div style="font-weight:600;font-size:13px;">Kasa / Klinik / Akademi</div></div><div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Defter Sınırı</div><div style="font-weight:600;font-size:13px;">20 Satır Sayfalı</div></div><div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Ödeme Kanalı</div><div style="font-weight:600;font-size:13px;">HES + WhatsApp Onay</div></div>
+      </div>
+
+      <form id="modKayitForm" class="nx-a5-actions" style="margin-bottom:8px;">
+        <input type="text" id="inpKod" class="nx-a5-input" placeholder="Sipariş / Paket Kodu" style="width:130px;padding:6px 8px;" required>
+        <input type="text" id="inpBaslik" class="nx-a5-input" placeholder="Müşteri / Paket Açıklaması" style="width:180px;padding:6px 8px;" required>
+        <input type="text" id="inpDetay" class="nx-a5-input" placeholder="Açıklama / değer" style="flex:1 1 160px;padding:6px 8px;">
+        <div class="nx-glass-select" id="inpDurum" data-nx-select="1" style="min-width:110px;">
+<button type="button" class="nx-gs-opt is-selected" data-value="Aktif" data-selected="1">Aktif</button><button type="button" class="nx-gs-opt" data-value="Teklif">Teklif</button><button type="button" class="nx-gs-opt" data-value="Onaylı">Onaylı</button>
+        </div>
+        <button type="submit" class="nx-a5-btn nx-a5-btn-primary" style="padding:6px 12px;">+ Ekle</button>
+      </form>
+
+      <div class="nx-a5-actions" style="margin-bottom:8px;">
+        <input type="text" id="modAra" class="nx-a5-input" placeholder="Kayıtlarda ara..." style="width:180px;padding:6px 8px;">
+        <div class="nx-glass-select" id="modFiltre" data-nx-select="1" data-value="ALL" style="min-width:120px;">
+<button type="button" class="nx-gs-opt is-selected" data-value="ALL" data-selected="1">Tümü</button><button type="button" class="nx-gs-opt" data-value="Aktif">Aktif</button><button type="button" class="nx-gs-opt" data-value="Teklif">Teklif</button><button type="button" class="nx-gs-opt" data-value="Onaylı">Onaylı</button>
+        </div>
+        <button type="button" class="nx-a5-btn" id="btnModJson">JSON İndir</button>
+        <button type="button" class="nx-a5-btn" id="btnModCsv">CSV İndir</button>
+        <button type="button" class="nx-a5-btn" id="btnLokalPing">Lokal Kontrol</button>
+        <span id="lokalDurumTxt" style="font-size:12px;color:var(--nx-muted);"></span>
+      </div>
+
+      <table class="nx-a5-table">
+        <thead>
+          <tr><th>Kod</th><th>Başlık</th><th>Detay</th><th>Durum</th><th>İşlem</th></tr>
+        </thead>
+        <tbody id="modTabloBody"></tbody>
+      </table>
+      <div id="modSayfalama" class="nx-a5-actions" style="justify-content:space-between;margin-top:8px;margin-bottom:0;"></div>
+
+      <div class="nx-a5-footer">
+        <span>nextr.tr · Satış & Lisanslama (20 satır sayfalı · yerel + JSON/CSV)</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    window.NX_MOD_KEY = "nx_mod_satis_v1";
+    window.NX_MOD_AD = "Sat\u0131\u015f & Lisanslama";
+    window.NX_MOD_VARSAYILAN = [{"id": 1, "kod": "PKT-KASA", "baslik": "Kasa Defteri PWA Yıllık", "detay": "Çoklu döviz + Kişisel Google Drive AES-256", "durum": "Aktif"}, {"id": 2, "kod": "PKT-KLN", "baslik": "Sudeloji Klinik Paketi", "detay": "20 cihaz konsolu + Lokal & Drive arşiv", "durum": "Aktif"}, {"id": 3, "kod": "PKT-AKD", "baslik": "Akademi & OSCE Lisansı", "detay": "Öğrenci değerlendirme ve laboratuvar erişimi", "durum": "Aktif"}];
+  </script>
+
+  <script>
+    (function () {
+      var STORE_KEY = window.NX_MOD_KEY;
+      var MOD_AD = window.NX_MOD_AD || "Modül";
+      var VARSAYILAN_SATIRLAR = window.NX_MOD_VARSAYILAN || [];
+      var SAYFA = 20;
+      var aktifSayfa = 1;
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function okuListe() {
+        try {
+          var r = localStorage.getItem(STORE_KEY);
+          if (r) {
+            var a = JSON.parse(r);
+            if (Array.isArray(a)) return a;
+          }
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(VARSAYILAN_SATIRLAR));
+      }
+
+      function yazListe(a) {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(a)); } catch (_) {}
+      }
+
+      function cizTablo() {
+        var tum = okuListe();
+        var q = (document.getElementById("modAra") ? document.getElementById("modAra").value : "").trim().toLowerCase();
+        var dSel = document.getElementById("modFiltre") ? document.getElementById("modFiltre").value : "ALL";
+        var flt = tum.filter(function (x) {
+          if (dSel !== "ALL" && String(x.durum || "") !== dSel) return false;
+          if (q && (String(x.baslik || "") + " " + String(x.detay || "")).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        var topS = Math.max(1, Math.ceil(flt.length / SAYFA));
+        if (aktifSayfa > topS) aktifSayfa = topS;
+        var bas = (aktifSayfa - 1) * SAYFA;
+        var dilim = flt.slice(bas, bas + SAYFA);
+
+        var tb = document.getElementById("modTabloBody");
+        if (!tb) return;
+        tb.innerHTML = dilim.length ? dilim.map(function (r) {
+          return "<tr><td><strong>" + esc(r.kod) + "</strong></td><td>" + esc(r.baslik) + "</td><td>" + esc(r.detay) +
+            "</td><td><span class=\"nx-a5-badge\">" + esc(r.durum) + "</span></td><td>" +
+            '<button type="button" class="nx-a5-btn" data-sil-id="' + esc(r.id) + '" style="padding:2px 7px;font-size:11px;">Sil</button></td></tr>';
+        }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Kayıt bulunamadı.</td></tr>';
+
+        var roz = document.getElementById("modSayiRozet");
+        if (roz) roz.textContent = flt.length + " Kayıt";
+
+        var pg = document.getElementById("modSayfalama");
+        if (pg) {
+          pg.innerHTML = flt.length > SAYFA
+            ? '<button type="button" class="nx-a5-btn" id="modOnceki"' + (aktifSayfa <= 1 ? ' disabled' : '') + '>← Önceki</button>' +
+              '<span style="font-size:12px;color:var(--nx-muted);">Sayfa ' + aktifSayfa + ' / ' + topS + '</span>' +
+              '<button type="button" class="nx-a5-btn" id="modSonraki"' + (aktifSayfa >= topS ? ' disabled' : '') + '>Sonraki →</button>'
+            : '';
+          var o = document.getElementById("modOnceki");
+          var s = document.getElementById("modSonraki");
+          if (o) o.addEventListener("click", function () { aktifSayfa--; cizTablo(); });
+          if (s) s.addEventListener("click", function () { aktifSayfa++; cizTablo(); });
+        }
+
+        tb.querySelectorAll("[data-sil-id]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = b.getAttribute("data-sil-id");
+            yazListe(okuListe().filter(function (x) { return String(x.id) !== String(id); }));
+            cizTablo();
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.NxGlassSelect) window.NxGlassSelect.init();
+        var frm = document.getElementById("modKayitForm");
+        if (frm) {
+          frm.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var b = document.getElementById("inpKod").value.trim();
+            var t = document.getElementById("inpBaslik").value.trim();
+            var d = document.getElementById("inpDetay").value.trim();
+            var st = document.getElementById("inpDurum") ? document.getElementById("inpDurum").value : "Aktif";
+            if (!b || !t) return;
+            var l = okuListe();
+            l.unshift({ id: Date.now(), kod: b, baslik: t, detay: d || "-", durum: st });
+            yazListe(l);
+            document.getElementById("inpKod").value = "";
+            document.getElementById("inpBaslik").value = "";
+            document.getElementById("inpDetay").value = "";
+            cizTablo();
+          });
+        }
+        var ara = document.getElementById("modAra");
+        if (ara) ara.addEventListener("input", function () { aktifSayfa = 1; cizTablo(); });
+        var flt = document.getElementById("modFiltre");
+        if (flt) flt.addEventListener("change", function () { aktifSayfa = 1; cizTablo(); });
+
+        var jBtn = document.getElementById("btnModJson");
+        if (jBtn) jBtn.addEventListener("click", function () {
+          var blob = new Blob([JSON.stringify({ modul: MOD_AD, tarih: new Date().toISOString(), kayitlar: okuListe() }, null, 2)], { type: "application/json;charset=utf-8" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = STORE_KEY + ".json";
+          a.click();
+        });
+        var cBtn = document.getElementById("btnModCsv");
+        if (cBtn) cBtn.addEventListener("click", function () {
+          var l = okuListe();
+          var sat = ['"Kod";"Başlık";"Detay";"Durum"'].concat(l.map(function (r) {
+            return [r.kod, r.baslik, r.detay, r.durum].map(function (x) { return '"' + String(x || "").replace(/"/g, '""') + '"'; }).join(";");
+          }));
+          var blob = new Blob(["\uFEFF" + sat.join("\r\n")], { type: "text/csv;charset=utf-8" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = STORE_KEY + ".csv";
+          a.click();
+        });
+        var testBtn = document.getElementById("btnLokalPing");
+        if (testBtn) testBtn.addEventListener("click", function () {
+          var base = localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000";
+          var msg = document.getElementById("lokalDurumTxt");
+          if (msg) msg.textContent = "Lokal adres deneniyor (" + base + ")...";
+          fetch(base, { mode: "no-cors" }).then(function () {
+            if (msg) msg.textContent = "Lokal sunucu erişilebilir (" + base + ").";
+          }).catch(function () {
+            if (msg) msg.textContent = "Lokal sunucu kapalı; veriler tarayıcıda tutuluyor.";
+          });
+        });
+
+        cizTablo();
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ayarlar · nextr.tr</title>
+  <title>Ayarlar, Lokal Adres &amp; Google Drive · nextr.tr</title>
   <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
   <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="../static/css/nx_glass_select.css">
+  <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:10px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;}</style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="../config.js"></script>
   <script src="../static/js/nx_tema_tekil.js"></script>
   <script src="../static/js/nx_glass_select.js" defer></script>
+  <script src="../static/js/nx_ust_bar.js" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -18,29 +21,29 @@
       <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
       <div class="nx-a5-title-group">
         <span class="nx-a5-brand">Ayarlar</span>
-        <span class="nx-a5-subtitle">Görünüm teması ve portal yapılandırması</span>
+        <span class="nx-a5-subtitle">Tema, lokal sunucu adresi ve Google Drive yedekleme</span>
       </div>
     </div>
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" href="../index.html" onclick="if(history.length>1){history.back();return false;}">
+      <a class="nx-a5-nav-link" href="../index.html">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        Geri
+        <span>Geri</span>
       </a>
       <a class="nx-a5-nav-link" href="https://nextr.tr">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        Ana Sayfa
+        <span>Ana Sayfa</span>
       </a>
     </nav>
   </header>
     <section class="nx-a5-sec" aria-labelledby="ayar-baslik">
       <div class="nx-a5-sec-head">
-        <h1 id="ayar-baslik">Görünüm ve Sistem Ayarları</h1>
+        <h1 id="ayar-baslik">Portal Ayarları, Lokal Adres &amp; Google Drive</h1>
         <span class="nx-a5-badge">Tek Merkez</span>
       </div>
-      <p class="nx-a5-desc">Seçtiğiniz tema tercihi tarayıcınızda saklanır ve tüm <strong>nextr.tr</strong> sayfalarına otomatik uygulanır.</p>
-      <div class="nx-a5-form-grid">
+
+      <div class="nx-a5-form-grid" style="margin-bottom:10px;">
         <div class="nx-a5-field">
-          <label class="nx-a5-label" for="nx-portal-tema-sec">Arayüz Teması</label>
+          <label class="nx-a5-label" for="nx-portal-tema-sec">Arayüz Teması (Varsayılan: Aydınlık)</label>
           <div class="nx-glass-select" id="nx-portal-tema-sec" data-name="nx_tema" data-value="light" data-nx-tema-secici="1">
             <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
               <span class="nx-gs-label">Aydınlık (Varsayılan)</span>
@@ -54,21 +57,124 @@
           </div>
         </div>
         <div class="nx-a5-field">
-          <span class="nx-a5-label">Portal Sürümü ve Alan Adı</span>
-          <div class="nx-a5-result" id="nx-portal-bilgi">Yükleniyor...</div>
+          <label class="nx-a5-label" for="inpPortalLokal">Lokal Kayıt / Sunucu Adresi</label>
+          <input type="url" id="inpPortalLokal" class="nx-a5-input" placeholder="http://127.0.0.1:5000">
         </div>
+      </div>
+
+      <div class="nx-a5-form-grid" style="margin-bottom:10px;">
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpPortalDriveCid">Google Drive OAuth Client ID (İsteğe Bağlı)</label>
+          <input type="text" id="inpPortalDriveCid" class="nx-a5-input" placeholder="...apps.googleusercontent.com">
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="chkPortalDrive">Google Drive Yedekleme Tercihi</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface-alt);font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="chkPortalDrive">
+            <span>Aktif (Kendi Google Drive hesabıma yedekle/oku)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="nx-a5-actions" style="margin-bottom:10px;">
+        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnPortalAyarKaydet">Ayarları Kaydet</button>
+        <button type="button" class="nx-a5-btn" id="btnPortalJsonIndir">Portal Verilerini JSON İndir</button>
+        <button type="button" class="nx-a5-btn" id="btnPortalDriveKaydet">Drive'a Yedekle</button>
+        <button type="button" class="nx-a5-btn" id="btnPortalDriveOku">Drive'dan Oku</button>
+      </div>
+
+      <div class="nx-a5-result" id="nx-portal-bilgi">Yükleniyor...</div>
+      <div class="nx-a5-footer">
+        <span>nextr.tr · Ekosistem Tercih Merkezi</span>
       </div>
     </section>
   </main>
   <script>
+    var gsiToken = null;
+    function tumPortalVerisiTopla() {
+      var veri = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("nx_") === 0) veri[k] = localStorage.getItem(k);
+      }
+      return veri;
+    }
+    function driveTokenIste(cid) {
+      return new Promise(function (resolve, reject) {
+        if (gsiToken) { resolve(gsiToken); return; }
+        if (!cid) { reject(new Error("Google Client ID girilmemiş. Yerel JSON indirme her zaman hazırdır.")); return; }
+        if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+          reject(new Error("Google kimlik servisi yüklenemedi.")); return;
+        }
+        window.google.accounts.oauth2.initTokenClient({
+          client_id: cid,
+          scope: "https://www.googleapis.com/auth/drive.file",
+          callback: function (r) {
+            if (r && r.error) reject(new Error(r.error));
+            else { gsiToken = r.access_token; resolve(gsiToken); }
+          }
+        }).requestAccessToken({ prompt: "" });
+      });
+    }
     document.addEventListener("DOMContentLoaded", function () {
       var el = document.getElementById("nx-portal-bilgi");
+      var inpL = document.getElementById("inpPortalLokal");
+      var inpC = document.getElementById("inpPortalDriveCid");
+      var chkD = document.getElementById("chkPortalDrive");
+      inpL.value = localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000";
+      inpC.value = localStorage.getItem("nx_drive_client_id") || "";
+      chkD.checked = localStorage.getItem("nx_drive_aktif") === "1";
+
       if (el && window.NEXTR_CONFIG) {
-        el.textContent = (window.NEXTR_CONFIG.SITE_DOMAIN || "nextr.tr") + " · " + (window.NEXTR_CONFIG.VERSION || "v2026");
+        el.textContent = (window.NEXTR_CONFIG.SITE_DOMAIN || "nextr.tr") + " · " + (window.NEXTR_CONFIG.VERSION || "v2026") + " · Lokal: " + inpL.value;
       }
-      if (window.NexTRTema && window.NexTRTema.bagla) {
-        window.NexTRTema.bagla();
-      }
+      if (window.NexTRTema && window.NexTRTema.bagla) window.NexTRTema.bagla();
+
+      document.getElementById("btnPortalAyarKaydet").addEventListener("click", function () {
+        localStorage.setItem("nx_lokal_sunucu_url", inpL.value.trim() || "http://127.0.0.1:5000");
+        localStorage.setItem("nx_drive_client_id", inpC.value.trim());
+        localStorage.setItem("nx_drive_aktif", chkD.checked ? "1" : "0");
+        el.textContent = "Ayarlar kaydedildi. Lokal: " + localStorage.getItem("nx_lokal_sunucu_url");
+      });
+      document.getElementById("btnPortalJsonIndir").addEventListener("click", function () {
+        var b = new Blob([JSON.stringify(tumPortalVerisiTopla(), null, 2)], { type: "application/json;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "nextr_portal_yedek.json";
+        a.click();
+      });
+      document.getElementById("btnPortalDriveKaydet").addEventListener("click", function () {
+        driveTokenIste(inpC.value.trim()).then(function (tok) {
+          var q = encodeURIComponent("name='nextr_portal_yedek.json' and trashed=false");
+          return fetch("https://www.googleapis.com/drive/v3/files?q=" + q + "&fields=files(id)", {
+            headers: { Authorization: "Bearer " + tok }
+          }).then(function (r) { return r.json(); }).then(function (d) {
+            var ex = d.files && d.files[0];
+            var f = new FormData();
+            f.append("metadata", new Blob([JSON.stringify({ name: "nextr_portal_yedek.json" })], { type: "application/json" }));
+            f.append("file", new Blob([JSON.stringify(tumPortalVerisiTopla(), null, 2)], { type: "application/json" }));
+            return fetch(ex ? "https://www.googleapis.com/upload/drive/v3/files/" + ex.id + "?uploadType=multipart" : "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", {
+              method: ex ? "PATCH" : "POST", headers: { Authorization: "Bearer " + tok }, body: f
+            });
+          });
+        }).then(function () { el.textContent = "Google Drive yedeği kaydedildi (nextr_portal_yedek.json)."; })
+          .catch(function (err) { el.textContent = err.message; });
+      });
+      document.getElementById("btnPortalDriveOku").addEventListener("click", function () {
+        driveTokenIste(inpC.value.trim()).then(function (tok) {
+          var q = encodeURIComponent("name='nextr_portal_yedek.json' and trashed=false");
+          return fetch("https://www.googleapis.com/drive/v3/files?q=" + q + "&fields=files(id)", {
+            headers: { Authorization: "Bearer " + tok }
+          }).then(function (r) { return r.json(); }).then(function (d) {
+            var ex = d.files && d.files[0];
+            if (!ex) throw new Error("Drive'da nextr_portal_yedek.json bulunamadı.");
+            return fetch("https://www.googleapis.com/drive/v3/files/" + ex.id + "?alt=media", { headers: { Authorization: "Bearer " + tok } });
+          }).then(function (r) { return r.json(); }).then(function (obj) {
+            Object.keys(obj || {}).forEach(function (k) { localStorage.setItem(k, obj[k]); });
+            el.textContent = "Google Drive yedeği başarıyla okundu.";
+          });
+        }).catch(function (err) { el.textContent = err.message; });
+      });
     });
   </script>
 </body>
