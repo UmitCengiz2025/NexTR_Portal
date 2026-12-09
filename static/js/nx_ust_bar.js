@@ -53,23 +53,13 @@
   var hariciAnalyser = null;
   var mikAnalyser = null;
   var mikStream = null;
-  var oscFloatBuf = new Float32Array(256);
+  var oscFloatBuf = new Float32Array(512);
   var oscFreqBuf = new Uint8Array(256);
   var VU_SUTUN = 64;
   var vuDegerler = new Float32Array(VU_SUTUN);
   var vuHedefler = new Float32Array(VU_SUTUN);
   var vuTepeler = new Float32Array(VU_SUTUN);
   var rafId = null;
-  var ttsKonusuyor = false;
-  var ttsEnerji = 0;
-  var ttsYumusakEnerji = 0;
-  var ttsOscFaz = 0;
-  var ttsVuKare = 0;
-  var anlikVolum = 0;
-  var ttsVolum = 1.0;
-  var ttsMetin = "";
-  var ttsCharIdx = 0;
-  var ttsSaat = 0;
   var bekleyenYorum = "";
   var baslatZamanlayici = null;
   var klikZamanlayici = null;
@@ -337,7 +327,6 @@
       vuHedefler[i] = 0;
       vuTepeler[i] = 0;
     }
-    ttsVuKare = 0;
     oscSecicileriSenkronla(hedef);
     try {
       global.dispatchEvent(new CustomEvent("nx-osc-stil-degisti", { detail: { stil: hedef } }));
@@ -419,110 +408,57 @@
 
       var stil = oscStilOku();
       var an = aktifAnalyserBul();
-      var sesAktif = false;
       var tepeSapma = 0;
-      var kareToplam = 0;
-      var sifirGecis = 0;
 
       if (an && typeof an.getFloatTimeDomainData === "function") {
         if (oscFloatBuf.length !== an.fftSize) oscFloatBuf = new Float32Array(an.fftSize);
         an.getFloatTimeDomainData(oscFloatBuf);
         for (var k = 0; k < oscFloatBuf.length; k++) {
-          var sVal = oscFloatBuf[k];
-          var d = Math.abs(sVal);
+          var d = Math.abs(oscFloatBuf[k]);
           if (d > tepeSapma) tepeSapma = d;
-          kareToplam += sVal * sVal;
-          if (k > 0 && ((oscFloatBuf[k - 1] < 0 && sVal >= 0) || (oscFloatBuf[k - 1] >= 0 && sVal < 0))) {
-            sifirGecis += 1;
-          }
-        }
-      }
-
-      var ttsAktif = !!(ttsKonusuyor && global.speechSynthesis && global.speechSynthesis.speaking);
-      var aktifKarakter = "";
-      var fonemKatsayi = 0.72;
-      var fonemVolum = 0.68;
-      if (ttsAktif) {
-        ttsSaat += 1;
-        ttsEnerji = Math.max(0.42, ttsEnerji * 0.96);
-        if (ttsMetin && ttsMetin.length) {
-          var cIdx = Math.max(0, Math.min(ttsMetin.length - 1, ttsCharIdx));
-          aktifKarakter = ttsMetin.charAt(cIdx).toLowerCase();
-        }
-        if (/[aeıioöuü]/.test(aktifKarakter)) {
-          fonemKatsayi = 1.0;
-          fonemVolum = 0.95;
-        } else if (/[mnrlbdgvz]/.test(aktifKarakter)) {
-          fonemKatsayi = 0.78;
-          fonemVolum = 0.58;
-        } else if (/[sşfhptkç]/.test(aktifKarakter)) {
-          fonemKatsayi = 0.78;
-          fonemVolum = 0.38;
-        } else if (/[\s.,;:!?]/.test(aktifKarakter)) {
-          fonemKatsayi = 0.18;
-          fonemVolum = 0.12;
         }
       }
 
       if (stil !== "vumetre") {
-        /* VARSAYILAN: Merkezden Sola ve Sağa Küçülen + Volüme Duyarlı Saf Ses Dalgası */
+        /* VARSAYILAN: Doğrudan Gerçek Ses Çıkış Sinyali (Yükselen Sıfır-Geçiş Tetiklemeli Ham PCM) */
         ctx2d.strokeStyle = renk;
-        ctx2d.lineWidth = 1.5;
         ctx2d.beginPath();
 
-        var dalgaSikligi = 26;
-        var hedefVolum = 0;
-
-        if (tepeSapma >= 0.0005) {
-          sesAktif = true;
-          var rms = Math.sqrt(kareToplam / Math.max(1, oscFloatBuf.length));
-          var dbSeviye = 20 * (Math.log(Math.max(0.0004, rms)) / Math.LN10);
-          hedefVolum = Math.max(0.08, Math.min(1.0, (dbSeviye + 68) / 64));
-          dalgaSikligi = Math.max(20, Math.min(36, 18 + sifirGecis * 0.45));
-        } else if (ttsAktif) {
-          sesAktif = true;
-          var heceDalga = 0.65 + 0.35 * Math.abs(Math.sin(ttsSaat * 0.32));
-          hedefVolum = Math.min(1.0, fonemVolum * ttsEnerji * ttsVolum * heceDalga);
-          dalgaSikligi = /[aeıioöuü]/.test(aktifKarakter) ? 24 : 30;
-        }
-
-        if (sesAktif) {
-          anlikVolum += (hedefVolum - anlikVolum) * 0.28;
-          ttsOscFaz += 0.28;
-        } else {
-          anlikVolum *= 0.35;
-          if (anlikVolum < 0.02) anlikVolum = 0;
-        }
-
-        if (anlikVolum >= 0.02) {
-          var noktaSay = 200;
-          var xAdim = w / noktaSay;
-          var tepePx = anlikVolum * (h * 0.45);
-          for (var nc = 0; nc <= noktaSay; nc++) {
-            var u = (nc / noktaSay) * 2 - 1;
-            var r = Math.sqrt(u * u + 0.0025);
-            var zarf = Math.exp(-4.5 * u * u) * (1 - u * u);
-            var ty = h / 2 + Math.sin(r * dalgaSikligi - ttsOscFaz) * zarf * tepePx;
-            if (nc === 0) ctx2d.moveTo(0, ty);
-            else ctx2d.lineTo(nc * xAdim, ty);
+        if (tepeSapma >= 0.0004) {
+          var N = oscFloatBuf.length;
+          var pencere = Math.max(2, Math.floor(N / 2));
+          var basIdx = 0;
+          for (var z = 1; z < pencere; z++) {
+            if (oscFloatBuf[z - 1] <= 0 && oscFloatBuf[z] > 0) {
+              basIdx = z;
+              break;
+            }
+          }
+          var kazanc = 6.0;
+          ctx2d.lineWidth = 1.5;
+          for (var i = 0; i < pencere; i++) {
+            var x = (i / (pencere - 1)) * w;
+            var v = Math.max(-1, Math.min(1, oscFloatBuf[basIdx + i] * kazanc));
+            var y = h / 2 - v * (h * 0.45);
+            if (i === 0) ctx2d.moveTo(x, y);
+            else ctx2d.lineTo(x, y);
           }
         } else {
-          ttsYumusakEnerji = 0;
           ctx2d.lineWidth = 1;
           ctx2d.moveTo(0, mid + 0.5);
           ctx2d.lineTo(w, mid + 0.5);
         }
         ctx2d.stroke();
       } else {
-        /* SEÇİMLİ: Yumuşak Balistikli 64 Sütunlu VU-Metre */
+        /* SEÇİMLİ: Yalnızca Gerçek Ses Çıkışıyla Sürülen 64 Sütunlu VU-Metre */
         var barW = 4;
         var gap = 3;
         var adim = barW + gap;
         var x0 = Math.floor((w - (VU_SUTUN * adim - gap)) / 2);
+        var sesAktif = tepeSapma >= 0.0004;
 
-        if (tepeSapma >= 0.0005) {
-          sesAktif = true;
-          var olcekVu = Math.min(28, 0.88 / Math.max(0.015, tepeSapma));
+        if (sesAktif) {
+          var olcekVu = 6.0;
           var fftOk = false;
           if (an && typeof an.getByteFrequencyData === "function" && an.frequencyBinCount > 0) {
             if (oscFreqBuf.length !== an.frequencyBinCount) oscFreqBuf = new Uint8Array(an.frequencyBinCount);
@@ -547,36 +483,13 @@
               fftGenlik = oscFreqBuf[binIdx] / 255;
             }
             vuHedefler[b] = Math.min(1, 0.72 * zamanGenlik + 0.28 * fftGenlik);
-            vuDegerler[b] += (vuHedefler[b] - vuDegerler[b]) * 0.35;
-          }
-        } else if (ttsAktif) {
-          sesAktif = true;
-          if (ttsVuKare % 6 === 0) {
-            var f1 = 0.28 + 0.14 * Math.sin(ttsSaat * 0.27);
-            var f2 = 0.50 + 0.18 * Math.cos(ttsSaat * 0.19);
-            var f3 = 0.72 + 0.14 * Math.sin(ttsSaat * 0.31 + 1.2);
-            for (var j = 0; j < VU_SUTUN; j++) {
-              var p = (j + 0.5) / VU_SUTUN;
-              var zarf = Math.pow(Math.sin(p * Math.PI), 0.75);
-              var tepe1 = Math.exp(-Math.pow((p - f1) / 0.11, 2));
-              var tepe2 = Math.exp(-Math.pow((p - f2) / 0.12, 2));
-              var tepe3 = Math.exp(-Math.pow((p - f3) / 0.10, 2));
-              var seviye = (0.18 + 0.82 * Math.max(tepe1, tepe2 * 0.9, tepe3 * 0.85)) * zarf * fonemKatsayi * ttsEnerji;
-              vuHedefler[j] = Math.min(1.0, seviye);
-            }
-          }
-          ttsVuKare += 1;
-          for (var vu = 0; vu < VU_SUTUN; vu++) {
-            vuDegerler[vu] = vuHedefler[vu] >= vuDegerler[vu]
-              ? vuDegerler[vu] + (vuHedefler[vu] - vuDegerler[vu]) * 0.30
-              : vuDegerler[vu] * 0.86;
+            vuDegerler[b] += (vuHedefler[b] - vuDegerler[b]) * 0.45;
           }
         } else {
           for (var q = 0; q < VU_SUTUN; q++) {
             vuHedefler[q] = 0;
-            vuDegerler[q] *= 0.35;
-            if (vuDegerler[q] < 0.05) vuDegerler[q] = 0;
-            vuTepeler[q] = Math.max(0, vuTepeler[q] - 0.24);
+            vuDegerler[q] = 0;
+            vuTepeler[q] = 0;
           }
         }
 
@@ -625,10 +538,6 @@
       if (baslatZamanlayici) { clearTimeout(baslatZamanlayici); baslatZamanlayici = null; }
       global.speechSynthesis.resume();
       global.speechSynthesis.cancel();
-      ttsKonusuyor = false;
-      ttsEnerji = 0;
-      ttsMetin = temiz;
-      ttsCharIdx = 0;
       var aktifDil = dilOku();
       var sesAyar = sesAyarOku();
       var u = new SpeechSynthesisUtterance(temiz);
@@ -642,30 +551,13 @@
       u.volume = (typeof o.volum === "number")
         ? Math.max(0.1, Math.min(1.0, o.volum))
         : Math.max(0.1, Math.min(1.0, sesAyar.ttsVolum / 100));
-      ttsVolum = u.volume;
       var basladi = false;
       u.onstart = function () {
         basladi = true;
         bekleyenYorum = "";
-        ttsKonusuyor = true;
-        ttsEnerji = 0.95;
-        ttsSaat = 0;
-        ttsVuKare = 0;
       };
-      u.onboundary = function (ev) {
-        ttsCharIdx = (ev && typeof ev.charIndex === "number") ? ev.charIndex : (ttsCharIdx + 4);
-        ttsKonusuyor = true;
-        ttsEnerji = 1.0;
-        ttsVuKare = 0;
-      };
-      u.onend = function () {
-        ttsKonusuyor = false;
-        ttsEnerji = 0;
-      };
-      u.onerror = function () {
-        ttsKonusuyor = false;
-        ttsEnerji = 0;
-      };
+      u.onend = function () {};
+      u.onerror = function () {};
       global.speechSynthesis.speak(u);
       if (o.otomatik) {
         baslatZamanlayici = setTimeout(function () {
@@ -674,8 +566,6 @@
       }
       return true;
     } catch (_) {
-      ttsKonusuyor = false;
-      ttsEnerji = 0;
       return false;
     }
   }
@@ -825,8 +715,6 @@
     if (btn) btn.classList.toggle("is-active", acik);
     if (!acik) {
       bekleyenYorum = "";
-      ttsKonusuyor = false;
-      ttsEnerji = 0;
       if (global.speechSynthesis) {
         try { global.speechSynthesis.cancel(); } catch (_) {}
       }
