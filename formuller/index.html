@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formüller &amp; Fourier Spektrum · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="../static/css/nx_glass_select.css">
+  <style>
+    .nx-a5-wrap { padding: 10px 16px 14px; }
+    .nx-a5-bar { margin-bottom: 8px; padding: 6px 0 8px; }
+    .nx-a5-sec { padding: 12px 16px; }
+    .nx-a5-sec-head { padding-bottom: 8px; margin-bottom: 8px; }
+    .nx-a5-footer { margin-top: 8px; padding-top: 6px; }
+    .nx-f-tools {
+      display: grid;
+      grid-template-columns: 195px minmax(160px, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .nx-f-nav { display: inline-flex; align-items: center; gap: 6px; }
+    .nx-f-sayac {
+      min-width: 78px;
+      text-align: center;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      color: var(--nx-muted);
+    }
+    .nx-f-kart {
+      border: 1px solid var(--nx-border-strong);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--nx-surface-alt);
+    }
+    .nx-f-ust {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--nx-border);
+    }
+    .nx-f-ad {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--nx-text);
+    }
+    .nx-f-satir {
+      padding: 7px 10px;
+      border: 1px solid var(--nx-border);
+      border-radius: 6px;
+      background: var(--nx-surface);
+      margin-bottom: 7px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--nx-text);
+      overflow-x: auto;
+    }
+    .nx-f-etiket {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--nx-muted);
+      margin-bottom: 2px;
+    }
+    .nx-f-canvas-kap {
+      border: 1px solid var(--nx-border);
+      border-radius: 6px;
+      background: var(--nx-surface);
+      padding: 6px 8px;
+      margin-bottom: 7px;
+    }
+    .nx-f-canvas {
+      display: block;
+      width: 100%;
+      height: 82px;
+    }
+    .nx-f-aciklama {
+      font-size: 12.5px;
+      color: var(--nx-text-2);
+      line-height: 1.45;
+    }
+    @media (max-width: 720px) {
+      .nx-f-tools { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="../config.js"></script>
+  <script src="../static/js/nx_tema_tekil.js"></script>
+  <script src="../static/js/nx_glass_select.js"></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261209v3" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">Formüller &amp; Fourier</span>
+        <span class="nx-a5-subtitle">Tek ekran tek formül · Fourier harmonik spektrum</span>
+      </div>
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="../index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span>Geri</span>
+      </a>
+      <a class="nx-a5-nav-link" href="https://nextr.tr">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+    </nav>
+  </header>
+
+  <section class="nx-a5-sec" aria-labelledby="formul-h1">
+    <div class="nx-a5-sec-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 9h14l-6 7 6 7H5"/>
+          <path d="M22 18c1.5-5 3-5 4 0s2.5 5 3 0"/>
+        </svg>
+        <h1 id="formul-h1">Tek Formül Konsolu (Fourier Dahil)</h1>
+      </div>
+      <span class="nx-a5-badge" id="formulToplamRozet">Yükleniyor</span>
+    </div>
+
+    <div class="nx-f-tools">
+      <div class="nx-glass-select" id="selFormulKat" data-nx-select="1" data-value="all">
+        <button type="button" class="nx-gs-opt is-selected" data-value="all" data-selected="1">Tümü (1.819)</button>
+        <button type="button" class="nx-gs-opt" data-value="fourier">Fourier &amp; Spektrum (12)</button>
+        <button type="button" class="nx-gs-opt" data-value="core">Core 16 Modeller</button>
+        <button type="button" class="nx-gs-opt" data-value="kuant">Kuant Trading (1.630)</button>
+        <button type="button" class="nx-gs-opt" data-value="indikator">İndikatör 100</button>
+        <button type="button" class="nx-gs-opt" data-value="esp">ESP Ekosistem (61)</button>
+      </div>
+      <input type="text" id="inpFormulAra" class="nx-a5-input" placeholder="Formül kodu veya ad ara (ör. FFT, Kelly, RSI)...">
+      <div class="nx-f-nav">
+        <button type="button" class="nx-a5-btn" id="btnFormulOnceki">← Önceki</button>
+        <span class="nx-f-sayac" id="formulSayac">0 / 0</span>
+        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnFormulSonraki">Sonraki →</button>
+      </div>
+    </div>
+
+    <div class="nx-f-kart">
+      <div class="nx-f-ust">
+        <div>
+          <span class="nx-a5-badge" id="formulKod">-</span>
+          <span class="nx-f-ad" id="formulAd" style="margin-left:6px;">Formüller yükleniyor...</span>
+        </div>
+        <span class="nx-a5-badge" id="formulMeta">-</span>
+      </div>
+
+      <div class="nx-f-satir">
+        <div class="nx-f-etiket">Formül İfadesi</div>
+        <div id="formulIfade">-</div>
+      </div>
+
+      <div class="nx-f-satir">
+        <div class="nx-f-etiket">Fourier Harmonik Açılımı</div>
+        <div id="formulFourier">-</div>
+      </div>
+
+      <div class="nx-f-canvas-kap">
+        <canvas id="formulFourierCanvas" class="nx-f-canvas" width="760" height="82"></canvas>
+      </div>
+
+      <div class="nx-f-aciklama" id="formulAciklama">-</div>
+    </div>
+
+    <div class="nx-a5-footer">
+      <span>Klavye: ← / → ile tek tek formül gezilebilir · Fourier sentez &amp; |X[k]| spektrum</span>
+      <span>nextr.tr · Konsolide Külliyat</span>
+    </div>
+  </section>
+  </main>
+
+  <script>
+    var tumFormuller = [];
+    var suzulen = [];
+    var aktifIdx = 0;
+
+    function okunakliMatematik(txt) {
+      return String(txt || "")
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1) / ($2)")
+        .replace(/\\tfrac\{([^}]+)\}\{([^}]+)\}/g, "($1)/($2)")
+        .replace(/\\sum_?\{?([^}]*)\}?/g, "Σ[$1]")
+        .replace(/\\int_?\{?([^}]*)\}?/g, "∫[$1]")
+        .replace(/\\sqrt\{([^}]+)\}/g, "√($1)")
+        .replace(/\\left|\\right|\\quad|\\,|\\;|\\text\{([^}]+)\}/g, function (m, g1) { return g1 ? g1 : " "; })
+        .replace(/\\cdot/g, "·")
+        .replace(/\\times/g, "×")
+        .replace(/\\pm/g, "±")
+        .replace(/\\le/g, "≤")
+        .replace(/\\ge/g, "≥")
+        .replace(/\\to|\\implies/g, "→")
+        .replace(/\\equiv/g, "≡")
+        .replace(/\\parallel/g, "∥")
+        .replace(/\\infty/g, "∞")
+        .replace(/\\omega/g, "ω")
+        .replace(/\\pi/g, "π")
+        .replace(/\\phi/g, "φ")
+        .replace(/\\lambda/g, "λ")
+        .replace(/\\sigma/g, "σ")
+        .replace(/\\alpha/g, "α")
+        .replace(/\\mathcal\{([^}]+)\}/g, "$1")
+        .replace(/\\hat\{([^}]+)\}/g, "$1̂")
+        .replace(/\\tilde\{([^}]+)\}/g, "$1̃")
+        .replace(/\\cos/g, "cos")
+        .replace(/\\sin/g, "sin")
+        .replace(/\\log_\{?10\}?/g, "log10")
+        .replace(/\\arctan2/g, "atan2")
+        .replace(/\\dots/g, "...")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function fourierCiz(h) {
+      var c = document.getElementById("formulFourierCanvas");
+      if (!c) return;
+      var ctx = c.getContext("2d");
+      var w = c.width;
+      var ch = c.height;
+      ctx.clearRect(0, 0, w, ch);
+
+      var cs = getComputedStyle(document.documentElement);
+      var accent = (cs.getPropertyValue("--nx-accent") || "#1d4ed8").trim();
+      var border = (cs.getPropertyValue("--nx-border") || "#cbd5e1").trim();
+      var muted = (cs.getPropertyValue("--nx-muted") || "#64748b").trim();
+
+      var harm = Array.isArray(h) && h.length ? h : [0.9, 0.5, 0.3, 0.2, 0.1];
+      var bolmeX = Math.floor(w * 0.60);
+      var midY = Math.floor(ch / 2);
+
+      // Sol: Fourier sentez dalgası
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(10, midY);
+      ctx.lineTo(bolmeX - 14, midY);
+      ctx.moveTo(bolmeX, 6);
+      ctx.lineTo(bolmeX, ch - 6);
+      ctx.stroke();
+
+      var dalgaW = bolmeX - 24;
+      var normToplam = 0;
+      for (var n = 0; n < harm.length; n++) normToplam += harm[n];
+      if (normToplam < 0.01) normToplam = 1;
+
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (var px = 0; px <= dalgaW; px += 2) {
+        var t = (px / dalgaW) * Math.PI * 4;
+        var yVal = 0;
+        for (var k = 0; k < harm.length; k++) {
+          yVal += harm[k] * Math.cos((k + 1) * t + k * 0.45);
+        }
+        var y = midY - (yVal / normToplam) * (ch * 0.38);
+        if (px === 0) ctx.moveTo(10 + px, y);
+        else ctx.lineTo(10 + px, y);
+      }
+      ctx.stroke();
+
+      // Sağ: |X[k]| harmonik çubuk spektrumu
+      var sagX = bolmeX + 18;
+      var sagW = w - sagX - 14;
+      var sutunAdim = Math.floor(sagW / harm.length);
+      var barW = Math.min(28, sutunAdim - 12);
+      var tabanY = ch - 18;
+
+      ctx.strokeStyle = border;
+      ctx.beginPath();
+      ctx.moveTo(sagX, tabanY);
+      ctx.lineTo(w - 14, tabanY);
+      ctx.stroke();
+
+      ctx.font = "11px ui-monospace, Consolas, monospace";
+      ctx.textAlign = "center";
+      for (var j = 0; j < harm.length; j++) {
+        var oran = Math.max(0.05, Math.min(1, Number(harm[j] || 0)));
+        var barH = Math.round(oran * (tabanY - 12));
+        var bx = sagX + j * sutunAdim + Math.floor((sutunAdim - barW) / 2);
+        ctx.fillStyle = accent;
+        ctx.fillRect(bx, tabanY - barH, barW, barH);
+        ctx.fillStyle = muted;
+        ctx.fillText("f" + (j + 1), bx + barW / 2, ch - 5);
+      }
+    }
+
+    function goster(idx) {
+      if (!suzulen.length) {
+        document.getElementById("formulKod").textContent = "0";
+        document.getElementById("formulAd").textContent = "Eşleşen formül bulunamadı";
+        document.getElementById("formulMeta").textContent = "0 Sonuç";
+        document.getElementById("formulIfade").textContent = "-";
+        document.getElementById("formulFourier").textContent = "-";
+        document.getElementById("formulAciklama").textContent = "Arama veya kategori filtresini değiştirin.";
+        document.getElementById("formulSayac").textContent = "0 / 0";
+        fourierCiz([0.1, 0.1, 0.1, 0.1, 0.1]);
+        return;
+      }
+      aktifIdx = ((idx % suzulen.length) + suzulen.length) % suzulen.length;
+      var f = suzulen[aktifIdx];
+      document.getElementById("formulKod").textContent = f.id;
+      document.getElementById("formulAd").textContent = f.ad;
+      document.getElementById("formulMeta").textContent = f.katAd + (f.meta ? " · " + f.meta : "");
+      document.getElementById("formulIfade").textContent = okunakliMatematik(f.formul);
+      document.getElementById("formulFourier").textContent = okunakliMatematik(f.fourier);
+      document.getElementById("formulAciklama").textContent = f.aciklama || "-";
+      document.getElementById("formulSayac").textContent = (aktifIdx + 1) + " / " + suzulen.length;
+      document.getElementById("formulToplamRozet").textContent = f.katAd + " · " + suzulen.length + " Formül";
+      fourierCiz(f.h);
+    }
+
+    function filtrele() {
+      var sel = document.getElementById("selFormulKat");
+      var kat = (sel && sel.value) || "all";
+      var q = String(document.getElementById("inpFormulAra").value || "").trim().toLowerCase();
+      suzulen = tumFormuller.filter(function (f) {
+        if (kat !== "all" && f.kat !== kat) return false;
+        if (!q) return true;
+        return (
+          f.id.toLowerCase().indexOf(q) !== -1 ||
+          f.ad.toLowerCase().indexOf(q) !== -1 ||
+          (f.altKat || "").toLowerCase().indexOf(q) !== -1 ||
+          (f.aciklama || "").toLowerCase().indexOf(q) !== -1
+        );
+      });
+      goster(0);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NxGlassSelect) window.NxGlassSelect.init();
+      var params = new URLSearchParams(location.search);
+      var basKat = params.get("kat") || "all";
+      var sel = document.getElementById("selFormulKat");
+      if (sel && ["all", "fourier", "core", "kuant", "indikator", "esp"].indexOf(basKat) !== -1) {
+        sel.value = basKat;
+      }
+
+      fetch("../static/data/formuller_katalog.json?v=20261209v3")
+        .then(function (r) { return r.json(); })
+        .then(function (liste) {
+          tumFormuller = Array.isArray(liste) ? liste : [];
+          filtrele();
+        })
+        .catch(function () {
+          document.getElementById("formulAd").textContent = "Formül kataloğu yüklenemedi.";
+        });
+
+      sel.addEventListener("change", filtrele);
+      document.getElementById("inpFormulAra").addEventListener("input", filtrele);
+      document.getElementById("btnFormulOnceki").addEventListener("click", function () { goster(aktifIdx - 1); });
+      document.getElementById("btnFormulSonraki").addEventListener("click", function () { goster(aktifIdx + 1); });
+      document.addEventListener("keydown", function (ev) {
+        if (document.activeElement && document.activeElement.id === "inpFormulAra") return;
+        if (ev.key === "ArrowLeft") goster(aktifIdx - 1);
+        else if (ev.key === "ArrowRight") goster(aktifIdx + 1);
+      });
+      window.addEventListener("nx-tema-degisti", function () {
+        if (suzulen[aktifIdx]) fourierCiz(suzulen[aktifIdx].h);
+      });
+    });
+  </script>
+</body>
+</html>

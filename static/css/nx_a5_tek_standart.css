@@ -772,6 +772,27 @@ a:hover {
   margin-top: 6px;
 }
 
+.nx-ico-alt-kap {
+  width: 100%;
+}
+
+.nx-ico-sub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 2px 5px;
+  font-size: 11px;
+  color: var(--nx-muted);
+}
+
+.nx-ico-strip.nx-ico-sub {
+  margin-bottom: 8px;
+  padding: 7px 9px;
+  background: var(--nx-surface);
+  border-color: var(--nx-border-strong);
+}
+
 @media (max-width: 720px) {
   .nx-a5-bar {
     flex-wrap: wrap;
