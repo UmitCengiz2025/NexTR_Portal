@@ -12,7 +12,7 @@
   <script src="../config.js"></script>
   <script src="../static/js/nx_tema_tekil.js"></script>
   <script src="../static/js/nx_glass_select.js" defer></script>
-  <script src="../static/js/nx_ust_bar.js?v=20261209vu" defer></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261209v2" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -41,7 +41,7 @@
         <span class="nx-a5-badge">Tek Merkez</span>
       </div>
 
-      <div class="nx-a5-form-grid" style="margin-bottom:10px;">
+      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
         <div class="nx-a5-field">
           <label class="nx-a5-label" for="nx-portal-tema-sec">Arayüz Teması (Varsayılan: Aydınlık)</label>
           <div class="nx-glass-select" id="nx-portal-tema-sec" data-name="nx_tema" data-value="light" data-nx-tema-secici="1">
@@ -57,23 +57,36 @@
           </div>
         </div>
         <div class="nx-a5-field">
-          <label class="nx-a5-label" for="inpPortalLokal">Lokal Kayıt / Sunucu Adresi</label>
-          <input type="url" id="inpPortalLokal" class="nx-a5-input" placeholder="http://127.0.0.1:5000">
+          <label class="nx-a5-label" for="nx-portal-osc-sec">Konuşan Çizgi Görünümü</label>
+          <div class="nx-glass-select" id="nx-portal-osc-sec" data-name="nx_osc_stil" data-value="cizgi" data-nx-osc-secici="1">
+            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="nx-gs-label">Osiloskop Çizgi (Varsayılan)</span>
+              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="nx-gs-menu" role="listbox">
+              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="cizgi" data-selected="1">Osiloskop Çizgi (Varsayılan)</button>
+              <button type="button" class="nx-gs-opt" role="option" data-value="vumetre">VU-Metre Çubuk</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="nx-a5-form-grid" style="margin-bottom:10px;">
+      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpPortalLokal">Lokal Kayıt / Sunucu Adresi</label>
+          <input type="url" id="inpPortalLokal" class="nx-a5-input" placeholder="http://127.0.0.1:5000">
+        </div>
         <div class="nx-a5-field">
           <label class="nx-a5-label" for="inpPortalDriveCid">Google Drive OAuth Client ID (İsteğe Bağlı)</label>
           <input type="text" id="inpPortalDriveCid" class="nx-a5-input" placeholder="...apps.googleusercontent.com">
         </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="chkPortalDrive">Google Drive Yedekleme Tercihi</label>
-          <label style="display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface-alt);font-size:13px;cursor:pointer;">
-            <input type="checkbox" id="chkPortalDrive">
-            <span>Aktif (Kendi Google Drive hesabıma yedekle/oku)</span>
-          </label>
-        </div>
+      </div>
+
+      <div class="nx-a5-field" style="margin-bottom:8px;">
+        <label style="display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface-alt);font-size:13px;cursor:pointer;">
+          <input type="checkbox" id="chkPortalDrive">
+          <span>Google Drive Yedekleme Tercihi: Aktif (Kendi Google Drive hesabıma yedekle/oku)</span>
+        </label>
       </div>
 
       <div class="nx-a5-actions" style="margin-bottom:10px;">
@@ -129,6 +142,7 @@
         el.textContent = (window.NEXTR_CONFIG.SITE_DOMAIN || "nextr.tr") + " · " + (window.NEXTR_CONFIG.VERSION || "v2026") + " · Lokal: " + inpL.value;
       }
       if (window.NexTRTema && window.NexTRTema.bagla) window.NexTRTema.bagla();
+      if (window.NexTRKonusanCizgi && window.NexTRKonusanCizgi.oscSecicileriBagla) window.NexTRKonusanCizgi.oscSecicileriBagla();
 
       document.getElementById("btnPortalAyarKaydet").addEventListener("click", function () {
         localStorage.setItem("nx_lokal_sunucu_url", inpL.value.trim() || "http://127.0.0.1:5000");
