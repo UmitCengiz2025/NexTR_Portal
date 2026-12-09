@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sözleşmeler &amp; KVKK · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css">
+  <style>
+    .nx-a5-wrap{padding:10px 16px 14px;}
+    .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;}
+    .nx-a5-sec{padding:12px 16px;}
+    .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;}
+    .nx-sz-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+    .nx-sz-tab.is-active{background:var(--nx-accent);border-color:var(--nx-accent);color:#fff;}
+    .nx-sz-box{border:1px solid var(--nx-border);border-radius:6px;padding:12px 14px;background:var(--nx-surface-alt);min-height:175px;font-size:12.5px;line-height:1.55;color:var(--nx-text-2);margin-bottom:8px;}
+    .nx-sz-box h2{margin:0 0 6px;font-size:14.5px;color:var(--nx-text);}
+    .nx-sz-box ul{margin:4px 0 0 18px;padding:0;}
+    .nx-sz-onay{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);}
+    .nx-a5-footer{margin-top:8px;padding-top:6px;}
+  </style>
+  <script src="../config.js"></script>
+  <script src="../static/js/nx_tema_tekil.js"></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261209v5" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">Sözleşmeler &amp; KVKK</span>
+        <span class="nx-a5-subtitle">Kullanıcı sözleşmesi, KVKK aydınlatma ve mesafeli satış koşulları</span>
+      </div>
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="../index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span>Geri</span>
+      </a>
+      <a class="nx-a5-nav-link" href="https://nextr.tr">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+    </nav>
+  </header>
+
+  <section class="nx-a5-sec" aria-labelledby="soz-h1">
+    <div class="nx-a5-sec-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"/><path d="M19 4v5h5"/><path d="M11 14h10"/><path d="M11 18h10"/><path d="M11 22h6"/></svg>
+        <h1 id="soz-h1">Hukuki Metinler ve Dijital Onay</h1>
+      </div>
+    </div>
+
+    <div class="nx-sz-tabs" role="tablist">
+      <button type="button" class="nx-a5-btn nx-sz-tab is-active" data-tab="kullanim">1. Kullanıcı Sözleşmesi</button>
+      <button type="button" class="nx-a5-btn nx-sz-tab" data-tab="kvkk">2. KVKK Aydınlatma</button>
+      <button type="button" class="nx-a5-btn nx-sz-tab" data-tab="satis">3. Mesafeli Satış &amp; İade</button>
+      <button type="button" class="nx-a5-btn nx-sz-tab" data-tab="gizlilik">4. Gizlilik &amp; Çerez</button>
+    </div>
+
+    <article class="nx-sz-box" id="szIcerik"></article>
+
+    <div class="nx-sz-onay">
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;">
+        <input type="checkbox" id="chkSozlesmeOnay">
+        <span>Yukarıdaki sözleşme, KVKK ve mesafeli satış şartlarını okudum, onaylıyorum.</span>
+      </label>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnSozlesmeKaydet">Onayı Mühürle</button>
+        <button type="button" class="nx-a5-btn" id="btnSozlesmeYazdir">A4 Yazdır</button>
+      </div>
+    </div>
+
+    <div class="nx-a5-result" id="szDurum" style="margin-top:8px;">Dijital onay bekleniyor.</div>
+    <div class="nx-a5-footer">
+      <span>nextr.tr · KVKK &amp; 6502 Sayılı Kanun Uyumlu Yerel Kayıt</span>
+      <a href="../satis/index.html">Satış &amp; Sipariş →</a>
+    </div>
+  </section>
+  </main>
+
+  <script>
+    var METINLER = {
+      kullanim: {
+        baslik: "1. NexTR Ekosistem Kullanıcı ve Lisans Sözleşmesi",
+        paragraflar: [
+          "Bu sözleşme, nextr.tr, kasa.nextr.tr ve odyoloji.nextr.tr platformlarının cihaz HES kimliği tabanlı tekil kullanım haklarını düzenler.",
+          "Sudeloji modülleri klinik eğitim, simülasyon ve odyolog denetiminde karar destek amaçlıdır; tıbbi cihaz yerine geçmez."
+        ],
+        maddeler: [
+          "Her lisans üretilen cihaz HES imzasına (SHA-256 / RSA-2048) bağlanır ve izinsiz kopyalanamaz.",
+          "Kayıtlı finansal ve klinik ölçümler kullanıcının kendi tarayıcısında veya belirlediği Drive/lokal sunucuda saklanır."
+        ]
+      },
+      kvkk: {
+        baslik: "2. 6698 Sayılı KVKK Aydınlatma Metni",
+        paragraflar: [
+          "Kişisel ve klinik veriler sunucu tarafında merkezi havuza zorla aktarılmaz; varsayılan depolama cihazınızdaki yerel tarayıcıdır.",
+          "Kullanıcı dilediğinde Ayarlar üzerinden JSON/CSV dışa aktarma, lokal adres tanımlama veya şifreli Google Drive yedekleme yapabilir."
+        ],
+        maddeler: [
+          "Veri sorumlusu iletişim kanalı yerel kurulum sahibi ve yönetici profilidir.",
+          "Tarayıcıdaki tüm veriler kullanıcı tarafından tek tuşla dışa aktarılabilir veya kalıcı olarak temizlenebilir."
+        ]
+      },
+      satis: {
+        baslik: "3. Mesafeli Satış, Dijital Lisans Teslimatı ve İade Şartları",
+        paragraflar: [
+          "Lisans paketleri (Kasa Defteri PWA, Sudeloji Klinik, Akademi OSCE) cihaz HES talep kodu onaylandıktan sonra dijital aktivasyon sertifikası (KACT2) olarak teslim edilir.",
+          "Elektronik ortamda anında ifa edilen kişiselleştirilmiş cihaz lisans anahtarları dışında kalan durumlarda 14 gün içinde destek ekibiyle iade değerlendirmesi yapılır."
+        ],
+        maddeler: [
+          "Ödeme ve fatura bilgileri Sipariş Defteri ve Proforma çıktısında kayıt altına alınır.",
+          "Donanım değişikliği halinde yıllık 1 kez HES kimlik transfer hakkı tanımlanır."
+        ]
+      },
+      gizlilik: {
+        baslik: "4. Gizlilik, Yerel Çerez (Storage) ve Çevrimdışı Politikası",
+        paragraflar: [
+          "Platformlarda reklam takip çerezi veya üçüncü taraf izleyici betik çalıştırılmaz.",
+          "Yalnızca tema (nx_tema), dil (nx_dil), menü konumu, ses/kalibrasyon tercihi ve lisans mühür verileri yerel bellekte tutulur."
+        ],
+        maddeler: [
+          "Google Drive OAuth bağlantısı yalnızca kullanıcı açık onay verip Client ID girdiğinde tarayıcıdan doğrudan Drive API'ye bağlanır.",
+          "Çevrimdışı/ağ-öncelikli Service Worker kişisel veri önbelleklemez."
+        ]
+      }
+    };
+
+    var aktifSekme = "kullanim";
+    function sekmeGoster(ad) {
+      aktifSekme = METINLER[ad] ? ad : "kullanim";
+      var m = METINLER[aktifSekme];
+      var kutu = document.getElementById("szIcerik");
+      var pHtml = m.paragraflar.map(function (p) { return "<p style='margin:0 0 6px;'>" + p + "</p>"; }).join("");
+      var lHtml = "<ul>" + m.maddeler.map(function (li) { return "<li>" + li + "</li>"; }).join("") + "</ul>";
+      kutu.innerHTML = "<h2>" + m.baslik + "</h2>" + pHtml + lHtml;
+      document.querySelectorAll(".nx-sz-tab").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-tab") === aktifSekme);
+      });
+    }
+
+    function onayDurumuYukle() {
+      var chk = document.getElementById("chkSozlesmeOnay");
+      var dEl = document.getElementById("szDurum");
+      try {
+        var kayit = JSON.parse(localStorage.getItem("nx_sozlesme_onay") || "null");
+        if (kayit && kayit.onay === true) {
+          chk.checked = true;
+          dEl.textContent = "Onaylı · Tarih: " + kayit.tarih + " · HES: " + (kayit.hes || "Yerel Cihaz");
+          return;
+        }
+      } catch (_) {}
+      dEl.textContent = "Sözleşme ve KVKK dijital onayı henüz mühürlenmedi.";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".nx-sz-tab").forEach(function (b) {
+        b.addEventListener("click", function () { sekmeGoster(b.getAttribute("data-tab")); });
+      });
+      var h = (location.hash || "").replace(/^#/, "");
+      sekmeGoster(METINLER[h] ? h : "kullanim");
+      onayDurumuYukle();
+
+      document.getElementById("btnSozlesmeKaydet").addEventListener("click", function () {
+        var chk = document.getElementById("chkSozlesmeOnay");
+        if (!chk.checked) {
+          document.getElementById("szDurum").textContent = "Lütfen önce onay kutusunu işaretleyin.";
+          return;
+        }
+        var hes = localStorage.getItem("nx_cihaz_hes") || "HES-YEREL";
+        var kayit = { onay: true, tarih: new Date().toLocaleString("tr-TR"), sekme: aktifSekme, hes: hes };
+        try { localStorage.setItem("nx_sozlesme_onay", JSON.stringify(kayit)); } catch (_) {}
+        onayDurumuYukle();
+      });
+      document.getElementById("btnSozlesmeYazdir").addEventListener("click", function () { window.print(); });
+    });
+  </script>
+</body>
+</html>

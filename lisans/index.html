@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lisans &amp; HES Merkezi · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="../static/css/nx_glass_select.css">
+  <style>
+    .nx-a5-wrap{padding:10px 16px 14px;}
+    .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;}
+    .nx-a5-sec{padding:12px 16px;}
+    .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;}
+    .nx-a5-footer{margin-top:8px;padding-top:6px;}
+  </style>
+  <script src="../config.js"></script>
+  <script src="../static/js/nx_tema_tekil.js"></script>
+  <script src="../static/js/nx_glass_select.js"></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261209v5" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">Lisans &amp; HES Merkezi</span>
+        <span class="nx-a5-subtitle">Cihaz HES kimliği, paket durumu ve aktivasyon sertifikası</span>
+      </div>
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="../index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span>Geri</span>
+      </a>
+      <a class="nx-a5-nav-link" href="https://nextr.tr">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+    </nav>
+  </header>
+
+  <section class="nx-a5-sec" aria-labelledby="lis-h1">
+    <div class="nx-a5-sec-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="13" rx="2.5"/><path d="M10 14V10a6 6 0 0 1 12 0v4"/><circle cx="16" cy="21" r="2"/></svg>
+        <h1 id="lis-h1">Cihaz HES Kimliği &amp; Lisans Aktivasyonu</h1>
+      </div>
+      <span class="nx-a5-badge" id="lisDurumRozet">Deneme / Kontrol</span>
+    </div>
+
+    <div class="nx-a5-form-grid" style="margin-bottom:8px;">
+      <div class="nx-a5-field">
+        <label class="nx-a5-label" for="inpLicHes">Cihaz HES Kodu</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="inpLicHes" class="nx-a5-input" readonly>
+          <button type="button" class="nx-a5-btn" id="btnLicHesKopyala">Kopyala</button>
+        </div>
+      </div>
+      <div class="nx-a5-field">
+        <label class="nx-a5-label" for="selLicPaket">Lisans Paketi</label>
+        <div class="nx-glass-select" id="selLicPaket" data-nx-select="1" data-value="klinik">
+          <button type="button" class="nx-gs-opt is-selected" data-value="klinik" data-selected="1">Sudeloji Klinik Paketi (20 Cihaz)</button>
+          <button type="button" class="nx-gs-opt" data-value="kasa">Kasa Defteri PWA + Drive</button>
+          <button type="button" class="nx-gs-opt" data-value="akademi">Akademi &amp; OSCE Laboratuvarı</button>
+          <button type="button" class="nx-gs-opt" data-value="kurumsal">Tam Ekosistem (nextr.tr Kurumsal)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nx-a5-form-grid" style="margin-bottom:8px;">
+      <div class="nx-a5-field">
+        <label class="nx-a5-label" for="inpLicEmail">Yetkili E-Posta / Kurum</label>
+        <input type="text" id="inpLicEmail" class="nx-a5-input" placeholder="ornek@nextr.tr">
+      </div>
+      <div class="nx-a5-field">
+        <label class="nx-a5-label" for="inpLicKod">Aktivasyon Anahtarı (KACT2 / Token)</label>
+        <input type="text" id="inpLicKod" class="nx-a5-input" placeholder="KACT2-... veya NX-...">
+      </div>
+    </div>
+
+    <div class="nx-a5-actions" style="margin-bottom:8px;">
+      <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnLicAktifEt">Lisans Bilgisi Kaydet</button>
+      <button type="button" class="nx-a5-btn" id="btnLicProforma">Proforma JSON İndir</button>
+      <a class="nx-a5-btn" href="../sozlesme/index.html#satis" style="text-decoration:none;">Mesafeli Satış Şartları</a>
+      <a class="nx-a5-btn" href="https://kasa.nextr.tr/#vaultLisans" style="text-decoration:none;">Kasa QR Okuyucu →</a>
+    </div>
+
+    <div class="nx-a5-result" id="licBilgi">Cihaz HES kimliği hazır.</div>
+    <div class="nx-a5-footer">
+      <span>nextr.tr · RSA-2048 &amp; HES Müşteri Doğrulama</span>
+      <a href="../satis/index.html">Satış Defterine Geç →</a>
+    </div>
+  </section>
+  </main>
+
+  <script>
+    function hesUret() {
+      var mevcut = localStorage.getItem("nx_cihaz_hes");
+      if (mevcut) return mevcut;
+      var ham = [navigator.userAgent || "", screen.width + "x" + screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone || ""].join("|");
+      var h = 2166136261;
+      for (var i = 0; i < ham.length; i++) {
+        h ^= ham.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      var kod = "HES-NX-" + (h >>> 0).toString(16).toUpperCase().padStart(8, "0");
+      try { localStorage.setItem("nx_cihaz_hes", kod); } catch (_) {}
+      return kod;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NxGlassSelect) window.NxGlassSelect.init();
+      var hes = hesUret();
+      document.getElementById("inpLicHes").value = hes;
+
+      var kayit = {};
+      try { kayit = JSON.parse(localStorage.getItem("nx_portal_lisans") || "{}"); } catch (_) {}
+      if (kayit.paket) document.getElementById("selLicPaket").value = kayit.paket;
+      if (kayit.email) document.getElementById("inpLicEmail").value = kayit.email;
+      if (kayit.kod) {
+        document.getElementById("inpLicKod").value = kayit.kod;
+        document.getElementById("lisDurumRozet").textContent = "Kayıtlı";
+        document.getElementById("licBilgi").textContent = "Kayıtlı Lisans · Paket: " + kayit.paket + " · HES: " + hes;
+      } else {
+        document.getElementById("licBilgi").textContent = "Cihaz HES kimliği: " + hes + " · Kasa RSA QR için Kasa QR Okuyucu açılabilir.";
+      }
+
+      document.getElementById("btnLicHesKopyala").addEventListener("click", function () {
+        navigator.clipboard && navigator.clipboard.writeText(hes).catch(function () {});
+        document.getElementById("licBilgi").textContent = "HES kodu panoya kopyalandı: " + hes;
+      });
+
+      document.getElementById("btnLicAktifEt").addEventListener("click", function () {
+        var obj = {
+          hes: hes,
+          paket: document.getElementById("selLicPaket").value || "klinik",
+          email: document.getElementById("inpLicEmail").value.trim(),
+          kod: document.getElementById("inpLicKod").value.trim(),
+          tarih: new Date().toISOString()
+        };
+        try { localStorage.setItem("nx_portal_lisans", JSON.stringify(obj)); } catch (_) {}
+        document.getElementById("lisDurumRozet").textContent = obj.kod ? "Tanımlandı" : "Talep Hazır";
+        document.getElementById("licBilgi").textContent = "Kaydedildi (" + obj.paket + ") · HES: " + hes;
+      });
+
+      document.getElementById("btnLicProforma").addEventListener("click", function () {
+        var data = {
+          hes: hes,
+          paket: document.getElementById("selLicPaket").value,
+          email: document.getElementById("inpLicEmail").value.trim(),
+          tarih: new Date().toISOString()
+        };
+        var b = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "nextr_proforma_" + hes + ".json";
+        a.click();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -11,7 +11,7 @@
   <script src="../config.js"></script>
   <script src="../static/js/nx_tema_tekil.js"></script>
   <script src="../static/js/nx_glass_select.js"></script>
-  <script src="../static/js/nx_ust_bar.js?v=20261209v4" defer></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261209v5" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -43,8 +43,21 @@
         <span class="nx-a5-badge" id="modSayiRozet">0 Kayıt</span>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
-        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Aktif Roller</div><div style="font-weight:600;font-size:13px;">5 Rol (K1–K5 / Adm)</div></div><div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Kimlik Kilidi</div><div style="font-weight:600;font-size:13px;">Cihaz HES + Gmail</div></div><div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Modül Erişimi</div><div style="font-weight:600;font-size:13px;">Rol Bazlı Menü</div></div><div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Durum</div><div style="font-weight:600;font-size:13px;">Yerel Kayıtlı</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Cihaz HES Kimliği</div><div id="uyeHesGoster" style="font-weight:600;font-size:12.5px;">Yerel Cihaz</div></div>
+        <div class="nx-a5-field" style="margin:0;">
+          <label class="nx-a5-label" for="selAktifRol">Aktif Çalışma Rolü</label>
+          <div class="nx-glass-select" id="selAktifRol" data-nx-select="1" data-value="odyolog">
+            <button type="button" class="nx-gs-opt is-selected" data-value="odyolog" data-selected="1">Odyolog (Klinik)</button>
+            <button type="button" class="nx-gs-opt" data-value="akademisyen">Akademisyen</button>
+            <button type="button" class="nx-gs-opt" data-value="ogrenci">Öğrenci (OSCE)</button>
+            <button type="button" class="nx-gs-opt" data-value="danisan">Danışan / Veli</button>
+          </div>
+        </div>
+        <div class="nx-a5-result" style="padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <div><div style="font-size:11px;color:var(--nx-muted);">Sözleşme &amp; KVKK</div><div id="uyeSozDurum" style="font-weight:600;font-size:12.5px;">Kontrol</div></div>
+          <a href="../sozlesme/index.html" class="nx-a5-btn" style="padding:4px 8px;font-size:11.5px;text-decoration:none;">Aç</a>
+        </div>
       </div>
 
       <form id="modKayitForm" class="nx-a5-actions" style="margin-bottom:8px;">
@@ -221,6 +234,24 @@
         });
 
         cizTablo();
+        var hesEl = document.getElementById("uyeHesGoster");
+        if (hesEl) hesEl.textContent = localStorage.getItem("nx_cihaz_hes") || "HES-YEREL";
+        var sozEl = document.getElementById("uyeSozDurum");
+        try {
+          var soz = JSON.parse(localStorage.getItem("nx_sozlesme_onay") || "null");
+          if (sozEl) sozEl.textContent = (soz && soz.onay) ? "Onaylı" : "Onay Bekliyor";
+        } catch (_) {}
+        var rolSel = document.getElementById("selAktifRol");
+        if (rolSel) {
+          rolSel.value = localStorage.getItem("nx_maestro_rol") || "odyolog";
+          rolSel.addEventListener("change", function () {
+            if (window.NexTRKonusanCizgi && window.NexTRKonusanCizgi.rolAyarla) {
+              window.NexTRKonusanCizgi.rolAyarla(rolSel.value);
+            } else {
+              try { localStorage.setItem("nx_maestro_rol", rolSel.value); } catch (_) {}
+            }
+          });
+        }
       });
     })();
   </script>
