@@ -102,6 +102,19 @@
     "Ölçümü Kaydet": "Save Measurement",
     "Eşiği İşaretle": "Mark Threshold",
     "Temizle": "Clear",
+    "Açıklama": "Guide",
+    "Kontrol": "Control",
+    "İşaretle": "Mark",
+    "Yenile": "Reset",
+    "Grafik": "Chart",
+    "Baz": "Base",
+    "Cihaz Tanımı": "Device Definition",
+    "Ne Amaçlandığı": "Clinical Purpose",
+    "Bu Kontrol ile Ne Nasıl Yapılır": "How to Use This Control",
+    "Klinik Açıklama": "Clinical Guide",
+    "Klinik Rehber": "Clinical Guide",
+    "Python Köprüsü Aktif": "Python Bridge Online",
+    "Çevrimdışı Önizleme": "Offline Preview",
     "Sözleşmeler & KVKK": "Agreements & Privacy",
     "Satış & Lisanslama": "Sales & Licensing",
     "Üye & Rol Sayfaları": "Member & Role Profiles",
@@ -577,6 +590,12 @@
     if (String(location.pathname || "").indexOf("/ayarlar/") !== -1) {
       adaylar.push("../../static/i18n/" + encodeURIComponent(k) + "/pack.json");
     }
+    try {
+      var apiTaban = ttsSunucuAdresi();
+      if (apiTaban) {
+        adaylar.push(apiTaban + "/api/i18n/pack/" + encodeURIComponent(k));
+      }
+    } catch (_) {}
 
     function dene(idx) {
       if (idx >= adaylar.length || typeof global.fetch !== "function") {
@@ -806,41 +825,88 @@
       var paketSayi = pk && pk.strings ? Object.keys(pk.strings).length : 0;
 
       if (eksikler.length > 0 && typeof navigator !== "undefined" && navigator.onLine !== false) {
-        var gruplar = [];
-        for (var gi = 0; gi < eksikler.length; gi += 12) {
-          gruplar.push(eksikler.slice(gi, gi + 12));
-        }
-        return Promise.all(gruplar.map(function (grp) {
-          var birlesik = grp.join("\n");
-          return cevirimIciMetinCevir(birlesik, lang).then(function (cevBirlesik) {
-            var satirlar = String(cevBirlesik || "").split("\n");
-            if (satirlar.length === grp.length) {
-              for (var k = 0; k < grp.length; k++) {
-                var kSrc = grp[k];
-                var kTr = String(satirlar[k] || "").trim();
-                if (kTr && kTr !== kSrc) {
-                  dilCeviriOnbellek[lang + "::" + kSrc] = kTr;
-                  var hedefler = eksikHarita[kSrc] || [];
-                  for (var hi = 0; hi < hedefler.length; hi++) {
-                    if (dilOku() !== lang) break;
-                    var hOrig = (origTextMap && origTextMap.has(hedefler[hi])) ? origTextMap.get(hedefler[hi]) : hedefler[hi].nodeValue;
-                    var bB = (hOrig.match(/^\s*/) || [""])[0];
-                    var sB = (hOrig.match(/\s*$/) || [""])[0];
-                    hedefler[hi].nodeValue = bB + kTr + sB;
-                    cevrilenSayi++;
-                  }
+        var backendUrl = "";
+        try { backendUrl = ttsSunucuAdresi(); } catch (_) {}
+        var backendCeviriPromise = (backendUrl && typeof global.fetch === "function")
+          ? fetchZamanAsimli(backendUrl + "/api/translate/batch", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ target_lang: lang, source_lang: "tr", texts: eksikler.slice(0, 80) })
+            }, 6500).then(function (r) {
+              if (!r || !r.ok) return null;
+              return r.json();
+            }).then(function (d) {
+              if (!d || !d.translations) return false;
+              var ceviriler = d.translations;
+              for (var bk in ceviriler) {
+                if (!Object.prototype.hasOwnProperty.call(ceviriler, bk)) continue;
+                var bv = String(ceviriler[bk] || "").trim();
+                if (!bv || bv === bk) continue;
+                dilCeviriOnbellek[lang + "::" + bk] = bv;
+                if (pk && pk.strings) {
+                  pk.strings[bk] = bv;
+                  pk._normMap = null;
+                }
+                var hedeflerB = eksikHarita[bk] || [];
+                for (var bi = 0; bi < hedeflerB.length; bi++) {
+                  if (dilOku() !== lang) break;
+                  var bOrig = (origTextMap && origTextMap.has(hedeflerB[bi])) ? origTextMap.get(hedeflerB[bi]) : hedeflerB[bi].nodeValue;
+                  var bBas = (bOrig.match(/^\s*/) || [""])[0];
+                  var bSon = (bOrig.match(/\s*$/) || [""])[0];
+                  hedeflerB[bi].nodeValue = bBas + bv + bSon;
+                  cevrilenSayi++;
                 }
               }
               dilCeviriOnbellekKaydet();
+              return true;
+            }).catch(function () { return false; })
+          : Promise.resolve(false);
+
+        return backendCeviriPromise.then(function (backendOk) {
+          if (backendOk) {
+            if (dilOku() === lang && !sessizOlay) {
+              try {
+                global.dispatchEvent(new CustomEvent("nx-dil-degisti", { detail: { dil: lang, rtl: RTL_DILLER.indexOf(lang) !== -1, durum: "hazir", paketSayi: paketSayi, cevrilenSayi: cevrilenSayi } }));
+              } catch (_) {}
             }
-          });
-        })).then(function () {
-          if (dilOku() === lang && !sessizOlay) {
-            try {
-              global.dispatchEvent(new CustomEvent("nx-dil-degisti", { detail: { dil: lang, rtl: RTL_DILLER.indexOf(lang) !== -1, durum: "hazir", paketSayi: paketSayi, cevrilenSayi: cevrilenSayi } }));
-            } catch (_) {}
+            return { dil: lang, paketSayi: paketSayi, cevrilenSayi: cevrilenSayi };
           }
-          return { dil: lang, paketSayi: paketSayi, cevrilenSayi: cevrilenSayi };
+          var gruplar = [];
+          for (var gi = 0; gi < eksikler.length; gi += 12) {
+            gruplar.push(eksikler.slice(gi, gi + 12));
+          }
+          return Promise.all(gruplar.map(function (grp) {
+            var birlesik = grp.join("\n");
+            return cevirimIciMetinCevir(birlesik, lang).then(function (cevBirlesik) {
+              var satirlar = String(cevBirlesik || "").split("\n");
+              if (satirlar.length === grp.length) {
+                for (var k = 0; k < grp.length; k++) {
+                  var kSrc = grp[k];
+                  var kTr = String(satirlar[k] || "").trim();
+                  if (kTr && kTr !== kSrc) {
+                    dilCeviriOnbellek[lang + "::" + kSrc] = kTr;
+                    var hedefler = eksikHarita[kSrc] || [];
+                    for (var hi = 0; hi < hedefler.length; hi++) {
+                      if (dilOku() !== lang) break;
+                      var hOrig = (origTextMap && origTextMap.has(hedefler[hi])) ? origTextMap.get(hedefler[hi]) : hedefler[hi].nodeValue;
+                      var bB = (hOrig.match(/^\s*/) || [""])[0];
+                      var sB = (hOrig.match(/\s*$/) || [""])[0];
+                      hedefler[hi].nodeValue = bB + kTr + sB;
+                      cevrilenSayi++;
+                    }
+                  }
+                }
+                dilCeviriOnbellekKaydet();
+              }
+            });
+          })).then(function () {
+            if (dilOku() === lang && !sessizOlay) {
+              try {
+                global.dispatchEvent(new CustomEvent("nx-dil-degisti", { detail: { dil: lang, rtl: RTL_DILLER.indexOf(lang) !== -1, durum: "hazir", paketSayi: paketSayi, cevrilenSayi: cevrilenSayi } }));
+              } catch (_) {}
+            }
+            return { dil: lang, paketSayi: paketSayi, cevrilenSayi: cevrilenSayi };
+          });
         });
       }
 
@@ -884,6 +950,18 @@
       try { global.SudI18nOnline.setLang(hedef); } catch (_) {}
     }
     sayfayiCevir(hedef, false);
+    if (hedef !== "tr" && typeof global.fetch === "function") {
+      try {
+        var prepBase = ttsSunucuAdresi();
+        if (prepBase) {
+          fetchZamanAsimli(prepBase + "/api/i18n/prepare-bundle", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ lang: hedef, prewarm_tts: true, background_tts: true, max_tts: 6 })
+          }, 5000).catch(function () {});
+        }
+      } catch (_) {}
+    }
     return hedef;
   }
 
@@ -983,12 +1061,21 @@
 
   function ttsSunucuAdresi() {
     try {
+      if (global.SudelojiApiKopru && typeof global.SudelojiApiKopru.apiBase === "function") {
+        var kBase = String(global.SudelojiApiKopru.apiBase() || "").trim();
+        if (kBase) return kBase.replace(/\/+$/, "");
+      }
+    } catch (_) {}
+    try {
       var ozel = String(global.localStorage.getItem("nx_tts_sunucu_url") || global.localStorage.getItem("nx_odyoloji_api_url") || "").trim();
       if (ozel) return ozel.replace(/\/+$/, "");
     } catch (_) {}
     try {
       if (global.SUDELOJI_API_BASE) {
         return String(global.SUDELOJI_API_BASE).trim().replace(/\/+$/, "");
+      }
+      if (global.NEXTR_CONFIG && global.NEXTR_CONFIG.API_BASE_URL) {
+        return String(global.NEXTR_CONFIG.API_BASE_URL).trim().replace(/\/+$/, "");
       }
     } catch (_) {}
     try {
@@ -997,7 +1084,7 @@
       if ((host === "127.0.0.1" || host === "localhost") && port === "5055") {
         return global.location.origin;
       }
-      if (host === "odyoloji.nextr.tr" || host === "sudeloji.nextr.tr") {
+      if (host === "odyoloji.nextr.tr" || host === "sudeloji.nextr.tr" || host.slice(-10) === ".github.io") {
         return "https://odyoloji-api.nextr.tr";
       }
     } catch (_) {}
@@ -1894,16 +1981,15 @@
           }
           return statikPaketTtsCal(hamMetin, temiz, o, aktifDil, rate, vol, istekId, sesAyar);
         }
-        return fetchZamanAsimli(ttsBase + "/api/ai/tts/speak", {
+        var useLangCache = (aktifDil !== "tr") || (kimOku() === "oto");
+        var ttsEndpoint = useLangCache ? "/api/ai/tts/speak-lang" : "/api/ai/tts/speak";
+        var ttsPayload = useLangCache
+          ? { text: temiz, lang: aktifDil, auto_translate: false, persist: true }
+          : { text: temiz, voice_profile: yerelProfil, lang: aktifDil, voice_locale: dilBcp47Bul(aktifDil), stage_id: "ust_bar" };
+        return fetchZamanAsimli(ttsBase + ttsEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            text: temiz,
-            voice_profile: yerelProfil,
-            lang: aktifDil,
-            voice_locale: dilBcp47Bul(aktifDil),
-            stage_id: "ust_bar"
-          })
+          body: JSON.stringify(ttsPayload)
         }, 9000).then(function (resp) {
           if (!resp || !resp.ok) throw new Error("tts_http");
           return resp.json();
@@ -2743,6 +2829,51 @@
     return b;
   }
 
+  function kopruDurumGostergeKur() {
+    var footer = document.querySelector(".nx-a5-footer");
+    if (!footer || document.getElementById("nxKopruDurumRozeti")) return;
+    var rozet = document.createElement("button");
+    rozet.type = "button";
+    rozet.id = "nxKopruDurumRozeti";
+    rozet.style.cssText = "border:1px solid var(--nx-border);background:var(--nx-surface);color:var(--nx-muted);border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;";
+    function guncelle(bagli, url) {
+      rozet.textContent = bagli ? "● Python Köprüsü Aktif" : "○ Çevrimdışı Önizleme · Yeniden Dene";
+      rozet.style.borderColor = bagli ? "var(--nx-accent)" : "var(--nx-border)";
+      rozet.style.color = bagli ? "var(--nx-text)" : "var(--nx-muted)";
+      rozet.title = bagli ? ("Bağlı Python/Tünel adresi: " + (url || "")) : "Yerel Python arka ucu bağlantısını yeniden dene";
+    }
+    var ilkDurum = false;
+    var ilkUrl = "";
+    try {
+      if (global.SudelojiApiKopru && typeof global.SudelojiApiKopru.durum === "function") {
+        var sd = global.SudelojiApiKopru.durum();
+        ilkDurum = Boolean(sd && sd.connected);
+        ilkUrl = (sd && sd.url) || "";
+      } else if (global.NEXTR_CONFIG) {
+        ilkDurum = Boolean(global.NEXTR_CONFIG.CONNECTED);
+        ilkUrl = global.NEXTR_CONFIG.ACTIVE_URL || "";
+      }
+    } catch (_) {}
+    guncelle(ilkDurum, ilkUrl);
+    rozet.addEventListener("click", function () {
+      rozet.textContent = "⏳ Bağlantı yoklanıyor...";
+      var fn = (global.SudelojiApiKopru && global.SudelojiApiKopru.yenidenBaglan)
+        || (global.NEXTR_CONFIG && global.NEXTR_CONFIG.detectActiveTunnel);
+      if (typeof fn === "function") {
+        Promise.resolve(fn(true)).then(function (res) {
+          guncelle(Boolean(res && res.connected), res && res.url);
+        }).catch(function () {
+          guncelle(false, "");
+        });
+      }
+    });
+    global.addEventListener("nx-api-durum", function (ev) {
+      var det = (ev && ev.detail) || {};
+      guncelle(Boolean(det.connected), det.url || "");
+    });
+    footer.appendChild(rozet);
+  }
+
   function sabitKonusanCizgiKur() {
     var bar = document.querySelector(".nx-a5-bar");
     if (!bar || !bar.parentNode || document.getElementById("nxKonusanCizgiBar")) return;
@@ -3358,6 +3489,7 @@
     nav.appendChild(ayarBtn);
 
     sabitKonusanCizgiKur();
+    kopruDurumGostergeKur();
     temaButonunuGuncelle();
     oscSecicileriBagla();
     dilSecicileriBagla();

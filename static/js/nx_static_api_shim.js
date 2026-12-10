@@ -3,10 +3,21 @@
   "use strict";
   function getBaseUrl() {
     var cfg = global.NEXTR_CONFIG || {};
+    if (cfg.PREVIEW_MODE && !cfg.CONNECTED) return "";
     return String(cfg.API_BASE_URL || "").trim().replace(/\/+$/, "");
   }
   function isLive() {
-    return !!getBaseUrl();
+    var cfg = global.NEXTR_CONFIG || {};
+    return Boolean(cfg.CONNECTED && getBaseUrl());
+  }
+  function durum() {
+    var cfg = global.NEXTR_CONFIG || {};
+    return { connected: Boolean(cfg.CONNECTED), url: cfg.ACTIVE_URL || getBaseUrl(), lastCheckUtc: cfg.LAST_CHECK_UTC || "" };
+  }
+  function yenidenBaglan() {
+    var cfg = global.NEXTR_CONFIG || {};
+    if (typeof cfg.detectActiveTunnel === "function") return cfg.detectActiveTunnel();
+    return Promise.resolve(durum());
   }
   function apiUrl(path) {
     var base = getBaseUrl();
@@ -54,11 +65,18 @@
   if (typeof origFetch === "function") {
     global.fetch = function (input, init) {
       var raw = typeof input === "string" ? input : (input && input.url ? input.url : "");
-      if (raw.indexOf("/api/") === 0) {
+      if (raw.indexOf("/api/") === 0 || raw.indexOf("/static/audio_cache/") === 0) {
         var base = getBaseUrl();
         if (base) {
-          var nextOpts = Object.assign({ credentials: "include" }, init || {});
-          return origFetch.call(this, base + raw, nextOpts);
+          var nextOpts = Object.assign({ mode: "cors" }, init || {});
+          return origFetch.call(this, base + raw, nextOpts).catch(function () {
+            if (raw.indexOf("/api/") === 0) {
+              var cp = raw.split("?")[0];
+              var pl = PREVIEW_DATA[cp] || { ok: true, mod: "STATIK_ONIZLEME", endpoint: cp };
+              return new Response(JSON.stringify(pl), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } });
+            }
+            return new Response("", { status: 404 });
+          });
         }
         var cleanPath = raw.split("?")[0];
         var payload = PREVIEW_DATA[cleanPath] || { ok: true, mod: "STATIK_ONIZLEME", endpoint: cleanPath };
@@ -71,5 +89,5 @@
     };
   }
 
-  global.NexTRPortalApi = { getBaseUrl: getBaseUrl, isLive: isLive, apiUrl: apiUrl };
+  global.NexTRPortalApi = { getBaseUrl: getBaseUrl, isLive: isLive, apiUrl: apiUrl, durum: durum, yenidenBaglan: yenidenBaglan };
 })(window);
