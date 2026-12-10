@@ -8,12 +8,12 @@
   <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
   <title>Konuşan Maestro AI &amp; Ses Ayarları · nextr.tr</title>
   <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v20">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v21">
   <style>.nx-a5-wrap{padding:10px 14px 16px;} .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-a5-footer{margin-top:8px;padding-top:6px;}</style>
   <script src="../../config.js"></script>
-  <script src="../../static/js/nx_tema_tekil.js?v=20261210v20"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v21"></script>
   <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261210v20" defer></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v21" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -44,33 +44,57 @@
             <span>Maestro AI Rolü</span>
             <strong id="lblMaestroRol">Odyolog</strong>
           </div>
-          <div class="nx-opt-btn-bar" id="grpMaestroRol" role="group" aria-label="Maestro AI Rolü">
-            <button type="button" class="nx-ac-freq-btn is-active" data-val="odyolog" aria-pressed="true">Odyolog</button>
-            <button type="button" class="nx-ac-freq-btn" data-val="akademisyen" aria-pressed="false">Akademisyen</button>
-            <button type="button" class="nx-ac-freq-btn" data-val="ogrenci" aria-pressed="false">Öğrenci</button>
-            <button type="button" class="nx-ac-freq-btn" data-val="danisan" aria-pressed="false">Danışan</button>
+          <div class="nx-opt-ico-grid" id="grpMaestroRol" role="group" aria-label="Maestro AI Rolü">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="odyolog" data-label="Odyolog" aria-pressed="true" title="Odyolog">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18v-2a3 3 0 0 1 6 0v2"/><circle cx="12" cy="9" r="3.5"/><path d="M5 11a7 7 0 0 1 14 0"/></svg></span>
+              <span>Odyolog</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="akademisyen" data-label="Akademisyen" aria-pressed="false" title="Akademisyen">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L3 9l9 5 9-5-9-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+              <span>Akademi</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="ogrenci" data-label="Öğrenci" aria-pressed="false" title="Öğrenci">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span>Öğrenci</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="danisan" data-label="Danışan" aria-pressed="false" title="Danışan">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+              <span>Danışan</span>
+            </button>
           </div>
         </div>
 
         <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
           <div class="nx-ac-ctrl-ust">
-            <span>AI Sesli Anlatım (Hoparlör)</span>
+            <span>AI Sesli Anlatım</span>
             <strong id="lblMaestroTts">Kapalı</strong>
           </div>
-          <div class="nx-opt-btn-bar" id="grpMaestroTts" role="group" aria-label="AI Sesli Anlatım">
-            <button type="button" class="nx-ac-freq-btn" data-val="1" aria-pressed="false">Açık</button>
-            <button type="button" class="nx-ac-freq-btn is-active" data-val="0" aria-pressed="true">Kapalı</button>
+          <div class="nx-opt-ico-grid" id="grpMaestroTts" role="group" aria-label="AI Sesli Anlatım">
+            <button type="button" class="nx-opt-ico-btn" data-val="1" data-label="Açık" aria-pressed="false" title="Hoparlör Açık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+              <span>Açık</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="0" data-label="Kapalı" aria-pressed="true" title="Hoparlör Kapalı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg></span>
+              <span>Kapalı</span>
+            </button>
           </div>
         </div>
 
         <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
           <div class="nx-ac-ctrl-ust">
-            <span>Otomatik Ekran Yorumu</span>
+            <span>Otomatik Yorum</span>
             <strong id="lblMaestroOto">Açık</strong>
           </div>
-          <div class="nx-opt-btn-bar" id="grpMaestroOto" role="group" aria-label="Otomatik Ekran Yorumu">
-            <button type="button" class="nx-ac-freq-btn is-active" data-val="1" aria-pressed="true">Açık</button>
-            <button type="button" class="nx-ac-freq-btn" data-val="0" aria-pressed="false">Kapalı</button>
+          <div class="nx-opt-ico-grid" id="grpMaestroOto" role="group" aria-label="Otomatik Ekran Yorumu">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="1" data-label="Açık" aria-pressed="true" title="Otomatik Yorum Açık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8"/><path d="M8 13h5"/></svg></span>
+              <span>Açık</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="0" data-label="Kapalı" aria-pressed="false" title="Otomatik Yorum Kapalı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M9 9l6 6"/></svg></span>
+              <span>Kapalı</span>
+            </button>
           </div>
         </div>
 
@@ -79,32 +103,53 @@
             <span>Anlatım Üslubu</span>
             <strong id="lblMaestroUslup">Doğal Rehber</strong>
           </div>
-          <div class="nx-opt-btn-bar" id="grpMaestroUslup" role="group" aria-label="Anlatım Üslubu">
-            <button type="button" class="nx-ac-freq-btn is-active" data-val="rehber" aria-pressed="true">Doğal Rehber</button>
-            <button type="button" class="nx-ac-freq-btn" data-val="kisa" aria-pressed="false">Kısa &amp; Teknik</button>
-            <button type="button" class="nx-ac-freq-btn" data-val="egitici" aria-pressed="false">Adım Adım Eğitici</button>
+          <div class="nx-opt-ico-grid" id="grpMaestroUslup" role="group" aria-label="Anlatım Üslubu">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="rehber" data-label="Doğal Rehber" aria-pressed="true" title="Doğal Rehber">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15 9 13 13 9 15 11 11 15 9"/></svg></span>
+              <span>Rehber</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="kisa" data-label="Kısa &amp; Teknik" aria-pressed="false" title="Kısa &amp; Teknik">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg></span>
+              <span>Kısa</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="egitici" data-label="Adım Adım Eğitici" aria-pressed="false" title="Adım Adım Eğitici">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+              <span>Eğitici</span>
+            </button>
           </div>
         </div>
 
         <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
           <div class="nx-ac-ctrl-ust">
-            <span>Konuşan Çizgi Görünümü</span>
-            <strong data-opt-lbl="1">Osiloskop Çizgi</strong>
+            <span>Konuşan Çizgi</span>
+            <strong data-opt-lbl="1">Osiloskop</strong>
           </div>
-          <div class="nx-opt-btn-bar" id="grpMaestroOsc" data-name="nx_osc_stil" data-value="cizgi" data-nx-osc-secici="1" role="group" aria-label="Konuşan Çizgi Görünümü">
-            <button type="button" class="nx-ac-freq-btn is-active" data-value="cizgi" data-selected="1" aria-pressed="true">Osiloskop Çizgi</button>
-            <button type="button" class="nx-ac-freq-btn" data-value="vumetre" aria-pressed="false">VU-Metre Çubuk</button>
+          <div class="nx-opt-ico-grid" id="grpMaestroOsc" data-name="nx_osc_stil" data-value="cizgi" data-nx-osc-secici="1" role="group" aria-label="Konuşan Çizgi Görünümü">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="cizgi" data-label="Osiloskop" data-selected="1" aria-pressed="true" title="Osiloskop Çizgi">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 4 10 3-8 2 3h4"/></svg></span>
+              <span>Osiloskop</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="vumetre" data-label="VU-Metre" aria-pressed="false" title="VU-Metre Çubuk">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6"/><path d="M9.5 19v-10"/><path d="M14 19v-14"/><path d="M18.5 19v-8"/></svg></span>
+              <span>VU-Metre</span>
+            </button>
           </div>
         </div>
 
         <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
           <div class="nx-ac-ctrl-ust">
-            <span>Ses Motoru Kaynağı</span>
-            <strong id="lblMaestroKaynak">Otomatik (Doğal)</strong>
+            <span>Ses Motoru</span>
+            <strong id="lblMaestroKaynak">Otomatik</strong>
           </div>
-          <div class="nx-opt-btn-bar" id="grpMaestroKaynak" role="group" aria-label="Ses Motoru Kaynağı">
-            <button type="button" class="nx-ac-freq-btn is-active" data-val="oto" aria-pressed="true">Otomatik (Doğal)</button>
-            <button type="button" class="nx-ac-freq-btn" data-val="yerel" aria-pressed="false">Tarayıcı Yerel</button>
+          <div class="nx-opt-ico-grid" id="grpMaestroKaynak" role="group" aria-label="Ses Motoru Kaynağı">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="oto" data-label="Otomatik" aria-pressed="true" title="Otomatik (Doğal)">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><circle cx="19" cy="5" r="2"/></svg></span>
+              <span>Otomatik</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="yerel" data-label="Yerel" aria-pressed="false" title="Tarayıcı Yerel">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></span>
+              <span>Yerel</span>
+            </button>
           </div>
         </div>
       </div>
@@ -126,10 +171,19 @@
         </div>
       </div>
 
-      <div class="nx-a5-actions" style="margin-bottom:8px;">
-        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnMaestroTest">Sesi Test Et</button>
-        <a class="nx-a5-btn" href="../index.html" style="text-decoration:none;">Genel Ayarlar</a>
-        <button type="button" class="nx-a5-btn" id="btnMaestroSifirla">Varsayılana Sıfırla</button>
+      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
+        <button type="button" class="nx-dev-act-btn is-primary" id="btnMaestroTest" title="Sesi Test Et">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 5 18 12 6 19 6 5"/></svg></span>
+          <span>Test</span>
+        </button>
+        <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1l2.1-2.1m10-10 2.1-2.1"/></svg></span>
+          <span>Ayarlar</span>
+        </a>
+        <button type="button" class="nx-dev-act-btn" id="btnMaestroSifirla" title="Varsayılana Sıfırla">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <span>Sıfırla</span>
+        </button>
       </div>
 
       <div class="nx-a5-result" id="maestroDurum">Maestro AI ayarları hazır.</div>
@@ -153,7 +207,7 @@
             var aktif = btns[i].getAttribute("data-val") === String(val);
             btns[i].classList.toggle("is-active", aktif);
             btns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
-            if (aktif && lbl) lbl.textContent = btns[i].textContent.trim();
+            if (aktif && lbl) lbl.textContent = btns[i].getAttribute("data-label") || (btns[i].querySelector("span:last-child") ? btns[i].querySelector("span:last-child").textContent.trim() : btns[i].textContent.trim());
           }
         }
         ciz(baslangicDeger);
