@@ -12,6 +12,7 @@
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #ffffff; color: #111111; }
     html[data-theme="dark"], html[data-theme="dark"] body { background-color: #0f1115; color: #f3f4f6; }
     html[data-theme="renkli"], html[data-theme="renkli"] body { background-color: #f3f7fc; color: #0f172a; }
+    html[data-theme="dokulu"], html[data-theme="dokulu"] body { background-color: #f2f0ea; color: #26241f; }
     #nxAppFrame { border: 0; width: 100vw; height: 100dvh; display: block; background: transparent; }
   </style>
   <script src="../static/js/nx_tema_tekil.js?v=20261210v35"></script>
@@ -40,9 +41,9 @@
       }
 
       function temaRengiGuncelle(tema) {
-        var t = (tema === "dark" || tema === "renkli") ? tema : "light";
+        var t = (tema === "dark" || tema === "renkli" || tema === "dokulu") ? tema : "light";
         document.documentElement.setAttribute("data-theme", t);
-        var renk = t === "dark" ? "#0f1115" : (t === "renkli" ? "#f3f7fc" : "#ffffff");
+        var renk = t === "dark" ? "#0f1115" : (t === "renkli" ? "#f3f7fc" : (t === "dokulu" ? "#f2f0ea" : "#ffffff"));
         var meta = document.querySelector('meta[name="theme-color"]');
         if (!meta) {
           meta = document.createElement("meta");
@@ -63,6 +64,18 @@
       }
 
       frame.src = gecerliHedef;
+
+      function tamEkranDurumBildir() {
+        try {
+          var aktif = !!(document.fullscreenElement || document.webkitFullscreenElement);
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({ tip: "nx-tamekran-durum", aktif: aktif }, "*");
+          }
+        } catch (_) {}
+      }
+      document.addEventListener("fullscreenchange", tamEkranDurumBildir);
+      document.addEventListener("webkitfullscreenchange", tamEkranDurumBildir);
+      if (frame) frame.addEventListener("load", tamEkranDurumBildir);
 
       window.addEventListener("message", function (ev) {
         if (!ev || IZINLI_KOKENLER.indexOf(ev.origin) === -1) return;
@@ -88,6 +101,20 @@
           temaRengiGuncelle(msg.tema);
         } else if (msg.tip === "nx-baslik" && msg.baslik) {
           document.title = String(msg.baslik);
+        } else if (msg.tip === "nx-tamekran") {
+          try {
+            if (msg.aktif) {
+              var docEl = document.documentElement;
+              var pr = docEl.requestFullscreen ? docEl.requestFullscreen() : (docEl.webkitRequestFullscreen ? docEl.webkitRequestFullscreen() : null);
+              if (pr && typeof pr.catch === "function") pr.catch(function () {});
+            } else {
+              if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+              else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+          } catch (_) {}
+          setTimeout(tamEkranDurumBildir, 80);
+        } else if (msg.tip === "nx-tamekran-sorgu") {
+          tamEkranDurumBildir();
         }
       });
     })();
