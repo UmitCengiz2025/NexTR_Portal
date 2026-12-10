@@ -81,6 +81,21 @@
       </table>
       <div id="modSayfalama" class="nx-a5-actions" style="justify-content:space-between;margin-top:8px;margin-bottom:0;"></div>
 
+      <div id="kuponSepetBar" class="nx-a5-result" style="margin-top:10px;padding:10px 12px;border:1px solid var(--nx-border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:13px;">Kupon Sepeti &amp; WhatsApp Gönderimi</strong>
+          <span id="kuponOzetTxt" style="font-size:12px;color:var(--nx-muted);">0 Seçim • Toplam Oran: @1.00 • Olası: ₺50,00</span>
+        </div>
+        <div class="nx-a5-actions" style="margin-bottom:6px;flex-wrap:wrap;gap:8px;">
+          <input type="number" id="inpMisli" class="nx-a5-input" min="10" step="5" value="50" placeholder="Misli (TL)" style="width:95px;padding:6px 8px;" title="Misli (TL)">
+          <input type="text" id="inpWaTel" class="nx-a5-input" placeholder="WhatsApp Tel (905xxxxxxxxx)" style="width:205px;padding:6px 8px;">
+          <a id="btnWaMe" class="nx-a5-btn nx-a5-btn-primary" href="https://wa.me/?text=NexTR%20%C4%B0ddaa%20Kuponu" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:6px 12px;">WhatsApp Gönder (wa.me)</a>
+          <button type="button" class="nx-a5-btn" id="btnLokalWa" style="padding:6px 12px;">Lokal PNG Gönder (:5000)</button>
+          <button type="button" class="nx-a5-btn" id="btnKuponTemizle" style="padding:6px 10px;">Temizle</button>
+        </div>
+        <div id="waDurumTxt" style="font-size:12px;color:var(--nx-muted);">Tablodan "+ Kupon" ile maç ekleyip doğrudan WhatsApp'tan paylaşabilirsiniz.</div>
+      </div>
+
       <div class="nx-a5-footer">
         <span>nextr.tr · İddaa Olasılık ve Kupon (20 satır sayfalı · yerel + JSON/CSV)</span>
       </div>
@@ -138,8 +153,10 @@
         var tb = document.getElementById("modTabloBody");
         if (!tb) return;
         tb.innerHTML = dilim.length ? dilim.map(function (r) {
+          var sepette = sepetIdler.indexOf(String(r.id)) !== -1;
           return "<tr><td><strong>" + esc(r.kod) + "</strong></td><td>" + esc(r.baslik) + "</td><td>" + esc(r.detay) +
-            "</td><td><span class=\"nx-a5-badge\">" + esc(r.durum) + "</span></td><td>" +
+            "</td><td><span class=\"nx-a5-badge\">" + esc(r.durum) + "</span></td><td style=\"display:flex;gap:5px;flex-wrap:wrap;\">" +
+            '<button type="button" class="nx-a5-btn' + (sepette ? ' nx-a5-btn-primary' : '') + '" data-kupon-id="' + esc(r.id) + '" style="padding:2px 7px;font-size:11px;">' + (sepette ? '✓ Kuponda' : '+ Kupon') + '</button>' +
             '<button type="button" class="nx-a5-btn" data-sil-id="' + esc(r.id) + '" style="padding:2px 7px;font-size:11px;">Sil</button></td></tr>';
         }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Kayıt bulunamadı.</td></tr>';
 
@@ -159,13 +176,85 @@
           if (s) s.addEventListener("click", function () { aktifSayfa++; cizTablo(); });
         }
 
+        tb.querySelectorAll("[data-kupon-id]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = String(b.getAttribute("data-kupon-id") || "");
+            var idx = sepetIdler.indexOf(id);
+            if (idx >= 0) sepetIdler.splice(idx, 1);
+            else sepetIdler.push(id);
+            yazSepet(sepetIdler);
+            cizTablo();
+            cizKuponSepeti();
+          });
+        });
+
         tb.querySelectorAll("[data-sil-id]").forEach(function (b) {
           b.addEventListener("click", function () {
             var id = b.getAttribute("data-sil-id");
             yazListe(okuListe().filter(function (x) { return String(x.id) !== String(id); }));
+            sepetIdler = sepetIdler.filter(function (x) { return String(x) !== String(id); });
+            yazSepet(sepetIdler);
             cizTablo();
+            cizKuponSepeti();
           });
         });
+      }
+
+      var SEPET_KEY = "nx_mod_iddaa_sepet_v1";
+      var sepetIdler = [];
+      try {
+        var sHam = JSON.parse(localStorage.getItem(SEPET_KEY) || "[]");
+        if (Array.isArray(sHam)) sepetIdler = sHam.map(String);
+      } catch (_) {}
+
+      function yazSepet(arr) {
+        try { localStorage.setItem(SEPET_KEY, JSON.stringify(arr)); } catch (_) {}
+      }
+
+      function oranCoz(r) {
+        var m = (String(r.baslik || "") + " " + String(r.detay || "")).match(/\b([1-9]\d?(?:[.,]\d{1,2}))\b/);
+        if (m) {
+          var v = parseFloat(m[1].replace(",", "."));
+          if (Number.isFinite(v) && v >= 1.01 && v <= 99) return v;
+        }
+        return 1.50;
+      }
+
+      function temizTel(v) {
+        return String(v || "").replace(/[^0-9]/g, "");
+      }
+
+      function seciliKayitlariAl() {
+        var tum = okuListe();
+        return tum.filter(function (x) { return sepetIdler.indexOf(String(x.id)) !== -1; });
+      }
+
+      function cizKuponSepeti() {
+        var sec = seciliKayitlariAl();
+        var misliEl = document.getElementById("inpMisli");
+        var misli = Math.max(10, Number((misliEl && misliEl.value) || 50));
+        var topOran = 1.0;
+        sec.forEach(function (r) { topOran *= oranCoz(r); });
+        if (!sec.length) topOran = 1.0;
+        var olasi = topOran * misli;
+        var ozetEl = document.getElementById("kuponOzetTxt");
+        if (ozetEl) {
+          ozetEl.textContent = sec.length + " Seçim • Toplam Oran: @" + topOran.toFixed(2)
+            + " • Misli: ₺" + misli.toFixed(2) + " • Olası Kazanç: ₺" + olasi.toFixed(2);
+        }
+        var btnWa = document.getElementById("btnWaMe");
+        if (btnWa) {
+          var tel = temizTel((document.getElementById("inpWaTel") || {}).value || "");
+          var satir = sec.map(function (r, idx) {
+            return (idx + 1) + ". [" + r.kod + "] " + r.baslik + " @" + oranCoz(r).toFixed(2) + " (" + r.detay + ")";
+          });
+          var txt = sec.length
+            ? ("NexTR İddaa Kuponu\n" + satir.join("\n")
+              + "\nToplam Oran: @" + topOran.toFixed(2) + " | Misli: ₺" + misli.toFixed(2)
+              + " | Olası: ₺" + olasi.toFixed(2))
+            : "NexTR İddaa Kuponu";
+          btnWa.href = "https://wa.me/" + tel + "?text=" + encodeURIComponent(txt);
+        }
       }
 
       document.addEventListener("DOMContentLoaded", function () {
@@ -225,7 +314,62 @@
           });
         });
 
+        var misInp = document.getElementById("inpMisli");
+        if (misInp) misInp.addEventListener("input", cizKuponSepeti);
+        var telInp = document.getElementById("inpWaTel");
+        if (telInp) telInp.addEventListener("input", cizKuponSepeti);
+        var temBtn = document.getElementById("btnKuponTemizle");
+        if (temBtn) temBtn.addEventListener("click", function () {
+          sepetIdler = [];
+          yazSepet(sepetIdler);
+          cizTablo();
+          cizKuponSepeti();
+          var dTxt = document.getElementById("waDurumTxt");
+          if (dTxt) dTxt.textContent = "Kupon sepeti temizlendi.";
+        });
+        var lokWaBtn = document.getElementById("btnLokalWa");
+        if (lokWaBtn) lokWaBtn.addEventListener("click", function () {
+          var sec = seciliKayitlariAl();
+          var dTxt = document.getElementById("waDurumTxt");
+          if (!sec.length) {
+            if (dTxt) dTxt.textContent = "Önce tablodan + Kupon ile en az 1 karşılaşma seçin.";
+            return;
+          }
+          var base = (localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000").replace(/\/$/, "");
+          var misli = Math.max(10, Number((document.getElementById("inpMisli") || {}).value || 50));
+          var tel = temizTel((document.getElementById("inpWaTel") || {}).value || "");
+          var payload = {
+            secimler: sec.map(function (r) {
+              return { mac: r.kod + " — " + r.baslik, brans: "Futbol", mbs: 1, market: r.detay || "Tahmin", oran: oranCoz(r), kalibre_p: 0.55 };
+            }),
+            misli_tl: misli,
+            hedef_tel: tel,
+            wa_gonder: true
+          };
+          lokWaBtn.disabled = true;
+          if (dTxt) dTxt.textContent = "Lokal köprüye PNG fiş ve WhatsApp isteği gönderiliyor (" + base + ")...";
+          fetch(base + "/api/iddaa/ozel-kupon-olustur-ve-wa", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify(payload)
+          }).then(function (r) {
+            return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; });
+          }).then(function (res) {
+            if (!res.ok) {
+              if (dTxt) dTxt.textContent = "Lokal köprü yanıtı (HTTP " + res.status + "): " + (res.body.hata || "Oturum gerekli olabilir, wa.me ile paylaşabilirsiniz.");
+              return;
+            }
+            if (dTxt) dTxt.textContent = "Lokal Kupon OK: " + (res.body.kupon_no || "-") + " • PNG & WhatsApp iletildi.";
+          }).catch(function () {
+            if (dTxt) dTxt.textContent = "Lokal sunucu (:5000) ulaşılamadı; WhatsApp Gönder (wa.me) butonunu kullanabilirsiniz.";
+          }).finally(function () {
+            lokWaBtn.disabled = false;
+          });
+        });
+
         cizTablo();
+        cizKuponSepeti();
       });
     })();
   </script>
