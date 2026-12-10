@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="tr" data-theme="light">
 <head>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ayarlar, Lokal Adres &amp; Google Drive · nextr.tr</title>
   <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261210v17">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261210v19">
   <link rel="stylesheet" href="../static/css/nx_glass_select.css">
   <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:10px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;}</style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="../config.js"></script>
-  <script src="../static/js/nx_tema_tekil.js"></script>
+  <script src="../static/js/nx_tema_tekil.js?v=20261210v19"></script>
   <script src="../static/js/nx_glass_select.js" defer></script>
   <script src="../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../static/js/nx_ust_bar.js?v=20261210v17" defer></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261210v19" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -26,11 +30,7 @@
       </div>
     </div>
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" href="../index.html">
-        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span>Geri</span>
-      </a>
-      <a class="nx-a5-nav-link" href="https://nextr.tr">
+      <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
         <span>Ana Sayfa</span>
       </a>
@@ -42,45 +42,46 @@
         <span class="nx-a5-badge">Tek Merkez</span>
       </div>
 
-      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px;">
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="nx-portal-tema-sec">Arayüz Teması (Varsayılan: Aydınlık)</label>
-          <div class="nx-glass-select" id="nx-portal-tema-sec" data-name="nx_tema" data-value="light" data-nx-tema-secici="1">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="nx-gs-label">Aydınlık (Varsayılan)</span>
-              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="light" data-selected="1">Aydınlık (Varsayılan)</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="dark">Karanlık</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="renkli">Renkli</button>
-            </div>
+      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px;">
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Arayüz Teması (Tüm Sayfalar)</span>
+            <strong data-opt-lbl="1">Aydınlık</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="nx-portal-tema-sec" data-name="nx_tema" data-value="light" data-nx-tema-secici="1" role="group" aria-label="Arayüz Teması">
+            <button type="button" class="nx-ac-freq-btn is-active" data-value="light" data-tema-deger="light" data-selected="1" aria-pressed="true">Aydınlık</button>
+            <button type="button" class="nx-ac-freq-btn" data-value="dark" data-tema-deger="dark" aria-pressed="false">Karanlık</button>
+            <button type="button" class="nx-ac-freq-btn" data-value="renkli" data-tema-deger="renkli" aria-pressed="false">Renkli</button>
           </div>
         </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="nx-portal-dil-sec">Dil (TR / EN)</label>
-          <div class="nx-glass-select" id="nx-portal-dil-sec" data-name="nx_dil" data-value="tr" data-nx-dil-secici="1">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="nx-gs-label">Türkçe (Varsayılan)</span>
-              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="tr" data-selected="1">Türkçe (Varsayılan)</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="en">English (EN)</button>
-            </div>
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Dil (TR / EN)</span>
+            <strong data-opt-lbl="1">Türkçe</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="nx-portal-dil-sec" data-name="nx_dil" data-value="tr" data-nx-dil-secici="1" role="group" aria-label="Dil Seçimi">
+            <button type="button" class="nx-ac-freq-btn is-active" data-value="tr" data-selected="1" aria-pressed="true">Türkçe</button>
+            <button type="button" class="nx-ac-freq-btn" data-value="en" aria-pressed="false">English (EN)</button>
           </div>
         </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="nx-portal-osc-sec">Konuşan Çizgi Görünümü</label>
-          <div class="nx-glass-select" id="nx-portal-osc-sec" data-name="nx_osc_stil" data-value="cizgi" data-nx-osc-secici="1">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="nx-gs-label">Osiloskop Çizgi (Varsayılan)</span>
-              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="cizgi" data-selected="1">Osiloskop Çizgi (Varsayılan)</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="vumetre">VU-Metre Çubuk</button>
-            </div>
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Konuşan Çizgi Görünümü</span>
+            <strong data-opt-lbl="1">Osiloskop Çizgi</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="nx-portal-osc-sec" data-name="nx_osc_stil" data-value="cizgi" data-nx-osc-secici="1" role="group" aria-label="Konuşan Çizgi Görünümü">
+            <button type="button" class="nx-ac-freq-btn is-active" data-value="cizgi" data-selected="1" aria-pressed="true">Osiloskop Çizgi</button>
+            <button type="button" class="nx-ac-freq-btn" data-value="vumetre" aria-pressed="false">VU-Metre Çubuk</button>
+          </div>
+        </div>
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Tam Ekran Modu</span>
+            <strong data-opt-lbl="1">Kapalı (Bildirimsiz)</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="nx-portal-te-sec" data-nx-tamekran-secici="1" role="group" aria-label="Tam Ekran Modu">
+            <button type="button" class="nx-ac-freq-btn is-active" data-value="0" aria-pressed="true">Kapalı (Bildirimsiz)</button>
+            <button type="button" class="nx-ac-freq-btn" data-value="1" aria-pressed="false">Açık (Manuel)</button>
           </div>
         </div>
       </div>
