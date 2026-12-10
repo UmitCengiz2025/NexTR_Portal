@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMA H4 Backtest &amp; WFO · MT5 · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261209v14">
+  <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-table th,.nx-a5-table td{padding:5px 7px;font-size:12px;}</style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v16" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">AMA H4 Backtest &amp; WFO</span>
+          <span class="nx-a5-subtitle">2000–2026 H4 Geçmiş Veri · 60 Kombinasyon Hayalet ATR TP/SL</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="../index.html" data-nx-geri="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Geri</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="bt-h1">
+      <div class="nx-a5-sec-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><path d="M3 20h18"/></svg>
+          <h1 id="bt-h1">2000–2026 Kazanan Rejim &amp; Hayalet TP/SL Özeti</h1>
+        </div>
+        <a class="nx-a5-btn nx-a5-btn-primary" href="http://127.0.0.1:5000/modul/ama-backtest" target="_blank" rel="noopener">Tam 60 Kombinasyon Tablosu (Lokal)</a>
+      </div>
+
+      <table class="nx-a5-table">
+        <thead>
+          <tr><th>Portföy / Rejim</th><th>AMA Parametre</th><th>Yönetim Modu</th><th>Kazanma %</th><th>PF</th><th>Max DD %</th><th>Bitiş Varlık</th><th>Net Getiri</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Emtia &amp; Endeks (4 Varlık)</strong></td><td>AMA(50, 2, 30) · ≥12°</td><td>Mod 1: Piramit 0.50x + Hayalet TP/SL</td><td>%59.83</td><td>1.18</td><td>%43.19</td><td><strong>19.674,61 USD</strong></td><td><strong>+%555.82</strong></td></tr>
+          <tr><td><strong>Emtia &amp; Endeks (4 Varlık)</strong></td><td>AMA(50, 2, 30) · ≥12°</td><td>Mod 3: +10 USD Kilit + ATR Trailing</td><td>%68.70</td><td>1.18</td><td>%44.60</td><td><strong>18.213,10 USD</strong></td><td><strong>+%507.10</strong></td></tr>
+          <tr><td><strong>Tüm 13 Varlık (9 Forex Dahil)</strong></td><td>AMA(400, 2, 30) · ≥12°</td><td>Mod 3: +10 USD Kilit + ATR Trailing</td><td>%64.12</td><td>1.17</td><td>%39.09</td><td><strong>5.238,78 USD</strong></td><td><strong>+%74.63</strong></td></tr>
+          <tr><td><strong>Walk-Forward OOS (2005–2026)</strong></td><td>Yıllık &lt;Y Eğitim</td><td>Trend 3'lü Alt Küme (Sıfır Look-Ahead)</td><td>%53.40</td><td>1.24</td><td>%28.10</td><td><strong>8.912,40 USD</strong></td><td><strong>+%197.08</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="nx-a5-footer">
+        <span>Başlangıç Teminatı: 3.000 USD · Kaldıraç: 1:10 · Min Lot: 0.10</span>
+        <span>Ardışık 2 Düz Bar Çıkış Toleransı</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

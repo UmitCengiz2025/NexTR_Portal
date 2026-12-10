@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spread &amp; Swap Kalkanı · MT5 · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261209v14">
+  <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-table th,.nx-a5-table td{padding:4px 7px;font-size:12px;}</style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v16" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Spread &amp; Swap Kalkanı</span>
+          <span class="nx-a5-subtitle">%12 Spread / ATR(14) ve %8 Swap / 1R (Çarşamba 3x) Kuralları</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="../index.html" data-nx-geri="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Geri</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="klk-h1">
+      <div class="nx-a5-sec-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h1 id="klk-h1">13 Varlık Çift Rejim &amp; Maksimum Spread/Swap Sınırları</h1>
+        </div>
+        <span class="nx-a5-badge">MaxSpread: %12 · MaxSwap: %8</span>
+      </div>
+
+      <table class="nx-a5-table">
+        <thead>
+          <tr><th>Sembol</th><th>Rejim</th><th>AMA H4 Periyot</th><th>Maks. Broker Spread</th><th>Spread Kalkanı</th><th>Swap Kalkanı (3x Çar)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>XAUUSD</strong></td><td>Emtia</td><td>AMA(50, 2, 30) · ≥12°</td><td>60 pt</td><td>≤ %12 ATR(14)</td><td>≤ %8 1R · 23:00–00:30 Uyarı</td></tr>
+          <tr><td><strong>XAGUSD</strong></td><td>Emtia</td><td>AMA(50, 2, 30) · ≥12°</td><td>60 pt</td><td>≤ %12 ATR(14)</td><td>≤ %8 1R · 23:00–00:30 Uyarı</td></tr>
+          <tr><td><strong>DE40</strong></td><td>Endeks</td><td>AMA(50, 2, 30) · ≥12°</td><td>350 pt</td><td>≤ %12 ATR(14)</td><td>≤ %8 1R · 23:00–00:30 Uyarı</td></tr>
+          <tr><td><strong>USTEC</strong></td><td>Endeks</td><td>AMA(50, 2, 30) · ≥12°</td><td>450 pt</td><td>≤ %12 ATR(14)</td><td>≤ %8 1R · 23:00–00:30 Uyarı</td></tr>
+          <tr><td><strong>EURUSD / GBPUSD / AUDUSD</strong></td><td>Forex Majör</td><td>AMA(400, 2, 30) · ≥12°</td><td>35–40 pt</td><td>≤ %12 ATR(14)</td><td>≤ %8 1R · 23:00–00:30 Uyarı</td></tr>
+          <tr><td><strong>USDJPY / USDCHF / USDCAD / NZDUSD</strong></td><td>Forex Majör</td><td>AMA(400, 2, 30) · ≥12°</td><td>45 pt</td><td>≤ %12 ATR(14)</td><td>≤ %8 1R · 23:00–00:30 Uyarı</td></tr>
+          <tr><td><strong>EURJPY / GBPJPY</strong></td><td>Forex Çapraz</td><td>AMA(400, 2, 30) · ≥12°</td><td>55–60 pt</td><td>≤ %12 ATR(14)</td><td>≤ %8 1R · 23:00–00:30 Uyarı</td></tr>
+        </tbody>
+      </table>
+
+      <div class="nx-a5-footer">
+        <span>MQL5 Girdileri: <code>InpMaxSpreadR1Pct = 12.0</code> · <code>InpMaxSwapR1Pct = 8.0</code></span>
+        <span>Kârda SL Spread Tamponu Aktif</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

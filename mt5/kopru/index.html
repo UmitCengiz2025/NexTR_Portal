@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canlı Köprü &amp; Mutabakat · MT5 · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261209v14">
+  <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-bottom:10px;} .nx-a5-table th,.nx-a5-table td{padding:5px 7px;font-size:12px;}</style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v16" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Canlı Köprü &amp; Mutabakat</span>
+          <span class="nx-a5-subtitle">v33.10 · AMA(50/400) + Mod 3 Hayalet TP/SL</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="../index.html" data-nx-geri="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Geri</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="kopru-h1">
+      <div class="nx-a5-sec-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h3l1.5-4 3 8 1.5-4H17"/></svg>
+          <h1 id="kopru-h1">Canlı Köprü &amp; Kapalı Devre Mutabakat</h1>
+        </div>
+        <div class="nx-a5-actions" style="margin:0;">
+          <button type="button" class="nx-a5-btn" id="btnLokalKontrol">Lokal Sunucu Kontrol</button>
+          <a class="nx-a5-btn nx-a5-btn-primary" href="http://127.0.0.1:5000/modul/ama-backtest" target="_blank" rel="noopener">Canlı Konsol (127.0.0.1:5000)</a>
+        </div>
+      </div>
+
+      <div class="nx-a5-grid4">
+        <div class="nx-a5-result" style="padding:8px 10px;"><div style="font-size:11px;color:var(--nx-muted);">IPC Kanalı</div><div style="font-weight:600;font-size:13px;">Named Pipe &lt;1ms + TSV</div></div>
+        <div class="nx-a5-result" style="padding:8px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Tekil Emir Otoritesi</div><div style="font-weight:600;font-size:13px;">AMA(50/400) · Mod 3</div></div>
+        <div class="nx-a5-result" style="padding:8px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Mod 3 Kâr Kilidi</div><div style="font-weight:600;font-size:13px;">+10 USD / 1.5×ATR Trail</div></div>
+        <div class="nx-a5-result" style="padding:8px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Lokal Durum</div><div id="kopruDurumTxt" style="font-weight:600;font-size:13px;">Kontrol Bekleniyor</div></div>
+      </div>
+
+      <table class="nx-a5-table">
+        <thead>
+          <tr><th>Durum Kodu</th><th>HUD Etiketi</th><th>Tetik Koşulu</th><th>Doğrulama Aksiyonu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ACILIS_DOGRULANIYOR...</strong></td><td><code>ACIL..</code></td><td>Onaylı AMA sinyali + Kalkan OK + pozisyon yok</td><td>MT5 <code>positions_get()</code> içinde görünene dek (maks 3 retry)</td></tr>
+          <tr><td><strong>MUTABIK_ACIK</strong></td><td><code>MTBK+ / MTBK-</code></td><td>Açık pozisyon (Bot + Manuel 0) sinyal ile uyumlu</td><td>+10 USD Kâr Kilidi, 1.5×ATR Trailing SL &amp; 3.5×ATR TP</td></tr>
+          <tr><td><strong>KAPANIS_TEYIT_BEKLIYOR</strong></td><td><code>KAPA..</code></td><td>Ters AMA, ardışık 2 düz bar veya Hayalet SL/TP</td><td>Pozisyon MT5 listesinden silinene dek kapatma teyidi</td></tr>
+          <tr><td><strong>SPREAD_ENGEL / SWAP_ENGEL</strong></td><td><code>SPR! / SWP!</code></td><td>Spread &gt; %12 ATR veya Swap &gt; %8 1R / Çar 3x</td><td>Yeni giriş ve piramit eklemesi engellenir</td></tr>
+        </tbody>
+      </table>
+
+      <div class="nx-a5-footer">
+        <span>Ön Bildirim: <code># HEARTBEAT ... | AMA50/400_MOD3_MUTABAKAT</code></span>
+        <span>nextr.tr · MT5 Köprü v33.10</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var btn = document.getElementById("btnLokalKontrol");
+      var out = document.getElementById("kopruDurumTxt");
+      function ping() {
+        var base = localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000";
+        if (out) out.textContent = "Deneniyor...";
+        fetch(base + "/api/oturum/durum", { mode: "no-cors" })
+          .then(function () { if (out) out.textContent = "Erişilebilir (" + base + ")"; })
+          .catch(function () { if (out) out.textContent = "Çevrimdışı (" + base + ")"; });
+      }
+      if (btn) btn.addEventListener("click", ping);
+    });
+  </script>
+</body>
+</html>
