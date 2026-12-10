@@ -14,7 +14,8 @@
   <script src="../../static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="../../static/js/nx_tactile_cihaz.js?v=20261210v35"></script>
   <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261210v37" defer></script>
+  <script src="../../static/js/nx_uslup_motoru.js?v=20261210v38"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v38" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -123,13 +124,44 @@
             </button>
           </div>
         </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Konu / Senaryo</span><strong id="lblKonu">Odyoloji Ölçüm</strong></div>
+          <div class="nx-opt-ico-grid" id="grpKonu" role="group" aria-label="Konu / Senaryo">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="odyoloji_olcum" data-label="Odyoloji Ölçüm" aria-pressed="true" title="Saf Ses / Klinik Ölçüm">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+              <span>Odyoloji</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="yolar_uyku" data-label="YolAR Uyku" aria-pressed="false" title="Göz Kapanma & Yorgunluk İkazı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-5 10-5 10 5 10 5-3.5 5-10 5-10-5-10-5z"/><circle cx="12" cy="12" r="2.2"/></svg></span>
+              <span>YolAR Uyku</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="yolar_mesafe" data-label="YolAR Mesafe" aria-pressed="false" title="Ön/Arka Araç Takip Mesafesi">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14"/><path d="M7 11l2-4h6l2 4v5H7z"/><path d="M4 5l4 3-4 3"/></svg></span>
+              <span>Mesafe</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="yolar_kabin" data-label="YolAR Kabin" aria-pressed="false" title="Kabin Gürültü & Stres">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 10a6 6 0 0 0 12 0"/><path d="M12 16v5"/></svg></span>
+              <span>Kabin</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="yolar_arac_rota" data-label="YolAR Araç" aria-pressed="false" title="OBD Yakıt / Isı / Rota / Mola">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5"/><path d="M8 5h8"/></svg></span>
+              <span>Araç/Rota</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="kasa_finans" data-label="Kasa & Finans" aria-pressed="false" title="Kasa Defteri & Risk">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
+              <span>Finans</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
-        <label class="nx-a5-field" style="gap:3px;">
-          <span class="nx-a5-label">Üslup / Hiciv Dozu (<strong id="lblUslDose">35%</strong>)</span>
-          <input type="range" id="rngUslDose" min="0" max="100" step="5" value="35">
-        </label>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+          <span class="nx-a5-label" style="margin:0;">Üslup / Hiciv Dozu (<strong id="lblUslDose">35%</strong>)</span>
+          <span id="lblArsivSayi" style="font-size:11.5px;color:var(--nx-muted);">Arşiv yükleniyor...</span>
+        </div>
+        <input type="range" id="rngUslDose" min="0" max="100" step="5" value="35" style="width:100%;">
       </div>
 
       <div class="nx-a5-result" id="uslPreviewBox" style="margin-bottom:8px;">Canlı Önizleme yükleniyor...</div>
@@ -187,7 +219,21 @@
         return ciz;
       }
 
+      var um = window.NexTRUslupMotoru || null;
+      var aktifKonu = "odyoloji_olcum";
+      var konuDegiskenler = {
+        odyoloji_olcum: { frekans: "1000 hertz", siddet: "30 desibel işitme eşiği", kulak: "sağ", ortam_db: "37 desibel" },
+        odyoloji_rehber: { cihaz: "AC40 odyometre", vaka: "VK-2026-001", ekran: "ölçüm konsolu" },
+        yolar_uyku: { goz_sn: "1.8 saniye", hiz: "94 kilometre", durak: "Opet Çamlıca 3 km" },
+        yolar_mesafe: { mesafe: "19", arka_mesafe: "14", hiz: "96 kilometre", ttc: "2.1 saniye" },
+        yolar_kabin: { kabin_db: "68 desibel", stres: "yüksek gerilim", hiz: "82 kilometre" },
+        yolar_arac_rota: { yakit_pct: "yüzde 36", sicaklik: "91 derece", pil_pct: "yüzde 48", durak: "Bolu Dinlenme 12 km", hava: "yağışlı" },
+        kasa_finans: { varlik: "Altın / XAUUSD", tutar: "2.400 TL", bakiye: "18.500 TL", oran: "yüzde 4.8" },
+        sistem_genel: { ekran: "Üslup ve İletişim", durum: "aktif", kullanici: "klinisyen" }
+      };
+
       function oku() {
+        if (um && typeof um.ayarOku === "function") return um.ayarOku();
         var s = { dialect: "standart", satireMode: "kapali", satireDose: 35, foreignStyle: "neutral", clinicalLock: true };
         try {
           var r = localStorage.getItem("nx_uslup_cfg") || localStorage.getItem("sudeloji_uslup_v1");
@@ -206,33 +252,29 @@
       }
       var st = oku();
       function yaz() {
+        if (um && typeof um.ayarYaz === "function") {
+          um.ayarYaz({
+            dialect: st.dialect,
+            satireMode: st.satireMode,
+            satireDose: st.satireDose,
+            foreignStyle: st.foreignStyle,
+            clinicalLock: st.clinicalLock
+          });
+          return;
+        }
         try {
           var json = JSON.stringify(st);
           localStorage.setItem("nx_uslup_cfg", json);
           localStorage.setItem("sudeloji_uslup_v1", json);
-          var esleme = { kapali: "kisa", samimi: "rehber", ince: "rehber", babacan: "egitici" };
-          localStorage.setItem("nx_ai_uslup", esleme[st.satireMode] || "rehber");
         } catch (_) {}
       }
       function onizlemeCiz(ekBilgi) {
-        var girisler = {
-          standart: "Hazırız.",
-          trakya: "Be ya kızanım, kulaklar pür dikkat!",
-          ege: "Şindik bi bakalım gari.",
-          karadeniz: "Uşağum, haçan hazırsan başlayalum!",
-          ic_anadolu: "Angara işi sağlam gidelim bakalım.",
-          guneydogu: "Gönlün rahat olsun canım, tek tek bakalım."
-        };
-        var sonlar = {
-          kapali: "1000 Hz ve 30 dB HL eşik kontrolünü sırayla doğrulayın.",
-          samimi: "1000 Hz 30 dB HL adımında çok iyi gidiyorsunuz, yanıtı kaydedelim.",
-          ince: "1000 Hz 30 dB HL geçiyor; kulaklar bize fısıldıyor, notu düşelim.",
-          babacan: "1000 Hz 30 dB HL sahada bizdedir, haydi cevabı alalım!"
-        };
-        var metin = (girisler[st.dialect] || girisler.standart) + " " + (sonlar[st.satireMode] || sonlar.kapali);
-        if (st.clinicalLock) metin += " [Rapor Kilidi: Klinik Nötr]";
+        var vars = konuDegiskenler[aktifKonu] || konuDegiskenler.odyoloji_olcum;
+        var metin = (um && typeof um.uret === "function")
+          ? um.uret(aktifKonu, vars, { dialect: st.dialect, satireMode: st.satireMode, satireDose: st.satireDose, klinikRapor: false })
+          : ("Hazırız. " + aktifKonu + " (Doz: " + st.satireDose + "%)");
         var box = document.getElementById("uslPreviewBox");
-        if (box) box.textContent = (ekBilgi ? ekBilgi + " — " : "Canlı Önizleme: ") + metin + " (Doz: " + st.satireDose + "%)";
+        if (box) box.textContent = (ekBilgi ? ekBilgi + " — " : "Canlı Örnek: ") + metin + " (Doz: " + st.satireDose + "%)";
         return metin;
       }
 
@@ -240,6 +282,7 @@
       var sCiz = icoGrupBagla("grpSatire", "lblSatire", st.satireMode, function (nv) { st.satireMode = nv; yaz(); onizlemeCiz(""); });
       var fCiz = icoGrupBagla("grpForeign", "lblForeign", st.foreignStyle, function (nv) { st.foreignStyle = nv; yaz(); onizlemeCiz(""); });
       var lCiz = icoGrupBagla("grpClinLock", "lblClinLock", st.clinicalLock ? "1" : "0", function (nv) { st.clinicalLock = (nv === "1"); yaz(); onizlemeCiz(""); });
+      var kCiz = icoGrupBagla("grpKonu", "lblKonu", aktifKonu, function (nv) { aktifKonu = nv; onizlemeCiz(""); });
 
       var rng = document.getElementById("rngUslDose"), lbl = document.getElementById("lblUslDose");
       rng.value = String(st.satireDose);
@@ -251,6 +294,16 @@
         onizlemeCiz("");
       });
 
+      if (um && typeof um.yukle === "function") {
+        um.yukle().then(function () {
+          var ist = um.istatistik();
+          var arsEl = document.getElementById("lblArsivSayi");
+          if (arsEl && ist && ist.hazir) {
+            arsEl.textContent = ist.toplam_benzersiz.toLocaleString("tr-TR") + " benzersiz ifade · " + ist.kovalar + " kova (100+/kova)";
+          }
+          onizlemeCiz("");
+        });
+      }
       onizlemeCiz("");
 
       document.getElementById("btnUslTest").addEventListener("click", function () {
@@ -263,8 +316,13 @@
       });
 
       document.getElementById("btnUslSifirla").addEventListener("click", function () {
-        st = { dialect: "standart", satireMode: "kapali", satireDose: 35, foreignStyle: "neutral", clinicalLock: true };
-        dCiz(st.dialect); sCiz(st.satireMode); fCiz(st.foreignStyle); lCiz("1");
+        st.dialect = "standart";
+        st.satireMode = "kapali";
+        st.satireDose = 35;
+        st.foreignStyle = "neutral";
+        st.clinicalLock = true;
+        aktifKonu = "odyoloji_olcum";
+        dCiz(st.dialect); sCiz(st.satireMode); fCiz(st.foreignStyle); lCiz("1"); kCiz(aktifKonu);
         rng.value = "35"; lbl.textContent = "35%";
         yaz();
         onizlemeCiz("Varsayılana döndürüldü");

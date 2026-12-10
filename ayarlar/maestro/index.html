@@ -13,7 +13,9 @@
   <script src="../../config.js"></script>
   <script src="../../static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261210v37" defer></script>
+  <script src="../../static/js/nx_uslup_motoru.js?v=20261210v38"></script>
+  <script src="../../static/js/nx_canli_ses_sohbet.js?v=20261210v38"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v38" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -60,6 +62,14 @@
             <button type="button" class="nx-opt-ico-btn" data-val="danisan" data-label="Danışan" aria-pressed="false" title="Danışan">
               <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
               <span>Danışan</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="yolar_kopilot" data-label="YolAR Kopilot" aria-pressed="false" title="YolAR Sürüş Kopilotu">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16"/><path d="M7 11l2-4h6l2 4v5H7z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></span>
+              <span>YolAR</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="finans_sistem" data-label="Finans &amp; Sistem" aria-pressed="false" title="Kasa, Risk ve Sistem Uzmanı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M15 14h3"/></svg></span>
+              <span>Finans</span>
             </button>
           </div>
         </div>
@@ -184,6 +194,32 @@
               <span>Yerel</span>
             </button>
           </div>
+          <div id="grpSaglayiciSesler" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:6px;border-top:1px solid var(--nx-border);"></div>
+        </div>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
+        <div class="nx-ac-ctrl-ust">
+          <span>Ses Karakteri &amp; Duygu Dozu</span>
+          <strong id="lblKarakterOzet">Sıcak %55 · Canlı %55 · Cilve %20</strong>
+        </div>
+        <div class="nx-slider-grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));">
+          <label class="nx-slider-item">
+            <span class="nx-slider-head"><span>Sıcaklık</span><strong id="lblKarSicaklik">55%</strong></span>
+            <input class="nx-slider-range" type="range" id="rngKarSicaklik" min="0" max="100" step="5" value="55">
+          </label>
+          <label class="nx-slider-item">
+            <span class="nx-slider-head"><span>Canlılık</span><strong id="lblKarCanlilik">55%</strong></span>
+            <input class="nx-slider-range" type="range" id="rngKarCanlilik" min="0" max="100" step="5" value="55">
+          </label>
+          <label class="nx-slider-item">
+            <span class="nx-slider-head"><span>Cilve / Neşe</span><strong id="lblKarCilve">20%</strong></span>
+            <input class="nx-slider-range" type="range" id="rngKarCilve" min="0" max="100" step="5" value="20">
+          </label>
+          <label class="nx-slider-item">
+            <span class="nx-slider-head"><span>Ton / Perde</span><strong id="lblKarPerde">0%</strong></span>
+            <input class="nx-slider-range" type="range" id="rngKarPerde" min="-20" max="20" step="2" value="0">
+          </label>
         </div>
       </div>
 
@@ -253,6 +289,10 @@
         <button type="button" class="nx-dev-act-btn is-primary" id="btnMaestroTest" title="Sesi Test Et">
           <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 5 18 12 6 19 6 5"/></svg></span>
           <span>Test</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnCanliSesSohbet" title="Yazıya çevirmeden doğrudan Ses-Ses canlı sohbet">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M3 12h2M19 12h2"/></svg></span>
+          <span>Ses-Ses AI</span>
         </button>
         <button type="button" class="nx-dev-act-btn" id="btnCikisDinle" title="PC Sekme / Sistem Sesi Çıkışını VU-Metreye Bağla">
           <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="12" width="4" height="7" rx="1.5"/><rect x="17" y="12" width="4" height="7" rx="1.5"/></svg></span>
@@ -459,8 +499,137 @@
       var kaynakCiz = btnGrubuBagla("grpMaestroKaynak", "lblMaestroKaynak", curKaynak, function (nv) {
         if (typeof bar.sesKaynakAyarla === "function") bar.sesKaynakAyarla(nv);
         else localStorage.setItem("nx_ai_ses_kaynak", nv);
+        saglayiciSesleriniCiz();
+        canliModEtiketGuncelle();
         durumYaz("Ses motoru kaynağı: " + (KAYNAK_AD[nv] || nv));
       });
+
+      var um = window.NexTRUslupMotoru || null;
+      function karOku() {
+        if (um && typeof um.ayarOku === "function") return um.ayarOku().karakter;
+        if (typeof bar.sesKarakterOku === "function") return bar.sesKarakterOku();
+        return { sicaklik: 55, canlilik: 55, cilve: 20, perde: 0, saglayiciSes: "" };
+      }
+      function karYaz(parca) {
+        if (um && typeof um.ayarYaz === "function") return um.ayarYaz(parca).karakter;
+        if (typeof bar.sesKarakterAyarla === "function") return bar.sesKarakterAyarla(parca);
+        return karOku();
+      }
+      var rngSicak = document.getElementById("rngKarSicaklik");
+      var rngCanli = document.getElementById("rngKarCanlilik");
+      var rngCilve = document.getElementById("rngKarCilve");
+      var rngPerde = document.getElementById("rngKarPerde");
+      var lblSicak = document.getElementById("lblKarSicaklik");
+      var lblCanli = document.getElementById("lblKarCanlilik");
+      var lblCilve = document.getElementById("lblKarCilve");
+      var lblPerde = document.getElementById("lblKarPerde");
+      var lblKarOzet = document.getElementById("lblKarakterOzet");
+
+      function karakterCiz(k) {
+        var s = k || karOku();
+        if (rngSicak) rngSicak.value = String(s.sicaklik);
+        if (lblSicak) lblSicak.textContent = Math.round(s.sicaklik) + "%";
+        if (rngCanli) rngCanli.value = String(s.canlilik);
+        if (lblCanli) lblCanli.textContent = Math.round(s.canlilik) + "%";
+        if (rngCilve) rngCilve.value = String(s.cilve);
+        if (lblCilve) lblCilve.textContent = Math.round(s.cilve) + "%";
+        if (rngPerde) rngPerde.value = String(s.perde);
+        if (lblPerde) lblPerde.textContent = (Number(s.perde) > 0 ? "+" : "") + Math.round(s.perde) + "%";
+        if (lblKarOzet) lblKarOzet.textContent = "Sıcak %" + Math.round(s.sicaklik) + " · Canlı %" + Math.round(s.canlilik) + " · Cilve %" + Math.round(s.cilve);
+      }
+      function karakterKaydetVeCiz() {
+        var guncel = karYaz({
+          sicaklik: rngSicak ? Number(rngSicak.value) : 55,
+          canlilik: rngCanli ? Number(rngCanli.value) : 55,
+          cilve: rngCilve ? Number(rngCilve.value) : 20,
+          perde: rngPerde ? Number(rngPerde.value) : 0
+        });
+        karakterCiz(guncel);
+      }
+      karakterCiz(karOku());
+      [rngSicak, rngCanli, rngCilve, rngPerde].forEach(function (el) {
+        if (el) el.addEventListener("input", karakterKaydetVeCiz);
+      });
+
+      function saglayiciSesleriniCiz() {
+        var host = document.getElementById("grpSaglayiciSesler");
+        if (!host || !um || typeof um.saglayiciSesKatalogu !== "function") return;
+        var kat = um.saglayiciSesKatalogu();
+        var kaynak = (typeof bar.sesKaynakOku === "function") ? bar.sesKaynakOku() : (localStorage.getItem("nx_ai_ses_kaynak") || "oto");
+        var seciliSes = karOku().saglayiciSes || "";
+        var liste = [];
+        if (kaynak === "oto") {
+          liste = []
+            .concat((kat.azure || []).slice(0, 2).map(function (x) { return Object.assign({ sag: "azure", on: "MS " }, x); }))
+            .concat((kat.openai || []).slice(0, 3).map(function (x) { return Object.assign({ sag: "openai", on: "OAI " }, x); }))
+            .concat((kat.gemini || []).slice(0, 3).map(function (x) { return Object.assign({ sag: "gemini", on: "Gem " }, x); }))
+            .concat((kat.yerel || []).slice(0, 2).map(function (x) { return Object.assign({ sag: "yerel", on: "" }, x); }));
+        } else {
+          liste = (kat[kaynak] || []).map(function (x) { return Object.assign({ sag: kaynak, on: "" }, x); });
+        }
+        host.innerHTML = "";
+        liste.forEach(function (item) {
+          var b = document.createElement("button");
+          b.type = "button";
+          var aktifMi = (seciliSes && seciliSes === item.id);
+          b.className = "nx-a5-btn" + (aktifMi ? " nx-a5-btn-primary" : "");
+          b.style.height = "26px";
+          b.style.fontSize = "11px";
+          b.textContent = (item.on || "") + item.ad;
+          b.title = item.not || item.ad;
+          b.addEventListener("click", function () {
+            karYaz({ saglayiciSes: item.id });
+            if (item.sag && item.sag !== kaynak && kaynak !== "oto" && typeof bar.sesKaynakAyarla === "function") {
+              bar.sesKaynakAyarla(item.sag);
+              kaynakCiz(item.sag);
+            }
+            saglayiciSesleriniCiz();
+            if (typeof bar.ttsAyarla === "function" && (!bar.ttsAcikMi || !bar.ttsAcikMi())) {
+              bar.ttsAyarla(true);
+              ttsCiz("1");
+            }
+            var ornek = (um && typeof um.uret === "function")
+              ? um.uret(null, { kullanici: "dinleyici" })
+              : ("Merhaba, " + item.ad + " ses karakteri devrede.");
+            if (typeof bar.seslendir === "function") bar.seslendir(ornek, { zorla: true });
+            durumYaz("Ses örneği: " + item.ad + " (" + (item.not || item.sag) + ")");
+          });
+          host.appendChild(b);
+        });
+      }
+      saglayiciSesleriniCiz();
+      if (um && typeof um.yukle === "function") um.yukle();
+
+      var canliBtn = document.getElementById("btnCanliSesSohbet");
+      function canliModEtiketGuncelle() {
+        if (!canliBtn || !window.NexTRCanliSesSohbet) return;
+        var ak = window.NexTRCanliSesSohbet.aktifMi();
+        var m = window.NexTRCanliSesSohbet.modOku();
+        canliBtn.classList.toggle("is-active", ak);
+        var sp = canliBtn.querySelector("span:last-child");
+        if (sp) sp.textContent = ak ? "Sohbeti Kes" : "Ses-Ses AI";
+        canliBtn.title = "Canlı Mod: " + m.ad;
+      }
+      if (canliBtn && window.NexTRCanliSesSohbet) {
+        canliModEtiketGuncelle();
+        window.addEventListener("nx-canli-ses-durum", function (ev) {
+          canliModEtiketGuncelle();
+          if (ev && ev.detail && ev.detail.mesaj) durumYaz(ev.detail.mesaj);
+        });
+        canliBtn.addEventListener("click", function () {
+          if (window.NexTRCanliSesSohbet.aktifMi()) {
+            window.NexTRCanliSesSohbet.durdur();
+            canliModEtiketGuncelle();
+            return;
+          }
+          var m = window.NexTRCanliSesSohbet.modOku();
+          durumYaz(m.ad + " başlatılıyor...");
+          window.NexTRCanliSesSohbet.baslat({
+            konu: (um && typeof um.varsayilanKonuBul === "function") ? um.varsayilanKonuBul() : "sistem_genel"
+          });
+          canliModEtiketGuncelle();
+        });
+      }
 
       var inpOpenai = document.getElementById("inpKeyOpenai");
       var inpEleven = document.getElementById("inpKeyEleven");
@@ -648,9 +817,12 @@
         if (typeof bar.oscStilAyarla === "function") bar.oscStilAyarla("cizgi");
         var varsayilanSes = { masterVolum: 80, kalibOfsetDb: 0, splLimitDb: 95, ttsHiz: 1.0, ttsVolum: 100 };
         sesAyarKaydetYerel(varsayilanSes);
+        var varsKar = karYaz({ sicaklik: 55, canlilik: 55, cilve: 20, perde: 0, saglayiciSes: "" });
+        karakterCiz(varsKar);
         rolCiz("odyolog");
         kimCiz("oto");
         cihazSesleriniCiz();
+        saglayiciSesleriniCiz();
         ttsCiz("0");
         otoCiz("1");
         uslupCiz("rehber");
