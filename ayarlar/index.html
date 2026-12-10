@@ -42,6 +42,8 @@
         <h1 id="ayar-baslik">Portal Ayarları, Lokal Adres &amp; Google Drive</h1>
       </div>
 
+      <div id="portalAyarSimgeHost" style="margin-bottom:10px;"></div>
+
       <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px;">
         <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
           <div class="nx-ac-ctrl-ust">
@@ -145,7 +147,6 @@
         </button>
       </div>
 
-      <div id="portalAyarSimgeHost" style="margin-bottom:8px;"></div>
       <div class="nx-a5-result" id="nx-portal-bilgi">Yükleniyor...</div>
       <div class="nx-a5-footer">
         <span>nextr.tr · Ekosistem Tercih Merkezi</span>
@@ -196,15 +197,6 @@
       if (window.NexTRDil && window.NexTRDil.bagla) window.NexTRDil.bagla();
       if (window.NexTRSimgeSecici) {
         window.NexTRSimgeSecici.bagla("portalAyarSimgeHost", [{
-          id: "diller",
-          kisa: "Diller",
-          baslik: "25 Dil Bayraklı Grup Seçimi",
-          alt: "25 Dil",
-          aciklama: "Türkçe, İngilizce, Almanca, Arapça dahil 25 dil seçimi",
-          href: "diller/index.html",
-          svg: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-          viewBox: "0 0 24 24"
-        }, {
           id: "maestro",
           kisa: "Maestro AI",
           baslik: "Konuşan Maestro AI & Ses Ayarları",
@@ -212,6 +204,15 @@
           aciklama: "4 rol modu, sesli anlatım, konuşma hızı, üslup ve çizgi ayarları",
           href: "maestro/index.html",
           svg: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>',
+          viewBox: "0 0 24 24"
+        }, {
+          id: "diller",
+          kisa: "Diller",
+          baslik: "25 Dil Bayraklı Grup Seçimi",
+          alt: "25 Dil",
+          aciklama: "Türkçe, İngilizce, Almanca, Arapça dahil 25 dil seçimi",
+          href: "diller/index.html",
+          svg: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
           viewBox: "0 0 24 24"
         }]);
       }
