@@ -8,13 +8,13 @@
   <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
   <title>İşitsel Çıkış, SPL & Dokunsal Ayarlar · nextr.tr</title>
   <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v22">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v23">
   <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-meter-track{height:8px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);border-radius:999px;overflow:hidden;} .nx-meter-fill{height:100%;width:0%;background:var(--nx-accent);transition:width 0.08s linear;}</style>
   <script src="../../config.js"></script>
   <script src="../../static/js/nx_tema_tekil.js?v=20261210v22"></script>
   <script src="../../static/js/nx_tactile_cihaz.js?v=20261210v22"></script>
   <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261210v21" defer></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v23" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -146,10 +146,6 @@
         <button type="button" class="nx-dev-act-btn" id="btnAudTikTest" title="Dokunsal Tik Testi">
           <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg></span>
           <span>Tik Test</span>
-        </button>
-        <button type="button" class="nx-dev-act-btn is-primary" id="btnAudKaydet" title="İşitsel Ayarları Kaydet">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11l3 3v11H5z"/><path d="M9 5v5h6V5"/><path d="M8 19v-5h8v5"/></svg></span>
-          <span>Kaydet</span>
         </button>
         <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
           <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
@@ -345,11 +341,6 @@
           setTimeout(function () { window.NexTRTactile.tick(-1, 1.2); }, 190);
         }
         durum("Dokunsal tik testi uygulandı.");
-      });
-
-      document.getElementById("btnAudKaydet").addEventListener("click", function () {
-        surguOkuYaz();
-        durum("İşitsel çıkış, SPL ve dokunsal ayarlar kaydedildi.");
       });
     });
   </script>
