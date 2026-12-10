@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
+  <title>Konuşan Maestro AI &amp; Ses Ayarları · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v20">
+  <style>.nx-a5-wrap{padding:10px 14px 16px;} .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-a5-footer{margin-top:8px;padding-top:6px;}</style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v20"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v20" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Maestro AI &amp; Ses</span>
+          <span class="nx-a5-subtitle">Konuşan AI rolü, anlatım üslubu ve ses çıkış ayarları</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="maestro-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="maestro-h1">Konuşan Maestro AI &amp; Ses Ayarları</h1>
+      </div>
+
+      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px;">
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Maestro AI Rolü</span>
+            <strong id="lblMaestroRol">Odyolog</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="grpMaestroRol" role="group" aria-label="Maestro AI Rolü">
+            <button type="button" class="nx-ac-freq-btn is-active" data-val="odyolog" aria-pressed="true">Odyolog</button>
+            <button type="button" class="nx-ac-freq-btn" data-val="akademisyen" aria-pressed="false">Akademisyen</button>
+            <button type="button" class="nx-ac-freq-btn" data-val="ogrenci" aria-pressed="false">Öğrenci</button>
+            <button type="button" class="nx-ac-freq-btn" data-val="danisan" aria-pressed="false">Danışan</button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>AI Sesli Anlatım (Hoparlör)</span>
+            <strong id="lblMaestroTts">Kapalı</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="grpMaestroTts" role="group" aria-label="AI Sesli Anlatım">
+            <button type="button" class="nx-ac-freq-btn" data-val="1" aria-pressed="false">Açık</button>
+            <button type="button" class="nx-ac-freq-btn is-active" data-val="0" aria-pressed="true">Kapalı</button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Otomatik Ekran Yorumu</span>
+            <strong id="lblMaestroOto">Açık</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="grpMaestroOto" role="group" aria-label="Otomatik Ekran Yorumu">
+            <button type="button" class="nx-ac-freq-btn is-active" data-val="1" aria-pressed="true">Açık</button>
+            <button type="button" class="nx-ac-freq-btn" data-val="0" aria-pressed="false">Kapalı</button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Anlatım Üslubu</span>
+            <strong id="lblMaestroUslup">Doğal Rehber</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="grpMaestroUslup" role="group" aria-label="Anlatım Üslubu">
+            <button type="button" class="nx-ac-freq-btn is-active" data-val="rehber" aria-pressed="true">Doğal Rehber</button>
+            <button type="button" class="nx-ac-freq-btn" data-val="kisa" aria-pressed="false">Kısa &amp; Teknik</button>
+            <button type="button" class="nx-ac-freq-btn" data-val="egitici" aria-pressed="false">Adım Adım Eğitici</button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Konuşan Çizgi Görünümü</span>
+            <strong data-opt-lbl="1">Osiloskop Çizgi</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="grpMaestroOsc" data-name="nx_osc_stil" data-value="cizgi" data-nx-osc-secici="1" role="group" aria-label="Konuşan Çizgi Görünümü">
+            <button type="button" class="nx-ac-freq-btn is-active" data-value="cizgi" data-selected="1" aria-pressed="true">Osiloskop Çizgi</button>
+            <button type="button" class="nx-ac-freq-btn" data-value="vumetre" aria-pressed="false">VU-Metre Çubuk</button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Ses Motoru Kaynağı</span>
+            <strong id="lblMaestroKaynak">Otomatik (Doğal)</strong>
+          </div>
+          <div class="nx-opt-btn-bar" id="grpMaestroKaynak" role="group" aria-label="Ses Motoru Kaynağı">
+            <button type="button" class="nx-ac-freq-btn is-active" data-val="oto" aria-pressed="true">Otomatik (Doğal)</button>
+            <button type="button" class="nx-ac-freq-btn" data-val="yerel" aria-pressed="false">Tarayıcı Yerel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
+        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:0;">
+          <label class="nx-a5-field" style="gap:3px;">
+            <span class="nx-a5-label">AI Konuşma Hızı (<strong id="lblTtsHiz">1.00x</strong>)</span>
+            <input type="range" id="rngTtsHiz" min="0.7" max="1.4" step="0.05" value="1.0">
+          </label>
+          <label class="nx-a5-field" style="gap:3px;">
+            <span class="nx-a5-label">AI Ses Volümü (<strong id="lblTtsVol">100%</strong>)</span>
+            <input type="range" id="rngTtsVol" min="10" max="100" step="5" value="100">
+          </label>
+          <label class="nx-a5-field" style="gap:3px;">
+            <span class="nx-a5-label">Master Ses Volümü (<strong id="lblMasterVol">80%</strong>)</span>
+            <input type="range" id="rngMasterVol" min="0" max="100" step="5" value="80">
+          </label>
+        </div>
+      </div>
+
+      <div class="nx-a5-actions" style="margin-bottom:8px;">
+        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnMaestroTest">Sesi Test Et</button>
+        <a class="nx-a5-btn" href="../index.html" style="text-decoration:none;">Genel Ayarlar</a>
+        <button type="button" class="nx-a5-btn" id="btnMaestroSifirla">Varsayılana Sıfırla</button>
+      </div>
+
+      <div class="nx-a5-result" id="maestroDurum">Maestro AI ayarları hazır.</div>
+      <div class="nx-a5-footer">
+        <span>nextr.tr · Konuşan Maestro AI Tercihleri</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var bar = window.NexTRUstBar || {};
+
+      function btnGrubuBagla(grupId, lblId, baslangicDeger, onSec) {
+        var grp = document.getElementById(grupId);
+        var lbl = document.getElementById(lblId);
+        if (!grp) return function () {};
+        var btns = grp.querySelectorAll("button[data-val]");
+        function ciz(val) {
+          for (var i = 0; i < btns.length; i++) {
+            var aktif = btns[i].getAttribute("data-val") === String(val);
+            btns[i].classList.toggle("is-active", aktif);
+            btns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
+            if (aktif && lbl) lbl.textContent = btns[i].textContent.trim();
+          }
+        }
+        ciz(baslangicDeger);
+        for (var j = 0; j < btns.length; j++) {
+          (function (btn) {
+            btn.addEventListener("click", function () {
+              var nv = btn.getAttribute("data-val");
+              ciz(nv);
+              onSec(nv);
+            });
+          })(btns[j]);
+        }
+        return ciz;
+      }
+
+      function durumYaz(msg) {
+        var el = document.getElementById("maestroDurum");
+        if (el) el.textContent = msg;
+      }
+
+      function sesAyarOkuYerel() {
+        var s = { masterVolum: 80, kalibOfsetDb: 0, splLimitDb: 95, ttsHiz: 1.0, ttsVolum: 100 };
+        try {
+          var p = JSON.parse(localStorage.getItem("nx_ses_ayarlar") || "{}");
+          for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) s[k] = Number(p[k]);
+        } catch (_) {}
+        return s;
+      }
+
+      function sesAyarKaydetYerel(s) {
+        try { localStorage.setItem("nx_ses_ayarlar", JSON.stringify(s)); } catch (_) {}
+      }
+
+      var curRol = (typeof bar.rolOku === "function") ? bar.rolOku() : (localStorage.getItem("nx_maestro_rol") || "odyolog");
+      var curTts = (typeof bar.ttsAcikMi === "function") ? (bar.ttsAcikMi() ? "1" : "0") : (localStorage.getItem("nx_ai_tts") === "1" ? "1" : "0");
+      var curOto = (typeof bar.otoYorumAcikMi === "function") ? (bar.otoYorumAcikMi() ? "1" : "0") : (localStorage.getItem("nx_ai_oto_yorum") === "0" ? "0" : "1");
+      var curUslup = (typeof bar.uslupOku === "function") ? bar.uslupOku() : (localStorage.getItem("nx_ai_uslup") || "rehber");
+      var curKaynak = (typeof bar.sesKaynakOku === "function") ? bar.sesKaynakOku() : (localStorage.getItem("nx_ai_ses_kaynak") || "oto");
+
+      var rolCiz = btnGrubuBagla("grpMaestroRol", "lblMaestroRol", curRol, function (nv) {
+        if (typeof bar.rolAyarla === "function") bar.rolAyarla(nv);
+        else localStorage.setItem("nx_maestro_rol", nv);
+        durumYaz("Maestro rolü güncellendi: " + nv);
+      });
+      var ttsCiz = btnGrubuBagla("grpMaestroTts", "lblMaestroTts", curTts, function (nv) {
+        var acik = nv === "1";
+        if (typeof bar.ttsAyarla === "function") bar.ttsAyarla(acik);
+        else localStorage.setItem("nx_ai_tts", acik ? "1" : "0");
+        durumYaz("AI sesli anlatım: " + (acik ? "Açık" : "Kapalı"));
+      });
+      var otoCiz = btnGrubuBagla("grpMaestroOto", "lblMaestroOto", curOto, function (nv) {
+        var acik = nv === "1";
+        if (typeof bar.otoYorumAyarla === "function") bar.otoYorumAyarla(acik);
+        else localStorage.setItem("nx_ai_oto_yorum", acik ? "1" : "0");
+        durumYaz("Otomatik ekran yorumu: " + (acik ? "Açık" : "Kapalı"));
+      });
+      var uslupCiz = btnGrubuBagla("grpMaestroUslup", "lblMaestroUslup", curUslup, function (nv) {
+        if (typeof bar.uslupAyarla === "function") bar.uslupAyarla(nv);
+        else localStorage.setItem("nx_ai_uslup", nv);
+        durumYaz("Anlatım üslubu kaydedildi: " + nv);
+      });
+      var kaynakCiz = btnGrubuBagla("grpMaestroKaynak", "lblMaestroKaynak", curKaynak, function (nv) {
+        if (typeof bar.sesKaynakAyarla === "function") bar.sesKaynakAyarla(nv);
+        else localStorage.setItem("nx_ai_ses_kaynak", nv);
+        durumYaz("Ses motoru kaynağı: " + (nv === "yerel" ? "Tarayıcı Yerel" : "Otomatik (Doğal)"));
+      });
+
+      var rngHiz = document.getElementById("rngTtsHiz");
+      var rngTtsV = document.getElementById("rngTtsVol");
+      var rngMasterV = document.getElementById("rngMasterVol");
+      var lblHiz = document.getElementById("lblTtsHiz");
+      var lblTtsV = document.getElementById("lblTtsVol");
+      var lblMasterV = document.getElementById("lblMasterVol");
+
+      function surguCiz(s) {
+        if (rngHiz) rngHiz.value = String(s.ttsHiz || 1.0);
+        if (lblHiz) lblHiz.textContent = Number(s.ttsHiz || 1.0).toFixed(2) + "x";
+        if (rngTtsV) rngTtsV.value = String(s.ttsVolum || 100);
+        if (lblTtsV) lblTtsV.textContent = Math.round(Number(s.ttsVolum || 100)) + "%";
+        if (rngMasterV) rngMasterV.value = String(s.masterVolum !== undefined ? s.masterVolum : 80);
+        if (lblMasterV) lblMasterV.textContent = Math.round(Number(s.masterVolum !== undefined ? s.masterVolum : 80)) + "%";
+      }
+
+      function surguKaydet() {
+        var s = sesAyarOkuYerel();
+        if (rngHiz) s.ttsHiz = Number(rngHiz.value);
+        if (rngTtsV) s.ttsVolum = Number(rngTtsV.value);
+        if (rngMasterV) s.masterVolum = Number(rngMasterV.value);
+        sesAyarKaydetYerel(s);
+        surguCiz(s);
+      }
+
+      surguCiz(sesAyarOkuYerel());
+      if (rngHiz) rngHiz.addEventListener("input", surguKaydet);
+      if (rngTtsV) rngTtsV.addEventListener("input", surguKaydet);
+      if (rngMasterV) rngMasterV.addEventListener("input", surguKaydet);
+
+      if (typeof bar.oscSecicileriBagla === "function") bar.oscSecicileriBagla();
+
+      document.getElementById("btnMaestroTest").addEventListener("click", function () {
+        if (typeof bar.ttsAyarla === "function" && (!bar.ttsAcikMi || !bar.ttsAcikMi())) {
+          bar.ttsAyarla(true);
+          ttsCiz("1");
+        }
+        var bRol = (typeof bar.rolOku === "function") ? bar.rolOku() : "odyolog";
+        var metin = "Maestro AI ses testi başarılı. Aktif rol " + bRol + ", konuşma hızı ve volüm ayarları uygulanıyor.";
+        if (typeof bar.seslendir === "function") {
+          bar.seslendir(metin, { zorla: true });
+        }
+        durumYaz("Ses testi başlatıldı (" + bRol + ").");
+      });
+
+      document.getElementById("btnMaestroSifirla").addEventListener("click", function () {
+        if (typeof bar.rolAyarla === "function") bar.rolAyarla("odyolog");
+        if (typeof bar.ttsAyarla === "function") bar.ttsAyarla(false);
+        if (typeof bar.otoYorumAyarla === "function") bar.otoYorumAyarla(true);
+        if (typeof bar.uslupAyarla === "function") bar.uslupAyarla("rehber");
+        if (typeof bar.sesKaynakAyarla === "function") bar.sesKaynakAyarla("oto");
+        if (typeof bar.oscStilAyarla === "function") bar.oscStilAyarla("cizgi");
+        var varsayilanSes = { masterVolum: 80, kalibOfsetDb: 0, splLimitDb: 95, ttsHiz: 1.0, ttsVolum: 100 };
+        sesAyarKaydetYerel(varsayilanSes);
+        rolCiz("odyolog");
+        ttsCiz("0");
+        otoCiz("1");
+        uslupCiz("rehber");
+        kaynakCiz("oto");
+        surguCiz(varsayilanSes);
+        durumYaz("Maestro AI ayarları varsayılan değerlere döndürüldü.");
+      });
+    });
+  </script>
+</body>
+</html>
