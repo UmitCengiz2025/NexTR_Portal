@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
+  <title>İşitsel Çıkış, SPL & Dokunsal Ayarlar · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v22">
+  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-meter-track{height:8px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);border-radius:999px;overflow:hidden;} .nx-meter-fill{height:100%;width:0%;background:var(--nx-accent);transition:width 0.08s linear;}</style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_tactile_cihaz.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v21" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">İşitsel & Bekçi</span>
+          <span class="nx-a5-subtitle">SPL limiter, AGC, dokunsal tik ve mikrofon trim</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="ayar-isitsel-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="ayar-isitsel-h1">İşitsel Çıkış, SPL &amp; Dokunsal Kontrol</h1>
+      </div>
+
+      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:8px;">
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>SPL Limiter</span><strong id="lblLimiter">Açık</strong></div>
+          <div class="nx-opt-ico-grid" id="grpLimiter" role="group" aria-label="SPL Limiter">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="1" data-label="Açık" aria-pressed="true" title="SPL Limiter Açık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <span>Açık</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="0" data-label="Kapalı" aria-pressed="false" title="SPL Limiter Kapalı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg></span>
+              <span>Kapalı</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Mikrofon AGC</span><strong id="lblAgc">Kapalı (Saf)</strong></div>
+          <div class="nx-opt-ico-grid" id="grpAgc" role="group" aria-label="Mikrofon AGC">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="1" data-label="Kapalı (Saf)" aria-pressed="true" title="AGC Kapalı (Ham Akustik)">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></span>
+              <span>Saf</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="0" data-label="Açık" aria-pressed="false" title="AGC Otomatik">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2-6 4 12 3-8 2 2h2"/></svg></span>
+              <span>Oto AGC</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Tik Sesi</span><strong id="lblTik">Açık</strong></div>
+          <div class="nx-opt-ico-grid" id="grpTik" role="group" aria-label="Tik Sesi">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="1" data-label="Açık" aria-pressed="true" title="Tik Sesi Açık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+              <span>Açık</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="0" data-label="Kapalı" aria-pressed="false" title="Tik Sesi Kapalı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M22 9l-6 6M16 9l6 6"/></svg></span>
+              <span>Kapalı</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Titreşim (Haptik)</span><strong id="lblHaptik">Açık</strong></div>
+          <div class="nx-opt-ico-grid" id="grpHaptik" role="group" aria-label="Titreşim Motoru">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="1" data-label="Açık" aria-pressed="true" title="Titreşim Açık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8l1.5 2L3 12l1.5 2L3 16"/><path d="M21 8l-1.5 2 1.5 2-1.5 2 1.5 2"/></svg></span>
+              <span>Açık</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="0" data-label="Kapalı" aria-pressed="false" title="Titreşim Kapalı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M9 9l6 6"/></svg></span>
+              <span>Kapalı</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
+        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:0;">
+          <label class="nx-a5-field" style="gap:3px;">
+            <span class="nx-a5-label">Master Volüm (<strong id="lblAudVol">80%</strong>)</span>
+            <input type="range" id="rngAudVol" min="0" max="100" step="5" value="80">
+          </label>
+          <label class="nx-a5-field" style="gap:3px;">
+            <span class="nx-a5-label">Uyaran Süresi (<strong id="lblAudDur">2.5 sn</strong>)</span>
+            <input type="range" id="rngAudDur" min="1.2" max="5.0" step="0.1" value="2.5">
+          </label>
+          <label class="nx-a5-field" style="gap:3px;">
+            <span class="nx-a5-label">Kalibrasyon Ofset (<strong id="lblAudOfset">0 dB</strong>)</span>
+            <input type="range" id="rngAudOfset" min="-15" max="15" step="1" value="0">
+          </label>
+          <label class="nx-a5-field" style="gap:3px;">
+            <span class="nx-a5-label">SPL Limit (<strong id="lblAudSpl">95 dB</strong>)</span>
+            <input type="range" id="rngAudSpl" min="70" max="105" step="1" value="95">
+          </label>
+          <label class="nx-a5-field" style="gap:3px;">
+            <span class="nx-a5-label">Tik Volümü (<strong id="lblAudTikVol">45%</strong>)</span>
+            <input type="range" id="rngAudTikVol" min="10" max="100" step="5" value="45">
+          </label>
+          <label class="nx-a5-field" style="gap:3px;">
+            <span class="nx-a5-label">Mikrofon Trim (<strong id="lblAudTrim">0 dB</strong>)</span>
+            <input type="range" id="rngAudTrim" min="-12" max="18" step="1" value="0">
+          </label>
+        </div>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
+        <div class="nx-ac-ctrl-ust">
+          <span>Canlı Mikrofon Seviyesi</span>
+          <strong id="audDbfsLbl">-60.0 dBFS</strong>
+        </div>
+        <div class="nx-meter-track"><div class="nx-meter-fill" id="audDbfsBar"></div></div>
+      </div>
+
+      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
+        <button type="button" class="nx-dev-act-btn" id="btnAudMikIzle" title="Mikrofon Seviye Ölçümü Başlat/Durdur">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></span>
+          <span>Mik İzle</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnAudSesTest" title="440 Hz Referans Ton Testi">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 5 18 12 6 19 6 5"/></svg></span>
+          <span>Ses Test</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnAudTikTest" title="Dokunsal Tik Testi">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <span>Tik Test</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn is-primary" id="btnAudKaydet" title="İşitsel Ayarları Kaydet">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11l3 3v11H5z"/><path d="M9 5v5h6V5"/><path d="M8 19v-5h8v5"/></svg></span>
+          <span>Kaydet</span>
+        </button>
+        <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+          <span>Ayarlar</span>
+        </a>
+      </div>
+
+      <div class="nx-a5-result" id="audDurum">İşitsel çıkış, limiter ve mikrofon bekçisi hazır.</div>
+
+      <div class="nx-a5-footer">
+        <span>nextr.tr · İşitsel Çıkış & SPL Limiter</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      function icoGrupBagla(grupId, lblId, basVal, onSec) {
+        var grp = document.getElementById(grupId);
+        var lbl = lblId ? document.getElementById(lblId) : null;
+        if (!grp) return function () {};
+        function ciz(val) {
+          var btns = grp.querySelectorAll(".nx-opt-ico-btn[data-val]");
+          for (var i = 0; i < btns.length; i++) {
+            var aktif = btns[i].getAttribute("data-val") === String(val);
+            btns[i].classList.toggle("is-active", aktif);
+            btns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
+            if (aktif && lbl) {
+              lbl.textContent = btns[i].getAttribute("data-label") || (btns[i].querySelector("span:last-child") ? btns[i].querySelector("span:last-child").textContent.trim() : "");
+            }
+          }
+          grp.setAttribute("data-value", String(val));
+        }
+        grp.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-val]") : null;
+          if (!btn || !grp.contains(btn)) return;
+          var nv = btn.getAttribute("data-val");
+          ciz(nv);
+          if (window.NexTRTactile && typeof window.NexTRTactile.tick === "function") {
+            try { window.NexTRTactile.tick(0, 0.8); } catch (_) {}
+          }
+          if (typeof onSec === "function") onSec(nv);
+        });
+        ciz(basVal);
+        return ciz;
+      }
+
+      var durEl = document.getElementById("audDurum");
+      function durum(m) { if (durEl) durEl.textContent = m; }
+
+      function okuTum() {
+        var s = { masterVolum: 80, kalibOfsetDb: 0, splLimitDb: 95, ttsHiz: 1.0, ttsVolum: 100 };
+        var k = { vol: 80, dur: 2.5, trimDb: 0, limiter: true, agcOff: true };
+        var t = { enabled: true, clickSound: true, haptic: true, clickVol: 45 };
+        try {
+          var rs = JSON.parse(localStorage.getItem("nx_ses_ayarlar") || "{}");
+          for (var key in rs) if (Object.prototype.hasOwnProperty.call(rs, key)) s[key] = Number(rs[key]);
+          var rk = JSON.parse(localStorage.getItem("sudeloji_k1_audio_cfg_v1") || "{}");
+          if (rk.vol !== undefined) k.vol = Number(rk.vol);
+          if (rk.dur !== undefined) k.dur = Number(rk.dur);
+          if (rk.trimDb !== undefined) k.trimDb = Number(rk.trimDb);
+          if (typeof rk.limiter === "boolean") k.limiter = rk.limiter;
+          if (typeof rk.agcOff === "boolean") k.agcOff = rk.agcOff;
+          var rt = JSON.parse(localStorage.getItem("sudeloji_tactile_cfg_v1") || "{}");
+          if (typeof rt.clickSound === "boolean") t.clickSound = rt.clickSound;
+          if (typeof rt.haptic === "boolean") t.haptic = rt.haptic;
+          if (rt.clickVol !== undefined) t.clickVol = Number(rt.clickVol);
+          var rp = JSON.parse(localStorage.getItem("nx_tactile_cfg") || "{}");
+          if (typeof rp.enabled === "boolean") t.enabled = rp.enabled;
+        } catch (_) {}
+        return { s: s, k: k, t: t };
+      }
+
+      var st = okuTum();
+      function yazTum() {
+        try {
+          localStorage.setItem("nx_ses_ayarlar", JSON.stringify(st.s));
+          localStorage.setItem("sudeloji_k1_audio_cfg_v1", JSON.stringify(st.k));
+          localStorage.setItem("nx_tactile_cfg", JSON.stringify({ enabled: st.t.clickSound }));
+          localStorage.setItem("sudeloji_tactile_cfg_v1", JSON.stringify(st.t));
+        } catch (_) {}
+      }
+
+      icoGrupBagla("grpLimiter", "lblLimiter", st.k.limiter ? "1" : "0", function (nv) {
+        st.k.limiter = (nv === "1"); yazTum(); durum("SPL Limiter: " + (st.k.limiter ? "Açık" : "Kapalı"));
+      });
+      icoGrupBagla("grpAgc", "lblAgc", st.k.agcOff ? "1" : "0", function (nv) {
+        st.k.agcOff = (nv === "1"); yazTum(); durum("Mikrofon AGC: " + (st.k.agcOff ? "Kapalı (Saf)" : "Otomatik"));
+      });
+      icoGrupBagla("grpTik", "lblTik", st.t.clickSound ? "1" : "0", function (nv) {
+        st.t.clickSound = (nv === "1");
+        if (window.NexTRTactile && typeof window.NexTRTactile.setEnabled === "function") window.NexTRTactile.setEnabled(st.t.clickSound);
+        yazTum(); durum("Tik sesi: " + (st.t.clickSound ? "Açık" : "Kapalı"));
+      });
+      icoGrupBagla("grpHaptik", "lblHaptik", st.t.haptic ? "1" : "0", function (nv) {
+        st.t.haptic = (nv === "1"); yazTum(); durum("Titreşim geri bildirimi: " + (st.t.haptic ? "Açık" : "Kapalı"));
+      });
+
+      var rVol = document.getElementById("rngAudVol"), lVol = document.getElementById("lblAudVol");
+      var rDur = document.getElementById("rngAudDur"), lDur = document.getElementById("lblAudDur");
+      var rOfs = document.getElementById("rngAudOfset"), lOfs = document.getElementById("lblAudOfset");
+      var rSpl = document.getElementById("rngAudSpl"), lSpl = document.getElementById("lblAudSpl");
+      var rTik = document.getElementById("rngAudTikVol"), lTik = document.getElementById("lblAudTikVol");
+      var rTrm = document.getElementById("rngAudTrim"), lTrm = document.getElementById("lblAudTrim");
+
+      function surguCiz() {
+        rVol.value = String(st.s.masterVolum); lVol.textContent = st.s.masterVolum + "%";
+        rDur.value = String(st.k.dur); lDur.textContent = Number(st.k.dur).toFixed(1) + " sn";
+        rOfs.value = String(st.s.kalibOfsetDb); lOfs.textContent = (st.s.kalibOfsetDb > 0 ? "+" : "") + st.s.kalibOfsetDb + " dB";
+        rSpl.value = String(st.s.splLimitDb); lSpl.textContent = st.s.splLimitDb + " dB";
+        rTik.value = String(st.t.clickVol); lTik.textContent = st.t.clickVol + "%";
+        rTrm.value = String(st.k.trimDb); lTrm.textContent = (st.k.trimDb > 0 ? "+" : "") + st.k.trimDb + " dB";
+      }
+      function surguOkuYaz() {
+        st.s.masterVolum = Number(rVol.value); st.k.vol = st.s.masterVolum;
+        st.k.dur = Number(rDur.value);
+        st.s.kalibOfsetDb = Number(rOfs.value);
+        st.s.splLimitDb = Number(rSpl.value);
+        st.t.clickVol = Number(rTik.value);
+        st.k.trimDb = Number(rTrm.value);
+        surguCiz();
+        yazTum();
+      }
+      surguCiz();
+      [rVol, rDur, rOfs, rSpl, rTik, rTrm].forEach(function (el) { el.addEventListener("input", surguOkuYaz); });
+
+      var mikStream = null, mikRaf = 0, mikCtx = null;
+      function mikDurdur() {
+        if (mikRaf) cancelAnimationFrame(mikRaf);
+        mikRaf = 0;
+        if (mikStream) { mikStream.getTracks().forEach(function (t) { t.stop(); }); mikStream = null; }
+        if (mikCtx) { try { mikCtx.close(); } catch (_) {} mikCtx = null; }
+        var b = document.getElementById("btnAudMikIzle");
+        if (b) b.classList.remove("is-primary");
+      }
+
+      document.getElementById("btnAudMikIzle").addEventListener("click", function () {
+        var btn = this;
+        if (mikStream) { mikDurdur(); durum("Mikrofon izleme durduruldu."); return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { durum("Mikrofon API desteklenmiyor."); return; }
+        navigator.mediaDevices.getUserMedia({ audio: { autoGainControl: !st.k.agcOff, echoCancellation: false, noiseSuppression: false } }).then(function (stream) {
+          mikStream = stream;
+          btn.classList.add("is-primary");
+          var AC = window.AudioContext || window.webkitAudioContext;
+          mikCtx = new AC();
+          var src = mikCtx.createMediaStreamSource(stream);
+          var an = mikCtx.createAnalyser();
+          an.fftSize = 1024;
+          src.connect(an);
+          var buf = new Float32Array(an.fftSize);
+          var bar = document.getElementById("audDbfsBar"), lbl = document.getElementById("audDbfsLbl");
+          function dongu() {
+            if (!mikStream) return;
+            an.getFloatTimeDomainData(buf);
+            var sum = 0;
+            for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+            var rms = Math.sqrt(sum / buf.length);
+            var dbfs = rms > 1e-6 ? (20 * Math.log10(rms) + st.k.trimDb) : -60;
+            var clamped = Math.max(-60, Math.min(0, dbfs));
+            var pct = ((clamped + 60) / 60) * 100;
+            if (bar) bar.style.width = pct.toFixed(1) + "%";
+            if (lbl) lbl.textContent = clamped.toFixed(1) + " dBFS";
+            mikRaf = requestAnimationFrame(dongu);
+          }
+          dongu();
+          durum("Canlı mikrofon seviye ölçer aktif.");
+        }).catch(function (e) { durum("Mikrofon açılamadı: " + (e && e.message ? e.message : "izin yok")); });
+      });
+
+      document.getElementById("btnAudSesTest").addEventListener("click", function () {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          var ctx = new AC();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 440;
+          var gVal = Math.max(0.01, (st.s.masterVolum / 100) * 0.14);
+          gain.gain.setValueAtTime(gVal, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.46);
+          durum("440 Hz test tonu çalındı (Volüm: " + st.s.masterVolum + "%).");
+        } catch (_) { durum("Ses testi başlatılamadı."); }
+      });
+
+      document.getElementById("btnAudTikTest").addEventListener("click", function () {
+        if (window.NexTRTactile && typeof window.NexTRTactile.tick === "function") {
+          window.NexTRTactile.tick(1, 1.2);
+          setTimeout(function () { window.NexTRTactile.tick(1, 1.2); }, 95);
+          setTimeout(function () { window.NexTRTactile.tick(-1, 1.2); }, 190);
+        }
+        durum("Dokunsal tik testi uygulandı.");
+      });
+
+      document.getElementById("btnAudKaydet").addEventListener("click", function () {
+        surguOkuYaz();
+        durum("İşitsel çıkış, SPL ve dokunsal ayarlar kaydedildi.");
+      });
+    });
+  </script>
+</body>
+</html>

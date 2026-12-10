@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
+  <title>Klinisyen & Akademik Profil · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v22">
+  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-meter-track{height:8px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);border-radius:999px;overflow:hidden;} .nx-meter-fill{height:100%;width:0%;background:var(--nx-accent);transition:width 0.08s linear;}</style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_tactile_cihaz.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v21" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Kullanıcı Profili</span>
+          <span class="nx-a5-subtitle">Statü, unvan, kurum kimliği ve mezuniyet geçişi</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="ayar-profil-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="ayar-profil-h1">Kullanıcı, Klinisyen &amp; Akademik Profil</h1>
+      </div>
+
+      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px;">
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Kullanıcı Statüsü</span><strong id="lblStatu">Öğrenci</strong></div>
+          <div class="nx-opt-ico-grid" id="grpStatu" role="group" aria-label="Kullanıcı Statüsü">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="ogrenci" data-label="Öğrenci" aria-pressed="true" title="Odyoloji Öğrencisi">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span>Öğrenci</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="mezun" data-label="Uzman" aria-pressed="false" title="Mezun / Uzman">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18v-2a3 3 0 0 1 6 0v2"/><circle cx="12" cy="9" r="3.5"/><path d="M5 11a7 7 0 0 1 14 0"/></svg></span>
+              <span>Uzman</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="akademisyen" data-label="Akademi" aria-pressed="false" title="Akademisyen">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L3 9l9 5 9-5-9-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+              <span>Akademi</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="yonetici" data-label="Yönetici" aria-pressed="false" title="Sistem Yöneticisi">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></span>
+              <span>Yönetici</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Üst Profil Rozeti</span><strong id="lblRozetGoster">Gizli</strong></div>
+          <div class="nx-opt-ico-grid" id="grpRozetGoster" role="group" aria-label="Üst Rozet Gösterimi">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="0" data-label="Gizli" aria-pressed="true" title="Üst Rozet Gizli">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.1-5.9"/><path d="M1 1l22 22"/></svg></span>
+              <span>Gizli</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="1" data-label="Göster" aria-pressed="false" title="Üst Rozet Göster">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span>Göster</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="pUnvan">Unvan</label>
+          <input type="text" id="pUnvan" class="nx-a5-input" value="Ody. Öğr.">
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="pAd">Ad Soyad</label>
+          <input type="text" id="pAd" class="nx-a5-input" value="Sude CENĞİZ">
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="pNo">Kurum / Öğrenci No</label>
+          <input type="text" id="pNo" class="nx-a5-input" value="22395057">
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="pDonem">Akademik / Çalışma Dönemi</label>
+          <input type="text" id="pDonem" class="nx-a5-input" value="2026–2027 Akademik Dönemi">
+        </div>
+      </div>
+      <div class="nx-a5-field" style="margin-bottom:8px;">
+        <label class="nx-a5-label" for="pRozet">Görev / Rozet Açıklaması</label>
+        <input type="text" id="pRozet" class="nx-a5-input" value="Odyoloji Son Sınıf Öğrencisi · Klinik Stajyer">
+      </div>
+
+      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
+        <button type="button" class="nx-dev-act-btn is-primary" id="btnProfilKaydet" title="Profili Kaydet">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11l3 3v11H5z"/><path d="M9 5v5h6V5"/><path d="M8 19v-5h8v5"/></svg></span>
+          <span>Kaydet</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnGradPreset" title="Mezuniyet / Uzman Şablonu Doldur">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L3 9l9 5 9-5-9-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+          <span>Uzman Şablon</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnProfilSifirla" title="Varsayılan Profil">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <span>Sıfırla</span>
+        </button>
+        <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+          <span>Ayarlar</span>
+        </a>
+      </div>
+
+      <div class="nx-a5-result" id="profilDurum">Klinisyen ve akademik profil yerel tarayıcıda saklanır.</div>
+
+      <div class="nx-a5-footer">
+        <span>nextr.tr · Kimlik & Profil Tercihleri</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      function icoGrupBagla(grupId, lblId, basVal, onSec) {
+        var grp = document.getElementById(grupId);
+        var lbl = lblId ? document.getElementById(lblId) : null;
+        if (!grp) return function () {};
+        function ciz(val) {
+          var btns = grp.querySelectorAll(".nx-opt-ico-btn[data-val]");
+          for (var i = 0; i < btns.length; i++) {
+            var aktif = btns[i].getAttribute("data-val") === String(val);
+            btns[i].classList.toggle("is-active", aktif);
+            btns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
+            if (aktif && lbl) {
+              lbl.textContent = btns[i].getAttribute("data-label") || (btns[i].querySelector("span:last-child") ? btns[i].querySelector("span:last-child").textContent.trim() : "");
+            }
+          }
+          grp.setAttribute("data-value", String(val));
+        }
+        grp.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-val]") : null;
+          if (!btn || !grp.contains(btn)) return;
+          var nv = btn.getAttribute("data-val");
+          ciz(nv);
+          if (window.NexTRTactile && typeof window.NexTRTactile.tick === "function") {
+            try { window.NexTRTactile.tick(0, 0.8); } catch (_) {}
+          }
+          if (typeof onSec === "function") onSec(nv);
+        });
+        ciz(basVal);
+        return ciz;
+      }
+
+      var durEl = document.getElementById("profilDurum");
+      function durum(m) { if (durEl) durEl.textContent = m; }
+      var VARSAYILAN = {
+        statu: "ogrenci",
+        unvan: "Ody. Öğr.",
+        ad: "Sude CENĞİZ",
+        no: "22395057",
+        rozet: "Odyoloji Son Sınıf Öğrencisi · Klinik Stajyer",
+        donem: "2026–2027 Akademik Dönemi",
+        rozetGoster: false
+      };
+      function oku() {
+        var s = JSON.parse(JSON.stringify(VARSAYILAN));
+        try {
+          var r = localStorage.getItem("nx_profil_cfg") || localStorage.getItem("sudeloji_profil_v1");
+          if (r) {
+            var p = JSON.parse(r);
+            if (p && typeof p === "object") {
+              for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) s[k] = p[k];
+            }
+          }
+          var rb = localStorage.getItem("sudeloji_show_profile_badge");
+          if (rb === "1" || rb === "true") s.rozetGoster = true;
+        } catch (_) {}
+        return s;
+      }
+      var st = oku();
+      var iUnv = document.getElementById("pUnvan"), iAd = document.getElementById("pAd"), iNo = document.getElementById("pNo"), iRoz = document.getElementById("pRozet"), iDon = document.getElementById("pDonem");
+
+      function formDoldur() {
+        iUnv.value = st.unvan || "";
+        iAd.value = st.ad || "";
+        iNo.value = st.no || "";
+        iRoz.value = st.rozet || "";
+        iDon.value = st.donem || "";
+      }
+      function yaz() {
+        st.unvan = iUnv.value.trim();
+        st.ad = iAd.value.trim();
+        st.no = iNo.value.trim();
+        st.rozet = iRoz.value.trim();
+        st.donem = iDon.value.trim();
+        try {
+          var j = JSON.stringify(st);
+          localStorage.setItem("nx_profil_cfg", j);
+          localStorage.setItem("sudeloji_profil_v1", j);
+          localStorage.setItem("sudeloji_show_profile_badge", st.rozetGoster ? "1" : "0");
+        } catch (_) {}
+      }
+      formDoldur();
+      var statuCiz = icoGrupBagla("grpStatu", "lblStatu", st.statu || "ogrenci", function (nv) { st.statu = nv; yaz(); durum("Statü güncellendi: " + nv); });
+      var rozetCiz = icoGrupBagla("grpRozetGoster", "lblRozetGoster", st.rozetGoster ? "1" : "0", function (nv) { st.rozetGoster = (nv === "1"); yaz(); durum("Üst rozet: " + (st.rozetGoster ? "Görünür" : "Gizli")); });
+
+      document.getElementById("btnProfilKaydet").addEventListener("click", function () {
+        yaz();
+        durum("Profil kaydedildi: " + (st.unvan ? st.unvan + " " : "") + st.ad);
+      });
+      document.getElementById("btnGradPreset").addEventListener("click", function () {
+        st.statu = "mezun";
+        st.unvan = "Odyolog";
+        st.rozet = "Odyolog · Başkent Üniversitesi Odyoloji Mezunu";
+        st.donem = "Klinik Odyoloji Portalı";
+        statuCiz("mezun");
+        formDoldur();
+        yaz();
+        durum("Uzman / Mezun şablonu dolduruldu ve kaydedildi.");
+      });
+      document.getElementById("btnProfilSifirla").addEventListener("click", function () {
+        st = JSON.parse(JSON.stringify(VARSAYILAN));
+        statuCiz(st.statu); rozetCiz("0");
+        formDoldur(); yaz();
+        durum("Profil varsayılan değerlere döndürüldü.");
+      });
+    });
+  </script>
+</body>
+</html>

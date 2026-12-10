@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
+  <title>Görsel, Tema & Erişilebilirlik · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v22">
+  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-meter-track{height:8px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);border-radius:999px;overflow:hidden;} .nx-meter-fill{height:100%;width:0%;background:var(--nx-accent);transition:width 0.08s linear;}</style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_tactile_cihaz.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v21" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Görsel & Okuma</span>
+          <span class="nx-a5-subtitle">Tema, yazı ölçeği, yüksek kontrast ve hareket tercihleri</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="ayar-gorsel-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="ayar-gorsel-h1">Görsel, Tema &amp; Erişilebilirlik</h1>
+      </div>
+
+      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px;">
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Arayüz Teması</span><strong data-opt-lbl="1">Aydınlık</strong></div>
+          <div class="nx-opt-ico-grid" id="grpGorTema" data-name="nx_tema" data-value="light" data-nx-tema-secici="1" role="group" aria-label="Arayüz Teması">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="light" data-tema-deger="light" data-label="Aydınlık" aria-pressed="true" title="Aydınlık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg></span>
+              <span>Aydınlık</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="dark" data-tema-deger="dark" data-label="Karanlık" aria-pressed="false" title="Karanlık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+              <span>Karanlık</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="renkli" data-tema-deger="renkli" data-label="Renkli" aria-pressed="false" title="Renkli">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/><path d="M12 12l-6.4 6.4"/></svg></span>
+              <span>Renkli</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Kullanıcı Rol Modu</span><strong id="lblGorRol">Klinisyen</strong></div>
+          <div class="nx-opt-ico-grid" id="grpGorRol" role="group" aria-label="Kullanıcı Rol Modu">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="klinisyen" data-label="Klinisyen" aria-pressed="true" title="Klinisyen">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18v-2a3 3 0 0 1 6 0v2"/><circle cx="12" cy="9" r="3.5"/><path d="M5 11a7 7 0 0 1 14 0"/></svg></span>
+              <span>Klinisyen</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="akademisyen" data-label="Akademisyen" aria-pressed="false" title="Akademisyen">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L3 9l9 5 9-5-9-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+              <span>Akademi</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="ogrenci" data-label="Öğrenci" aria-pressed="false" title="Öğrenci">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span>Öğrenci</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="danisan" data-label="Danışan" aria-pressed="false" title="Danışan">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+              <span>Danışan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Yüksek Kontrast</span><strong id="lblGorKontrast">Normal</strong></div>
+          <div class="nx-opt-ico-grid" id="grpGorKontrast" role="group" aria-label="Yüksek Kontrast">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="0" data-label="Normal" aria-pressed="true" title="Normal Kontrast">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span>
+              <span>Normal</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="1" data-label="Yüksek" aria-pressed="false" title="Yüksek Kontrast">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></span>
+              <span>Yüksek</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Hareket &amp; Geçiş</span><strong id="lblGorHareket">Normal</strong></div>
+          <div class="nx-opt-ico-grid" id="grpGorHareket" role="group" aria-label="Hareket ve Geçiş">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="1" data-label="Normal" aria-pressed="true" title="Normal Geçişler">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+              <span>Normal</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="0" data-label="Azalt" aria-pressed="false" title="Hareketi Azalt">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span>
+              <span>Azalt</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
+        <label class="nx-a5-field" style="gap:3px;">
+          <span class="nx-a5-label">Yazı Ölçeği (<strong id="lblGorFont">100%</strong>)</span>
+          <input type="range" id="rngGorFont" min="90" max="115" step="5" value="100">
+        </label>
+      </div>
+
+      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
+        <button type="button" class="nx-dev-act-btn is-primary" id="btnGorKaydet" title="Görsel Ayarları Kaydet">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11l3 3v11H5z"/><path d="M9 5v5h6V5"/><path d="M8 19v-5h8v5"/></svg></span>
+          <span>Kaydet</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnGorSifirla" title="Varsayılana Sıfırla">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <span>Sıfırla</span>
+        </button>
+        <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+          <span>Ayarlar</span>
+        </a>
+      </div>
+
+      <div class="nx-a5-result" id="gorDurum">Görsel erişilebilirlik ayarları anında tüm sayfalara uygulanır.</div>
+
+      <div class="nx-a5-footer">
+        <span>nextr.tr · Görsel & Erişilebilirlik Merkezi</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      function icoGrupBagla(grupId, lblId, basVal, onSec) {
+        var grp = document.getElementById(grupId);
+        var lbl = lblId ? document.getElementById(lblId) : null;
+        if (!grp) return function () {};
+        function ciz(val) {
+          var btns = grp.querySelectorAll(".nx-opt-ico-btn[data-val]");
+          for (var i = 0; i < btns.length; i++) {
+            var aktif = btns[i].getAttribute("data-val") === String(val);
+            btns[i].classList.toggle("is-active", aktif);
+            btns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
+            if (aktif && lbl) {
+              lbl.textContent = btns[i].getAttribute("data-label") || (btns[i].querySelector("span:last-child") ? btns[i].querySelector("span:last-child").textContent.trim() : "");
+            }
+          }
+          grp.setAttribute("data-value", String(val));
+        }
+        grp.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-val]") : null;
+          if (!btn || !grp.contains(btn)) return;
+          var nv = btn.getAttribute("data-val");
+          ciz(nv);
+          if (window.NexTRTactile && typeof window.NexTRTactile.tick === "function") {
+            try { window.NexTRTactile.tick(0, 0.8); } catch (_) {}
+          }
+          if (typeof onSec === "function") onSec(nv);
+        });
+        ciz(basVal);
+        return ciz;
+      }
+
+      if (window.NexTRTema && window.NexTRTema.bagla) window.NexTRTema.bagla();
+      var durEl = document.getElementById("gorDurum");
+      function durum(m) { if (durEl) durEl.textContent = m; }
+
+      var gor = (window.NexTRTema && window.NexTRTema.gorselOku) ? window.NexTRTema.gorselOku() : { fontOlcek: 100, yuksekKontrast: false, hareketNormal: true };
+      var rol = localStorage.getItem("sudeloji_ui_role_mode") || localStorage.getItem("nx_maestro_rol") || "klinisyen";
+
+      var rolCiz = icoGrupBagla("grpGorRol", "lblGorRol", rol, function (nv) {
+        rol = nv;
+        try {
+          localStorage.setItem("sudeloji_ui_role_mode", nv);
+          localStorage.setItem("nx_maestro_rol", nv === "klinisyen" ? "odyolog" : nv);
+        } catch (_) {}
+        durum("Kullanıcı rol modu güncellendi: " + nv);
+      });
+
+      var konCiz = icoGrupBagla("grpGorKontrast", "lblGorKontrast", gor.yuksekKontrast ? "1" : "0", function (nv) {
+        gor.yuksekKontrast = (nv === "1");
+        if (window.NexTRTema && window.NexTRTema.gorselUygula) window.NexTRTema.gorselUygula(gor, true);
+        durum("Yüksek kontrast: " + (gor.yuksekKontrast ? "Açık" : "Normal"));
+      });
+
+      var harCiz = icoGrupBagla("grpGorHareket", "lblGorHareket", gor.hareketNormal ? "1" : "0", function (nv) {
+        gor.hareketNormal = (nv === "1");
+        if (window.NexTRTema && window.NexTRTema.gorselUygula) window.NexTRTema.gorselUygula(gor, true);
+        durum("Hareket tercihi: " + (gor.hareketNormal ? "Normal" : "Azaltılmış"));
+      });
+
+      var rng = document.getElementById("rngGorFont"), lbl = document.getElementById("lblGorFont");
+      rng.value = String(gor.fontOlcek || 100);
+      lbl.textContent = (gor.fontOlcek || 100) + "%";
+      rng.addEventListener("input", function () {
+        gor.fontOlcek = Number(rng.value);
+        lbl.textContent = gor.fontOlcek + "%";
+        if (window.NexTRTema && window.NexTRTema.gorselUygula) window.NexTRTema.gorselUygula(gor, true);
+      });
+
+      document.getElementById("btnGorKaydet").addEventListener("click", function () {
+        if (window.NexTRTema && window.NexTRTema.gorselUygula) window.NexTRTema.gorselUygula(gor, true);
+        try {
+          localStorage.setItem("sudeloji_theme", (window.NexTRTema && window.NexTRTema.oku) ? window.NexTRTema.oku() : "light");
+          localStorage.setItem("sudeloji_ui_role_mode", rol);
+        } catch (_) {}
+        durum("Görsel, tema ve erişilebilirlik ayarları kaydedildi.");
+      });
+
+      document.getElementById("btnGorSifirla").addEventListener("click", function () {
+        gor = { fontOlcek: 100, yuksekKontrast: false, hareketNormal: true };
+        rol = "klinisyen";
+        if (window.NexTRTema) {
+          window.NexTRTema.uygula("light", true);
+          if (window.NexTRTema.gorselUygula) window.NexTRTema.gorselUygula(gor, true);
+        }
+        rolCiz("klinisyen"); konCiz("0"); harCiz("1");
+        rng.value = "100"; lbl.textContent = "100%";
+        durum("Görsel ayarlar varsayılan değerlere döndürüldü.");
+      });
+    });
+  </script>
+</body>
+</html>

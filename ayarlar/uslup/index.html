@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
+  <title>Konuşma Tarzı, Lehçe & Üslup · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v22">
+  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-meter-track{height:8px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);border-radius:999px;overflow:hidden;} .nx-meter-fill{height:100%;width:0%;background:var(--nx-accent);transition:width 0.08s linear;}</style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_tactile_cihaz.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v21" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Üslup & İletişim</span>
+          <span class="nx-a5-subtitle">Yerel lehçe, anlatım modu ve klinik rapor kilidi</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="ayar-uslup-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="ayar-uslup-h1">Konuşma Tarzı, Yerel Lehçe &amp; Klinik Üslup</h1>
+      </div>
+
+      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px;">
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Yerel Lehçe / Ağız</span><strong id="lblDialect">Standart</strong></div>
+          <div class="nx-opt-ico-grid" id="grpDialect" role="group" aria-label="Yerel Lehçe">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="standart" data-label="Standart" aria-pressed="true" title="Standart İstanbul Türkçesi">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <span>Standart</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="trakya" data-label="Trakya" aria-pressed="false" title="Rumeli / Trakya Şivesi">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-5 6-5 8-2s5 3 8-2"/><circle cx="12" cy="7" r="2.5"/></svg></span>
+              <span>Trakya</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="ege" data-label="Ege" aria-pressed="false" title="Ege / İzmir Ağzı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c3-2 6 2 9 0s6 2 9 0"/><circle cx="12" cy="8" r="3"/></svg></span>
+              <span>Ege</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="karadeniz" data-label="Karadeniz" aria-pressed="false" title="Karadeniz Ağzı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-8 4 5 4-7 5 10H3z"/></svg></span>
+              <span>Karadeniz</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="ic_anadolu" data-label="İç Anadolu" aria-pressed="false" title="İç Anadolu / Ankara Ağzı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16"/><path d="M7 18V9l5-4 5 4v9"/></svg></span>
+              <span>İç Anad.</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="guneydogu" data-label="Güneydoğu" aria-pressed="false" title="Güneydoğu / Sıcak Anadolu">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="4"/><path d="M12 3v2M5 11H3M21 11h-2M6.3 5.3l1.4 1.4M17.7 5.3l-1.4 1.4"/><path d="M4 19h16"/></svg></span>
+              <span>Güneydoğu</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>İletişim / Hiciv Modu</span><strong id="lblSatire">Klinik Nötr</strong></div>
+          <div class="nx-opt-ico-grid" id="grpSatire" role="group" aria-label="Hiciv Modu">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="kapali" data-label="Klinik Nötr" aria-pressed="true" title="Kapalı (Saf Klinik Ciddiyet)">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg></span>
+              <span>Klinik Nötr</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="samimi" data-label="Samimi" aria-pressed="false" title="Samimi ve Motive Edici">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 14a4 4 0 0 0 7 0"/></svg></span>
+              <span>Samimi</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="ince" data-label="İnce Nükte" aria-pressed="false" title="İnce Esprili (Hiciv)">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1L12 3z"/></svg></span>
+              <span>İnce Nükte</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="babacan" data-label="Babacan" aria-pressed="false" title="Babacan ve Meydan Okuyan">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5-5 3 3 5-5 3 3v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3z"/></svg></span>
+              <span>Babacan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Yabancı Dil Üslubu</span><strong id="lblForeign">Nötr</strong></div>
+          <div class="nx-opt-ico-grid" id="grpForeign" role="group" aria-label="Yabancı Dil Üslubu">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="neutral" data-label="Nötr" aria-pressed="true" title="Klinik Nötr">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span>
+              <span>Nötr</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="warm" data-label="Sıcak" aria-pressed="false" title="Sıcak Samimi Koçluk">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+              <span>Sıcak</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="light_wit" data-label="Hafif Nükte" aria-pressed="false" title="Hafif Nükte">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg></span>
+              <span>Hafif</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Klinik Rapor Kilidi</span><strong id="lblClinLock">Kilitli</strong></div>
+          <div class="nx-opt-ico-grid" id="grpClinLock" role="group" aria-label="Klinik Rapor Kilidi">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="1" data-label="Kilitli" aria-pressed="true" title="Resmi Raporlarda Daima Klinik Nötr">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span>Kilitli</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="0" data-label="Serbest" aria-pressed="false" title="Üslup Tüm Alanlarda Serbest">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg></span>
+              <span>Serbest</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
+        <label class="nx-a5-field" style="gap:3px;">
+          <span class="nx-a5-label">Üslup / Hiciv Dozu (<strong id="lblUslDose">35%</strong>)</span>
+          <input type="range" id="rngUslDose" min="0" max="100" step="5" value="35">
+        </label>
+      </div>
+
+      <div class="nx-a5-result" id="uslPreviewBox" style="margin-bottom:8px;">Canlı Önizleme yükleniyor...</div>
+
+      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
+        <button type="button" class="nx-dev-act-btn" id="btnUslTest" title="Örnek Üslubu Seslendir">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 5 18 12 6 19 6 5"/></svg></span>
+          <span>Sesli Test</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn is-primary" id="btnUslKaydet" title="Üslup Tercihlerini Kaydet">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11l3 3v11H5z"/><path d="M9 5v5h6V5"/><path d="M8 19v-5h8v5"/></svg></span>
+          <span>Kaydet</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnUslSifirla" title="Varsayılana Sıfırla">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <span>Sıfırla</span>
+        </button>
+        <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+          <span>Ayarlar</span>
+        </a>
+      </div>
+
+      <div class="nx-a5-footer">
+        <span>nextr.tr · İletişim & Klinik Rapor Üslubu</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      function icoGrupBagla(grupId, lblId, basVal, onSec) {
+        var grp = document.getElementById(grupId);
+        var lbl = lblId ? document.getElementById(lblId) : null;
+        if (!grp) return function () {};
+        function ciz(val) {
+          var btns = grp.querySelectorAll(".nx-opt-ico-btn[data-val]");
+          for (var i = 0; i < btns.length; i++) {
+            var aktif = btns[i].getAttribute("data-val") === String(val);
+            btns[i].classList.toggle("is-active", aktif);
+            btns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
+            if (aktif && lbl) {
+              lbl.textContent = btns[i].getAttribute("data-label") || (btns[i].querySelector("span:last-child") ? btns[i].querySelector("span:last-child").textContent.trim() : "");
+            }
+          }
+          grp.setAttribute("data-value", String(val));
+        }
+        grp.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-val]") : null;
+          if (!btn || !grp.contains(btn)) return;
+          var nv = btn.getAttribute("data-val");
+          ciz(nv);
+          if (window.NexTRTactile && typeof window.NexTRTactile.tick === "function") {
+            try { window.NexTRTactile.tick(0, 0.8); } catch (_) {}
+          }
+          if (typeof onSec === "function") onSec(nv);
+        });
+        ciz(basVal);
+        return ciz;
+      }
+
+      function oku() {
+        var s = { dialect: "standart", satireMode: "kapali", satireDose: 35, foreignStyle: "neutral", clinicalLock: true };
+        try {
+          var r = localStorage.getItem("nx_uslup_cfg") || localStorage.getItem("sudeloji_uslup_v1");
+          if (r) {
+            var p = JSON.parse(r);
+            if (p && typeof p === "object") {
+              s.dialect = p.dialect || s.dialect;
+              s.satireMode = p.satireMode || s.satireMode;
+              if (p.satireDose !== undefined) s.satireDose = Number(p.satireDose);
+              s.foreignStyle = p.foreignStyle || s.foreignStyle;
+              if (typeof p.clinicalLock === "boolean") s.clinicalLock = p.clinicalLock;
+            }
+          }
+        } catch (_) {}
+        return s;
+      }
+      var st = oku();
+      function yaz() {
+        try {
+          var json = JSON.stringify(st);
+          localStorage.setItem("nx_uslup_cfg", json);
+          localStorage.setItem("sudeloji_uslup_v1", json);
+          var esleme = { kapali: "kisa", samimi: "rehber", ince: "rehber", babacan: "egitici" };
+          localStorage.setItem("nx_ai_uslup", esleme[st.satireMode] || "rehber");
+        } catch (_) {}
+      }
+      function onizlemeCiz(ekBilgi) {
+        var girisler = {
+          standart: "Hazırız.",
+          trakya: "Be ya kızanım, kulaklar pür dikkat!",
+          ege: "Şindik bi bakalım gari.",
+          karadeniz: "Uşağum, haçan hazırsan başlayalum!",
+          ic_anadolu: "Angara işi sağlam gidelim bakalım.",
+          guneydogu: "Gönlün rahat olsun canım, tek tek bakalım."
+        };
+        var sonlar = {
+          kapali: "1000 Hz ve 30 dB HL eşik kontrolünü sırayla doğrulayın.",
+          samimi: "1000 Hz 30 dB HL adımında çok iyi gidiyorsunuz, yanıtı kaydedelim.",
+          ince: "1000 Hz 30 dB HL geçiyor; kulaklar bize fısıldıyor, notu düşelim.",
+          babacan: "1000 Hz 30 dB HL sahada bizdedir, haydi cevabı alalım!"
+        };
+        var metin = (girisler[st.dialect] || girisler.standart) + " " + (sonlar[st.satireMode] || sonlar.kapali);
+        if (st.clinicalLock) metin += " [Rapor Kilidi: Klinik Nötr]";
+        var box = document.getElementById("uslPreviewBox");
+        if (box) box.textContent = (ekBilgi ? ekBilgi + " — " : "Canlı Önizleme: ") + metin + " (Doz: " + st.satireDose + "%)";
+        return metin;
+      }
+
+      var dCiz = icoGrupBagla("grpDialect", "lblDialect", st.dialect, function (nv) { st.dialect = nv; yaz(); onizlemeCiz(""); });
+      var sCiz = icoGrupBagla("grpSatire", "lblSatire", st.satireMode, function (nv) { st.satireMode = nv; yaz(); onizlemeCiz(""); });
+      var fCiz = icoGrupBagla("grpForeign", "lblForeign", st.foreignStyle, function (nv) { st.foreignStyle = nv; yaz(); onizlemeCiz(""); });
+      var lCiz = icoGrupBagla("grpClinLock", "lblClinLock", st.clinicalLock ? "1" : "0", function (nv) { st.clinicalLock = (nv === "1"); yaz(); onizlemeCiz(""); });
+
+      var rng = document.getElementById("rngUslDose"), lbl = document.getElementById("lblUslDose");
+      rng.value = String(st.satireDose);
+      lbl.textContent = st.satireDose + "%";
+      rng.addEventListener("input", function () {
+        st.satireDose = Number(rng.value);
+        lbl.textContent = st.satireDose + "%";
+        yaz();
+        onizlemeCiz("");
+      });
+
+      onizlemeCiz("");
+
+      document.getElementById("btnUslTest").addEventListener("click", function () {
+        var metin = onizlemeCiz("Seslendiriliyor");
+        if (window.NexTRUstBar && typeof window.NexTRUstBar.seslendir === "function") {
+          window.NexTRUstBar.seslendir(metin, { zorla: true });
+        } else if (window.speechSynthesis) {
+          try { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(metin)); } catch (_) {}
+        }
+      });
+
+      document.getElementById("btnUslKaydet").addEventListener("click", function () {
+        yaz();
+        onizlemeCiz("Üslup ayarları kaydedildi");
+      });
+
+      document.getElementById("btnUslSifirla").addEventListener("click", function () {
+        st = { dialect: "standart", satireMode: "kapali", satireDose: 35, foreignStyle: "neutral", clinicalLock: true };
+        dCiz(st.dialect); sCiz(st.satireMode); fCiz(st.foreignStyle); lCiz("1");
+        rng.value = "35"; lbl.textContent = "35%";
+        yaz();
+        onizlemeCiz("Varsayılana döndürüldü");
+      });
+    });
+  </script>
+</body>
+</html>

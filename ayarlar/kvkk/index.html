@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
+  <title>KVKK Yerel Veri & Yedekleme · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v22">
+  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-meter-track{height:8px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);border-radius:999px;overflow:hidden;} .nx-meter-fill{height:100%;width:0%;background:var(--nx-accent);transition:width 0.08s linear;}</style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_tactile_cihaz.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v21" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">KVKK & Veri</span>
+          <span class="nx-a5-subtitle">Yerel envanter, dışa aktarma ve gizlilik kontrolleri</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="ayar-kvkk-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="ayar-kvkk-h1">KVKK Yerel Veri, Envanter &amp; Yedekleme</h1>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
+        <div class="nx-ac-ctrl-ust">
+          <span>Yerel Tarayıcı Veri Envanteri</span>
+          <strong id="kvkkBaytLbl">Hesaplanıyor...</strong>
+        </div>
+        <div id="kvkkEnvanter" style="font-size:12.5px;line-height:1.5;color:var(--nx-muted);">Yükleniyor...</div>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
+        <div class="nx-ac-ctrl-ust">
+          <span>KVKK &amp; Yerel Öncelikli Gizlilik İlkesi</span>
+          <strong>Yerel Mod</strong>
+        </div>
+        <p style="margin:0;font-size:12.5px;line-height:1.5;color:var(--nx-muted);">
+          Tüm tercihler, favori ekranlar, simge sıraları, kalibrasyon ofsetleri ve ölçüm geçmişi yalnızca bu cihazın yerel tarayıcı belleğinde (<code>localStorage</code>) saklanır. Açık onayınız olmadan bulut veya harici sunucuya ham veri aktarılmaz.
+        </p>
+      </div>
+
+      <input type="file" id="inpKvkkImport" accept=".json,application/json" style="display:none;">
+
+      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
+        <button type="button" class="nx-dev-act-btn is-primary" id="btnKvkkIndir" title="Tüm Yerel Tercih ve Verileri JSON İndir">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 19h16"/></svg></span>
+          <span>Yedek İndir</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnKvkkYukle" title="JSON Yedeğinden Geri Yükle">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 19h16"/></svg></span>
+          <span>Yedek Yükle</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnKvkkYenile" title="Envanteri Yenile">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+          <span>Yenile</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnKvkkSifirla" title="Yerel Ayarları Sıfırla (Çift Tıkla)">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg></span>
+          <span>Yerel Sıfırla</span>
+        </button>
+        <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+          <span>Ayarlar</span>
+        </a>
+      </div>
+
+      <div class="nx-a5-result" id="kvkkDurum">Yerel veri envanteri güncel.</div>
+
+      <div class="nx-a5-footer">
+        <span>nextr.tr · KVKK Yerel Veri Koruma</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var durEl = document.getElementById("kvkkDurum");
+      var envEl = document.getElementById("kvkkEnvanter");
+      var baytEl = document.getElementById("kvkkBaytLbl");
+      function durum(m) { if (durEl) durEl.textContent = m; }
+
+      function envanterHesapla() {
+        var nxSay = 0, sudSay = 0, topBayt = 0, olcumSay = 0;
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          var v = localStorage.getItem(k) || "";
+          topBayt += (k.length + v.length) * 2;
+          if (k.indexOf("nx_") === 0) nxSay++;
+          if (k.indexOf("sud") === 0) sudSay++;
+          if (k === "sud_olcum_kayitlari_v1") {
+            try { var arr = JSON.parse(v); if (Array.isArray(arr)) olcumSay = arr.length; } catch (_) {}
+          }
+        }
+        var kb = (topBayt / 1024).toFixed(1) + " KB";
+        if (baytEl) baytEl.textContent = localStorage.length + " Anahtar · " + kb;
+        if (envEl) {
+          envEl.textContent = "Site tercihleri (nx_*): " + nxSay + " anahtar · Odyoloji/Klinik (sud*): " + sudSay + " anahtar · Kayıtlı ölçüm: " + olcumSay + " kayıt · Toplam yerel hacim: " + kb + ".";
+        }
+      }
+
+      envanterHesapla();
+
+      document.getElementById("btnKvkkIndir").addEventListener("click", function () {
+        var veri = { kaynak: location.hostname || "nextr", tarih: new Date().toISOString(), veriler: {} };
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && (k.indexOf("nx_") === 0 || k.indexOf("sud") === 0 || k.indexOf("kasa_") === 0)) {
+            veri.veriler[k] = localStorage.getItem(k);
+          }
+        }
+        var b = new Blob([JSON.stringify(veri, null, 2)], { type: "application/json;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "nextr_kvkk_yerel_yedek.json";
+        a.click();
+        durum("Tüm yerel anahtarlar JSON yedeği olarak indirildi.");
+      });
+
+      var inp = document.getElementById("inpKvkkImport");
+      document.getElementById("btnKvkkYukle").addEventListener("click", function () { inp.click(); });
+      inp.addEventListener("change", function () {
+        var f = inp.files && inp.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var p = JSON.parse(String(reader.result || "{}"));
+            var map = p.veriler || p.tercihler || p;
+            var eklenen = 0;
+            Object.keys(map || {}).forEach(function (k) {
+              if (typeof map[k] === "string" && (k.indexOf("nx_") === 0 || k.indexOf("sud") === 0 || k.indexOf("kasa_") === 0)) {
+                localStorage.setItem(k, map[k]);
+                eklenen++;
+              }
+            });
+            envanterHesapla();
+            durum("JSON yedeği geri yüklendi (" + eklenen + " anahtar güncellendi).");
+          } catch (_) {
+            durum("JSON yedeği okunamadı; dosya biçimini kontrol edin.");
+          }
+        };
+        reader.readAsText(f);
+        inp.value = "";
+      });
+
+      document.getElementById("btnKvkkYenile").addEventListener("click", function () {
+        envanterHesapla();
+        durum("Yerel veri envanteri yenilendi.");
+      });
+
+      var silOnaySuresi = 0;
+      document.getElementById("btnKvkkSifirla").addEventListener("click", function () {
+        var simdi = Date.now();
+        if (simdi > silOnaySuresi) {
+          silOnaySuresi = simdi + 6000;
+          durum("Onay için 6 saniye içinde Yerel Sıfırla düğmesine tekrar dokunun (ölçüm arşivi korunur, tercihler temizlenir).");
+          return;
+        }
+        silOnaySuresi = 0;
+        var silinecekler = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && (k.indexOf("nx_") === 0 || k.indexOf("sudeloji_") === 0)) silinecekler.push(k);
+        }
+        silinecekler.forEach(function (k) { localStorage.removeItem(k); });
+        if (window.NexTRTema) {
+          window.NexTRTema.uygula("light", true);
+          if (window.NexTRTema.gorselUygula) window.NexTRTema.gorselUygula({ fontOlcek: 100, yuksekKontrast: false, hareketNormal: true }, true);
+        }
+        envanterHesapla();
+        durum("Yerel tarayıcı tercihleri sıfırlandı (" + silinecekler.length + " anahtar temizlendi).");
+      });
+    });
+  </script>
+</body>
+</html>

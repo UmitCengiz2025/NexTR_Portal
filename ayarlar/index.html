@@ -4,42 +4,40 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ayarlar, Lokal Adres &amp; Google Drive · nextr.tr</title>
+  <title>Site Ayarları, Tema &amp; Dokunsal Kontrol · nextr.tr</title>
   <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261210v21">
-  <link rel="stylesheet" href="../static/css/nx_glass_select.css">
-  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;}</style>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261210v22">
+  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-form-grid{margin-bottom:6px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-tick-row{margin-bottom:6px;padding:7px 10px;} .nx-a5-footer{margin-top:6px;padding-top:6px;}</style>
   <script src="../config.js"></script>
-  <script src="../static/js/nx_tema_tekil.js?v=20261210v21"></script>
-  <script src="../static/js/nx_glass_select.js" defer></script>
+  <script src="../static/js/nx_tema_tekil.js?v=20261210v22"></script>
+  <script src="../static/js/nx_tactile_cihaz.js?v=20261210v22"></script>
   <script src="../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
   <script src="../static/js/nx_simge_secici.js?v=20261210v20"></script>
   <script src="../static/js/nx_ust_bar.js?v=20261210v21" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
-  <header class="nx-a5-bar">
-    <div class="nx-a5-bar-sol">
-      <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
-      <div class="nx-a5-title-group">
-        <span class="nx-a5-brand">Ayarlar</span>
-        <span class="nx-a5-subtitle">Tema, lokal sunucu adresi ve Google Drive yedekleme</span>
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Site Ayarları</span>
+          <span class="nx-a5-subtitle">Tema, dokunsal motor, ses ve site geneli modül tercihleri</span>
+        </div>
       </div>
-    </div>
-    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
-        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        <span>Ana Sayfa</span>
-      </a>
-    </nav>
-  </header>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
     <section class="nx-a5-sec" aria-labelledby="ayar-baslik">
       <div class="nx-a5-sec-head">
-        <h1 id="ayar-baslik">Portal Ayarları, Lokal Adres &amp; Google Drive</h1>
+        <h1 id="ayar-baslik">Site Ayarları, Tema &amp; Dokunsal Kontrol</h1>
       </div>
 
       <div id="portalAyarSimgeHost" style="margin-bottom:10px;"></div>
@@ -99,195 +97,108 @@
         </div>
       </div>
 
-      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="rngPortalMasterVol">Master Ses Volümü (<strong id="lblPortalMasterVol">80%</strong>)</label>
-          <input type="range" id="rngPortalMasterVol" min="0" max="100" step="1" value="80">
-        </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="rngPortalTtsHiz">AI Konuşma Hızı (<strong id="lblPortalTtsHiz">1.0x</strong>)</label>
-          <input type="range" id="rngPortalTtsHiz" min="0.7" max="1.4" step="0.05" value="1.0">
-        </div>
-      </div>
-
-      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="inpPortalLokal">Lokal Kayıt / Sunucu Adresi</label>
-          <input type="url" id="inpPortalLokal" class="nx-a5-input" placeholder="http://127.0.0.1:5000">
-        </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="inpPortalDriveCid">Google Drive OAuth Client ID (İsteğe Bağlı)</label>
-          <input type="text" id="inpPortalDriveCid" class="nx-a5-input" placeholder="...apps.googleusercontent.com">
-        </div>
-      </div>
-
-      <div class="nx-a5-field" style="margin-bottom:8px;">
-        <label style="display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface-alt);font-size:13px;cursor:pointer;">
-          <input type="checkbox" id="chkPortalDrive">
-          <span>Google Drive Yedekleme Tercihi: Aktif (Kendi Google Drive hesabıma yedekle/oku)</span>
+      <div class="nx-tick-row" style="gap:14px;flex-wrap:wrap;margin-bottom:8px;">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+          <span>Master Volüm</span>
+          <input type="range" id="rngPortalMasterVol" min="0" max="100" step="1" value="80" style="width:90px;">
+          <strong id="lblPortalMasterVol">80%</strong>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+          <span>AI Konuşma Hızı</span>
+          <input type="range" id="rngPortalTtsHiz" min="0.7" max="1.4" step="0.05" value="1.0" style="width:90px;">
+          <strong id="lblPortalTtsHiz">1.00x</strong>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+          <span>Kalibrasyon Ofset</span>
+          <input type="range" id="rngPortalKalibOfset" min="-15" max="15" step="1" value="0" style="width:80px;">
+          <strong id="lblPortalKalibOfset">0 dB</strong>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+          <span>SPL Limit</span>
+          <input type="range" id="rngPortalSplLimit" min="70" max="105" step="1" value="95" style="width:80px;">
+          <strong id="lblPortalSplLimit">95 dB</strong>
         </label>
       </div>
 
-      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
-        <button type="button" class="nx-dev-act-btn is-primary" id="btnPortalAyarKaydet" title="Ayarları Kaydet">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11l3 3v11H5z"/><path d="M9 5v5h6V5"/><path d="M8 19v-5h8v5"/></svg></span>
-          <span>Kaydet</span>
-        </button>
-        <button type="button" class="nx-dev-act-btn" id="btnPortalJsonIndir" title="Portal Verilerini JSON İndir">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 19h16"/></svg></span>
-          <span>JSON</span>
-        </button>
-        <button type="button" class="nx-dev-act-btn" id="btnPortalDriveKaydet" title="Drive'a Yedekle">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M12 16v-5"/><path d="M9.5 13.5L12 11l2.5 2.5"/></svg></span>
-          <span>Drive Yaz</span>
-        </button>
-        <button type="button" class="nx-dev-act-btn" id="btnPortalDriveOku" title="Drive'dan Oku">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M12 11v5"/><path d="M9.5 13.5L12 16l2.5-2.5"/></svg></span>
-          <span>Drive Oku</span>
+      <div class="nx-tick-row">
+        <label class="nx-tick-label" for="portalTactileChk">
+          <input type="checkbox" id="portalTactileChk" checked>
+          <span><strong>Fiziksel Cihaz Dokunsal Geri Bildirimi (Tik Sesi &amp; Titreşim)</strong> — Düğme çevirirken ve sürgü kaydırırken tik-tik-tik sesi ve titreşim</span>
+        </label>
+        <button type="button" class="nx-dev-act-btn" id="btnPortalTactileTest" style="flex-shrink:0;" title="Tik Sesini Test Et">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 5 18 12 6 19 6 5"/></svg></span>
+          <span>Tik Test</span>
         </button>
       </div>
 
       <div class="nx-a5-result" id="nx-portal-bilgi">Yükleniyor...</div>
       <div class="nx-a5-footer">
-        <span>nextr.tr · Ekosistem Tercih Merkezi</span>
+        <span>nextr.tr · Site Geneli Tercih Merkezi</span>
       </div>
     </section>
   </main>
+
   <script>
-    var gsiToken = null;
-    function tumPortalVerisiTopla() {
-      var veri = {};
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && k.indexOf("nx_") === 0) veri[k] = localStorage.getItem(k);
-      }
-      return veri;
-    }
-    function driveTokenIste(cid) {
-      return new Promise(function (resolve, reject) {
-        if (gsiToken) { resolve(gsiToken); return; }
-        if (!cid) { reject(new Error("Google Client ID girilmemiş. Yerel JSON indirme her zaman hazırdır.")); return; }
-        if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-          reject(new Error("Google kimlik servisi yüklenemedi.")); return;
-        }
-        window.google.accounts.oauth2.initTokenClient({
-          client_id: cid,
-          scope: "https://www.googleapis.com/auth/drive.file",
-          callback: function (r) {
-            if (r && r.error) reject(new Error(r.error));
-            else { gsiToken = r.access_token; resolve(gsiToken); }
-          }
-        }).requestAccessToken({ prompt: "" });
-      });
-    }
     document.addEventListener("DOMContentLoaded", function () {
-      var el = document.getElementById("nx-portal-bilgi");
-      var inpL = document.getElementById("inpPortalLokal");
-      var inpC = document.getElementById("inpPortalDriveCid");
-      var chkD = document.getElementById("chkPortalDrive");
-      inpL.value = localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000";
-      inpC.value = localStorage.getItem("nx_drive_client_id") || "";
-      chkD.checked = localStorage.getItem("nx_drive_aktif") === "1";
-
-      if (el && window.NEXTR_CONFIG) {
-        el.textContent = (window.NEXTR_CONFIG.SITE_DOMAIN || "nextr.tr") + " · " + (window.NEXTR_CONFIG.VERSION || "v2026") + " · Lokal: " + inpL.value;
-      }
       if (window.NexTRTema && window.NexTRTema.bagla) window.NexTRTema.bagla();
+      if (window.NexTRTactile) window.NexTRTactile.bindSettingsCheckbox("portalTactileChk", "btnPortalTactileTest");
       if (window.NexTRKonusanCizgi && window.NexTRKonusanCizgi.oscSecicileriBagla) window.NexTRKonusanCizgi.oscSecicileriBagla();
-      if (window.NexTRDil && window.NexTRDil.bagla) window.NexTRDil.bagla();
+
       if (window.NexTRSimgeSecici) {
-        window.NexTRSimgeSecici.bagla("portalAyarSimgeHost", [{
-          id: "maestro",
-          kisa: "Maestro AI",
-          baslik: "Konuşan Maestro AI & Ses Ayarları",
-          alt: "AI & Ses",
-          aciklama: "4 rol modu, sesli anlatım, konuşma hızı, üslup ve çizgi ayarları",
-          href: "maestro/index.html",
-          svg: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>',
-          viewBox: "0 0 24 24"
-        }, {
-          id: "diller",
-          kisa: "Diller",
-          baslik: "25 Dil Bayraklı Grup Seçimi",
-          alt: "25 Dil",
-          aciklama: "Türkçe, İngilizce, Almanca, Arapça dahil 25 dil seçimi",
-          href: "diller/index.html",
-          svg: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-          viewBox: "0 0 24 24"
-        }]);
+        window.NexTRSimgeSecici.bagla("portalAyarSimgeHost", [
+          {"id": "maestro", "kisa": "Maestro AI", "baslik": "Konuşan Maestro AI & Ses Ayarları", "alt": "AI & Ses", "aciklama": "4 rol modu, sesli anlatım, konuşma hızı, üslup ve çizgi ayarları", "href": "maestro/index.html", "svg": "<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"></path><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"></path>", "viewBox": "0 0 24 24"},
+          {"id": "diller", "kisa": "Diller", "baslik": "25 Dil Bayraklı Grup Seçimi", "alt": "25 Dil", "aciklama": "Türkçe, İngilizce, Almanca, Arapça dahil 25 dil seçimi", "href": "diller/index.html", "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3.6 9h16.8M3.6 15h16.8\"></path><path d=\"M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path>", "viewBox": "0 0 24 24"},
+          {"id": "donanim", "kisa": "Donanım", "baslik": "Donanım, Kamera & Ses Aygıtları", "alt": "Kamera / Ses", "aciklama": "Kamera, mikrofon, hoparlör ve hitap tercihleri", "href": "donanim/index.html", "svg": "<path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"></path><circle cx=\"12\" cy=\"13\" r=\"4\"></circle>", "viewBox": "0 0 24 24"},
+          {"id": "isitsel", "kisa": "İşitsel", "baslik": "İşitsel Çıkış & SPL Bekçisi", "alt": "SPL Bekçisi", "aciklama": "SPL limiter, AGC, dokunsal tik ve mikrofon trim", "href": "isitsel/index.html", "svg": "<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"></path><path d=\"M19 5a10 10 0 0 1 0 14\"></path>", "viewBox": "0 0 24 24"},
+          {"id": "uslup", "kisa": "Üslup", "baslik": "Konuşma Tarzı, Lehçe & Üslup", "alt": "Rapor Notu", "aciklama": "Yerel lehçe, anlatım modu ve klinik rapor kilidi", "href": "uslup/index.html", "svg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"></path>", "viewBox": "0 0 24 24"},
+          {"id": "gorsel", "kisa": "Görsel", "baslik": "Görsel, Tema & Erişilebilirlik", "alt": "Erişim", "aciklama": "Tema, yazı ölçeği, yüksek kontrast ve hareket tercihleri", "href": "gorsel/index.html", "svg": "<path d=\"M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>", "viewBox": "0 0 24 24"},
+          {"id": "profil", "kisa": "Profil", "baslik": "Klinisyen & Akademik Profil", "alt": "Profil", "aciklama": "Kullanıcı statüsü, unvan ve kurum bilgileri", "href": "profil/index.html", "svg": "<path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle>", "viewBox": "0 0 24 24"},
+          {"id": "kayit", "kisa": "Kayıt & Drive", "baslik": "Kayıt Hedefleri, Lokal Adres & Google Drive", "alt": "Lokal / Bulut", "aciklama": "JSON/CSV, lokal sunucu adresi ve Google Drive yedeği", "href": "kayit/index.html", "svg": "<path d=\"M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"></path><path d=\"M12 12v6\"></path><path d=\"M9.5 15.5L12 18l2.5-2.5\"></path>", "viewBox": "0 0 24 24"},
+          {"id": "kvkk", "kisa": "KVKK", "baslik": "KVKK Yerel Veri & Yedekleme", "alt": "Veri Yedek", "aciklama": "Yerel veri envanteri, yedek indirme/yükleme ve sıfırlama", "href": "kvkk/index.html", "svg": "<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"></rect><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"></path>", "viewBox": "0 0 24 24"}
+        ]);
       }
 
-      var rngVol = document.getElementById("rngPortalMasterVol");
-      var lblVol = document.getElementById("lblPortalMasterVol");
-      var rngHiz = document.getElementById("rngPortalTtsHiz");
-      var lblHiz = document.getElementById("lblPortalTtsHiz");
-      function sesAyarYukle() {
+      function sesAyarOku() {
         var s = { masterVolum: 80, kalibOfsetDb: 0, splLimitDb: 95, ttsHiz: 1.0, ttsVolum: 100 };
         try {
-          var r = JSON.parse(localStorage.getItem("nx_ses_ayarlar") || "{}");
-          if (r.masterVolum !== undefined) s.masterVolum = Number(r.masterVolum);
-          if (r.ttsHiz !== undefined) s.ttsHiz = Number(r.ttsHiz);
+          var p = JSON.parse(localStorage.getItem("nx_ses_ayarlar") || "{}");
+          for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) s[k] = Number(p[k]);
         } catch (_) {}
         return s;
       }
-      function sesAyarYaz() {
-        var s = sesAyarYukle();
-        if (rngVol) s.masterVolum = Number(rngVol.value);
-        if (rngHiz) s.ttsHiz = Number(rngHiz.value);
-        if (lblVol) lblVol.textContent = s.masterVolum + "%";
-        if (lblHiz) lblHiz.textContent = s.ttsHiz.toFixed(2) + "x";
+
+      var rV = document.getElementById("rngPortalMasterVol"), lV = document.getElementById("lblPortalMasterVol");
+      var rH = document.getElementById("rngPortalTtsHiz"), lH = document.getElementById("lblPortalTtsHiz");
+      var rK = document.getElementById("rngPortalKalibOfset"), lK = document.getElementById("lblPortalKalibOfset");
+      var rS = document.getElementById("rngPortalSplLimit"), lS = document.getElementById("lblPortalSplLimit");
+
+      function sesYaz() {
+        var s = sesAyarOku();
+        if (rV) s.masterVolum = Number(rV.value);
+        if (rH) s.ttsHiz = Number(rH.value);
+        if (rK) s.kalibOfsetDb = Number(rK.value);
+        if (rS) s.splLimitDb = Number(rS.value);
+        if (lV) lV.textContent = s.masterVolum + "%";
+        if (lH) lH.textContent = Number(s.ttsHiz).toFixed(2) + "x";
+        if (lK) lK.textContent = (s.kalibOfsetDb > 0 ? "+" : "") + s.kalibOfsetDb + " dB";
+        if (lS) lS.textContent = s.splLimitDb + " dB";
         try { localStorage.setItem("nx_ses_ayarlar", JSON.stringify(s)); } catch (_) {}
       }
-      var ilkSes = sesAyarYukle();
-      if (rngVol) { rngVol.value = String(ilkSes.masterVolum); lblVol.textContent = ilkSes.masterVolum + "%"; rngVol.addEventListener("input", sesAyarYaz); }
-      if (rngHiz) { rngHiz.value = String(ilkSes.ttsHiz); lblHiz.textContent = Number(ilkSes.ttsHiz).toFixed(2) + "x"; rngHiz.addEventListener("input", sesAyarYaz); }
 
-      document.getElementById("btnPortalAyarKaydet").addEventListener("click", function () {
-        localStorage.setItem("nx_lokal_sunucu_url", inpL.value.trim() || "http://127.0.0.1:5000");
-        localStorage.setItem("nx_drive_client_id", inpC.value.trim());
-        localStorage.setItem("nx_drive_aktif", chkD.checked ? "1" : "0");
-        sesAyarYaz();
-        el.textContent = "Ayarlar kaydedildi. Lokal: " + localStorage.getItem("nx_lokal_sunucu_url");
-      });
-      document.getElementById("btnPortalJsonIndir").addEventListener("click", function () {
-        var b = new Blob([JSON.stringify(tumPortalVerisiTopla(), null, 2)], { type: "application/json;charset=utf-8" });
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(b);
-        a.download = "nextr_portal_yedek.json";
-        a.click();
-      });
-      document.getElementById("btnPortalDriveKaydet").addEventListener("click", function () {
-        driveTokenIste(inpC.value.trim()).then(function (tok) {
-          var q = encodeURIComponent("name='nextr_portal_yedek.json' and trashed=false");
-          return fetch("https://www.googleapis.com/drive/v3/files?q=" + q + "&fields=files(id)", {
-            headers: { Authorization: "Bearer " + tok }
-          }).then(function (r) { return r.json(); }).then(function (d) {
-            var ex = d.files && d.files[0];
-            var f = new FormData();
-            f.append("metadata", new Blob([JSON.stringify({ name: "nextr_portal_yedek.json" })], { type: "application/json" }));
-            f.append("file", new Blob([JSON.stringify(tumPortalVerisiTopla(), null, 2)], { type: "application/json" }));
-            return fetch(ex ? "https://www.googleapis.com/upload/drive/v3/files/" + ex.id + "?uploadType=multipart" : "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", {
-              method: ex ? "PATCH" : "POST", headers: { Authorization: "Bearer " + tok }, body: f
-            });
-          });
-        }).then(function () { el.textContent = "Google Drive yedeği kaydedildi (nextr_portal_yedek.json)."; })
-          .catch(function (err) { el.textContent = err.message; });
-      });
-      document.getElementById("btnPortalDriveOku").addEventListener("click", function () {
-        driveTokenIste(inpC.value.trim()).then(function (tok) {
-          var q = encodeURIComponent("name='nextr_portal_yedek.json' and trashed=false");
-          return fetch("https://www.googleapis.com/drive/v3/files?q=" + q + "&fields=files(id)", {
-            headers: { Authorization: "Bearer " + tok }
-          }).then(function (r) { return r.json(); }).then(function (d) {
-            var ex = d.files && d.files[0];
-            if (!ex) throw new Error("Drive'da nextr_portal_yedek.json bulunamadı.");
-            return fetch("https://www.googleapis.com/drive/v3/files/" + ex.id + "?alt=media", { headers: { Authorization: "Bearer " + tok } });
-          }).then(function (r) { return r.json(); }).then(function (obj) {
-            Object.keys(obj || {}).forEach(function (k) { localStorage.setItem(k, obj[k]); });
-            el.textContent = "Google Drive yedeği başarıyla okundu.";
-          });
-        }).catch(function (err) { el.textContent = err.message; });
-      });
+      var ilk = sesAyarOku();
+      if (rV) { rV.value = String(ilk.masterVolum); rV.addEventListener("input", sesYaz); }
+      if (rH) { rH.value = String(ilk.ttsHiz); rH.addEventListener("input", sesYaz); }
+      if (rK) { rK.value = String(ilk.kalibOfsetDb); rK.addEventListener("input", sesYaz); }
+      if (rS) { rS.value = String(ilk.splLimitDb); rS.addEventListener("input", sesYaz); }
+      sesYaz();
+
+      var bilgi = document.getElementById("nx-portal-bilgi");
+      if (bilgi) {
+        var dom = (window.NEXTR_CONFIG && window.NEXTR_CONFIG.SITE_DOMAIN) || "nextr.tr";
+        var lok = localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000";
+        var drv = localStorage.getItem("nx_drive_aktif") === "1" ? "Açık" : "Kapalı";
+        bilgi.textContent = dom + " · Lokal: " + lok + " · Drive: " + drv;
+      }
     });
   </script>
 </body>

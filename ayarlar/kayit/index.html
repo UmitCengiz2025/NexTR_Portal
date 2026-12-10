@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}</style>
+  <title>Kayıt Hedefleri, Lokal Adres & Google Drive · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261210v22">
+  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-meter-track{height:8px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);border-radius:999px;overflow:hidden;} .nx-meter-fill{height:100%;width:0%;background:var(--nx-accent);transition:width 0.08s linear;}</style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="../../static/js/nx_olcum_kayit.js?v=20261210v22"></script>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_tactile_cihaz.js?v=20261210v22"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261210v21" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Kayıt & Drive</span>
+          <span class="nx-a5-subtitle">Tarayıcı, lokal sunucu adresi ve Google Drive yedekleme</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="ayar-kayit-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="ayar-kayit-h1">Kayıt Hedefleri, Lokal Adres &amp; Drive</h1>
+      </div>
+
+      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px;">
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Lokal Sunucu Kaydı</span><strong id="lblLokAktif">Kapalı</strong></div>
+          <div class="nx-opt-ico-grid" id="grpLokAktif" role="group" aria-label="Lokal Sunucu Kaydı">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="0" data-label="Kapalı" aria-pressed="true" title="Lokal HTTP Kayıt Kapalı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M6 1l12 22"/></svg></span>
+              <span>Kapalı</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="1" data-label="Açık" aria-pressed="false" title="Lokal HTTP Kayıt Açık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><circle cx="7" cy="7.5" r="0.8"/><circle cx="7" cy="16.5" r="0.8"/></svg></span>
+              <span>Açık</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust"><span>Google Drive Yedeği</span><strong id="lblDrvAktif">Kapalı</strong></div>
+          <div class="nx-opt-ico-grid" id="grpDrvAktif" role="group" aria-label="Google Drive Yedeği">
+            <button type="button" class="nx-opt-ico-btn is-active" data-val="0" data-label="Kapalı" aria-pressed="true" title="Drive Yedeği Kapalı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M5 4l14 16"/></svg></span>
+              <span>Kapalı</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-val="1" data-label="Açık" aria-pressed="false" title="Drive Yedeği Açık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M9 14l2 2 4-4"/></svg></span>
+              <span>Açık</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpAktifVaka">Aktif Vaka / Kayıt Kodu</label>
+          <input type="text" id="inpAktifVaka" class="nx-a5-input" placeholder="VK-2026-001">
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpLokalUrl">Lokal Sunucu Adresi</label>
+          <input type="url" id="inpLokalUrl" class="nx-a5-input" placeholder="http://127.0.0.1:5000">
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpDriveClientId">Google OAuth Client ID (İsteğe Bağlı)</label>
+          <input type="text" id="inpDriveClientId" class="nx-a5-input" placeholder="...apps.googleusercontent.com">
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpDriveDosya">Drive Yedek Dosya Adı</label>
+          <input type="text" id="inpDriveDosya" class="nx-a5-input" placeholder="nextr_site_yedek.json">
+        </div>
+      </div>
+
+      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
+        <button type="button" class="nx-dev-act-btn is-primary" id="btnAyarKaydet" title="Kayıt Hedeflerini Kaydet">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11l3 3v11H5z"/><path d="M9 5v5h6V5"/><path d="M8 19v-5h8v5"/></svg></span>
+          <span>Kaydet</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnLokalTest" title="Lokal Adres Bağlantı Testi">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a9.5 9.5 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></span>
+          <span>Test</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnKlasorSec" title="Yerel Klasör Seç">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></span>
+          <span>Klasör</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnAyarJson" title="JSON Dışa Aktar">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 19h16"/></svg></span>
+          <span>JSON</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnAyarCsv" title="CSV Dışa Aktar">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16"/><path d="M10 10v10"/></svg></span>
+          <span>CSV</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnDriveYaz" title="Google Drive'a Yedekle">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M12 16v-5"/><path d="M9.5 13.5L12 11l2.5 2.5"/></svg></span>
+          <span>Drive Yaz</span>
+        </button>
+        <button type="button" class="nx-dev-act-btn" id="btnDriveOku" title="Google Drive'dan Oku">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><path d="M12 11v5"/><path d="M9.5 13.5L12 16l2.5-2.5"/></svg></span>
+          <span>Drive Oku</span>
+        </button>
+        <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
+          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+          <span>Ayarlar</span>
+        </a>
+      </div>
+
+      <div class="nx-a5-result" id="ayarDurumMesaj">Tarayıcı belleği aktif. Lokal adres veya Google Drive bağlantısını yukarıdan yönetebilirsiniz.</div>
+
+      <div class="nx-a5-footer">
+        <span>nextr.tr · Kayıt & Yedekleme Hedefleri</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      function icoGrupBagla(grupId, lblId, basVal, onSec) {
+        var grp = document.getElementById(grupId);
+        var lbl = lblId ? document.getElementById(lblId) : null;
+        if (!grp) return function () {};
+        function ciz(val) {
+          var btns = grp.querySelectorAll(".nx-opt-ico-btn[data-val]");
+          for (var i = 0; i < btns.length; i++) {
+            var aktif = btns[i].getAttribute("data-val") === String(val);
+            btns[i].classList.toggle("is-active", aktif);
+            btns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
+            if (aktif && lbl) {
+              lbl.textContent = btns[i].getAttribute("data-label") || (btns[i].querySelector("span:last-child") ? btns[i].querySelector("span:last-child").textContent.trim() : "");
+            }
+          }
+          grp.setAttribute("data-value", String(val));
+        }
+        grp.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-val]") : null;
+          if (!btn || !grp.contains(btn)) return;
+          var nv = btn.getAttribute("data-val");
+          ciz(nv);
+          if (window.NexTRTactile && typeof window.NexTRTactile.tick === "function") {
+            try { window.NexTRTactile.tick(0, 0.8); } catch (_) {}
+          }
+          if (typeof onSec === "function") onSec(nv);
+        });
+        ciz(basVal);
+        return ciz;
+      }
+
+      var durEl = document.getElementById("ayarDurumMesaj");
+      function durum(m) { if (durEl) durEl.textContent = m; }
+      var kayitApi = window.NexTROlcumKayit;
+      var iVaka = document.getElementById("inpAktifVaka");
+      var iUrl = document.getElementById("inpLokalUrl");
+      var iCid = document.getElementById("inpDriveClientId");
+      var iDos = document.getElementById("inpDriveDosya");
+      var lokAktif = false, drvAktif = false;
+
+      function ayarOku() {
+        var a = kayitApi ? kayitApi.ayarlariOku() : {};
+        var lsUrl = localStorage.getItem("nx_lokal_sunucu_url");
+        var lsCid = localStorage.getItem("nx_drive_client_id");
+        var lsDrv = localStorage.getItem("nx_drive_aktif");
+        iVaka.value = a.aktifVaka || "VK-2026-001";
+        iUrl.value = lsUrl || ("portal" === "portal" ? "http://127.0.0.1:5000" : (a.lokalUrl || "http://127.0.0.1:5000"));
+        iCid.value = lsCid || a.driveClientId || "";
+        iDos.value = a.driveDosyaAd || "nextr_site_yedek.json";
+        lokAktif = Boolean(a.lokalAktif);
+        drvAktif = (lsDrv === "1") || Boolean(a.driveAktif);
+      }
+
+      function ayarYaz(sessiz) {
+        var urlVal = iUrl.value.trim() || "http://127.0.0.1:5000";
+        var cidVal = iCid.value.trim();
+        var dosVal = iDos.value.trim() || "nextr_site_yedek.json";
+        var vakaVal = iVaka.value.trim() || "VK-2026-001";
+        try {
+          localStorage.setItem("nx_lokal_sunucu_url", urlVal);
+          localStorage.setItem("nx_drive_client_id", cidVal);
+          localStorage.setItem("nx_drive_aktif", drvAktif ? "1" : "0");
+        } catch (_) {}
+        if (kayitApi) {
+          kayitApi.ayarlariKaydet({
+            aktifVaka: vakaVal,
+            lokalAktif: lokAktif,
+            lokalUrl: urlVal,
+            driveAktif: drvAktif,
+            driveClientId: cidVal,
+            driveDosyaAd: dosVal
+          });
+        }
+        if (!sessiz) {
+          durum("Kaydedildi · Kod: " + vakaVal + (lokAktif ? " · Lokal: Açık" : "") + (drvAktif ? " · Drive: Açık" : ""));
+        }
+        return { aktifVaka: vakaVal, lokalAktif: lokAktif, lokalUrl: urlVal, driveAktif: drvAktif, driveClientId: cidVal, driveDosyaAd: dosVal };
+      }
+
+      ayarOku();
+      icoGrupBagla("grpLokAktif", "lblLokAktif", lokAktif ? "1" : "0", function (nv) { lokAktif = (nv === "1"); ayarYaz(false); });
+      icoGrupBagla("grpDrvAktif", "lblDrvAktif", drvAktif ? "1" : "0", function (nv) { drvAktif = (nv === "1"); ayarYaz(false); });
+
+      document.getElementById("btnAyarKaydet").addEventListener("click", function () { ayarYaz(false); });
+      document.getElementById("btnAyarJson").addEventListener("click", function () {
+        if ("portal" === "portal") {
+          var veri = { site: "nextr.tr", tarih: new Date().toISOString(), tercihler: {}, kayitlar: kayitApi ? kayitApi.listele() : [] };
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && (k.indexOf("nx_") === 0 || k.indexOf("sud") === 0)) veri.tercihler[k] = localStorage.getItem(k);
+          }
+          var b = new Blob([JSON.stringify(veri, null, 2)], { type: "application/json;charset=utf-8" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(b);
+          a.download = "nextr_site_yedek.json";
+          a.click();
+          durum("Site tercihleri ve kayıtlar JSON olarak indirildi.");
+        } else if (kayitApi) {
+          kayitApi.disaAktarJSON();
+          durum("JSON arşivi indirildi.");
+        }
+      });
+      document.getElementById("btnAyarCsv").addEventListener("click", function () {
+        if (kayitApi) { kayitApi.disaAktarCSV(); durum("CSV tablosu indirildi."); }
+      });
+      document.getElementById("btnLokalTest").addEventListener("click", function () {
+        var a = ayarYaz(true);
+        durum("Lokal adres test ediliyor (" + a.lokalUrl + ")...");
+        fetch(a.lokalUrl, { method: "OPTIONS" }).then(function (r) {
+          durum("Lokal sunucu yanıt verdi (HTTP " + r.status + ").");
+        }).catch(function () {
+          durum("Lokal sunucuya erişilemedi; veriler tarayıcıda tutulmaya devam eder.");
+        });
+      });
+      document.getElementById("btnKlasorSec").addEventListener("click", function () {
+        if (!kayitApi) return;
+        kayitApi.yerelKlasorSec().then(function (ad) {
+          durum("Yerel kayıt klasörü seçildi: " + ad);
+        }).catch(function (err) {
+          durum(err && err.message ? err.message : "Klasör seçilemedi.");
+        });
+      });
+      document.getElementById("btnDriveYaz").addEventListener("click", function () {
+        ayarYaz(true);
+        if (!kayitApi) return;
+        durum("Google Drive bağlantısı başlatılıyor...");
+        kayitApi.driveKaydet(false).then(function (r) {
+          durum("Google Drive yedeği tamamlandı: " + r.dosyaAdi + " (" + r.toplam + " kayıt).");
+        }).catch(function (err) {
+          durum(err && err.message ? err.message : "Google Drive kaydı tamamlanamadı.");
+        });
+      });
+      document.getElementById("btnDriveOku").addEventListener("click", function () {
+        ayarYaz(true);
+        if (!kayitApi) return;
+        durum("Google Drive yedeği okunuyor...");
+        kayitApi.driveOku().then(function (r) {
+          ayarOku();
+          durum("Google Drive'dan okundu: " + r.eklenen + " yeni kayıt eklendi (Toplam: " + r.toplam + ").");
+        }).catch(function (err) {
+          durum(err && err.message ? err.message : "Google Drive okuması tamamlanamadı.");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
