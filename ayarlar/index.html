@@ -12,10 +12,10 @@
   <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-form-grid{margin-bottom:6px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-tick-row{margin-bottom:6px;padding:7px 10px;} .nx-a5-footer{margin-top:6px;padding-top:6px;}</style>
   <script src="../config.js"></script>
   <script src="../static/js/nx_tema_tekil.js?v=20261210v24"></script>
-  <script src="../static/js/nx_tactile_cihaz.js?v=20261210v26"></script>
+  <script src="../static/js/nx_tactile_cihaz.js?v=20261210v27"></script>
   <script src="../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
   <script src="../static/js/nx_simge_secici.js?v=20261210v26"></script>
-  <script src="../static/js/nx_ust_bar.js?v=20261210v26" defer></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261210v27" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -91,6 +91,22 @@
             </button>
             <button type="button" class="nx-opt-ico-btn" data-value="1" data-label="Açık" aria-pressed="false" title="Açık (Manuel)">
               <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></span>
+              <span>Açık</span>
+            </button>
+          </div>
+        </div>
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span>SPL VU-Metre</span>
+            <strong data-opt-lbl="1">Kapalı</strong>
+          </div>
+          <div class="nx-opt-ico-grid" id="portalSplVuSec" data-nx-splvu-secici="1" role="group" aria-label="Site Geneli SPL VU-Metre">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="0" data-label="Kapalı" aria-pressed="true" title="Ortam SPL Kapalı">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M22 2L2 22"/></svg></span>
+              <span>Kapalı</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="1" data-label="Açık" aria-pressed="false" title="Tüm Sayfalarda Ortam SPL VU-Metre Açık">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></span>
               <span>Açık</span>
             </button>
           </div>
