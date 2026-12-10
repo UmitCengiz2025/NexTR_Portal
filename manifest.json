@@ -1,8 +1,14 @@
 {
+  "id": "/",
   "name": "nextr.tr · Dijital Ekosistem Portalı",
   "short_name": "NexTR",
   "description": "NexTR modüler klinik, finans, algoritmik formül ve iletişim ekosistemi",
   "start_url": "/index.html",
+  "scope": "/",
+  "scope_extensions": [
+    { "origin": "https://odyoloji.nextr.tr" },
+    { "origin": "https://kasa.nextr.tr" }
+  ],
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",

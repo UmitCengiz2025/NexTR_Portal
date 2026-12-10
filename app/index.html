@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>nextr.tr · Uygulama Kabuğu</title>
+  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
+  <link rel="manifest" href="../manifest.json">
+  <style id="nx-first-paint">
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #ffffff; color: #111111; }
+    html[data-theme="dark"], html[data-theme="dark"] body { background-color: #0f1115; color: #f3f4f6; }
+    html[data-theme="renkli"], html[data-theme="renkli"] body { background-color: #f3f7fc; color: #0f172a; }
+    #nxAppFrame { border: 0; width: 100vw; height: 100dvh; display: block; background: transparent; }
+  </style>
+  <script src="../static/js/nx_tema_tekil.js?v=20261210v24"></script>
+</head>
+<body>
+  <iframe id="nxAppFrame" title="NexTR Uygulama" allow="microphone https://odyoloji.nextr.tr https://kasa.nextr.tr; camera https://odyoloji.nextr.tr; autoplay *; fullscreen *; clipboard-read; clipboard-write" allowfullscreen></iframe>
+  <script>
+    (function () {
+      "use strict";
+      var IZINLI_KOKENLER = [
+        "https://nextr.tr",
+        "https://odyoloji.nextr.tr",
+        "https://kasa.nextr.tr",
+        window.location.origin
+      ];
+
+      function beyazListeUrlMi(ham) {
+        try {
+          var u = new URL(String(ham || ""), window.location.href);
+          if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+          if (IZINLI_KOKENLER.indexOf(u.origin) === -1) return "";
+          return u.href;
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function temaRengiGuncelle(tema) {
+        var t = (tema === "dark" || tema === "renkli") ? tema : "light";
+        document.documentElement.setAttribute("data-theme", t);
+        var renk = t === "dark" ? "#0f1115" : (t === "renkli" ? "#f3f7fc" : "#ffffff");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) {
+          meta = document.createElement("meta");
+          meta.setAttribute("name", "theme-color");
+          document.head.appendChild(meta);
+        }
+        meta.setAttribute("content", renk);
+      }
+
+      var params = new URLSearchParams(window.location.search || "");
+      var hedefHam = params.get("u") || "";
+      var gecerliHedef = beyazListeUrlMi(hedefHam);
+      var frame = document.getElementById("nxAppFrame");
+
+      if (!gecerliHedef || gecerliHedef === window.location.href) {
+        window.location.replace("/index.html");
+        return;
+      }
+
+      frame.src = gecerliHedef;
+
+      window.addEventListener("message", function (ev) {
+        if (!ev || IZINLI_KOKENLER.indexOf(ev.origin) === -1) return;
+        var msg = ev.data;
+        if (!msg || typeof msg !== "object") return;
+        if (msg.tip === "nx-git") {
+          var guvenli = beyazListeUrlMi(msg.url || "/index.html");
+          if (guvenli) {
+            try {
+              var u = new URL(guvenli);
+              if (u.origin === window.location.origin) {
+                window.location.href = u.pathname + u.search + u.hash;
+              } else {
+                frame.src = guvenli;
+              }
+            } catch (_) {
+              window.location.href = "/index.html";
+            }
+          } else {
+            window.location.href = "/index.html";
+          }
+        } else if (msg.tip === "nx-tema") {
+          temaRengiGuncelle(msg.tema);
+        } else if (msg.tip === "nx-baslik" && msg.baslik) {
+          document.title = String(msg.baslik);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
