@@ -5,15 +5,14 @@
   var LS_API = "nx_odyoloji_api_url";
   var TUNNEL_CANDIDATES = [
     "https://odyoloji-api.nextr.tr",
-    "https://melissa-berlin-does-vessels.trycloudflare.com",
     "http://127.0.0.1:5055"
   ];
 
-  function normalizeOrigin(raw) {
+  function normalizeOrigin(raw, allowEphemeral) {
     try {
       var u = new URL(String(raw || "").trim());
       var h = u.hostname.toLowerCase();
-      if (u.protocol === "https:" && (h === "nextr.tr" || h.endsWith(".nextr.tr") || h.endsWith(".trycloudflare.com"))) {
+      if (u.protocol === "https:" && (h === "nextr.tr" || h.endsWith(".nextr.tr") || (allowEphemeral && h.endsWith(".trycloudflare.com")))) {
         return u.origin;
       }
       if (u.protocol === "http:" && (h === "127.0.0.1" || h === "localhost") && (u.port === "5055" || u.port === "5000")) {
@@ -24,7 +23,11 @@
   }
 
   var saved = "";
-  try { saved = normalizeOrigin(global.localStorage.getItem(LS_API)); } catch (_) {}
+  try {
+    var savedRaw = global.localStorage.getItem(LS_API);
+    saved = normalizeOrigin(savedRaw, false);
+    if (savedRaw && !saved) global.localStorage.removeItem(LS_API);
+  } catch (_) {}
 
   var cfg = {
     API_BASE_URL: saved || "https://odyoloji-api.nextr.tr",
@@ -37,7 +40,7 @@
     CONNECTED: false,
     ACTIVE_URL: saved || "",
     LAST_CHECK_UTC: "",
-    VERSION: "v2026.12.32"
+    VERSION: "v2026.12.33"
   };
 
   function probeHealth(baseUrl, timeoutMs) {
@@ -61,7 +64,7 @@
     var list = [];
     var seen = {};
     function add(u) {
-      var n = normalizeOrigin(u);
+      var n = normalizeOrigin(u, false);
       if (n && !seen[n]) { seen[n] = true; list.push(n); }
     }
     add(saved);
