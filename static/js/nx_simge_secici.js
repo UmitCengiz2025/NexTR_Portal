@@ -411,6 +411,8 @@
         alan.innerHTML =
           '<div class="nx-secili-cihaz-wrap">' +
             '<div class="nx-secili-cihaz-kart" role="button" tabindex="0" aria-label="Seçili Cihaz Kartı">' +
+              '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
+              '<div class="nx-sck-holo-pul" aria-hidden="true"><span data-sck-kod="1"></span></div>' +
               '<div class="nx-sck-ust">' +
                 '<div class="nx-sck-ico" data-sck-ico="1"></div>' +
                 '<div>' +
@@ -428,6 +430,7 @@
         host.appendChild(alan);
 
         var kartEl = alan.querySelector(".nx-secili-cihaz-kart");
+        var kodEl = alan.querySelector("[data-sck-kod]");
         var icoEl = alan.querySelector("[data-sck-ico]");
         var baslikEl = alan.querySelector("[data-sck-baslik]");
         var altEl = alan.querySelector("[data-sck-alt]");
@@ -443,6 +446,9 @@
           var kId = ogeKimligi(oge, idx);
           kartEl.setAttribute("data-nx-krenk", hashKartRenk(kId, idx));
           kartEl.setAttribute("data-ico-id", kId);
+          if (kodEl) {
+            kodEl.textContent = String(oge.kisa || oge.id || "").slice(0, 5).toUpperCase();
+          }
           icoEl.innerHTML = svgCerceve(oge.svg, oge.viewBox);
           baslikEl.textContent = oge.baslik || oge.kisa || "";
           altEl.textContent = oge.alt || "";

@@ -1573,15 +1573,16 @@ html[data-nx-vitrin-mod="1"] .nx-a5-row::before {
   background-image: var(--c-svg-url);
   background-repeat: repeat;
   background-size: var(--c-svg-size, 26px) var(--c-svg-size, 26px);
-  opacity: 0.24;
-  mix-blend-mode: overlay;
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
   filter: invert(1);
   transition: opacity 0.4s ease;
 }
 
 html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"]::before {
   filter: none;
-  opacity: 0.18;
+  mix-blend-mode: multiply;
+  opacity: 0.11;
 }
 
 html[data-nx-vitrin-mod="1"] .nx-ico-tile::after,
@@ -1589,27 +1590,27 @@ html[data-nx-vitrin-mod="1"] .nx-proj-card::after,
 html[data-nx-vitrin-mod="1"] .nx-a5-row::after {
   content: "";
   position: absolute;
-  inset: -60%;
+  inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(360px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
-    hsl(290, 100%, 85%) 0%,
-    hsl(240, 100%, 80%) 20%,
-    hsl(180, 100%, 75%) 40%,
-    hsl(120, 100%, 75%) 60%,
-    hsl(60, 100%, 75%) 80%,
-    hsl(0, 100%, 75%) 100%,
-    transparent 120%);
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 42%, rgba(0, 0, 0, 0.10) 100%),
+    radial-gradient(280px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+      hsla(285, 85%, 72%, 0.40) 0%,
+      hsla(210, 90%, 68%, 0.32) 28%,
+      hsla(165, 85%, 64%, 0.26) 54%,
+      hsla(48, 92%, 68%, 0.20) 78%,
+      transparent 100%);
   filter: hue-rotate(var(--h-hue-rotate, 0deg));
-  mix-blend-mode: color-dodge;
-  opacity: 0.34;
+  mix-blend-mode: soft-light;
+  opacity: 0.22;
   transition: opacity 0.2s ease;
 }
 
 html[data-nx-vitrin-mod="1"] .nx-ico-tile:hover::after,
 html[data-nx-vitrin-mod="1"] .nx-proj-card:hover::after,
 html[data-nx-vitrin-mod="1"] .nx-a5-row:hover::after {
-  opacity: 0.56;
+  opacity: 0.36;
 }
 
 html[data-nx-vitrin-mod="1"] .nx-ico-tile > *,
@@ -1619,15 +1620,15 @@ html[data-nx-vitrin-mod="1"] .nx-a5-row > * {
   z-index: 2;
 }
 
-/* Sabit 8 UC_EA Örnek HTML Kart Rengi (Asla Değişmez) */
-html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] { background: #c0c0c0 !important; color: #222222 !important; border-color: #9ca3af !important; }
-html[data-nx-vitrin-mod="1"] [data-nx-vrenk="1"] { background: #3730a3 !important; color: #ffffff !important; }
-html[data-nx-vitrin-mod="1"] [data-nx-vrenk="2"] { background: #7e22ce !important; color: #ffffff !important; }
-html[data-nx-vitrin-mod="1"] [data-nx-vrenk="3"] { background: #ea580c !important; color: #ffffff !important; }
-html[data-nx-vitrin-mod="1"] [data-nx-vrenk="4"] { background: #0e7490 !important; color: #ffffff !important; }
-html[data-nx-vitrin-mod="1"] [data-nx-vrenk="5"] { background: #374151 !important; color: #ffffff !important; }
-html[data-nx-vitrin-mod="1"] [data-nx-vrenk="6"] { background: #15803d !important; color: #ffffff !important; }
-html[data-nx-vitrin-mod="1"] [data-nx-vrenk="7"] { background: #34495e !important; color: #ffffff !important; }
+/* Sabit 8 UC_EA Örnek HTML Kart Rengi (Derinleştirilmiş Metalik Kontrast — Asla Değişmez) */
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] { background: linear-gradient(145deg, #d6dce4 0%, #b8c2cf 100%) !important; color: #111827 !important; border-color: rgba(15, 23, 42, 0.22) !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="1"] { background: linear-gradient(145deg, #3730a3 0%, #241e73 100%) !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="2"] { background: linear-gradient(145deg, #6b21a8 0%, #4a1478 100%) !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="3"] { background: linear-gradient(145deg, #c2410c 0%, #9a3412 100%) !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="4"] { background: linear-gradient(145deg, #0c6278 0%, #084454 100%) !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="5"] { background: linear-gradient(145deg, #374151 0%, #1f2937 100%) !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="6"] { background: linear-gradient(145deg, #146c35 0%, #0d4f26 100%) !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="7"] { background: linear-gradient(145deg, #334155 0%, #1e293b 100%) !important; color: #ffffff !important; }
 
 html[data-nx-vitrin-mod="1"] [data-nx-vrenk] span,
 html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-proj-card-baslik,
@@ -1636,7 +1637,17 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-a5-row-title,
 html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-a5-row-sub,
 html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-a5-badge {
   color: inherit !important;
-  opacity: 0.96;
+  opacity: 0.98;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
+}
+
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] span,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-proj-card-baslik,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-proj-card-alt,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-a5-row-title,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-a5-row-sub,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-a5-badge {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-ico-box,
@@ -1649,9 +1660,9 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-a5-ico {
 }
 
 html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
-  background: rgba(0, 0, 0, 0.08);
-  border-color: rgba(0, 0, 0, 0.18);
-  color: #222222 !important;
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.20);
+  color: #111827 !important;
 }
 
 /* ============================================================================
@@ -1681,11 +1692,11 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 14px 16px;
+  padding: 18px 16px 14px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #ffffff;
-  background: #3730a3;
+  background: linear-gradient(145deg, #3730a3 0%, #241e73 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px rgba(15, 23, 42, 0.22);
   transform-style: preserve-3d;
   will-change: transform;
@@ -1704,39 +1715,50 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   background-image: var(--c-svg-url);
   background-repeat: repeat;
   background-size: var(--c-svg-size, 26px) var(--c-svg-size, 26px);
-  opacity: 0.24;
-  mix-blend-mode: overlay;
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
   filter: invert(1);
 }
 
 .nx-secili-cihaz-kart[data-nx-krenk="0"]::before {
   filter: none;
-  opacity: 0.18;
+  mix-blend-mode: multiply;
+  opacity: 0.10;
 }
 
 .nx-secili-cihaz-kart::after {
   content: "";
   position: absolute;
-  inset: -65%;
+  inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(420px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
-    hsl(290, 100%, 86%) 0%,
-    hsl(240, 100%, 82%) 20%,
-    hsl(180, 100%, 76%) 40%,
-    hsl(120, 100%, 76%) 60%,
-    hsl(60, 100%, 76%) 80%,
-    hsl(0, 100%, 76%) 100%,
-    transparent 120%);
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(255, 255, 255, 0.10) 52%, rgba(0, 0, 0, 0.12) 100%),
+    radial-gradient(280px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+      hsla(285, 85%, 72%, 0.42) 0%,
+      hsla(210, 90%, 68%, 0.34) 28%,
+      hsla(165, 85%, 64%, 0.28) 54%,
+      hsla(48, 92%, 68%, 0.22) 78%,
+      transparent 100%);
   filter: hue-rotate(var(--h-hue-rotate, 180deg));
-  mix-blend-mode: color-dodge;
-  opacity: 0.36;
+  mix-blend-mode: soft-light;
+  opacity: 0.34;
   transition: opacity 0.18s ease;
+}
+
+.nx-secili-cihaz-kart[data-nx-krenk="0"]::after {
+  mix-blend-mode: overlay;
+  opacity: 0.28;
 }
 
 .nx-secili-cihaz-kart:hover::after,
 .nx-secili-cihaz-kart.is-tracking::after {
-  opacity: 0.62;
+  opacity: 0.52;
+}
+
+.nx-secili-cihaz-kart[data-nx-krenk="0"]:hover::after,
+.nx-secili-cihaz-kart[data-nx-krenk="0"].is-tracking::after {
+  opacity: 0.42;
 }
 
 .nx-secili-cihaz-kart > * {
@@ -1744,19 +1766,71 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   z-index: 2;
 }
 
-.nx-secili-cihaz-kart[data-nx-krenk="0"] { background: #c0c0c0; color: #1f2937; border-color: #9ca3af; }
-.nx-secili-cihaz-kart[data-nx-krenk="1"] { background: #3730a3; color: #ffffff; }
-.nx-secili-cihaz-kart[data-nx-krenk="2"] { background: #7e22ce; color: #ffffff; }
-.nx-secili-cihaz-kart[data-nx-krenk="3"] { background: #ea580c; color: #ffffff; }
-.nx-secili-cihaz-kart[data-nx-krenk="4"] { background: #0e7490; color: #ffffff; }
-.nx-secili-cihaz-kart[data-nx-krenk="5"] { background: #374151; color: #ffffff; }
-.nx-secili-cihaz-kart[data-nx-krenk="6"] { background: #15803d; color: #ffffff; }
-.nx-secili-cihaz-kart[data-nx-krenk="7"] { background: #34495e; color: #ffffff; }
+/* Hologram Üst Gökkuşağı Şeridi & Sağ Üst Dairesel Hologram Pulu (Metni Patlatmaz) */
+.nx-sck-holo-ust {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(90deg, #ff6b9d, #ffd166, #06d6a0, #38bdf8, #a78bfa, #ff6b9d);
+  background-size: 220% 100%;
+  background-position: var(--h-mouse-x, 50%) 50%;
+  filter: hue-rotate(var(--h-hue-rotate, 180deg)) saturate(1.25);
+  opacity: 0.92;
+}
+
+.nx-sck-holo-pul {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: radial-gradient(circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+    #f5d0fe 0%,
+    #bae6fd 28%,
+    #bbf7d0 56%,
+    #fef08a 80%,
+    #e2e8f0 100%);
+  filter: hue-rotate(var(--h-hue-rotate, 180deg));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+}
+
+.nx-sck-holo-pul span {
+  color: #0f172a;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.nx-secili-cihaz-kart[data-nx-krenk="0"] { background: linear-gradient(145deg, #d6dce4 0%, #b8c2cf 100%); color: #111827; border-color: rgba(15, 23, 42, 0.22); }
+.nx-secili-cihaz-kart[data-nx-krenk="1"] { background: linear-gradient(145deg, #3730a3 0%, #241e73 100%); color: #ffffff; }
+.nx-secili-cihaz-kart[data-nx-krenk="2"] { background: linear-gradient(145deg, #6b21a8 0%, #4a1478 100%); color: #ffffff; }
+.nx-secili-cihaz-kart[data-nx-krenk="3"] { background: linear-gradient(145deg, #c2410c 0%, #9a3412 100%); color: #ffffff; }
+.nx-secili-cihaz-kart[data-nx-krenk="4"] { background: linear-gradient(145deg, #0c6278 0%, #084454 100%); color: #ffffff; }
+.nx-secili-cihaz-kart[data-nx-krenk="5"] { background: linear-gradient(145deg, #374151 0%, #1f2937 100%); color: #ffffff; }
+.nx-secili-cihaz-kart[data-nx-krenk="6"] { background: linear-gradient(145deg, #146c35 0%, #0d4f26 100%); color: #ffffff; }
+.nx-secili-cihaz-kart[data-nx-krenk="7"] { background: linear-gradient(145deg, #334155 0%, #1e293b 100%); color: #ffffff; }
 
 .nx-sck-ust {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding-right: 46px;
 }
 
 .nx-sck-ico {
@@ -1764,16 +1838,17 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   height: 46px;
   flex: 0 0 auto;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.14);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .nx-secili-cihaz-kart[data-nx-krenk="0"] .nx-sck-ico {
-  border-color: rgba(0, 0, 0, 0.18);
-  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(15, 23, 42, 0.22);
+  background: rgba(15, 23, 42, 0.08);
+  color: #111827;
 }
 
 .nx-sck-ico svg {
@@ -1790,18 +1865,24 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   font-size: 14.5px;
   font-weight: 600;
   line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.52);
 }
 
 .nx-sck-alt {
   font-size: 11.5px;
-  opacity: 0.84;
+  color: rgba(248, 250, 252, 0.92);
+  opacity: 1;
   margin-top: 2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
 }
 
 .nx-sck-aciklama {
   font-size: 12px;
   line-height: 1.4;
-  opacity: 0.94;
+  color: rgba(255, 255, 255, 0.96);
+  opacity: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
 }
 
 .nx-sck-altbar {
@@ -1809,14 +1890,44 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
   font-size: 11.5px;
-  opacity: 0.92;
+  color: rgba(248, 250, 252, 0.94);
+  opacity: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.nx-sck-altbar strong {
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.nx-secili-cihaz-kart[data-nx-krenk="0"] .nx-sck-baslik,
+.nx-secili-cihaz-kart[data-nx-krenk="0"] .nx-sck-alt,
+.nx-secili-cihaz-kart[data-nx-krenk="0"] .nx-sck-aciklama,
+.nx-secili-cihaz-kart[data-nx-krenk="0"] .nx-sck-altbar {
+  color: #111827;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.nx-secili-cihaz-kart[data-nx-krenk="0"] .nx-sck-alt {
+  color: #1e293b;
 }
 
 .nx-secili-cihaz-kart[data-nx-krenk="0"] .nx-sck-altbar {
-  border-top-color: rgba(0, 0, 0, 0.14);
+  border-top-color: rgba(15, 23, 42, 0.16);
+}
+
+.nx-secili-cihaz-kart[data-nx-krenk="0"] .nx-sck-altbar strong {
+  background: rgba(15, 23, 42, 0.10);
+  border-color: rgba(15, 23, 42, 0.22);
+  color: #0f172a;
 }
 
 @media (max-width: 768px) {
@@ -1827,8 +1938,14 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
     max-width: 100%;
   }
   .nx-secili-cihaz-kart {
-    padding: 12px 13px;
+    padding: 16px 13px 12px;
     gap: 6px;
+  }
+  .nx-sck-holo-pul {
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
   }
 }
 
