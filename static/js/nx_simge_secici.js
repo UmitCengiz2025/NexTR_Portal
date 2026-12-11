@@ -424,7 +424,6 @@
               '<div class="nx-sck-aciklama" data-sck-aciklama="1"></div>' +
               '<div class="nx-sck-altbar">' +
                 '<span data-sck-ipucu="1">Açıyı oynat: fare / parmak sürükle</span>' +
-                '<strong>Cihazı Aç →</strong>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -446,8 +445,11 @@
 
         kartGuncelleFn = function (oge, idx) {
           var kId = ogeKimligi(oge, idx);
+          var cAd = oge.baslik || oge.kisa || "Seçili Cihaz";
           kartEl.setAttribute("data-nx-krenk", hashKartRenk(kId, idx));
           kartEl.setAttribute("data-ico-id", kId);
+          kartEl.setAttribute("aria-label", cAd);
+          kartEl.title = cAd;
           if (kodEl) {
             kodEl.textContent = String(oge.kisa || oge.id || "").slice(0, 5).toUpperCase();
           }

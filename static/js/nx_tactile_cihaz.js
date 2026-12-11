@@ -474,6 +474,23 @@
     var splStream = null;
     var splCtx = null;
     var splRaf = 0;
+    var sonGurultuOlayMs = 0;
+
+    function gurultuOlayiYayinla(dbSpl) {
+      if (!(dbSpl > 40)) return;
+      var simdi = Date.now();
+      if ((simdi - sonGurultuOlayMs) < 30000) return;
+      sonGurultuOlayMs = simdi;
+      try {
+        global.dispatchEvent(new CustomEvent("nx-klinik-olay", {
+          detail: {
+            tip: "ortam_gurultu",
+            db: Number(dbSpl.toFixed(1)),
+            ekran: (document && document.title) || "Klinik Cihaz"
+          }
+        }));
+      } catch (_) {}
+    }
 
     function kalibOfsetOku() {
       try {
@@ -563,6 +580,7 @@
             fill.style.backgroundColor = renk;
           }
           if (valEl) valEl.textContent = dbSpl.toFixed(1) + " dB SPL · " + durumTxt;
+          gurultuOlayiYayinla(dbSpl);
           if (global.NexTRUstBar) {
             if (!an.__nxBagli && typeof global.NexTRUstBar.setSplAnalyser === "function") {
               global.NexTRUstBar.setSplAnalyser(an);
@@ -630,11 +648,211 @@
     });
   }
 
+  /* Tüm 25 Cihazda Ayarlar -> LCD Altı Kullanıcı Favori Ayar Alanı */
+  function initFavoriAyarAlani() {
+    var paneKontrol = document.getElementById("paneKontrol");
+    var paneAyar = document.getElementById("paneAyarlar") || document.getElementById("paneAyar");
+    if (!paneKontrol || !paneAyar) return;
+    var lcd = paneKontrol.querySelector(".nx-lcd");
+    if (!lcd || document.getElementById("nxFavAyarAlan")) return;
+
+    var slug = (document.body && document.body.getAttribute("data-cihaz-slug")) || (location.pathname || "cihaz").replace(/\/+$/, "");
+    var storeKey = "nx_cihaz_fav_ayar:" + slug;
+
+    function favOku() {
+      try {
+        var arr = JSON.parse(global.localStorage.getItem(storeKey) || "[]");
+        return Array.isArray(arr) ? arr.map(String) : [];
+      } catch (_) { return []; }
+    }
+
+    function favYaz(arr) {
+      try {
+        global.localStorage.setItem(storeKey, JSON.stringify(arr || []));
+      } catch (_) {}
+    }
+
+    var kutular = paneAyar.querySelectorAll(".nx-ac-ctrl-kutu");
+    var gruplar = {};
+    var gIdx = 0;
+
+    for (var i = 0; i < kutular.length; i++) {
+      (function (kutu) {
+        var grid = kutu.querySelector("[data-nx-opt-group='1'], [data-nx-fav-ayar], .nx-opt-ico-grid, #ciKanalBar");
+        if (!grid) return;
+        var gId = grid.getAttribute("data-nx-fav-ayar") || grid.id || ("nxOptGrp_" + (++gIdx));
+        if (!grid.id) grid.id = gId;
+
+        var ust = kutu.querySelector(".nx-ac-ctrl-ust");
+        if (!ust) return;
+        var baslikEl = ust.querySelector("span");
+        var lblEl = ust.querySelector("strong");
+        var baslik = kutu.getAttribute("data-fav-baslik") || (baslikEl ? baslikEl.textContent.trim() : gId);
+
+        // Sağ tarafa mevcut etiket + yıldız sabitleme butonunu yerleştir
+        var sag = ust.querySelector(".nx-ac-ctrl-ust-sag");
+        if (!sag) {
+          sag = document.createElement("div");
+          sag.className = "nx-ac-ctrl-ust-sag";
+          if (lblEl) {
+            ust.insertBefore(sag, lblEl);
+            sag.appendChild(lblEl);
+          } else {
+            ust.appendChild(sag);
+          }
+        }
+
+        if (!sag.querySelector(".nx-fav-pin-btn")) {
+          var pinBtn = document.createElement("button");
+          pinBtn.type = "button";
+          pinBtn.className = "nx-fav-pin-btn";
+          pinBtn.setAttribute("data-fav-pin-id", gId);
+          pinBtn.setAttribute("aria-pressed", "false");
+          pinBtn.title = "Ön panele (LCD altına) favori ayar olarak sabitle";
+          pinBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg>';
+          sag.appendChild(pinBtn);
+
+          pinBtn.addEventListener("click", function () {
+            var liste = favOku();
+            var ix = liste.indexOf(gId);
+            if (ix === -1) liste.push(gId);
+            else liste.splice(ix, 1);
+            favYaz(liste);
+            tick(0, 0.85);
+            cizFavoriler();
+          });
+        }
+
+        gruplar[gId] = {
+          id: gId,
+          baslik: baslik,
+          kutu: kutu,
+          grid: grid,
+          lblEl: lblEl
+        };
+      })(kutular[i]);
+    }
+
+    var favAlan = document.createElement("div");
+    favAlan.id = "nxFavAyarAlan";
+    favAlan.className = "nx-fav-ayar-alan";
+    favAlan.hidden = true;
+    lcd.parentNode.insertBefore(favAlan, lcd.nextSibling);
+
+    function kaynakBtnleriAl(grid) {
+      return grid.querySelectorAll("button[data-value], button[data-nx-toggle-for], button[data-ci-ch]");
+    }
+
+    function pinDurumGuncelle(liste) {
+      var pins = paneAyar.querySelectorAll(".nx-fav-pin-btn[data-fav-pin-id]");
+      for (var p = 0; p < pins.length; p++) {
+        var pid = pins[p].getAttribute("data-fav-pin-id");
+        var on = liste.indexOf(pid) !== -1;
+        pins[p].classList.toggle("is-pinned", on);
+        pins[p].setAttribute("aria-pressed", on ? "true" : "false");
+        pins[p].title = on ? "Ön panelden favori ayarı kaldır" : "Ön panele (LCD altına) favori ayar olarak sabitle";
+      }
+    }
+
+    function cizFavoriler() {
+      var liste = favOku().filter(function (id) { return Boolean(gruplar[id]); });
+      pinDurumGuncelle(liste);
+      favAlan.innerHTML = "";
+      if (!liste.length) {
+        favAlan.hidden = true;
+        return;
+      }
+      favAlan.hidden = false;
+
+      liste.forEach(function (gId) {
+        var g = gruplar[gId];
+        var box = document.createElement("div");
+        box.className = "nx-fav-ayar-kutu";
+        box.setAttribute("data-fav-kutu", gId);
+
+        var ust = document.createElement("div");
+        ust.className = "nx-fav-ayar-ust";
+        var sol = document.createElement("span");
+        sol.textContent = g.baslik;
+
+        var sag = document.createElement("div");
+        sag.className = "nx-ac-ctrl-ust-sag";
+        var deg = document.createElement("strong");
+        deg.textContent = g.lblEl ? g.lblEl.textContent.trim() : "";
+
+        var kaldirBtn = document.createElement("button");
+        kaldirBtn.type = "button";
+        kaldirBtn.className = "nx-fav-ayar-unpin";
+        kaldirBtn.title = "Favori kısayoldan kaldır";
+        kaldirBtn.setAttribute("aria-label", g.baslik + " favori kısayolunu kaldır");
+        kaldirBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        kaldirBtn.addEventListener("click", function () {
+          var guncel = favOku().filter(function (x) { return x !== gId; });
+          favYaz(guncel);
+          tick(0, 0.75);
+          cizFavoriler();
+        });
+
+        sag.appendChild(deg);
+        sag.appendChild(kaldirBtn);
+        ust.appendChild(sol);
+        ust.appendChild(sag);
+        box.appendChild(ust);
+
+        var btnsWrap = document.createElement("div");
+        btnsWrap.className = "nx-fav-ayar-btns";
+
+        var kBtns = kaynakBtnleriAl(g.grid);
+        for (var b = 0; b < kBtns.length; b++) {
+          (function (srcBtn) {
+            var fb = document.createElement("button");
+            fb.type = "button";
+            var on = srcBtn.classList.contains("is-active");
+            fb.className = "nx-ac-freq-btn" + (on ? " is-active" : "");
+            fb.setAttribute("aria-pressed", on ? "true" : "false");
+            var sp = srcBtn.querySelector("span:not(.nx-opt-ico-box)");
+            fb.textContent = sp ? sp.textContent.trim() : srcBtn.textContent.trim();
+            fb.title = srcBtn.getAttribute("data-label") || srcBtn.title || fb.textContent;
+            fb.addEventListener("click", function () {
+              srcBtn.click();
+              global.setTimeout(cizFavoriler, 0);
+            });
+            btnsWrap.appendChild(fb);
+          })(kBtns[b]);
+        }
+
+        box.appendChild(btnsWrap);
+        favAlan.appendChild(box);
+      });
+    }
+
+    // Ayarlar içindeki değişikliklerde favori alanını senkronize et
+    paneAyar.addEventListener("change", function () {
+      global.setTimeout(cizFavoriler, 0);
+    });
+    paneAyar.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest("[data-ci-ch], .nx-opt-ico-btn, .nx-ac-freq-btn")) {
+        global.setTimeout(cizFavoriler, 0);
+      }
+    });
+
+    var ciBar = document.getElementById("ciKanalBar");
+    if (ciBar && typeof MutationObserver === "function") {
+      try {
+        var obs = new MutationObserver(function () { cizFavoriler(); });
+        obs.observe(ciBar, { childList: true, attributes: true, subtree: true, attributeFilter: ["class"] });
+      } catch (_) {}
+    }
+
+    cizFavoriler();
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { initOptionGroups(); initOrtamSplBar(); });
+    document.addEventListener("DOMContentLoaded", function () { initOptionGroups(); initOrtamSplBar(); initFavoriAyarAlani(); });
   } else {
     initOptionGroups();
     initOrtamSplBar();
+    initFavoriAyarAlani();
   }
 
   /* Sayfa içi dokunsal düğmelere (chip, kademe, data-tick, aksiyon/ayar butonları) otomatik tik bağla */
