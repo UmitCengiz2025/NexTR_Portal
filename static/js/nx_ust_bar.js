@@ -139,10 +139,9 @@
   ];
   var KIM_PROFILLER = [
     { id: "oto", ad: "Otomatik", cinsiyet: "oto", pitch: 1.00, pitchTekSes: 1.00, rateCarpan: 1.00, idx: 0, yerel: "auto", openai: "nova", gemini: "Kore", elevenlabs: "21m00Tcm4TlvDq8ikWAM", azureEn: "en-US-JennyNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, otomatik ses profili etkin." },
-    { id: "emel", ad: "Emel · Kadın", cinsiyet: "kadin", pitch: 1.06, pitchTekSes: 1.20, rateCarpan: 1.02, idx: 0, yerel: "emel_klinik", openai: "nova", gemini: "Kore", elevenlabs: "EXAVITQu4vr4xnSDxMaL", azureEn: "en-US-JennyNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, ben Emel. Klinik anlatım için hazırım." },
-    { id: "ahmet", ad: "Ahmet · Erkek", cinsiyet: "erkek", pitch: 0.90, pitchTekSes: 0.72, rateCarpan: 0.94, idx: 1, yerel: "ahmet_teknik", openai: "onyx", gemini: "Charon", elevenlabs: "TxGEqnHWrfWFTfGW9XjX", azureEn: "en-US-GuyNeural", azureTr: "tr-TR-AhmetNeural", onizleme: "Merhaba, ben Ahmet. Teknik değerlendirme için hazırım." },
-    { id: "abla", ad: "Abla · Rehber", cinsiyet: "kadin", pitch: 1.14, pitchTekSes: 1.32, rateCarpan: 1.06, idx: 2, yerel: "cocuk_abla", openai: "shimmer", gemini: "Aoede", elevenlabs: "MF3mGyEYCl7XYWbV9V6O", azureEn: "en-US-AriaNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, ben Abla. Adım adım rehberlik için yanınızdayım." },
-    { id: "akademi", ad: "Akademi · Resmi", cinsiyet: "erkek", pitch: 0.92, pitchTekSes: 0.82, rateCarpan: 0.88, idx: 3, yerel: "akademik_resmi", openai: "alloy", gemini: "Puck", elevenlabs: "ErXwobaYiN019PkySvjV", azureEn: "en-US-DavisNeural", azureTr: "tr-TR-AhmetNeural", onizleme: "Merhaba, akademik profil etkin. Protokol doğrulama hazır." }
+    { id: "sude", ad: "Sude · Kadın", cinsiyet: "kadin", pitch: 1.06, pitchTekSes: 1.20, rateCarpan: 1.02, idx: 0, yerel: "emel_klinik", openai: "nova", gemini: "Kore", elevenlabs: "EXAVITQu4vr4xnSDxMaL", azureEn: "en-US-JennyNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, ben Sude. Klinik anlatım için hazırım." },
+    { id: "umit", ad: "Ümit · Erkek", cinsiyet: "erkek", pitch: 0.90, pitchTekSes: 0.72, rateCarpan: 0.94, idx: 1, yerel: "ahmet_teknik", openai: "onyx", gemini: "Charon", elevenlabs: "TxGEqnHWrfWFTfGW9XjX", azureEn: "en-US-GuyNeural", azureTr: "tr-TR-AhmetNeural", onizleme: "Merhaba, ben Ümit. Teknik değerlendirme için hazırım." },
+    { id: "ela", ad: "Ela · Rehber", cinsiyet: "kadin", pitch: 1.14, pitchTekSes: 1.32, rateCarpan: 1.06, idx: 2, yerel: "cocuk_abla", openai: "shimmer", gemini: "Aoede", elevenlabs: "MF3mGyEYCl7XYWbV9V6O", azureEn: "en-US-AriaNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, ben Ela. Adım adım rehberlik için yanınızdayım." }
   ];
   var GECERLI_KAYNAKLAR = ["oto", "openai", "elevenlabs", "gemini", "azure", "yerel"];
 
@@ -437,6 +436,8 @@
 
   function kimBilgisi(id) {
     var aranan = String(id || "oto").toLowerCase();
+    var eskiHarita = { emel: "sude", ahmet: "umit", abla: "ela", akademi: "umit" };
+    if (eskiHarita[aranan]) aranan = eskiHarita[aranan];
     for (var i = 0; i < KIM_PROFILLER.length; i++) {
       if (KIM_PROFILLER[i].id === aranan) return KIM_PROFILLER[i];
     }
