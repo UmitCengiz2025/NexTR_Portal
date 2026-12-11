@@ -108,7 +108,8 @@
           if (pk.saglayiciSes !== undefined) k.saglayiciSes = String(pk.saglayiciSes || "").trim();
         }
       }
-      var r = cerezOku(ROL_LS) || global.localStorage.getItem(ROL_LS) || "";
+      var r = cerezOku(ROL_LS) || global.localStorage.getItem(ROL_LS) || global.localStorage.getItem("nx_maestro_rol") || global.localStorage.getItem("sudeloji_ui_role_mode") || "";
+      if (r === "klinisyen") r = "odyolog";
       if (r && ROL_ADLARI[r]) rol = r;
     } catch (_) {}
     return {
@@ -152,12 +153,19 @@
       var kisaU = esleme[u.satireMode] || "rehber";
       global.localStorage.setItem("nx_ai_uslup", kisaU);
       cerezYaz("nx_ai_uslup", kisaU);
-      if (p.rol && ROL_ADLARI[p.rol]) {
-        global.localStorage.setItem(ROL_LS, p.rol);
-        cerezYaz(ROL_LS, p.rol);
+      var hedefRol = p.rol === "klinisyen" ? "odyolog" : p.rol;
+      if (hedefRol && ROL_ADLARI[hedefRol]) {
+        global.localStorage.setItem(ROL_LS, hedefRol);
+        global.localStorage.setItem("nx_maestro_rol", hedefRol);
+        global.localStorage.setItem("sudeloji_ui_role_mode", hedefRol === "odyolog" ? "klinisyen" : hedefRol);
+        cerezYaz(ROL_LS, hedefRol);
       }
     } catch (_) {}
-    return ayarOku();
+    var guncel = ayarOku();
+    try {
+      global.dispatchEvent(new CustomEvent("nx-uslup-degisti", { detail: guncel }));
+    } catch (_) {}
+    return guncel;
   }
 
   function adayJsonYollari() {
@@ -413,14 +421,96 @@
     };
   }
 
-  // Açılışta arka planda sessizce sözlüğü önbelleğe al
+  var sonOlayZamani = {};
+  var sonOlayImza = {};
+  var olayDinleyiciKuruldu = false;
+
+  function olayIpucuUret(olayTip, detay) {
+    var d = detay || {};
+    var vars = {
+      kulak: d.kulak || "ilgili",
+      frekans: d.frekans || "test frekansı",
+      ortam_db: d.db !== undefined ? (String(d.db) + " desibel") : "yüksek seviye",
+      ekran: d.ekran || "klinik ölçüm konsolu",
+      cihaz: d.cihaz || d.ekran || "odyoloji cihazı",
+      siddet: d.acDb !== undefined ? (String(d.acDb) + " desibel işitme eşiği") : "aktif seviye"
+    };
+    var temel = uret(olayTip === "ortam_gurultu" ? "odyoloji_rehber" : "odyoloji_olcum", vars, {
+      klinikRapor: olayTip === "abg_maskeleme"
+    });
+    var eylemNotu = "";
+    if (olayTip === "abg_maskeleme") {
+      var abgTxt = d.abgDb !== undefined ? (String(d.abgDb) + " desibel") : "on beş desibel üzerinde";
+      eylemNotu = "Hava kemik aralığı " + vars.kulak + " kulakta " + vars.frekans + " noktasında " + abgTxt + " ölçüldü; kemik yolu maskelemesi uygulayın.";
+    } else if (olayTip === "ortam_gurultu") {
+      eylemNotu = "Ortam gürültüsü " + vars.ortam_db + " ses basınç düzeyini aştı; kabin kapısını ve mikrofon yalıtımını kontrol edin.";
+    } else if (d.mesaj) {
+      eylemNotu = String(d.mesaj);
+    }
+    return [eylemNotu, temel].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+  }
+
+  function olayTetikle(olayTip, detay) {
+    var tip = String(olayTip || "genel").trim();
+    var d = detay || {};
+    var simdi = Date.now();
+    var beklemeMs = tip === "ortam_gurultu" ? 30000 : 20000;
+    var imza = tip + ":" + String(d.kulak || "") + ":" + String(d.frekans || "") + ":" + String(d.abgDb || "");
+    if (tip !== "ortam_gurultu" && sonOlayImza[tip] === imza && (simdi - (sonOlayZamani[tip] || 0)) < 60000) {
+      return null;
+    }
+    if ((simdi - (sonOlayZamani[tip] || 0)) < beklemeMs) {
+      return null;
+    }
+    sonOlayZamani[tip] = simdi;
+    sonOlayImza[tip] = imza;
+
+    var metin = olayIpucuUret(tip, d);
+    try {
+      global.dispatchEvent(new CustomEvent("nx-klinik-ipucu-uretildi", {
+        detail: { tip: tip, metin: metin, detay: d, zamanMs: simdi }
+      }));
+    } catch (_) {}
+
+    if (metin && global.NexTRUstBar && typeof global.NexTRUstBar.seslendir === "function") {
+      try {
+        global.NexTRUstBar.seslendir(metin, { kaynak: "klinik_olay", zorla: Boolean(d.zorlaSes) });
+      } catch (_) {}
+    }
+    return metin;
+  }
+
+  function olayDinleyiciKur() {
+    if (olayDinleyiciKuruldu || typeof global.addEventListener !== "function") return;
+    olayDinleyiciKuruldu = true;
+    global.addEventListener("nx-klinik-olay", function (ev) {
+      var d = ev && ev.detail ? ev.detail : null;
+      if (!d || !d.tip) return;
+      olayTetikle(d.tip, d);
+    });
+    global.addEventListener("nx-spl-olcum", function (ev) {
+      var d = ev && ev.detail ? ev.detail : null;
+      if (!d || typeof d.dbSpl !== "number") return;
+      if (d.dbSpl > 40) {
+        olayTetikle("ortam_gurultu", {
+          db: Number(d.dbSpl.toFixed(1)),
+          ekran: (global.document && global.document.title) || "Klinik Cihaz"
+        });
+      }
+    });
+  }
+
+  // Açılışta arka planda sessizce sözlüğü önbelleğe al ve klinik olay dinleyicisini başlat
   yukle();
+  olayDinleyiciKur();
 
   global.NexTRUslupMotoru = {
     yukle: yukle,
     ayarOku: ayarOku,
     ayarYaz: ayarYaz,
     uret: uret,
+    olayIpucuUret: olayIpucuUret,
+    olayTetikle: olayTetikle,
     talimatOlustur: talimatOlustur,
     saglayiciSesKatalogu: saglayiciSesKatalogu,
     istatistik: istatistik,

@@ -267,8 +267,78 @@
     ayarlar: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
     ay: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
     gunes: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/>',
-    cikis: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>'
+    cikis: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+    vitrin: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/>'
   };
+
+  var VITRIN_MOD_ANAHTAR = "nx_vitrin_modu";
+  function vitrinModuAcikMi() {
+    try {
+      var ck = cerezOku(VITRIN_MOD_ANAHTAR);
+      if (ck === "1") return true;
+      if (ck === "0") return false;
+      return global.localStorage.getItem(VITRIN_MOD_ANAHTAR) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+  function vitrinModuScriptYukle(cb) {
+    if (global.NexTRVitrinModu) {
+      if (typeof cb === "function") cb(global.NexTRVitrinModu);
+      return;
+    }
+    if (global.__nxVitrinScriptYukleniyor) return;
+    global.__nxVitrinScriptYukleniyor = true;
+    var s = document.createElement("script");
+    s.src = "/static/js/nx_vitrin_modu.js?v=20261211v1";
+    s.async = true;
+    s.onload = function () {
+      global.__nxVitrinScriptYukleniyor = false;
+      if (global.NexTRVitrinModu && typeof cb === "function") cb(global.NexTRVitrinModu);
+    };
+    s.onerror = function () { global.__nxVitrinScriptYukleniyor = false; };
+    document.head.appendChild(s);
+  }
+  function vitrinModuUygula(acik, kaydet) {
+    var on = Boolean(acik);
+    if (kaydet !== false) {
+      try { global.localStorage.setItem(VITRIN_MOD_ANAHTAR, on ? "1" : "0"); } catch (_) {}
+      cerezYaz(VITRIN_MOD_ANAHTAR, on ? "1" : "0");
+    }
+    if (document.documentElement) {
+      if (on) document.documentElement.setAttribute("data-nx-vitrin-mod", "1");
+      else document.documentElement.removeAttribute("data-nx-vitrin-mod");
+    }
+    var btn = document.getElementById("nxBarVitrinModBtn");
+    if (btn) {
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    if (on) {
+      vitrinModuScriptYukle(function (vm) { vm.etkinlestir(); });
+    } else if (global.NexTRVitrinModu && typeof global.NexTRVitrinModu.kapat === "function") {
+      global.NexTRVitrinModu.kapat();
+    }
+  }
+  function uslupMotoruGarantile() {
+    if (global.NexTRUslupMotoru && typeof global.NexTRUslupMotoru.yukle === "function") {
+      global.NexTRUslupMotoru.yukle().catch(function () {});
+      return;
+    }
+    if (global.__nxUslupMotoruYukleniyor) return;
+    global.__nxUslupMotoruYukleniyor = true;
+    var s = document.createElement("script");
+    s.src = "/static/js/nx_uslup_motoru.js?v=20261210v38";
+    s.async = true;
+    s.onload = function () {
+      global.__nxUslupMotoruYukleniyor = false;
+      if (global.NexTRUslupMotoru && typeof global.NexTRUslupMotoru.yukle === "function") {
+        global.NexTRUslupMotoru.yukle().catch(function () {});
+      }
+    };
+    s.onerror = function () { global.__nxUslupMotoruYukleniyor = false; };
+    document.head.appendChild(s);
+  }
 
   function cerezAlanEki() {
     try {
@@ -2976,6 +3046,38 @@
     return "../index.html";
   }
 
+  function tekilGeriCalistir(ev) {
+    if (typeof global.__nxAktifSimgeGeri === "function") {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      global.__nxAktifSimgeGeri();
+      return;
+    }
+    var pKont = document.getElementById("paneKontrol");
+    if (pKont && !pKont.classList.contains("is-active") && typeof global.switchPane === "function") {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      global.switchPane("kontrol");
+      return;
+    }
+    var pDetay = document.getElementById("paneDetay");
+    var bListeDon = document.getElementById("btnListeDon");
+    if (pDetay && pDetay.classList.contains("is-active") && bListeDon) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      bListeDon.click();
+      return;
+    }
+    if (ayarAltSayfasiMi()) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      global.location.href = ayarUstAdresiBul();
+      return;
+    }
+    if (ev && ev.currentTarget && ev.currentTarget.tagName === "A") {
+      var hr = String(ev.currentTarget.getAttribute("href") || "").trim();
+      if (hr && hr !== "#") return;
+    }
+    if (ev && ev.preventDefault) ev.preventDefault();
+    geriGit();
+  }
+
   function geriButonuVarMi(nav) {
     if (!nav) return false;
     var linkler = nav.querySelectorAll("a, button");
@@ -2989,8 +3091,13 @@
   }
 
   function mevcutLinkleriNormalizeEt(nav) {
+    var kalintiGeri = document.querySelectorAll(".nx-ico-geri-bar, .nx-ico-geri-btn, #btnCihazGeri");
+    for (var g = 0; g < kalintiGeri.length; g++) {
+      if (!nav.contains(kalintiGeri[g])) kalintiGeri[g].remove();
+    }
     var linkler = Array.prototype.slice.call(nav.querySelectorAll("a, button"));
     var isAna = anaSayfaMi(nav);
+    var bulunanGeriSay = 0;
     for (var i = 0; i < linkler.length; i++) {
       var el = linkler[i];
       for (var k = 0; k < el.childNodes.length; k++) {
@@ -3005,13 +3112,19 @@
       var hamMetin = (sp ? sp.textContent : el.textContent || "").trim();
       var altMetin = hamMetin.toLowerCase();
       var baslik = String(el.title || el.getAttribute("aria-label") || "").toLowerCase();
-      if (altMetin === "geri" || altMetin === "← geri" || baslik.indexOf("geri") !== -1 || el.id === "nxBarGeriBtn" || el.id === "btnCihazGeri" || el.getAttribute("data-nx-geri") === "1") {
-        if (isAna) {
+      if (altMetin === "geri" || altMetin === "← geri" || baslik.indexOf("geri") !== -1 || el.id === "nxBarGeriBtn" || el.id === "btnCihazGeri" || el.id === "btnKayitGeri" || el.getAttribute("data-nx-geri") === "1") {
+        if (isAna || bulunanGeriSay > 0) {
           el.remove();
           continue;
         }
+        bulunanGeriSay++;
+        el.id = "nxBarGeriBtn";
         el.setAttribute("data-nx-geri", "1");
         if (sp) sp.textContent = "Geri";
+        if (!el.getAttribute("data-nx-tekil-geri-bagli")) {
+          el.setAttribute("data-nx-tekil-geri-bagli", "1");
+          el.addEventListener("click", tekilGeriCalistir);
+        }
       }
       if (altMetin === "ana sayfa" || altMetin === "ana" || altMetin === "home" || baslik.indexOf("ana sayfa") !== -1 || el.id === "nxBarAnaBtn" || el.getAttribute("data-nx-ana") === "1") {
         if (isAna) {
@@ -3627,19 +3740,37 @@
     var isAna = anaSayfaMi(nav);
     var pwaMod = pwaStandaloneMi();
 
-    if (!isAna) {
-      if (!geriButonuVarMi(nav)) {
-        var geriBtn = butonOlustur("nxBarGeriBtn", "Geri", IKONLAR.geri, "Bir Önceki Ekrana Dön", function () {
-          if (ayarAltSayfasiMi()) {
-            global.location.href = ayarUstAdresiBul();
-          } else {
-            geriGit();
-          }
-        });
-        geriBtn.setAttribute("data-nx-geri", "1");
-        if (nav.firstChild) nav.insertBefore(geriBtn, nav.firstChild);
-        else nav.appendChild(geriBtn);
+    if (!geriButonuVarMi(nav)) {
+      var geriBtn = butonOlustur("nxBarGeriBtn", "Geri", IKONLAR.geri, "Bir Önceki Ekrana Dön", tekilGeriCalistir);
+      geriBtn.setAttribute("data-nx-geri", "1");
+      if (nav.firstChild) nav.insertBefore(geriBtn, nav.firstChild);
+      else nav.appendChild(geriBtn);
+    } else {
+      var korunanGeri = nav.querySelector("#nxBarGeriBtn, [data-nx-geri='1']");
+      if (korunanGeri && nav.firstChild && korunanGeri !== nav.firstChild) {
+        nav.insertBefore(korunanGeri, nav.firstChild);
       }
+    }
+    var tekGeriEl = nav.querySelector("#nxBarGeriBtn, [data-nx-geri='1']");
+    if (tekGeriEl) {
+      if (isAna) tekGeriEl.hidden = !(typeof global.__nxAktifSimgeGeri === "function");
+      else tekGeriEl.hidden = false;
+    }
+    if (!global.__nxSimgeDerinlikDinleyici) {
+      global.__nxSimgeDerinlikDinleyici = true;
+      global.addEventListener("nx-simge-derinlik", function (ev) {
+        var gb = document.querySelector(".nx-a5-bar-sag #nxBarGeriBtn, .nx-a5-bar-sag [data-nx-geri='1']");
+        if (!gb) return;
+        var der = (ev && ev.detail && Number(ev.detail.derinlik)) || 0;
+        if (anaSayfaMi(document.querySelector(".nx-a5-bar-sag"))) {
+          gb.hidden = !(der > 0);
+        } else {
+          gb.hidden = false;
+        }
+      });
+    }
+
+    if (!isAna) {
       if (!anaButonuVarMi(nav)) {
         var anaBaslik = odyolojiHostMu() ? "Ana Sayfa (odyoloji.nextr.tr)" : "Ana Sayfa (nextr.tr)";
         var anaBtn = butonOlustur("nxBarAnaBtn", "Ana Sayfa", IKONLAR.ana, anaBaslik, function () {
@@ -3665,7 +3796,10 @@
         ustPencereyeGit("https://nextr.tr/");
       });
       portalAnaBtn.setAttribute("data-nx-ana", "1");
-      if (nav.firstChild) nav.insertBefore(portalAnaBtn, nav.firstChild);
+      var geriSonrasi = nav.querySelector("#nxBarGeriBtn, [data-nx-geri='1']");
+      if (geriSonrasi && geriSonrasi.nextSibling) nav.insertBefore(portalAnaBtn, geriSonrasi.nextSibling);
+      else if (geriSonrasi) nav.appendChild(portalAnaBtn);
+      else if (nav.firstChild) nav.insertBefore(portalAnaBtn, nav.firstChild);
       else nav.appendChild(portalAnaBtn);
     }
 
@@ -3673,7 +3807,7 @@
       var tamEkranBtn = butonOlustur("nxBarTamEkranBtn", "Tam Ekran", IKONLAR.tamEkran, "Tam Ekran Aç / Kapat", tamEkranTetikle);
       if (isAna) {
         var indirBtn = butonOlustur("nxBarIndirBtn", "İndir", IKONLAR.indir, "Uygulamayı Kur / Ayarları İndir", indirTetikle);
-        var odyAnaSonrasi = nav.querySelector("#nxBarAnaBtn, [data-nx-ana='1']");
+        var odyAnaSonrasi = nav.querySelector("#nxBarAnaBtn, [data-nx-ana='1']") || nav.querySelector("#nxBarGeriBtn, [data-nx-geri='1']");
         if (odyAnaSonrasi) {
           if (odyAnaSonrasi.nextSibling) {
             nav.insertBefore(indirBtn, odyAnaSonrasi.nextSibling);
@@ -3735,6 +3869,12 @@
       document.addEventListener("click", _tamEkranYakalayici, false);
     }
 
+    var vitrinModBtn = butonOlustur("nxBarVitrinModBtn", "Vitrin", IKONLAR.vitrin, "Site Geneli Vitrin / Kart Görseli Aç / Kapat", function () {
+      vitrinModuUygula(!vitrinModuAcikMi(), true);
+      if (global.NexTRTactile && typeof global.NexTRTactile.tick === "function") {
+        try { global.NexTRTactile.tick(0, 0.8); } catch (_) {}
+      }
+    });
     var sesBtn = butonOlustur("nxBarSesBtn", "Ses", IKONLAR.ses, "AI Hoparlör (Sesli Okuma Aç/Kapat)", function () { ttsAyarla(!ttsAcikMi()); });
     if (ttsAcikMi()) sesBtn.classList.add("is-active");
     var mikBtn = butonOlustur("nxBarMikBtn", "Mik", IKONLAR.mikrofon, "AI Mikrofon (Sesli Komut)", mikrofonTetikle);
@@ -3749,11 +3889,30 @@
       }
     });
 
+    nav.appendChild(vitrinModBtn);
     nav.appendChild(sesBtn);
     nav.appendChild(mikBtn);
     nav.appendChild(yardimBtn);
     nav.appendChild(aciklamaBtn);
     nav.appendChild(ayarBtn);
+
+    var sonTekGeri = nav.querySelector("#nxBarGeriBtn, [data-nx-geri='1']");
+    if (sonTekGeri && nav.firstChild && sonTekGeri !== nav.firstChild) {
+      nav.insertBefore(sonTekGeri, nav.firstChild);
+    }
+
+    uslupMotoruGarantile();
+    vitrinModuUygula(vitrinModuAcikMi(), false);
+    if (!global.__nxGlobalAyarSyncBagli) {
+      global.__nxGlobalAyarSyncBagli = true;
+      global.addEventListener("storage", function (ev) {
+        if (!ev || !ev.key) return;
+        if (ev.key === VITRIN_MOD_ANAHTAR) vitrinModuUygula(vitrinModuAcikMi(), false);
+        if (ev.key === "nx_uslup_cfg" || ev.key === "nx_ai_rol" || ev.key === "nx_ai_uslup") {
+          uslupMotoruGarantile();
+        }
+      });
+    }
 
     sabitKonusanCizgiKur();
     kopruDurumGostergeKur();
@@ -3870,7 +4029,9 @@
     setSplAnalyser: setSplAnalyser,
     setSplDb: setSplDb,
     pwaUrlCevir: pwaUrlCevir,
-    ustPencereyeGit: ustPencereyeGit
+    ustPencereyeGit: ustPencereyeGit,
+    vitrinModuAcikMi: vitrinModuAcikMi,
+    vitrinModuUygula: vitrinModuUygula
   };
 
   global.NexTRDil = {

@@ -133,35 +133,30 @@
       }
     }
 
-    function geriButonuEkle(kap) {
-      var bar = document.createElement("div");
-      bar.className = "nx-ico-geri-bar";
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "nx-ico-geri-btn";
-      btn.title = "Bir Üst Gruba Dön";
-      btn.setAttribute("aria-label", "Bir Üst Gruba Dön");
-      btn.innerHTML =
-        '<span class="nx-ico-geri-box">' + svgCerceve(GERI_SVG, "0 0 24 24") + "</span>" +
-        "<span>Geri</span>";
-      btn.addEventListener("click", function () {
-        if (global.NexTRTactile && typeof global.NexTRTactile.tick === "function") {
-          try { global.NexTRTactile.tick(0, 0.8); } catch (_) {}
-        }
+    function geriButonuBildir(derinlik) {
+      var ustGeriFn = function () {
         if (yolYigini.length > 0) {
           yolYigini.pop();
           durumYaz(yolYigini, "");
           ciz();
         }
-      });
-      bar.appendChild(btn);
-      kap.appendChild(bar);
+      };
+      global.__nxAktifSimgeGeri = (derinlik > 0) ? ustGeriFn : null;
+      try {
+        global.dispatchEvent(new CustomEvent("nx-simge-derinlik", {
+          detail: { derinlik: derinlik, hostId: hostAdi, geriFn: ustGeriFn }
+        }));
+      } catch (_) {}
     }
 
     function ciz() {
       var baglam = aktifBaglamBul();
       var derinlik = yolYigini.length;
       host.innerHTML = "";
+      document.querySelectorAll(".nx-ico-geri-bar, .nx-ico-geri-btn").forEach(function (el) {
+        if (!el.closest || !el.closest(".nx-a5-bar-sag")) el.remove();
+      });
+      geriButonuBildir(derinlik);
 
       if (derinlik > 0) {
         var ust = document.createElement("div");
@@ -181,7 +176,6 @@
         } else {
           listeKap.innerHTML = '<div class="nx-fav-empty">Favori modülü yüklenemedi.</div>';
         }
-        geriButonuEkle(host);
         return;
       }
 
@@ -314,9 +308,6 @@
       });
 
       host.appendChild(serit);
-      if (derinlik > 0) {
-        geriButonuEkle(host);
-      }
     }
 
     if (!host._nxFavDinleyiciBagli) {
