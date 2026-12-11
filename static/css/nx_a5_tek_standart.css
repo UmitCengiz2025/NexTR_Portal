@@ -682,7 +682,7 @@ a:hover {
   background: transparent;
   border: none;
   cursor: pointer;
-  color: var(--nx-muted);
+  color: #24302a;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.15;
@@ -691,7 +691,23 @@ a:hover {
 }
 
 .nx-ico-tile:hover {
-  color: var(--nx-text);
+  color: #111815;
+}
+
+:root[data-theme="dark"] .nx-ico-tile {
+  color: #c8d6ce;
+}
+
+:root[data-theme="dark"] .nx-ico-tile:hover {
+  color: #ffffff;
+}
+
+:root[data-theme="renkli"] .nx-ico-tile {
+  color: #1e293b;
+}
+
+:root[data-theme="dokulu"] .nx-ico-tile {
+  color: #262b22;
 }
 
 .nx-ico-tile span:not(.nx-ico-box) {
@@ -707,11 +723,11 @@ a:hover {
 .nx-ico-box {
   width: 48px;
   height: 38px;
-  padding: 6px;
+  padding: 3px;
   position: relative;
-  border: 1px solid var(--nx-border);
+  border: 1px solid rgba(24, 32, 28, 0.22);
   border-radius: 7px;
-  background: var(--nx-surface);
+  background: transparent;
   box-shadow: none;
   display: inline-flex;
   align-items: center;
@@ -719,14 +735,28 @@ a:hover {
   transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
+:root[data-theme="dark"] .nx-ico-box {
+  border-color: rgba(226, 236, 230, 0.24);
+  background: transparent;
+}
+
+:root[data-theme="renkli"] .nx-ico-box {
+  border-color: rgba(15, 23, 42, 0.22);
+  background: transparent;
+}
+
 .nx-ico-box svg {
-  width: 22px;
-  height: 22px;
-  stroke: var(--nx-accent);
-  stroke-width: 1.45;
+  width: 32px;
+  height: 30px;
+  stroke: #18201c;
+  stroke-width: 1.15;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+:root[data-theme="dark"] .nx-ico-box svg {
+  stroke: #e2ece6;
 }
 
 .nx-ico-box svg * {
@@ -734,23 +764,41 @@ a:hover {
 }
 
 .nx-ico-tile:hover .nx-ico-box {
-  background: var(--nx-surface-alt);
-  border-color: var(--nx-border-strong);
+  background: rgba(24, 32, 28, 0.06);
+  border-color: rgba(24, 32, 28, 0.42);
+}
+
+:root[data-theme="dark"] .nx-ico-tile:hover .nx-ico-box {
+  background: rgba(226, 236, 230, 0.08);
+  border-color: rgba(226, 236, 230, 0.45);
 }
 
 .nx-ico-tile.is-selected {
-  color: var(--nx-text);
+  color: #111815;
   font-weight: 600;
 }
 
+:root[data-theme="dark"] .nx-ico-tile.is-selected {
+  color: #ffffff;
+}
+
 .nx-ico-tile.is-selected .nx-ico-box {
-  border: 1.5px solid var(--nx-accent);
-  background: var(--nx-accent-soft);
+  border: 1.5px solid #18201c;
+  background: rgba(24, 32, 28, 0.12);
+}
+
+:root[data-theme="dark"] .nx-ico-tile.is-selected .nx-ico-box {
+  border-color: #e2ece6;
+  background: rgba(226, 236, 230, 0.15);
 }
 
 .nx-ico-tile.is-selected .nx-ico-box svg {
-  stroke: var(--nx-accent);
-  stroke-width: 1.6;
+  stroke: #0f1613;
+  stroke-width: 1.35;
+}
+
+:root[data-theme="dark"] .nx-ico-tile.is-selected .nx-ico-box svg {
+  stroke: #ffffff;
 }
 
 .nx-ico-geri-bar {
@@ -820,13 +868,13 @@ a:hover {
   .nx-ayar-simge-host .nx-ico-box {
     width: 46px;
     height: 36px;
-    padding: 5px;
+    padding: 3px;
     border-radius: 7px;
   }
   .nx-ico-box svg,
   .nx-ayar-simge-host .nx-ico-box svg {
-    width: 21px;
-    height: 21px;
+    width: 30px;
+    height: 28px;
   }
 }
 
@@ -1461,19 +1509,21 @@ html[data-motion="reduced"] *::after {
 .nx-ayar-simge-host .nx-ico-box {
   width: 48px;
   height: 38px;
-  padding: 6px;
+  padding: 3px;
   border-radius: 7px;
-  border-color: var(--nx-border);
+  border-color: rgba(24, 32, 28, 0.22);
+  background: transparent;
 }
 
 :root[data-theme="dark"] .nx-ayar-simge-host .nx-ico-box {
-  border-color: var(--nx-border);
+  border-color: rgba(226, 236, 230, 0.24);
+  background: transparent;
 }
 
 .nx-ayar-simge-host .nx-ico-box svg {
-  width: 22px;
-  height: 22px;
-  stroke-width: 1.45;
+  width: 32px;
+  height: 30px;
+  stroke-width: 1.15;
 }
 
 /* Kompakt Tek İkon Alanı ve Tam Genişlikli Ayar Sürgüleri */
@@ -1710,19 +1760,60 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: var(--c-svg-url);
-  background-repeat: repeat;
-  background-size: var(--c-svg-size, 26px) var(--c-svg-size, 26px);
-  opacity: 0.28;
-  mix-blend-mode: overlay;
-  filter: brightness(1.3) invert(1);
-  transition: opacity 0.45s ease;
+  mask-image: var(--c-svg-url);
+  -webkit-mask-image: var(--c-svg-url);
+  mask-repeat: repeat;
+  -webkit-mask-repeat: repeat;
+  mask-size: var(--c-svg-size, 26px) var(--c-svg-size, 26px);
+  -webkit-mask-size: var(--c-svg-size, 26px) var(--c-svg-size, 26px);
+  mask-position: center;
+  -webkit-mask-position: center;
+  background:
+    radial-gradient(240px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+      rgba(255, 255, 255, 0.55) 0%,
+      transparent 65%),
+    linear-gradient(125deg,
+      #ff6b9d 0%,
+      #ffd166 20%,
+      #06d6a0 40%,
+      #38bdf8 60%,
+      #a78bfa 80%,
+      #ff6b9d 100%);
+  background-size: 220% 220%;
+  background-position: var(--h-mouse-x, 50%) var(--h-mouse-y, 50%);
+  filter: hue-rotate(var(--h-hue-rotate, 180deg)) saturate(1.45) brightness(1.08);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  transition: opacity 0.25s ease;
 }
 
 .nx-secili-cihaz-kart[data-nx-krenk="0"]::before {
-  filter: brightness(1.05);
+  filter: hue-rotate(var(--h-hue-rotate, 180deg)) saturate(1.4) brightness(0.88);
   mix-blend-mode: multiply;
-  opacity: 0.16;
+  opacity: 0.46;
+}
+
+.nx-secili-cihaz-kart:hover::before,
+.nx-secili-cihaz-kart.is-tracking::before {
+  opacity: 0.56;
+}
+
+@keyframes nxKartKaySonraki {
+  0% { opacity: 0.65; transform: translateX(26px) scale(0.985); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes nxKartKayOnceki {
+  0% { opacity: 0.65; transform: translateX(-26px) scale(0.985); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.nx-secili-cihaz-kart.is-swiping-next {
+  animation: nxKartKaySonraki 0.22s ease-out;
+}
+
+.nx-secili-cihaz-kart.is-swiping-prev {
+  animation: nxKartKayOnceki 0.22s ease-out;
 }
 
 .nx-secili-cihaz-kart::after {

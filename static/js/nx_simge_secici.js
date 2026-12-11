@@ -423,7 +423,7 @@
               '</div>' +
               '<div class="nx-sck-aciklama" data-sck-aciklama="1"></div>' +
               '<div class="nx-sck-altbar">' +
-                '<span data-sck-ipucu="1">Açıyı oynat: fare / parmak sürükle</span>' +
+                '<span data-sck-ipucu="1">Kaydır: değiştir · Tıkla: aç · Eğ: hologram</span>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -477,6 +477,31 @@
         var suruklendi = false;
         var downX = 0;
         var downY = 0;
+        var kaydirmaDx = 0;
+        var fareBasili = false;
+        var swipTimer = 0;
+
+        function kaydirmaSec(yon) {
+          if (liste.length <= 1) return;
+          var mevcut = seciliIdx >= 0 ? seciliIdx : 0;
+          var yeniIdx = yon > 0 ? (mevcut + 1) % liste.length : (mevcut - 1 + liste.length) % liste.length;
+          sec(yeniIdx, false);
+          durumYaz(yolYigini, ogeKimligi(liste[yeniIdx], yeniIdx));
+          if (global.NexTRTactile && typeof global.NexTRTactile.tick === "function") {
+            try { global.NexTRTactile.tick(yon, 0.9); } catch (_) {}
+          }
+          var aktifBtn = serit.querySelector(".nx-ico-tile.is-selected");
+          if (aktifBtn && typeof aktifBtn.scrollIntoView === "function") {
+            try { aktifBtn.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (_) {}
+          }
+          kartEl.classList.remove("is-swiping-next", "is-swiping-prev");
+          void kartEl.offsetWidth;
+          kartEl.classList.add(yon > 0 ? "is-swiping-next" : "is-swiping-prev");
+          if (swipTimer) global.clearTimeout(swipTimer);
+          swipTimer = global.setTimeout(function () {
+            kartEl.classList.remove("is-swiping-next", "is-swiping-prev");
+          }, 240);
+        }
 
         function hedefHesapla(cx, cy) {
           var r = kartEl.getBoundingClientRect();
@@ -508,10 +533,12 @@
           if (dHue < -180) dHue += 360;
           curHue = (curHue + dHue * 0.2 + 360) % 360;
           kartEl.style.setProperty("--h-hue-rotate", curHue.toFixed(1) + "deg");
-          kartEl.style.transform = "rotateX(" + curRx.toFixed(2) + "deg) rotateY(" + curRy.toFixed(2) + "deg)" +
+          kartEl.style.transform =
+            (kaydirmaDx ? "translateX(" + kaydirmaDx.toFixed(1) + "px) " : "") +
+            "rotateX(" + curRx.toFixed(2) + "deg) rotateY(" + curRy.toFixed(2) + "deg)" +
             (takipAktif ? " scale(1.015)" : "");
 
-          if (takipAktif || Math.abs(hedefRx - curRx) > 0.05 || Math.abs(hedefRy - curRy) > 0.05) {
+          if (takipAktif || Math.abs(kaydirmaDx) > 0.5 || Math.abs(hedefRx - curRx) > 0.05 || Math.abs(hedefRy - curRy) > 0.05) {
             aciRaf = global.requestAnimationFrame(aciAdim);
           } else {
             kartEl.style.transform = "";
@@ -529,12 +556,51 @@
           noktaX = e.clientX;
           noktaY = e.clientY;
           kartEl.classList.add("is-tracking");
+          if (fareBasili) {
+            var fdx = e.clientX - downX;
+            var fdy = e.clientY - downY;
+            if (Math.hypot(fdx, fdy) >= 10) suruklendi = true;
+            if (Math.abs(fdx) > 14 && Math.abs(fdx) > Math.abs(fdy) * 1.15) {
+              kaydirmaDx = Math.max(-56, Math.min(56, fdx * 0.45));
+            }
+          }
           hedefHesapla(noktaX, noktaY);
+          aciBaslat();
+        }
+
+        function onFareBasla(e) {
+          if (!e || e.button !== 0) return;
+          fareBasili = true;
+          suruklendi = false;
+          kaydirmaDx = 0;
+          downX = e.clientX;
+          downY = e.clientY;
+          takipAktif = true;
+          kartEl.classList.add("is-tracking");
+          hedefHesapla(e.clientX, e.clientY);
+          aciBaslat();
+        }
+
+        function onFareBirak(e) {
+          if (!fareBasili) return;
+          fareBasili = false;
+          var cx = e && typeof e.clientX === "number" ? e.clientX : downX;
+          var cy = e && typeof e.clientY === "number" ? e.clientY : downY;
+          var fdx = cx - downX;
+          var fdy = cy - downY;
+          kaydirmaDx = 0;
+          if (liste.length > 1 && Math.abs(fdx) >= 48 && Math.abs(fdx) > Math.abs(fdy) * 1.15) {
+            suruklendi = true;
+            kaydirmaSec(fdx < 0 ? 1 : -1);
+          } else {
+            onAlandanCik();
+          }
           aciBaslat();
         }
 
         function onAlandanCik() {
           takipAktif = false;
+          kaydirmaDx = 0;
           hedefRx = 0;
           hedefRy = 0;
           kartEl.classList.remove("is-tracking");
@@ -545,6 +611,7 @@
           var t = (e.touches && e.touches[0]) ? e.touches[0] : e;
           if (!t) return;
           suruklendi = false;
+          kaydirmaDx = 0;
           downX = t.clientX;
           downY = t.clientY;
           takipAktif = true;
@@ -556,11 +623,16 @@
         function onDokunSurukle(e) {
           var t = (e.touches && e.touches[0]) ? e.touches[0] : e;
           if (!t) return;
-          if (Math.hypot(t.clientX - downX, t.clientY - downY) >= 10) {
+          var dx = t.clientX - downX;
+          var dy = t.clientY - downY;
+          if (Math.hypot(dx, dy) >= 10) {
             suruklendi = true;
           }
-          if (e.cancelable && e.target && e.target.closest && e.target.closest(".nx-secili-cihaz-kart")) {
-            e.preventDefault();
+          if (e.target && e.target.closest && e.target.closest(".nx-secili-cihaz-kart")) {
+            if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+              kaydirmaDx = Math.max(-56, Math.min(56, dx * 0.45));
+            }
+            if (e.cancelable) e.preventDefault();
           }
           takipAktif = true;
           kartEl.classList.add("is-tracking");
@@ -568,7 +640,19 @@
           aciBaslat();
         }
 
-        function onDokunBit() {
+        function onDokunBit(e) {
+          var t = (e && e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : null;
+          var uzerinde = e && e.target && e.target.closest && e.target.closest(".nx-secili-cihaz-kart");
+          if (uzerinde && t && liste.length > 1) {
+            var dx = t.clientX - downX;
+            var dy = t.clientY - downY;
+            if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+              suruklendi = true;
+              kaydirmaDx = 0;
+              kaydirmaSec(dx < 0 ? 1 : -1);
+            }
+          }
+          kaydirmaDx = 0;
           onAlandanCik();
         }
 
@@ -584,11 +668,13 @@
           kartEl.classList.add("is-tracking");
           if (ipucuEl && ipucuEl.getAttribute("data-gyro-bildirildi") !== "1") {
             ipucuEl.setAttribute("data-gyro-bildirildi", "1");
-            ipucuEl.textContent = "Jiroskop aktif · eğerek veya sürükleyerek oynat";
+            ipucuEl.textContent = "Kaydır: değiştir · Tıkla: aç · Jiroskop aktif";
           }
           aciBaslat();
         }
 
+        kartEl.addEventListener("mousedown", onFareBasla);
+        global.addEventListener("mouseup", onFareBirak);
         host.addEventListener("mousemove", onFareHareket);
         host.addEventListener("mouseleave", onAlandanCik);
         global.addEventListener("nx-holo-gyro", onGyroVeri);
@@ -613,12 +699,21 @@
             ev.preventDefault();
             var idx = seciliIdx >= 0 ? seciliIdx : 0;
             if (liste[idx]) acYaprak(liste[idx], idx);
+          } else if (ev.key === "ArrowRight") {
+            ev.preventDefault();
+            kaydirmaSec(1);
+          } else if (ev.key === "ArrowLeft") {
+            ev.preventDefault();
+            kaydirmaSec(-1);
           }
         });
 
         kartTemizleFn = function () {
           global.clearInterval(desenTimer);
+          if (swipTimer) global.clearTimeout(swipTimer);
           if (aciRaf) global.cancelAnimationFrame(aciRaf);
+          kartEl.removeEventListener("mousedown", onFareBasla);
+          global.removeEventListener("mouseup", onFareBirak);
           host.removeEventListener("mousemove", onFareHareket);
           host.removeEventListener("mouseleave", onAlandanCik);
           global.removeEventListener("nx-holo-gyro", onGyroVeri);
