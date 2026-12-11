@@ -476,8 +476,27 @@
     var splRaf = 0;
     var sonGurultuOlayMs = 0;
 
+    function aiKonusuyorMu() {
+      try {
+        if (global.NexTRUstBar && typeof global.NexTRUstBar.konusuyorMu === "function" && global.NexTRUstBar.konusuyorMu(true)) {
+          return true;
+        }
+      } catch (_) {}
+      try {
+        if (global.speechSynthesis && (global.speechSynthesis.speaking || global.speechSynthesis.pending)) {
+          return true;
+        }
+      } catch (_) {}
+      try {
+        if (global.__nxAiCanliSes && typeof global.__nxAiCanliSes.aktif === "function" && global.__nxAiCanliSes.aktif()) {
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
     function gurultuOlayiYayinla(dbSpl) {
-      if (!(dbSpl > 40)) return;
+      if (!(dbSpl > 40) || aiKonusuyorMu()) return;
       var simdi = Date.now();
       if ((simdi - sonGurultuOlayMs) < 30000) return;
       sonGurultuOlayMs = simdi;
@@ -566,9 +585,13 @@
           var dbRaw = rms > 1e-6 ? (20 * Math.log10(rms) + 94 + kalibOfsetOku()) : 20;
           var dbSpl = Math.max(20, Math.min(95, dbRaw));
           var pct = Math.max(0, Math.min(100, ((dbSpl - 20) / 75) * 100));
+          var aiAktif = aiKonusuyorMu();
           var durumTxt = "Uygun";
           var renk = "#0d9488";
-          if (dbSpl > 45) {
+          if (aiAktif) {
+            durumTxt = "AI Konuşuyor · Askıda";
+            renk = "#64748b";
+          } else if (dbSpl > 45) {
             durumTxt = "Gürültülü";
             renk = "#dc2626";
           } else if (dbSpl >= 35) {
@@ -580,7 +603,7 @@
             fill.style.backgroundColor = renk;
           }
           if (valEl) valEl.textContent = dbSpl.toFixed(1) + " dB SPL · " + durumTxt;
-          gurultuOlayiYayinla(dbSpl);
+          if (!aiAktif) gurultuOlayiYayinla(dbSpl);
           if (global.NexTRUstBar) {
             if (!an.__nxBagli && typeof global.NexTRUstBar.setSplAnalyser === "function") {
               global.NexTRUstBar.setSplAnalyser(an);
@@ -623,15 +646,19 @@
     global.addEventListener("nx-spl-olcum", function (ev) {
       var d = ev && ev.detail ? ev.detail : null;
       if (!d) return;
+      var aiAktif = Boolean(d.aiKonusuyor) || aiKonusuyorMu();
       if (btn) {
         btn.classList.add("is-active");
         btn.setAttribute("aria-pressed", "true");
       }
       if (fill) {
         fill.style.width = Number(d.pct || 0).toFixed(1) + "%";
-        fill.style.backgroundColor = d.renk || "#0d9488";
+        fill.style.backgroundColor = aiAktif ? "#64748b" : (d.renk || "#0d9488");
       }
-      if (valEl) valEl.textContent = Number(d.dbSpl || 20).toFixed(1) + " dB SPL · " + (d.durumTxt || "Uygun");
+      if (valEl) {
+        var durum = aiAktif ? "AI Konuşuyor · Askıda" : (d.durumTxt || "Uygun");
+        valEl.textContent = Number(d.dbSpl || 20).toFixed(1) + " dB SPL · " + durum;
+      }
     });
     global.addEventListener("nx-spl-durum-degisti", function (ev) {
       var d = ev && ev.detail ? ev.detail : null;

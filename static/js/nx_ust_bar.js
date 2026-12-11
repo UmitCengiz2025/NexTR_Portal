@@ -207,7 +207,28 @@
   var barAudioCtx = null;
   var barTtsAnalyser = null;
   var aktifTtsKaynak = null;
+  var aiKonusuyor = false;
+  var aiKonusmaBitisMs = 0;
+  var AI_YANKI_KORUMA_MS = 2200;
   var ttsIstekNo = 0;
+
+  function konusuyorMu(yankiDahil) {
+    if (aiKonusuyor || Boolean(aktifTtsKaynak)) return true;
+    try {
+      if (global.speechSynthesis && (global.speechSynthesis.speaking || global.speechSynthesis.pending)) {
+        return true;
+      }
+    } catch (_) {}
+    try {
+      if (global.__nxAiCanliSes && typeof global.__nxAiCanliSes.aktif === "function" && global.__nxAiCanliSes.aktif()) {
+        return true;
+      }
+    } catch (_) {}
+    if (yankiDahil !== false && aiKonusmaBitisMs > 0) {
+      if ((Date.now() - aiKonusmaBitisMs) < AI_YANKI_KORUMA_MS) return true;
+    }
+    return false;
+  }
   var ttsSunucuDurumu = null;
   var ttsKontrolZamani = 0;
   var ttsKontrolUrl = "";
@@ -1238,6 +1259,8 @@
 
   function aktifTtsDurdur() {
     ttsIstekNo += 1;
+    var vardi = aiKonusuyor || Boolean(aktifTtsKaynak);
+    aiKonusuyor = false;
     if (aktifTtsKaynak) {
       try { aktifTtsKaynak.onended = null; } catch (_) {}
       try { aktifTtsKaynak.stop(); } catch (_) {}
@@ -1245,8 +1268,12 @@
       aktifTtsKaynak = null;
     }
     if (global.speechSynthesis) {
-      try { global.speechSynthesis.cancel(); } catch (_) {}
+      try {
+        if (global.speechSynthesis.speaking || global.speechSynthesis.pending) vardi = true;
+        global.speechSynthesis.cancel();
+      } catch (_) {}
     }
+    if (vardi) aiKonusmaBitisMs = Date.now();
   }
 
   function tekAnalyserTepeOku(an) {
@@ -1756,10 +1783,18 @@
       var basladi = false;
       u.onstart = function () {
         basladi = true;
+        aiKonusuyor = true;
         bekleyenYorum = "";
       };
-      u.onend = function () {};
-      u.onerror = function () {};
+      u.onend = function () {
+        aiKonusuyor = false;
+        aiKonusmaBitisMs = Date.now();
+      };
+      u.onerror = function () {
+        aiKonusuyor = false;
+        aiKonusmaBitisMs = Date.now();
+      };
+      aiKonusmaBitisMs = Date.now();
       global.speechSynthesis.speak(u);
       if (o.otomatik) {
         baslatZamanlayici = setTimeout(function () {
@@ -1809,12 +1844,15 @@
         src.connect(gNode);
         gNode.connect(barTtsAnalyser);
         aktifTtsKaynak = src;
+        aiKonusuyor = true;
         bekleyenYorum = "";
         src.onended = function () {
           if (aktifTtsKaynak === src) {
             try { src.disconnect(); } catch (_) {}
             try { gNode.disconnect(); } catch (_) {}
             aktifTtsKaynak = null;
+            aiKonusuyor = false;
+            aiKonusmaBitisMs = Date.now();
           }
         };
         src.start(0);
@@ -3612,9 +3650,13 @@
         var dbRaw = rms > 1e-6 ? (20 * Math.log10(rms) + 94 + ofset) : 20;
         var dbSpl = Math.max(20, Math.min(95, dbRaw));
         var pct = Math.max(0, Math.min(100, ((dbSpl - 20) / 75) * 100));
+        var aiAktif = konusuyorMu(true);
         var durumTxt = "Uygun";
         var renk = "#0d9488";
-        if (dbSpl > 45) {
+        if (aiAktif) {
+          durumTxt = "AI Konuşuyor · Askıda";
+          renk = "#64748b";
+        } else if (dbSpl > 45) {
           durumTxt = "Gürültülü";
           renk = "#dc2626";
         } else if (dbSpl >= 35) {
@@ -3624,7 +3666,7 @@
         setSplDb(dbSpl);
         try {
           global.dispatchEvent(new CustomEvent("nx-spl-olcum", {
-            detail: { dbSpl: dbSpl, pct: pct, durumTxt: durumTxt, renk: renk }
+            detail: { dbSpl: dbSpl, pct: pct, durumTxt: durumTxt, renk: renk, aiKonusuyor: aiAktif }
           }));
         } catch (_) {}
         evSplRaf = requestAnimationFrame(olc);
@@ -4271,6 +4313,7 @@
     cikisDinleDurum: cikisDinleDurum,
     setSplAnalyser: setSplAnalyser,
     setSplDb: setSplDb,
+    konusuyorMu: konusuyorMu,
     pwaUrlCevir: pwaUrlCevir,
     ustPencereyeGit: ustPencereyeGit,
     vitrinModuAcikMi: vitrinModuAcikMi,
@@ -4296,6 +4339,7 @@
     rolOku: rolOku,
     rolAyarla: rolAyarla,
     seslendir: seslendir,
+    konusuyorMu: konusuyorMu,
     oscStilOku: oscStilOku,
     oscStilAyarla: oscStilAyarla,
     oscSecicileriBagla: oscSecicileriBagla

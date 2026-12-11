@@ -423,6 +423,7 @@
 
   var sonOlayZamani = {};
   var sonOlayImza = {};
+  var sonSplAiMs = 0;
   var olayDinleyiciKuruldu = false;
 
   function olayIpucuUret(olayTip, detay) {
@@ -450,8 +451,33 @@
     return [eylemNotu, temel].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
   }
 
+  function aiKonusuyorMu() {
+    try {
+      if (global.NexTRUstBar && typeof global.NexTRUstBar.konusuyorMu === "function" && global.NexTRUstBar.konusuyorMu(true)) {
+        return true;
+      }
+    } catch (_) {}
+    try {
+      if (global.speechSynthesis && (global.speechSynthesis.speaking || global.speechSynthesis.pending)) {
+        return true;
+      }
+    } catch (_) {}
+    try {
+      if (global.__nxAiCanliSes && typeof global.__nxAiCanliSes.aktif === "function" && global.__nxAiCanliSes.aktif()) {
+        return true;
+      }
+    } catch (_) {}
+    if (sonSplAiMs > 0 && (Date.now() - sonSplAiMs) < 2500) {
+      return true;
+    }
+    return false;
+  }
+
   function olayTetikle(olayTip, detay) {
     var tip = String(olayTip || "genel").trim();
+    if (tip === "ortam_gurultu" && aiKonusuyorMu()) {
+      return null;
+    }
     var d = detay || {};
     var simdi = Date.now();
     var beklemeMs = tip === "ortam_gurultu" ? 30000 : 20000;
@@ -491,6 +517,11 @@
     global.addEventListener("nx-spl-olcum", function (ev) {
       var d = ev && ev.detail ? ev.detail : null;
       if (!d || typeof d.dbSpl !== "number") return;
+      if (d.aiKonusuyor) {
+        sonSplAiMs = Date.now();
+        return;
+      }
+      if (aiKonusuyorMu()) return;
       if (d.dbSpl > 40) {
         olayTetikle("ortam_gurultu", {
           db: Number(d.dbSpl.toFixed(1)),
