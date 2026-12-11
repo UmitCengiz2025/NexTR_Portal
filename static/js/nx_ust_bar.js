@@ -273,50 +273,15 @@
 
   var VITRIN_MOD_ANAHTAR = "nx_vitrin_modu";
   function vitrinModuAcikMi() {
-    try {
-      var ck = cerezOku(VITRIN_MOD_ANAHTAR);
-      if (ck === "1") return true;
-      if (ck === "0") return false;
-      return global.localStorage.getItem(VITRIN_MOD_ANAHTAR) === "1";
-    } catch (_) {
-      return false;
-    }
-  }
-  function vitrinModuScriptYukle(cb) {
-    if (global.NexTRVitrinModu) {
-      if (typeof cb === "function") cb(global.NexTRVitrinModu);
-      return;
-    }
-    if (global.__nxVitrinScriptYukleniyor) return;
-    global.__nxVitrinScriptYukleniyor = true;
-    var s = document.createElement("script");
-    s.src = "/static/js/nx_vitrin_modu.js?v=20261211v1";
-    s.async = true;
-    s.onload = function () {
-      global.__nxVitrinScriptYukleniyor = false;
-      if (global.NexTRVitrinModu && typeof cb === "function") cb(global.NexTRVitrinModu);
-    };
-    s.onerror = function () { global.__nxVitrinScriptYukleniyor = false; };
-    document.head.appendChild(s);
+    return false;
   }
   function vitrinModuUygula(acik, kaydet) {
-    var on = Boolean(acik);
-    if (kaydet !== false) {
-      try { global.localStorage.setItem(VITRIN_MOD_ANAHTAR, on ? "1" : "0"); } catch (_) {}
-      cerezYaz(VITRIN_MOD_ANAHTAR, on ? "1" : "0");
-    }
     if (document.documentElement) {
-      if (on) document.documentElement.setAttribute("data-nx-vitrin-mod", "1");
-      else document.documentElement.removeAttribute("data-nx-vitrin-mod");
+      document.documentElement.removeAttribute("data-nx-vitrin-mod");
     }
-    var btn = document.getElementById("nxBarVitrinModBtn");
-    if (btn) {
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    }
-    if (on) {
-      vitrinModuScriptYukle(function (vm) { vm.etkinlestir(); });
-    } else if (global.NexTRVitrinModu && typeof global.NexTRVitrinModu.kapat === "function") {
+    try { global.localStorage.removeItem(VITRIN_MOD_ANAHTAR); } catch (_) {}
+    cerezYaz(VITRIN_MOD_ANAHTAR, "0");
+    if (global.NexTRVitrinModu && typeof global.NexTRVitrinModu.kapat === "function") {
       global.NexTRVitrinModu.kapat();
     }
   }
@@ -3869,12 +3834,6 @@
       document.addEventListener("click", _tamEkranYakalayici, false);
     }
 
-    var vitrinModBtn = butonOlustur("nxBarVitrinModBtn", "Vitrin", IKONLAR.vitrin, "Site Geneli Vitrin / Kart Görseli Aç / Kapat", function () {
-      vitrinModuUygula(!vitrinModuAcikMi(), true);
-      if (global.NexTRTactile && typeof global.NexTRTactile.tick === "function") {
-        try { global.NexTRTactile.tick(0, 0.8); } catch (_) {}
-      }
-    });
     var sesBtn = butonOlustur("nxBarSesBtn", "Ses", IKONLAR.ses, "AI Hoparlör (Sesli Okuma Aç/Kapat)", function () { ttsAyarla(!ttsAcikMi()); });
     if (ttsAcikMi()) sesBtn.classList.add("is-active");
     var mikBtn = butonOlustur("nxBarMikBtn", "Mik", IKONLAR.mikrofon, "AI Mikrofon (Sesli Komut)", mikrofonTetikle);
@@ -3889,7 +3848,6 @@
       }
     });
 
-    nav.appendChild(vitrinModBtn);
     nav.appendChild(sesBtn);
     nav.appendChild(mikBtn);
     nav.appendChild(yardimBtn);
@@ -3902,12 +3860,11 @@
     }
 
     uslupMotoruGarantile();
-    vitrinModuUygula(vitrinModuAcikMi(), false);
+    vitrinModuUygula(false, false);
     if (!global.__nxGlobalAyarSyncBagli) {
       global.__nxGlobalAyarSyncBagli = true;
       global.addEventListener("storage", function (ev) {
         if (!ev || !ev.key) return;
-        if (ev.key === VITRIN_MOD_ANAHTAR) vitrinModuUygula(vitrinModuAcikMi(), false);
         if (ev.key === "nx_uslup_cfg" || ev.key === "nx_ai_rol" || ev.key === "nx_ai_uslup") {
           uslupMotoruGarantile();
         }
