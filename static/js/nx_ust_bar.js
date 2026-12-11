@@ -141,7 +141,8 @@
     { id: "oto", ad: "Otomatik", cinsiyet: "oto", pitch: 1.00, pitchTekSes: 1.00, rateCarpan: 1.00, idx: 0, yerel: "auto", openai: "nova", gemini: "Kore", elevenlabs: "21m00Tcm4TlvDq8ikWAM", azureEn: "en-US-JennyNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, otomatik ses profili etkin." },
     { id: "sude", ad: "Sude · Kadın", cinsiyet: "kadin", pitch: 1.06, pitchTekSes: 1.20, rateCarpan: 1.02, idx: 0, yerel: "emel_klinik", openai: "nova", gemini: "Kore", elevenlabs: "EXAVITQu4vr4xnSDxMaL", azureEn: "en-US-JennyNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, ben Sude. Klinik anlatım için hazırım." },
     { id: "umit", ad: "Ümit · Erkek", cinsiyet: "erkek", pitch: 0.90, pitchTekSes: 0.72, rateCarpan: 0.94, idx: 1, yerel: "ahmet_teknik", openai: "onyx", gemini: "Charon", elevenlabs: "TxGEqnHWrfWFTfGW9XjX", azureEn: "en-US-GuyNeural", azureTr: "tr-TR-AhmetNeural", onizleme: "Merhaba, ben Ümit. Teknik değerlendirme için hazırım." },
-    { id: "ela", ad: "Ela · Rehber", cinsiyet: "kadin", pitch: 1.14, pitchTekSes: 1.32, rateCarpan: 1.06, idx: 2, yerel: "cocuk_abla", openai: "shimmer", gemini: "Aoede", elevenlabs: "MF3mGyEYCl7XYWbV9V6O", azureEn: "en-US-AriaNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, ben Ela. Adım adım rehberlik için yanınızdayım." }
+    { id: "ela", ad: "Ela · Rehber", cinsiyet: "kadin", pitch: 1.14, pitchTekSes: 1.32, rateCarpan: 1.06, idx: 2, yerel: "cocuk_abla", openai: "shimmer", gemini: "Aoede", elevenlabs: "MF3mGyEYCl7XYWbV9V6O", azureEn: "en-US-AriaNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, ben Ela. Adım adım rehberlik için yanınızdayım." },
+    { id: "odyolog_sude", ad: "Odyolog Sude · Klinik", cinsiyet: "kadin", pitch: 1.02, pitchTekSes: 1.12, rateCarpan: 0.96, idx: 3, yerel: "emel_klinik", openai: "alloy", gemini: "Kore", elevenlabs: "EXAVITQu4vr4xnSDxMaL", azureEn: "en-US-JennyNeural", azureTr: "tr-TR-EmelNeural", onizleme: "Merhaba, ben Odyolog Sude. Klinik değerlendirme ve protokol rehberliği için hazırım." }
   ];
   var GECERLI_KAYNAKLAR = ["oto", "openai", "elevenlabs", "gemini", "azure", "yerel"];
 
@@ -436,7 +437,7 @@
 
   function kimBilgisi(id) {
     var aranan = String(id || "oto").toLowerCase();
-    var eskiHarita = { emel: "sude", ahmet: "umit", abla: "ela", akademi: "umit" };
+    var eskiHarita = { emel: "sude", ahmet: "umit", abla: "ela", akademi: "odyolog_sude" };
     if (eskiHarita[aranan]) aranan = eskiHarita[aranan];
     for (var i = 0; i < KIM_PROFILLER.length; i++) {
       if (KIM_PROFILLER[i].id === aranan) return KIM_PROFILLER[i];
