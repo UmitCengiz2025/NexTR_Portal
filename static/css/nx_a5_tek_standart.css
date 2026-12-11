@@ -187,6 +187,11 @@ a:hover {
   text-decoration: none;
 }
 
+.nx-a5-nav-link[hidden],
+.nx-a5-bar-sag .nx-a5-nav-link[hidden] {
+  display: none !important;
+}
+
 /* Tek Bölüm Odak Kutusu */
 .nx-a5-sec {
   background: var(--nx-surface);

@@ -171,6 +171,28 @@
     }
 
     // Başlangıç yol yığınını doğrula (geçersiz yol varsa köke düş)
+    var anaSifirla = false;
+    try {
+      anaSifirla = /[?&]ana=1(?:&|$)/.test(String((global.location && global.location.search) || ""));
+    } catch (_) {}
+    if (anaSifirla) {
+      durumYaz([], "");
+      try {
+        for (var lsIdx = global.localStorage.length - 1; lsIdx >= 0; lsIdx--) {
+          var lsKey = global.localStorage.key(lsIdx);
+          if (lsKey && lsKey.indexOf("nx_menu_durum:") === 0) {
+            global.localStorage.removeItem(lsKey);
+          }
+        }
+      } catch (_) {}
+      try {
+        if (global.history && typeof global.history.replaceState === "function") {
+          var yeniUrl = new URL(global.location.href);
+          yeniUrl.searchParams.delete("ana");
+          global.history.replaceState(null, "", yeniUrl.pathname + yeniUrl.search + yeniUrl.hash);
+        }
+      } catch (_) {}
+    }
     var kayitliDurum = durumOku();
     var yolYigini = [];
     if (durumSakla && Array.isArray(kayitliDurum.yol) && kayitliDurum.yol.length) {
@@ -247,10 +269,18 @@
           ciz();
         }
       };
+      var ustAnaFn = function () {
+        if (yolYigini.length > 0) {
+          yolYigini = [];
+          durumYaz([], "");
+          ciz();
+        }
+      };
       global.__nxAktifSimgeGeri = (derinlik > 0) ? ustGeriFn : null;
+      global.__nxAktifSimgeAna = (derinlik > 0) ? ustAnaFn : null;
       try {
         global.dispatchEvent(new CustomEvent("nx-simge-derinlik", {
-          detail: { derinlik: derinlik, hostId: hostAdi, geriFn: ustGeriFn }
+          detail: { derinlik: derinlik, hostId: hostAdi, geriFn: ustGeriFn, anaFn: ustAnaFn }
         }));
       } catch (_) {}
     }
