@@ -285,6 +285,20 @@
       global.NexTRVitrinModu.kapat();
     }
   }
+  function rolKapisiGarantile() {
+    if (global.NexTRRoleGate && typeof global.NexTRRoleGate.yenile === "function") {
+      global.NexTRRoleGate.domIzolasyonuUygula(global.NexTRRoleGate.durumAl());
+      return;
+    }
+    if (global.__nxRoleGateYukleniyor) return;
+    global.__nxRoleGateYukleniyor = true;
+    var s = document.createElement("script");
+    s.src = "/static/js/role_gate_ui.js?v=20261211v1";
+    s.async = true;
+    s.onload = function () { global.__nxRoleGateYukleniyor = false; };
+    s.onerror = function () { global.__nxRoleGateYukleniyor = false; };
+    document.head.appendChild(s);
+  }
   function uslupMotoruGarantile() {
     if (global.NexTRUslupMotoru && typeof global.NexTRUslupMotoru.yukle === "function") {
       global.NexTRUslupMotoru.yukle().catch(function () {});
@@ -3859,6 +3873,7 @@
       nav.insertBefore(sonTekGeri, nav.firstChild);
     }
 
+    rolKapisiGarantile();
     uslupMotoruGarantile();
     vitrinModuUygula(false, false);
     if (!global.__nxGlobalAyarSyncBagli) {
@@ -3866,7 +3881,8 @@
       global.addEventListener("storage", function (ev) {
         if (!ev || !ev.key) return;
         if (ev.key === "nx_uslup_cfg" || ev.key === "nx_ai_rol" || ev.key === "nx_ai_uslup") {
-          uslupMotoruGarantile();
+          rolKapisiGarantile();
+    uslupMotoruGarantile();
         }
       });
     }
