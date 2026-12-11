@@ -422,7 +422,7 @@
               '</div>' +
               '<div class="nx-sck-aciklama" data-sck-aciklama="1"></div>' +
               '<div class="nx-sck-altbar">' +
-                '<span>Açıyı oynat: fare / parmak sürükle</span>' +
+                '<span data-sck-ipucu="1">Açıyı oynat: fare / parmak sürükle</span>' +
                 '<strong>Cihazı Aç →</strong>' +
               '</div>' +
             '</div>' +
@@ -430,6 +430,7 @@
         host.appendChild(alan);
 
         var kartEl = alan.querySelector(".nx-secili-cihaz-kart");
+        var ipucuEl = alan.querySelector("[data-sck-ipucu]");
         var kodEl = alan.querySelector("[data-sck-kod]");
         var icoEl = alan.querySelector("[data-sck-ico]");
         var baslikEl = alan.querySelector("[data-sck-baslik]");
@@ -568,8 +569,26 @@
           onAlandanCik();
         }
 
+        function onGyroVeri(ev) {
+          var d = ev && ev.detail;
+          if (!d || d.kaynak !== "gyro" || suruklendi) return;
+          takipAktif = true;
+          hedefRy = d.nx * 15;
+          hedefRx = -d.ny * 15;
+          hedefHue = d.hue;
+          kartEl.style.setProperty("--h-mouse-x", d.px.toFixed(1) + "%");
+          kartEl.style.setProperty("--h-mouse-y", d.py.toFixed(1) + "%");
+          kartEl.classList.add("is-tracking");
+          if (ipucuEl && ipucuEl.getAttribute("data-gyro-bildirildi") !== "1") {
+            ipucuEl.setAttribute("data-gyro-bildirildi", "1");
+            ipucuEl.textContent = "Jiroskop aktif · eğerek veya sürükleyerek oynat";
+          }
+          aciBaslat();
+        }
+
         host.addEventListener("mousemove", onFareHareket);
         host.addEventListener("mouseleave", onAlandanCik);
+        global.addEventListener("nx-holo-gyro", onGyroVeri);
         alan.addEventListener("touchstart", onDokunBasla, { passive: true });
         alan.addEventListener("touchmove", onDokunSurukle, { passive: false });
         alan.addEventListener("touchend", onDokunBit, { passive: true });
@@ -599,6 +618,7 @@
           if (aciRaf) global.cancelAnimationFrame(aciRaf);
           host.removeEventListener("mousemove", onFareHareket);
           host.removeEventListener("mouseleave", onAlandanCik);
+          global.removeEventListener("nx-holo-gyro", onGyroVeri);
         };
       }
     }

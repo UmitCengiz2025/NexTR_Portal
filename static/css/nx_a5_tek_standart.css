@@ -712,35 +712,83 @@ a:hover {
 }
 
 .nx-ico-box {
-  width: 60px;
-  height: 50px;
-  padding: 8px;
-  border: 1px solid rgba(32, 39, 35, 0.22);
-  border-radius: 8px;
-  background: transparent;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  border-radius: 50%;
+  background: #e2e8f0;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.16),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.14);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.nx-ico-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--nx-holo-x, 50%) var(--nx-holo-y, 50%),
+    #f5d0fe 0%,
+    #bae6fd 26%,
+    #bbf7d0 52%,
+    #fef08a 76%,
+    #e2e8f0 100%);
+  filter: hue-rotate(var(--nx-holo-hue, 180deg));
+  opacity: 0.86;
+  transition: opacity 0.18s ease;
+}
+
+.nx-ico-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(15, 23, 42, 0.10) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 6px);
+  mix-blend-mode: overlay;
 }
 
 :root[data-theme="dark"] .nx-ico-box {
-  border-color: rgba(219, 230, 223, 0.24);
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+:root[data-theme="dark"] .nx-ico-box::before {
+  filter: hue-rotate(var(--nx-holo-hue, 180deg)) brightness(0.88) saturate(1.12);
+  opacity: 0.90;
 }
 
 :root[data-theme="renkli"] .nx-ico-box {
-  border-color: rgba(30, 58, 138, 0.22);
+  border-color: rgba(255, 255, 255, 0.72);
 }
 
 :root[data-theme="dokulu"] .nx-ico-box {
-  border-color: rgba(38, 36, 31, 0.22);
+  border-color: rgba(255, 255, 255, 0.68);
 }
 
 .nx-ico-box svg {
-  width: 28px;
-  height: 28px;
-  stroke: var(--nx-accent);
-  stroke-width: 1.15;
+  position: relative;
+  z-index: 2;
+  width: 27px;
+  height: 27px;
+  stroke: #0f172a;
+  stroke-width: 1.35;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -751,13 +799,22 @@ a:hover {
 }
 
 .nx-ico-tile:hover .nx-ico-box {
-  border-color: rgba(32, 39, 35, 0.42);
-  background: rgba(32, 39, 35, 0.06);
+  transform: translateY(-1px) scale(1.05);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 5px 14px rgba(15, 23, 42, 0.24),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.nx-ico-tile:hover .nx-ico-box::before {
+  opacity: 1;
 }
 
 :root[data-theme="dark"] .nx-ico-tile:hover .nx-ico-box {
-  border-color: rgba(219, 230, 223, 0.45);
-  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.50),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.75);
 }
 
 .nx-ico-tile.is-selected {
@@ -766,13 +823,23 @@ a:hover {
 }
 
 .nx-ico-tile.is-selected .nx-ico-box {
-  border-color: var(--nx-accent);
-  background: rgba(29, 78, 216, 0.11);
+  border: 2px solid var(--nx-accent);
+  transform: scale(1.07);
+  box-shadow:
+    0 0 0 3px rgba(29, 78, 216, 0.22),
+    0 5px 14px rgba(15, 23, 42, 0.24);
+}
+
+.nx-ico-tile.is-selected .nx-ico-box svg {
+  stroke: #0b2a7a;
+  stroke-width: 1.5;
 }
 
 :root[data-theme="dark"] .nx-ico-tile.is-selected .nx-ico-box {
   border-color: var(--nx-accent);
-  background: rgba(96, 165, 250, 0.16);
+  box-shadow:
+    0 0 0 3px rgba(96, 165, 250, 0.32),
+    0 5px 14px rgba(0, 0, 0, 0.45);
 }
 
 .nx-ico-geri-bar {
@@ -839,18 +906,20 @@ a:hover {
     padding: 10px;
   }
   .nx-ico-box {
-    width: 76px;
-    height: 68px;
-    padding: 10px;
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    border-radius: 50%;
   }
   .nx-ayar-simge-host .nx-ico-box {
-    width: 56px;
-    height: 46px;
+    width: 52px;
+    height: 52px;
     padding: 0;
+    border-radius: 50%;
   }
   .nx-ico-box svg {
-    width: 44px;
-    height: 44px;
+    width: 34px;
+    height: 34px;
   }
 }
 
@@ -1483,22 +1552,21 @@ html[data-motion="reduced"] *::after {
 }
 
 .nx-ayar-simge-host .nx-ico-box {
-  width: 56px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   padding: 0;
-  border-radius: 8px;
-  background: transparent;
-  border-color: rgba(32, 39, 35, 0.24);
+  border-radius: 50%;
+  border-color: rgba(255, 255, 255, 0.68);
 }
 
 :root[data-theme="dark"] .nx-ayar-simge-host .nx-ico-box {
-  border-color: rgba(219, 230, 223, 0.24);
+  border-color: rgba(255, 255, 255, 0.48);
 }
 
 .nx-ayar-simge-host .nx-ico-box svg {
-  width: 25px;
-  height: 25px;
-  stroke-width: 1.15;
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.35;
 }
 
 /* Kompakt Tek İkon Alanı ve Tam Genişlikli Ayar Sürgüleri */
@@ -1834,29 +1902,38 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
 }
 
 .nx-sck-ico {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   flex: 0 0 auto;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: radial-gradient(circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+    #f5d0fe 0%,
+    #bae6fd 28%,
+    #bbf7d0 56%,
+    #fef08a 80%,
+    #e2e8f0 100%);
+  filter: hue-rotate(var(--h-hue-rotate, 180deg));
+  color: #0f172a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.8);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .nx-secili-cihaz-kart[data-nx-krenk="0"] .nx-sck-ico {
-  border-color: rgba(15, 23, 42, 0.22);
-  background: rgba(15, 23, 42, 0.08);
-  color: #111827;
+  border-color: rgba(15, 23, 42, 0.28);
+  color: #0f172a;
 }
 
 .nx-sck-ico svg {
   width: 26px;
   height: 26px;
   fill: none;
-  stroke: currentColor;
-  stroke-width: 1.45;
+  stroke: #0f172a;
+  stroke-width: 1.55;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
