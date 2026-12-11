@@ -17,15 +17,15 @@
   var GECERLI_DILLER = [
     "tr", "en", "de", "fr", "es", "ar", "ru", "zh-CN", "ja", "ko",
     "it", "pt", "nl", "pl", "az", "fa", "uk", "el", "sv", "hi",
-    "id", "vi", "ro", "bg", "he"
+    "id", "vi", "ro", "bg"
   ];
-  var RTL_DILLER = ["ar", "fa", "he"];
+  var RTL_DILLER = ["ar", "fa"];
   var LOCALE_BCP47 = {
     "tr": "tr-TR", "en": "en-US", "de": "de-DE", "fr": "fr-FR", "es": "es-ES",
     "ar": "ar-SA", "ru": "ru-RU", "zh-CN": "zh-CN", "ja": "ja-JP", "ko": "ko-KR",
     "it": "it-IT", "pt": "pt-BR", "nl": "nl-NL", "pl": "pl-PL", "az": "az-AZ",
     "fa": "fa-IR", "uk": "uk-UA", "el": "el-GR", "sv": "sv-SE", "hi": "hi-IN",
-    "id": "id-ID", "vi": "vi-VN", "ro": "ro-RO", "bg": "bg-BG", "he": "he-IL"
+    "id": "id-ID", "vi": "vi-VN", "ro": "ro-RO", "bg": "bg-BG"
   };
   var OTO_TAM_EKRAN_ANAHTAR = "nx_oto_tam_ekran";
   var DIL_SOZLUK = {
@@ -52,8 +52,8 @@
     "Maestro AI & Ses": "Maestro AI & Voice",
     "Konuşan Maestro AI & Ses Ayarları": "Speaking Maestro AI & Voice Settings",
     "Diller": "Languages",
-    "Diller (25 Dil Seçimi)": "Languages (25 Languages)",
-    "25 dil bayraklı grup seçimi": "25-language flag group selector",
+    "Diller (24 Dil Seçimi)": "Languages (24 Languages)",
+    "24 dil bayraklı grup seçimi": "24-language flag group selector",
     "Donanım": "Hardware",
     "İşitsel": "Audio",
     "Üslup": "Style",
@@ -1940,8 +1940,7 @@
       id: kadin ? "id-ID-GadisNeural" : "id-ID-ArdiNeural",
       vi: kadin ? "vi-VN-HoaiMyNeural" : "vi-VN-NamMinhNeural",
       ro: kadin ? "ro-RO-AlinaNeural" : "ro-RO-EmilNeural",
-      bg: kadin ? "bg-BG-KalinaNeural" : "bg-BG-BorislavNeural",
-      he: kadin ? "he-IL-HilaNeural" : "he-IL-AvriNeural"
+      bg: kadin ? "bg-BG-KalinaNeural" : "bg-BG-BorislavNeural"
     };
     return harita[k] || (kadin ? "en-US-JennyNeural" : "en-US-GuyNeural");
   }
@@ -2725,7 +2724,7 @@
     var alt = String((document.querySelector(".nx-a5-subtitle, .nx-a5-sub") || {}).textContent || "").trim();
     var harita = [
       ["/ayarlar/maestro", "Konuşan Maestro AI seslendirme motoru, ses hızı, sağlayıcı API anahtarı ve konuşma üslubunu yönetir."],
-      ["/ayarlar/diller", "Tüm portal, cihaz ve Maestro AI seslendirme metinleri için 25 dil arasında anlık geçiş sağlar."],
+      ["/ayarlar/diller", "Tüm portal, cihaz ve Maestro AI seslendirme metinleri için 24 dil arasında anlık geçiş sağlar."],
       ["/ayarlar", "Site geneli görünüm teması (Aydınlık, Karanlık, Renkli, Dokulu), konuşan çizgi ve ses/dokunsal ayarları belirler."],
       ["/kasa", "Gelir, gider, tahsilat ve günlük kasa akışını tek ekranda özetler; lisans ve yedek ekranlarına bağlanır."],
       ["/mt5", "MetaTrader 5 canlı köprü durumu, AMA H4 (50/400) backtest sonuçları, Spread/Swap kalkanı ve açık pozisyonları sunar."],

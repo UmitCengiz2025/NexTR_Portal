@@ -1,7 +1,7 @@
 {
   "version": "v3-20261205095846",
   "generated_utc": "2026-12-05T10:18:53Z",
-  "count": 25,
+  "count": 24,
   "languages": [
     {
       "code": "tr",
@@ -266,17 +266,6 @@
       "strings_count": 1780,
       "tts_count": 48,
       "pack_url": "/static/i18n/bg/pack.json"
-    },
-    {
-      "code": "he",
-      "name": "עברית",
-      "flag": "🇮🇱",
-      "rtl": true,
-      "voice": "he-IL-HilaNeural",
-      "version": "v3-20261205095846",
-      "strings_count": 1780,
-      "tts_count": 48,
-      "pack_url": "/static/i18n/he/pack.json"
     }
   ]
 }
