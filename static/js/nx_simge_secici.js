@@ -87,11 +87,39 @@
     });
   }
 
+  var holoGradSayac = 0;
+
   function svgCerceve(hamSvg, viewBox) {
     var vb = viewBox || "0 0 24 24";
     var ic = String(hamSvg || "").trim();
     if (ic.indexOf("<svg") === 0) return ic;
     return '<svg viewBox="' + vb + '" aria-hidden="true">' + ic + "</svg>";
+  }
+
+  function svgHoloLogoCerceve(hamSvg, viewBox) {
+    var vb = String(viewBox || "0 0 24 24").trim();
+    var pts = vb.split(/[\s,]+/);
+    var vx = Number(pts[0]) || 0;
+    var vy = Number(pts[1]) || 0;
+    var vw = Number(pts[2]) || 24;
+    var vh = Number(pts[3]) || 24;
+    var gid = "nxHoloLogoGrad_" + (++holoGradSayac);
+    var defs = '<defs><linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + vx + '" y1="' + vy + '" x2="' + (vx + vw) + '" y2="' + (vy + vh) + '">' +
+      '<stop offset="0%" stop-color="#ff6b9d"/>' +
+      '<stop offset="22%" stop-color="#ffd166"/>' +
+      '<stop offset="44%" stop-color="#06d6a0"/>' +
+      '<stop offset="68%" stop-color="#38bdf8"/>' +
+      '<stop offset="88%" stop-color="#a78bfa"/>' +
+      '<stop offset="100%" stop-color="#ff6b9d"/>' +
+    '</linearGradient></defs>';
+    var ic = String(hamSvg || "").trim().replace(/\sstroke="[^"]*"/gi, "");
+    if (ic.indexOf("<svg") === 0) {
+      return ic.replace(/<svg\b([^>]*)>/i, function (_, attrs) {
+        var clean = String(attrs || "").replace(/\sstroke="[^"]*"/gi, "");
+        return "<svg" + clean + ' stroke="url(#' + gid + ')">' + defs;
+      });
+    }
+    return '<svg viewBox="' + vb + '" stroke="url(#' + gid + ')" aria-hidden="true">' + defs + ic + "</svg>";
   }
 
   function ogeKimligi(oge, idx) {
@@ -413,13 +441,11 @@
           '<div class="nx-secili-cihaz-wrap">' +
             '<div class="nx-secili-cihaz-kart" role="button" tabindex="0" aria-label="Seçili Cihaz Kartı">' +
               '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
+              '<div class="nx-sck-bg-logo" data-sck-ico="1" aria-hidden="true"></div>' +
               '<div class="nx-sck-holo-pul" aria-hidden="true"><span data-sck-kod="1"></span></div>' +
               '<div class="nx-sck-ust">' +
-                '<div class="nx-sck-ico" data-sck-ico="1"></div>' +
-                '<div>' +
-                  '<div class="nx-sck-baslik" data-sck-baslik="1"></div>' +
-                  '<div class="nx-sck-alt" data-sck-alt="1"></div>' +
-                '</div>' +
+                '<div class="nx-sck-baslik" data-sck-baslik="1"></div>' +
+                '<div class="nx-sck-alt" data-sck-alt="1"></div>' +
               '</div>' +
               '<div class="nx-sck-aciklama" data-sck-aciklama="1"></div>' +
               '<div class="nx-sck-altbar">' +
@@ -453,7 +479,7 @@
           if (kodEl) {
             kodEl.textContent = String(oge.kisa || oge.id || "").slice(0, 5).toUpperCase();
           }
-          icoEl.innerHTML = svgCerceve(oge.svg, oge.viewBox);
+          icoEl.innerHTML = svgHoloLogoCerceve(oge.svg, oge.viewBox);
           baslikEl.textContent = oge.baslik || oge.kisa || "";
           altEl.textContent = oge.alt || "";
           acikEl.textContent = oge.aciklama || "";
@@ -533,6 +559,14 @@
           if (dHue < -180) dHue += 360;
           curHue = (curHue + dHue * 0.2 + 360) % 360;
           kartEl.style.setProperty("--h-hue-rotate", curHue.toFixed(1) + "deg");
+          kartEl.style.setProperty("--h-card-sx", (-curRy * 1.15).toFixed(1) + "px");
+          kartEl.style.setProperty("--h-card-sy", (14 + curRx * 0.85).toFixed(1) + "px");
+          kartEl.style.setProperty("--h-logo-sx", (-curRy * 0.42).toFixed(1) + "px");
+          kartEl.style.setProperty("--h-logo-sy", (4 + curRx * 0.42).toFixed(1) + "px");
+          kartEl.style.setProperty("--h-logo-hx", (curRy * 0.14).toFixed(1) + "px");
+          kartEl.style.setProperty("--h-logo-hy", (-1.5 - curRx * 0.14).toFixed(1) + "px");
+          kartEl.style.setProperty("--h-logo-px", (curRy * 0.55).toFixed(1) + "px");
+          kartEl.style.setProperty("--h-logo-py", (-curRx * 0.45).toFixed(1) + "px");
           kartEl.style.transform =
             (kaydirmaDx ? "translateX(" + kaydirmaDx.toFixed(1) + "px) " : "") +
             "rotateX(" + curRx.toFixed(2) + "deg) rotateY(" + curRy.toFixed(2) + "deg)" +
@@ -542,6 +576,14 @@
             aciRaf = global.requestAnimationFrame(aciAdim);
           } else {
             kartEl.style.transform = "";
+            kartEl.style.setProperty("--h-card-sx", "0px");
+            kartEl.style.setProperty("--h-card-sy", "14px");
+            kartEl.style.setProperty("--h-logo-sx", "0px");
+            kartEl.style.setProperty("--h-logo-sy", "4px");
+            kartEl.style.setProperty("--h-logo-hx", "0px");
+            kartEl.style.setProperty("--h-logo-hy", "-1.5px");
+            kartEl.style.setProperty("--h-logo-px", "0px");
+            kartEl.style.setProperty("--h-logo-py", "0px");
             aciRaf = 0;
           }
         }
