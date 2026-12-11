@@ -66,6 +66,7 @@
       sc.async = true;
       sc.onload = function () {
         global.__nxSimgeArsivYukleniyor = false;
+        desenHavuz = [];
         if (typeof cb === "function") cb();
       };
       sc.onerror = function () { global.__nxSimgeArsivYukleniyor = false; };
