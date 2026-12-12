@@ -223,6 +223,7 @@
     var seciliIdx = (typeof ops.onSelect === "function") ? Number(ops.baslangicIdx || 0) : -1;
     var aktifListeRef = ogeler;
     var kartTemizleFn = null;
+    var sonDikeyAnim = "";
 
     function aktifBaglamBul() {
       var liste = ogeler;
@@ -527,6 +528,24 @@
         var baslikEl = alan.querySelector("[data-sck-baslik]");
         var altEl = alan.querySelector("[data-sck-alt]");
         var acikEl = alan.querySelector("[data-sck-aciklama]");
+        var kokSayfaMi = /^\/(?:index\.html)?$/i.test(String((global.location && global.location.pathname) || "/"));
+
+        function ipucuMetni(gyroVar) {
+          var taban = (derinlik > 0 || !kokSayfaMi)
+            ? "←/→ değiştir · ↑ alt menü · ↓ üst menü"
+            : "←/→ değiştir · ↑ aç · Tıkla: aç";
+          return gyroVar ? (taban + " · Jiroskop") : taban;
+        }
+        if (ipucuEl) ipucuEl.textContent = ipucuMetni(false);
+
+        if (sonDikeyAnim) {
+          var animCls = sonDikeyAnim === "up" ? "is-swiping-up" : "is-swiping-down";
+          sonDikeyAnim = "";
+          kartEl.classList.add(animCls);
+          global.setTimeout(function () {
+            kartEl.classList.remove("is-swiping-up", "is-swiping-down");
+          }, 250);
+        }
 
         function desenUygula() {
           var dosya = arsivDesenSec();
@@ -571,8 +590,49 @@
         var downX = 0;
         var downY = 0;
         var kaydirmaDx = 0;
+        var kaydirmaDy = 0;
+        var kaydirmaEksen = "";
+        var dokunKartBasladi = false;
         var fareBasili = false;
         var swipTimer = 0;
+
+        function dikeyMenuGecis(yon) {
+          if (yon === "alt") {
+            var idx = seciliIdx >= 0 ? seciliIdx : 0;
+            var oge = liste[idx];
+            if (!oge) return;
+            if (global.NexTRTactile && typeof global.NexTRTactile.tick === "function") {
+              try { global.NexTRTactile.tick(1, 0.9); } catch (_) {}
+            }
+            sonDikeyAnim = "up";
+            acAktifOge(oge, idx);
+            return;
+          }
+          if (yon === "ust") {
+            if (yolYigini.length > 0) {
+              if (global.NexTRTactile && typeof global.NexTRTactile.tick === "function") {
+                try { global.NexTRTactile.tick(-1, 0.9); } catch (_) {}
+              }
+              var geriCikan = yolYigini.pop();
+              if (geriCikan !== undefined) ileriYigini.push(geriCikan);
+              sonDikeyAnim = "down";
+              durumYaz(yolYigini, "");
+              ciz();
+              return;
+            }
+            if (!kokSayfaMi) {
+              if (global.NexTRTactile && typeof global.NexTRTactile.tick === "function") {
+                try { global.NexTRTactile.tick(-1, 0.9); } catch (_) {}
+              }
+              var gb = document.querySelector("#nxBarGeriBtn, [data-nx-geri='1']");
+              if (gb && typeof gb.click === "function") {
+                gb.click();
+              } else if (global.history && typeof global.history.back === "function") {
+                try { global.history.back(); } catch (_) {}
+              }
+            }
+          }
+        }
 
         function kaydirmaSec(yon) {
           if (liste.length <= 1) return;
@@ -636,10 +696,11 @@
           kartEl.style.setProperty("--h-logo-py", (-curRx * 0.45).toFixed(1) + "px");
           kartEl.style.transform =
             (kaydirmaDx ? "translateX(" + kaydirmaDx.toFixed(1) + "px) " : "") +
+            (kaydirmaDy ? "translateY(" + kaydirmaDy.toFixed(1) + "px) " : "") +
             "rotateX(" + curRx.toFixed(2) + "deg) rotateY(" + curRy.toFixed(2) + "deg)" +
             (takipAktif ? " scale(1.015)" : "");
 
-          if (takipAktif || Math.abs(kaydirmaDx) > 0.5 || Math.abs(hedefRx - curRx) > 0.05 || Math.abs(hedefRy - curRy) > 0.05) {
+          if (takipAktif || Math.abs(kaydirmaDx) > 0.5 || Math.abs(kaydirmaDy) > 0.5 || Math.abs(hedefRx - curRx) > 0.05 || Math.abs(hedefRy - curRy) > 0.05) {
             aciRaf = global.requestAnimationFrame(aciAdim);
           } else {
             kartEl.style.transform = "";
@@ -669,8 +730,16 @@
             var fdx = e.clientX - downX;
             var fdy = e.clientY - downY;
             if (Math.hypot(fdx, fdy) >= 10) suruklendi = true;
-            if (Math.abs(fdx) > 14 && Math.abs(fdx) > Math.abs(fdy) * 1.15) {
+            if (!kaydirmaEksen && Math.hypot(fdx, fdy) >= 12) {
+              if (Math.abs(fdx) >= Math.abs(fdy) * 1.15) kaydirmaEksen = "x";
+              else if (Math.abs(fdy) >= Math.abs(fdx) * 1.15) kaydirmaEksen = "y";
+            }
+            if (kaydirmaEksen === "x") {
               kaydirmaDx = Math.max(-56, Math.min(56, fdx * 0.45));
+              kaydirmaDy = 0;
+            } else if (kaydirmaEksen === "y") {
+              kaydirmaDy = Math.max(-48, Math.min(48, fdy * 0.42));
+              kaydirmaDx = 0;
             }
           }
           hedefHesapla(noktaX, noktaY);
@@ -682,6 +751,8 @@
           fareBasili = true;
           suruklendi = false;
           kaydirmaDx = 0;
+          kaydirmaDy = 0;
+          kaydirmaEksen = "";
           downX = e.clientX;
           downY = e.clientY;
           takipAktif = true;
@@ -698,9 +769,16 @@
           var fdx = cx - downX;
           var fdy = cy - downY;
           kaydirmaDx = 0;
+          kaydirmaDy = 0;
+          kaydirmaEksen = "";
           if (liste.length > 1 && Math.abs(fdx) >= 48 && Math.abs(fdx) > Math.abs(fdy) * 1.15) {
             suruklendi = true;
             kaydirmaSec(fdx < 0 ? 1 : -1);
+          } else if (Math.abs(fdy) >= 44 && Math.abs(fdy) > Math.abs(fdx) * 1.15) {
+            suruklendi = true;
+            onAlandanCik();
+            dikeyMenuGecis(fdy < 0 ? "alt" : "ust");
+            return;
           } else {
             onAlandanCik();
           }
@@ -710,6 +788,8 @@
         function onAlandanCik() {
           takipAktif = false;
           kaydirmaDx = 0;
+          kaydirmaDy = 0;
+          kaydirmaEksen = "";
           hedefRx = 0;
           hedefRy = 0;
           kartEl.classList.remove("is-tracking");
@@ -721,6 +801,9 @@
           if (!t) return;
           suruklendi = false;
           kaydirmaDx = 0;
+          kaydirmaDy = 0;
+          kaydirmaEksen = "";
+          dokunKartBasladi = Boolean(e.target && e.target.closest && e.target.closest(".nx-secili-cihaz-kart"));
           downX = t.clientX;
           downY = t.clientY;
           takipAktif = true;
@@ -737,9 +820,17 @@
           if (Math.hypot(dx, dy) >= 10) {
             suruklendi = true;
           }
-          if (e.target && e.target.closest && e.target.closest(".nx-secili-cihaz-kart")) {
-            if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          if (dokunKartBasladi || (e.target && e.target.closest && e.target.closest(".nx-secili-cihaz-kart"))) {
+            if (!kaydirmaEksen && Math.hypot(dx, dy) >= 12) {
+              if (Math.abs(dx) >= Math.abs(dy) * 1.15) kaydirmaEksen = "x";
+              else if (Math.abs(dy) >= Math.abs(dx) * 1.15) kaydirmaEksen = "y";
+            }
+            if (kaydirmaEksen === "x") {
               kaydirmaDx = Math.max(-56, Math.min(56, dx * 0.45));
+              kaydirmaDy = 0;
+            } else if (kaydirmaEksen === "y") {
+              kaydirmaDy = Math.max(-48, Math.min(48, dy * 0.42));
+              kaydirmaDx = 0;
             }
             if (e.cancelable) e.preventDefault();
           }
@@ -751,17 +842,32 @@
 
         function onDokunBit(e) {
           var t = (e && e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : null;
-          var uzerinde = e && e.target && e.target.closest && e.target.closest(".nx-secili-cihaz-kart");
-          if (uzerinde && t && liste.length > 1) {
+          var uzerinde = dokunKartBasladi || Boolean(e && e.target && e.target.closest && e.target.closest(".nx-secili-cihaz-kart"));
+          dokunKartBasladi = false;
+          if (uzerinde && t) {
             var dx = t.clientX - downX;
             var dy = t.clientY - downY;
-            if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+            if (liste.length > 1 && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.15) {
               suruklendi = true;
               kaydirmaDx = 0;
+              kaydirmaDy = 0;
+              kaydirmaEksen = "";
               kaydirmaSec(dx < 0 ? 1 : -1);
+              onAlandanCik();
+              return;
+            } else if (Math.abs(dy) >= 44 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+              suruklendi = true;
+              kaydirmaDx = 0;
+              kaydirmaDy = 0;
+              kaydirmaEksen = "";
+              onAlandanCik();
+              dikeyMenuGecis(dy < 0 ? "alt" : "ust");
+              return;
             }
           }
           kaydirmaDx = 0;
+          kaydirmaDy = 0;
+          kaydirmaEksen = "";
           onAlandanCik();
         }
 
@@ -777,7 +883,7 @@
           kartEl.classList.add("is-tracking");
           if (ipucuEl && ipucuEl.getAttribute("data-gyro-bildirildi") !== "1") {
             ipucuEl.setAttribute("data-gyro-bildirildi", "1");
-            ipucuEl.textContent = "Kaydır: değiştir · Tıkla: aç · Jiroskop aktif";
+            ipucuEl.textContent = ipucuMetni(true);
           }
           aciBaslat();
         }
@@ -814,6 +920,12 @@
           } else if (ev.key === "ArrowLeft") {
             ev.preventDefault();
             kaydirmaSec(-1);
+          } else if (ev.key === "ArrowUp") {
+            ev.preventDefault();
+            dikeyMenuGecis("alt");
+          } else if (ev.key === "ArrowDown") {
+            ev.preventDefault();
+            dikeyMenuGecis("ust");
           }
         });
 

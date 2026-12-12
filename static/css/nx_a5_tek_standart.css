@@ -1915,6 +1915,24 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   animation: nxKartKayOnceki 0.22s ease-out;
 }
 
+@keyframes nxKartKayYukari {
+  0% { opacity: 0.65; transform: translateY(24px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes nxKartKayAsagi {
+  0% { opacity: 0.65; transform: translateY(-24px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.nx-secili-cihaz-kart.is-swiping-up {
+  animation: nxKartKayYukari 0.22s ease-out;
+}
+
+.nx-secili-cihaz-kart.is-swiping-down {
+  animation: nxKartKayAsagi 0.22s ease-out;
+}
+
 .nx-secili-cihaz-kart::after {
   content: "";
   position: absolute;
