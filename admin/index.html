@@ -491,7 +491,8 @@
 
           var smtpBadge = document.getElementById("smtpDurumBilgi");
           if (smtpBadge && nt && !nt.error) {
-            smtpBadge.textContent = nt.smtp_configured ? ("Hazır (" + (nt.smtp_username || nt.smtp_host || "OK") + ")") : "Eksik · Uygulama Şifresi Gerekli";
+            var kEtiket = nt.smtp_source === "vault" ? "vault.json" : (nt.smtp_source === "env" ? "env" : "veritabanı");
+            smtpBadge.textContent = nt.smtp_configured ? ("Hazır (" + (nt.smtp_username || nt.smtp_host || "OK") + " · " + kEtiket + ")") : "Eksik · Uygulama Şifresi Gerekli";
             if (nt.smtp_host) document.getElementById("smtpHost").value = nt.smtp_host;
             if (nt.smtp_port) document.getElementById("smtpPort").value = String(nt.smtp_port);
             if (nt.smtp_username) document.getElementById("smtpUser").value = nt.smtp_username;
@@ -548,7 +549,10 @@
         var alici = String(document.getElementById("smtpTestAlici").value || document.getElementById("smtpUser").value || "").trim();
         try {
           var res = await api("/api/admin/smtp-test", "POST", { to_email: alici });
-          goster("Test e-postası gönderildi (" + (res.channel || "smtp") + ").");
+          var aliciStr = res.to_masked || alici || "kayıtlı alıcı";
+          var sunucuStr = (res.smtp_host ? (res.smtp_host + ":" + (res.smtp_port || "")) : (res.channel || "smtp"));
+          var kaynakStr = res.smtp_source ? (", kaynak: " + res.smtp_source) : "";
+          goster("Test e-postası gönderildi → " + aliciStr + " (" + sunucuStr + kaynakStr + "). Gelen kutusu ve Spam/Gereksiz klasörünü kontrol edin.");
         } catch (err) { goster(err.message); }
       });
 
