@@ -9,7 +9,7 @@
   <title>Sunucu &amp; IDE Kontrol Paneli · NexTR / Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v64">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v65">
   <style>
     .nx-a5-wrap{padding:8px 14px 14px;}
     .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
@@ -34,9 +34,9 @@
   </style>
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="/static/js/role_gate_ui.js?v=20261212v64"></script>
+  <script src="/static/js/role_gate_ui.js?v=20261212v65"></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v64" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v65" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -81,10 +81,19 @@
         <div class="nx-ac-ctrl-kutu">
           <div class="nx-ac-ctrl-ust">
             <span>Yerel Servis Portları (5055 · 5000 · 3001 · 3000 · 5555)</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <a href="https://ide.nextr.tr" target="_blank" rel="noopener noreferrer" class="nx-a5-btn nx-a5-btn-compact" style="text-decoration:none;">IDE (ide.nextr.tr)</a>
-              <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnSrvOto" aria-pressed="false">Oto Yenile: Kapalı (15 sn)</button>
-              <button type="button" class="nx-a5-btn nx-a5-btn-compact nx-a5-btn-primary" id="btnSrvYenile">Yenile</button>
+            <div class="nx-opt-ico-grid nx-act-ico-grid">
+              <a href="https://ide.nextr.tr" target="_blank" rel="noopener noreferrer" class="nx-opt-ico-btn nx-act-compact" title="Antigravity Web IDE Aç (ide.nextr.tr)">
+                <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+                <span>IDE</span>
+              </a>
+              <button type="button" class="nx-opt-ico-btn nx-act-compact" id="btnSrvOto" aria-pressed="false" title="Otomatik Yenileme: Kapalı (15 sn)">
+                <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span>Oto 15sn</span>
+              </button>
+              <button type="button" class="nx-opt-ico-btn nx-act-compact is-active" id="btnSrvYenile" title="Durumu Yenile">
+                <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg></span>
+                <span>Yenile</span>
+              </button>
             </div>
           </div>
           <div class="nx-srv-table-wrap" id="srvTabloHost">
@@ -105,7 +114,10 @@
         <div class="nx-ac-ctrl-kutu">
           <div class="nx-ac-ctrl-ust">
             <span>Kiralık Sunucu (VPS) Geçiş Profili &amp; PowerShell Başlatma Komutu</span>
-            <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnSrvKopyala">Komutu Kopyala</button>
+            <button type="button" class="nx-opt-ico-btn nx-act-compact" id="btnSrvKopyala" title="PowerShell Komutunu Kopyala">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+              <span>Kopyala</span>
+            </button>
           </div>
           <div id="srvVpsBilgi" style="font-size:12.5px;line-height:1.55;color:var(--nx-text-2);margin-bottom:8px;">—</div>
           <pre id="srvKomutPre" style="margin:0;padding:8px 10px;border:1px solid var(--nx-border);border-radius:8px;background:var(--nx-surface-alt);font-size:11.5px;overflow-x:auto;white-space:pre-wrap;"></pre>
@@ -209,11 +221,13 @@
           clearInterval(otoTimer);
           otoTimer = 0;
           this.setAttribute("aria-pressed", "false");
-          this.textContent = "Oto Yenile: Kapalı (15 sn)";
+          this.classList.remove("is-active");
+          this.title = "Otomatik Yenileme: Kapalı (15 sn)";
         } else {
           otoTimer = setInterval(yukle, 15000);
           this.setAttribute("aria-pressed", "true");
-          this.textContent = "Oto Yenile: Aktif (15 sn)";
+          this.classList.add("is-active");
+          this.title = "Otomatik Yenileme: Aktif (15 sn)";
           yukle();
         }
       });
