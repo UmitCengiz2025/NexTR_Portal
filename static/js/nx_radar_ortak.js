@@ -87,9 +87,22 @@
       bransFiltre: "tumu",
       canliAra: "",
       canliSira: "ev_desc",
+      canliSayfa: 1,
+      canliBoyut: 20,
+      aktifAra: "",
+      aktifSira: "tarih_desc",
+      aktifSayfa: 1,
+      aktifBoyut: 20,
       gecmisDurum: "tumu",
       gecmisAra: "",
       gecmisSira: "tarih_desc",
+      gecmisSayfa: 1,
+      gecmisBoyut: 20,
+      aliciDurum: "tumu",
+      aliciAra: "",
+      aliciSira: "ad_asc",
+      aliciSayfa: 1,
+      aliciBoyut: 20,
       sepet: [],
       alicilar: [],
       manuelKayitlar: [],
@@ -120,7 +133,7 @@
       '<div class="nx-rad-tabs" role="tablist" aria-label="Modül Sekmeleri">',
       '  <button type="button" class="nx-rad-tab is-active" data-rad-tab="canli">Canlı Radar &amp; AI</button>',
       '  <button type="button" class="nx-rad-tab" data-rad-tab="aktif">Aktif Kuponlar / İşlemler</button>',
-      '  <button type="button" class="nx-rad-tab" data-rad-tab="gecmis">Geçmiş &amp; Kasa</button>',
+      '  <button type="button" class="nx-rad-tab" data-rad-tab="gecmis">Geçmiş &amp; Sonuçlar</button>',
       '  <button type="button" class="nx-rad-tab" data-rad-tab="wa">Toplu WhatsApp, Lisans &amp; Sepet</button>',
       '  <button type="button" class="nx-a5-btn" id="nxRadYenileBtn" style="margin-left:auto;">Yenile</button>',
       '</div>',
@@ -148,15 +161,131 @@
       if (ev.target === modalBg) modalBg.classList.remove("is-open");
     });
 
+    function sayfala(liste, sayfaNo, boyut) {
+      var b = [20, 50, 100].indexOf(Number(boyut)) !== -1 ? Number(boyut) : 20;
+      var top = Array.isArray(liste) ? liste.length : 0;
+      var topSayfa = Math.max(1, Math.ceil(top / b));
+      var syf = Math.max(1, Math.min(topSayfa, Number(sayfaNo) || 1));
+      var bas = (syf - 1) * b;
+      var parca = (liste || []).slice(bas, bas + b);
+      return { parca: parca, sayfa: syf, boyut: b, toplamSayfa: topSayfa, bas: top ? bas + 1 : 0, bit: bas + parca.length, toplam: top };
+    }
+
+    function sayfalamaBarHtml(key, m) {
+      var boyutBtns = [20, 50, 100].map(function (sz) {
+        return '<button type="button" class="nx-rad-size-btn' + (m.boyut === sz ? " is-active" : "") + '" data-pg-size="' + sz + '" data-pg-key="' + esc(key) + '">' + sz + "</button>";
+      }).join("");
+      return '<div class="nx-rad-pager" data-pg-wrap="' + esc(key) + '">' +
+        '<div class="nx-rad-pager-sol"><span>Satır:</span>' + boyutBtns +
+        '<span>· <strong>' + m.bas + "–" + m.bit + "</strong> / " + m.toplam + "</span></div>" +
+        '<div class="nx-rad-pager-sag">' +
+        '<button type="button" class="nx-a5-btn" data-pg-nav="prev" data-pg-key="' + esc(key) + '"' + (m.sayfa <= 1 ? " disabled" : "") + ">Önceki</button>" +
+        '<span>Sayfa <strong>' + m.sayfa + "</strong> / " + m.toplamSayfa + "</span>" +
+        '<button type="button" class="nx-a5-btn" data-pg-nav="next" data-pg-key="' + esc(key) + '"' + (m.sayfa >= m.toplamSayfa ? " disabled" : "") + ">Sonraki</button>" +
+        "</div></div>";
+    }
+
+    function sayfalamaBagla(konteyner, key, cizFn) {
+      var sKey = key + "Sayfa";
+      var bKey = key + "Boyut";
+      konteyner.querySelectorAll('[data-pg-key="' + key + '"][data-pg-size]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state[bKey] = Number(btn.getAttribute("data-pg-size")) || 20;
+          state[sKey] = 1;
+          cizFn();
+        });
+      });
+      konteyner.querySelectorAll('[data-pg-key="' + key + '"][data-pg-nav]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var dir = btn.getAttribute("data-pg-nav");
+          state[sKey] = Math.max(1, (Number(state[sKey]) || 1) + (dir === "next" ? 1 : -1));
+          cizFn();
+        });
+      });
+    }
+
+    function logoYoluBul() {
+      var logoEl = document.querySelector(".nx-a5-logo");
+      return (logoEl && logoEl.getAttribute("src")) || "../static/img/logo_aa.png";
+    }
+
+    function htmlFisKartiHtml(kuponObj, kuponNo) {
+      var d = state.data || {};
+      var kz = d.kasa_ozeti || {};
+      var birim = kz.birim || "₺";
+      var oz = ozetMetrikHesapla(d);
+      var k = kuponObj || {};
+      var drm = String(k.durum || "ACIK").toUpperCase();
+      var netVal = num(k.net_kar_tl != null ? k.net_kar_tl : k.net_pnl_usdt, 0);
+      var yatVal = num(k.yatirilan_tl != null ? k.yatirilan_tl : k.yatirim_usdt, 0);
+      var bekVal = num(k.olasi_getiri_tl, 0) > 0 ? Math.max(0, num(k.olasi_getiri_tl, 0) - yatVal) : oz.beklenenKazanc;
+      var oranStr = k.toplam_oran ? "@" + fmtOran(k.toplam_oran) : (k.kombinasyon_sayisi ? (k.kombinasyon_sayisi + " Komb") : "-");
+      var sagBaslik = (drm === "ACIK" || drm === "TEVZI_BEKLIYOR") ? "BEKLENEN KAZANÇ" : "SONUÇLANAN K/Z";
+      var sagDeger = (drm === "ACIK" || drm === "TEVZI_BEKLIYOR")
+        ? ("+" + fmtPara(bekVal, birim))
+        : ((netVal >= 0 ? "+" : "") + fmtPara(netVal, birim));
+      return '<div class="nx-html-fis">' +
+        '<img class="nx-html-fis-wm" src="' + esc(logoYoluBul()) + '" alt="" aria-hidden="true">' +
+        '<div class="nx-html-fis-icerik">' +
+        '<div class="nx-html-fis-hdr">' +
+        '<div><strong>' + esc(modul.toUpperCase()) + " • " + esc(kuponNo) + '</strong><div style="font-size:11px;color:var(--nx-muted);">' + esc(k.tarih_str || "-") + "</div></div>" +
+        durumRozeti(drm) +
+        "</div>" +
+        '<div class="nx-html-fis-secimler">' + kuponSecimMetniHtml(k) + "</div>" +
+        '<div class="nx-html-fis-sum">' +
+        '<div><div style="font-size:10px;color:var(--nx-muted);">ORAN / KOMB</div><strong>' + esc(oranStr) + "</strong></div>" +
+        '<div><div style="font-size:10px;color:var(--nx-muted);">MİSLİ / TUTAR</div><strong>' + esc(fmtPara(yatVal, birim)) + "</strong></div>" +
+        '<div><div style="font-size:10px;color:var(--nx-muted);">' + esc(sagBaslik) + "</div><strong>" + esc(sagDeger) + "</strong></div>" +
+        "</div>" +
+        '<div class="nx-html-fis-sahip">Hesap Sahibi: NexTR.tr · Beklenen: ' + esc((oz.beklenenKazanc >= 0 ? "+" : "") + fmtPara(oz.beklenenKazanc, birim)) + " · Sonuçlanan K/Z: " + esc((oz.sonuclananNet >= 0 ? "+" : "") + fmtPara(oz.sonuclananNet, birim)) + "</div>" +
+        '<div class="nx-html-fis-yasal">' + esc(YASAL_UYARI) + "</div>" +
+        "</div></div>";
+    }
+
     function fisModalAc(kuponNo) {
       var icerik = document.getElementById("nxRadModalIcerik");
-      var mApi = (modul === "tjk") ? "/api/tjk/kupon-fis/" : "/api/iddaa/kupon-fis/";
-      var url = state.apiBase + mApi + encodeURIComponent(kuponNo) + ".png?t=" + Date.now();
+      var d = state.data || {};
+      var tumKuponlar = (d.aktif_kuponlar || []).concat(d.kupon_gecmisi || []);
+      var kObj = tumKuponlar.find(function (x) {
+        return String(x.kupon_no || x.islem_no || x.ticket || "") === String(kuponNo);
+      }) || {};
       document.getElementById("nxRadModalBaslik").textContent = "Fiş Önizleme • " + kuponNo;
-      icerik.innerHTML = '<div style="font-size:12px;color:var(--nx-muted);margin-bottom:6px;">Code-128B barkod + QR kodlu 640×760 resmi takip fişi (:5000 üzerinden yüklenir)</div>' +
-        '<img src="' + esc(url) + '" alt="Kupon Fişi" style="max-width:100%;height:auto;border:1px solid var(--nx-border);border-radius:6px;" onerror="this.outerHTML=\'<div class=nx-a5-result>Lokal sunucu (:5000) kapalıyken PNG önizleme üretilemez; seçimleri Tab 4 Sepetten paylaşabilirsiniz.</div>\'">' +
-        '<div style="margin-top:8px;"><a class="nx-a5-btn" href="' + esc(url) + '" download="' + esc(kuponNo) + '.png">PNG İndir</a></div>';
+      if (modul === "iddaa" || modul === "tjk") {
+        var mApi = (modul === "tjk") ? "/api/tjk/kupon-fis/" : "/api/iddaa/kupon-fis/";
+        var url = state.apiBase + mApi + encodeURIComponent(kuponNo) + ".png?t=" + Date.now();
+        icerik.innerHTML =
+          '<div id="nxFisImgKutu">' +
+          '<div style="font-size:12px;color:var(--nx-muted);margin-bottom:6px;">Code-128B barkod + QR kodlu 640×760 fiş (:5000 üzerinden yüklenir)</div>' +
+          '<img src="' + esc(url) + '" alt="Kupon Fişi" style="max-width:100%;height:auto;border:1px solid var(--nx-border);border-radius:6px;" onload="var f=document.getElementById(\'nxFisHtmlYedek\');if(f)f.style.display=\'none\';" onerror="this.parentElement.style.display=\'none\';var f=document.getElementById(\'nxFisHtmlYedek\');if(f)f.style.display=\'block\';">' +
+          '<div style="margin-top:8px;"><a class="nx-a5-btn" href="' + esc(url) + '" download="' + esc(kuponNo) + '.png">PNG İndir</a></div>' +
+          "</div>" +
+          '<div id="nxFisHtmlYedek" style="display:none;">' + htmlFisKartiHtml(kObj, kuponNo) + "</div>";
+      } else {
+        icerik.innerHTML = htmlFisKartiHtml(kObj, kuponNo);
+      }
       modalBg.classList.add("is-open");
+    }
+
+    function ozetMetrikHesapla(d) {
+      var kz = (d && d.kasa_ozeti) || {};
+      var aktif = (d && d.aktif_kuponlar) || [];
+      var gecmis = (d && d.kupon_gecmisi) || [];
+      var bekKaz = kz.beklenen_kazanc_tl != null ? num(kz.beklenen_kazanc_tl, 0) : aktif.reduce(function (t, k) {
+        var ol = num(k.olasi_getiri_tl, null);
+        var yat = num(k.yatirilan_tl != null ? k.yatirilan_tl : k.yatirim_usdt, 0);
+        if (ol !== null && ol > 0) return t + Math.max(0, ol - yat);
+        return t + Math.max(0, num(k.net_kar_tl != null ? k.net_kar_tl : (k.kar != null ? k.kar : k.profit), 0));
+      }, 0);
+      var sonKaz = kz.sonuclanan_kazanc_tl != null ? num(kz.sonuclanan_kazanc_tl, 0) : gecmis.reduce(function (t, k) {
+        var v = num(k.net_kar_tl != null ? k.net_kar_tl : k.net_pnl_usdt, 0);
+        return t + (v > 0 ? v : 0);
+      }, 0);
+      var sonKay = kz.sonuclanan_kayip_tl != null ? num(kz.sonuclanan_kayip_tl, 0) : gecmis.reduce(function (t, k) {
+        var v = num(k.net_kar_tl != null ? k.net_kar_tl : k.net_pnl_usdt, 0);
+        return t + (v < 0 ? v : 0);
+      }, 0);
+      var sonNet = kz.sonuclanan_net_tl != null ? num(kz.sonuclanan_net_tl, 0) : (kz.net_kar_tl != null ? num(kz.net_kar_tl, 0) : (sonKaz + sonKay));
+      return { beklenenKazanc: bekKaz, sonuclananKazanc: sonKaz, sonuclananKayip: sonKay, sonuclananNet: sonNet };
     }
 
     function sekmeSec(ad) {
@@ -182,14 +311,16 @@
       var d = state.data || {};
       var kz = d.kasa_ozeti || {};
       var birim = kz.birim || "₺";
-      var net = num(kz.net_kar_tl, 0);
+      var oz = ozetMetrikHesapla(d);
+      var net = oz.sonuclananNet;
       var kpiEl = document.getElementById("nxRadKpis");
       var kpiSinif = net > 0 ? "color:#047857" : (net < 0 ? "color:#b91c1c" : "");
+      var sahip = String(kz.hesap_sahibi || "NexTR.tr");
       kpiEl.innerHTML = [
-        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Sanal Kasa</div><div class="nx-rad-kpi-val">' + esc(fmtPara(kz.bakiye_tl || 0, birim)) + '</div></div>',
-        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Net Kâr / Zarar</div><div class="nx-rad-kpi-val" style="' + kpiSinif + '">' + (net >= 0 ? "+" : "") + esc(fmtPara(net, birim)) + '</div></div>',
-        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Açık İşlem</div><div class="nx-rad-kpi-val">' + esc(String(kz.acik_kupon_sayisi || (d.aktif_kuponlar || []).length || 0)) + '</div></div>',
-        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Sonuç (K / T / İ)</div><div class="nx-rad-kpi-val">' + esc(String(kz.kazanan_sayisi || 0) + " / " + String(kz.kaybeden_sayisi || 0) + " / " + String(kz.iade_sayisi || 0)) + '</div></div>'
+        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Toplam Beklenen Kazanç</div><div class="nx-rad-kpi-val">' + (oz.beklenenKazanc >= 0 ? "+" : "") + esc(fmtPara(oz.beklenenKazanc, birim)) + '</div><div style="font-size:10.5px;color:var(--nx-muted);margin-top:2px;">Hesap Sahibi: <strong>' + esc(sahip) + "</strong></div></div>",
+        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Sonuçlanan Kazanç / Kayıp</div><div class="nx-rad-kpi-val" style="' + kpiSinif + '">' + (net >= 0 ? "+" : "") + esc(fmtPara(net, birim)) + '</div><div style="font-size:10.5px;color:var(--nx-muted);margin-top:2px;">Kazanç: +' + esc(fmtPara(oz.sonuclananKazanc, birim)) + " · Kayıp: " + esc(fmtPara(oz.sonuclananKayip, birim)) + "</div></div>",
+        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Açık Kupon / İşlem</div><div class="nx-rad-kpi-val">' + esc(String(kz.acik_kupon_sayisi || (d.aktif_kuponlar || []).length || 0)) + "</div></div>",
+        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Sonuç (K / T / İ)</div><div class="nx-rad-kpi-val">' + esc(String(kz.kazanan_sayisi || 0) + " / " + String(kz.kaybeden_sayisi || 0) + " / " + String(kz.iade_sayisi || 0)) + "</div></div>"
       ].join("");
 
       var kaynakRoz = document.getElementById("idVeriKaynakRozet");
@@ -232,13 +363,15 @@
         return String(a.saat_dk || a.saat || "").localeCompare(String(b.saat_dk || b.saat || ""));
       });
 
+      var pgC = sayfala(suz, state.canliSayfa, state.canliBoyut);
+      state.canliSayfa = pgC.sayfa;
       var brHtml = ['<button type="button" class="nx-rad-chip' + (state.bransFiltre === "tumu" ? " is-active" : "") + '" data-brans="tumu">Tüm Branş/Grup (' + tum.length + ')</button>']
         .concat(branslar.slice(0, 8).map(function (b) {
           return '<button type="button" class="nx-rad-chip' + (state.bransFiltre === b ? " is-active" : "") + '" data-brans="' + esc(b) + '">' + esc(b) + '</button>';
         })).join("");
 
       var oranBaslik = (modul === "tjk") ? "Skor / Seçim" : ((modul === "kripto" || modul === "mt5") ? "Fiyat / Makas" : "Oranlar (1/X/2 · Ü/A · KG)");
-      var rowsHtml = suz.length ? suz.slice(0, 120).map(function (m, idx) {
+      var rowsHtml = pgC.parca.length ? pgC.parca.map(function (m, idx) {
         var secKey = String(m.mac_kodu || idx);
         var sepette = state.sepet.some(function (x) { return String(x.mac_kodu) === secKey; });
         var oranHucre = "-";
@@ -295,25 +428,28 @@
         '<div class="nx-rad-chips" style="margin-bottom:8px;">' + brHtml + '</div>',
         '<div class="nx-rad-tbl-wrap"><table class="nx-rad-tbl"><thead><tr>',
         '  <th>Kayıt / Kod</th><th>Lig / Grup</th><th>Zaman / Dk</th><th>' + esc(oranBaslik) + '</th><th>AI Tahmin &amp; % / EV / Karar</th><th>İşlem</th>',
-        '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>'
+        '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>',
+        sayfalamaBarHtml("canli", pgC)
       ].join("\n");
 
       var araInp = document.getElementById("nxCanliAra");
       if (araInp) araInp.addEventListener("input", function () {
         state.canliAra = araInp.value;
+        state.canliSayfa = 1;
         canliCiz();
         var el = document.getElementById("nxCanliAra");
         if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
       });
       pane.querySelectorAll("[data-cf]").forEach(function (b) {
-        b.addEventListener("click", function () { state.canliFiltre = b.getAttribute("data-cf"); canliCiz(); });
+        b.addEventListener("click", function () { state.canliFiltre = b.getAttribute("data-cf"); state.canliSayfa = 1; canliCiz(); });
       });
       pane.querySelectorAll("[data-cs]").forEach(function (b) {
-        b.addEventListener("click", function () { state.canliSira = b.getAttribute("data-cs"); canliCiz(); });
+        b.addEventListener("click", function () { state.canliSira = b.getAttribute("data-cs"); state.canliSayfa = 1; canliCiz(); });
       });
       pane.querySelectorAll("[data-brans]").forEach(function (b) {
-        b.addEventListener("click", function () { state.bransFiltre = b.getAttribute("data-brans"); canliCiz(); });
+        b.addEventListener("click", function () { state.bransFiltre = b.getAttribute("data-brans"); state.canliSayfa = 1; canliCiz(); });
       });
+      sayfalamaBagla(pane, "canli", canliCiz);
       pane.querySelectorAll("[data-sepet-ekle]").forEach(function (b) {
         b.addEventListener("click", function () {
           var k = b.getAttribute("data-sepet-ekle");
@@ -333,7 +469,9 @@
       if (Array.isArray(k.secimler) && k.secimler.length) {
         return k.secimler.map(function (s) {
           var mp = fmtPct(s.kalibre_p || s.konsensus_p);
-          return '<div>[' + esc(s.brans || "Futbol") + '] <strong>' + esc(s.mac || s.mac_adi || "-") + '</strong> (' + esc(s.market || "-") + ' @' + esc(fmtOran(s.oran)) + ' · Olasılık ' + esc(mp) + ') ' + durumRozeti(s.durum || "ACIK") + '</div>';
+          var mAd = String(s.mac || s.mac_adi || "-").trim();
+          var brPref = mAd.indexOf("[") === 0 ? "" : ("[" + esc(s.brans || "Futbol") + "] ");
+          return "<div>" + brPref + "<strong>" + esc(mAd) + "</strong> (" + esc(s.market || "-") + " @" + esc(fmtOran(s.oran)) + " · Olasılık " + esc(mp) + ") " + durumRozeti(s.durum || "ACIK") + "</div>";
         }).join("");
       }
       if (Array.isArray(k.ayaklar) && k.ayaklar.length) {
@@ -346,9 +484,21 @@
 
     function aktifCiz() {
       var pane = document.getElementById("nxPaneAktif");
-      var list = (state.data && state.data.aktif_kuponlar) || [];
+      var tumList = (state.data && state.data.aktif_kuponlar) || [];
       var birim = (state.data && state.data.kasa_ozeti && state.data.kasa_ozeti.birim) || "₺";
-      var rows = list.length ? list.map(function (k) {
+      var q = trNorm(state.aktifAra);
+      var suz = tumList.filter(function (k) {
+        if (!q) return true;
+        return trNorm(JSON.stringify(k)).indexOf(q) !== -1;
+      }).slice();
+      suz.sort(function (a, b) {
+        if (state.aktifSira === "oran_desc") return (num(b.toplam_oran, 0) - num(a.toplam_oran, 0));
+        if (state.aktifSira === "tutar_desc") return (num(b.yatirilan_tl != null ? b.yatirilan_tl : b.yatirim_usdt, 0) - num(a.yatirilan_tl != null ? a.yatirilan_tl : a.yatirim_usdt, 0));
+        return (num(b.olusturma_ts, 0) - num(a.olusturma_ts, 0));
+      });
+      var pgA = sayfala(suz, state.aktifSayfa, state.aktifBoyut);
+      state.aktifSayfa = pgA.sayfa;
+      var rows = pgA.parca.length ? pgA.parca.map(function (k) {
         var kno = String(k.kupon_no || k.islem_no || k.ticket || "-");
         var oranStr = k.toplam_oran ? "@" + fmtOran(k.toplam_oran) : (k.kombinasyon_sayisi ? (k.kombinasyon_sayisi + " Komb") : "-");
         var pYuz = k.birlesik_model_p || k.kupon_tutma_pct || k.kalibre_p;
@@ -360,21 +510,49 @@
           '<td>' + esc(fmtPara(tut, birim)) + '</td>' +
           '<td>' + durumRozeti(k.durum || "ACIK") + '</td>' +
           '<td style="white-space:nowrap;">' +
-          ((modul === "iddaa" || modul === "tjk") ? '<button type="button" class="nx-a5-btn" data-fis-no="' + esc(kno) + '">Fiş PNG</button> ' : '') +
+          '<button type="button" class="nx-a5-btn" data-fis-no="' + esc(kno) + '">Fiş</button> ' +
           '<button type="button" class="nx-a5-btn" data-wa-yukle="' + esc(kno) + '">WA Hazırla</button>' +
           '</td></tr>';
       }).join("") : '<tr><td colspan="6" style="text-align:center;color:var(--nx-muted);padding:16px;">Şu anda açık kupon/işlem yok.</td></tr>';
 
-      pane.innerHTML = '<div class="nx-rad-tbl-wrap"><table class="nx-rad-tbl"><thead><tr><th>Kupon / İşlem</th><th>Seçimler &amp; Olasılık %</th><th>Oran / AI %</th><th>Tutar</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      pane.innerHTML = [
+        '<div class="nx-rad-toolbar">',
+        '  <div class="nx-rad-chips">',
+        '    <input type="search" id="nxAktifAra" class="nx-a5-input" value="' + esc(state.aktifAra) + '" placeholder="Aktif kupon/işlem ara..." style="width:190px;padding:4px 8px;">',
+        '    <span style="font-size:11.5px;color:var(--nx-muted);">Hesap Sahibi: <strong>NexTR.tr</strong></span>',
+        '  </div>',
+        '  <div class="nx-rad-sorts">',
+        '    <span style="font-size:11px;color:var(--nx-muted);">Sırala:</span>',
+        '    <button type="button" class="nx-rad-sort' + (state.aktifSira === "tarih_desc" ? " is-active" : "") + '" data-as="tarih_desc">Tarih ↓</button>',
+        '    <button type="button" class="nx-rad-sort' + (state.aktifSira === "oran_desc" ? " is-active" : "") + '" data-as="oran_desc">Oran ↓</button>',
+        '    <button type="button" class="nx-rad-sort' + (state.aktifSira === "tutar_desc" ? " is-active" : "") + '" data-as="tutar_desc">Tutar ↓</button>',
+        '  </div>',
+        '</div>',
+        '<div class="nx-rad-tbl-wrap"><table class="nx-rad-tbl"><thead><tr><th>Kupon / İşlem</th><th>Seçimler &amp; Olasılık %</th><th>Oran / AI %</th><th>Tutar</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>' + rows + '</tbody></table></div>',
+        sayfalamaBarHtml("aktif", pgA)
+      ].join("\n");
+
+      var aa = document.getElementById("nxAktifAra");
+      if (aa) aa.addEventListener("input", function () {
+        state.aktifAra = aa.value;
+        state.aktifSayfa = 1;
+        aktifCiz();
+        var el = document.getElementById("nxAktifAra");
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+      pane.querySelectorAll("[data-as]").forEach(function (b) {
+        b.addEventListener("click", function () { state.aktifSira = b.getAttribute("data-as"); state.aktifSayfa = 1; aktifCiz(); });
+      });
+      sayfalamaBagla(pane, "aktif", aktifCiz);
       pane.querySelectorAll("[data-fis-no]").forEach(function (b) {
         b.addEventListener("click", function () { fisModalAc(b.getAttribute("data-fis-no")); });
       });
       pane.querySelectorAll("[data-wa-yukle]").forEach(function (b) {
         b.addEventListener("click", function () {
           var kno = b.getAttribute("data-wa-yukle");
-          var kp = list.find(function (x) { return String(x.kupon_no || x.islem_no || "") === kno; });
+          var kp = tumList.find(function (x) { return String(x.kupon_no || x.islem_no || x.ticket || "") === kno; });
           if (kp) {
-            state.aktifWaMetin = "@Nextr.tr • " + modul.toUpperCase() + " Kuponu (" + kno + ")\n" +
+            state.aktifWaMetin = "@Nextr.tr (Hesap Sahibi: NexTR.tr) • " + modul.toUpperCase() + " Kuponu (" + kno + ")\n" +
               "Oran/Komb: " + (kp.toplam_oran ? "@" + fmtOran(kp.toplam_oran) : (kp.kombinasyon_sayisi || "-")) +
               " | Misli: " + fmtPara(kp.yatirilan_tl || kp.yatirim_usdt || 0, birim) + "\n" +
               YASAL_UYARI;
@@ -408,7 +586,9 @@
         return (num(b.olusturma_ts, 0) - num(a.olusturma_ts, 0));
       });
 
-      var rows = suz.length ? suz.slice(0, 80).map(function (k) {
+      var pgG = sayfala(suz, state.gecmisSayfa, state.gecmisBoyut);
+      state.gecmisSayfa = pgG.sayfa;
+      var rows = pgG.parca.length ? pgG.parca.map(function (k) {
         var kno = String(k.kupon_no || k.islem_no || "-");
         var drm = String(k.durum || "").toUpperCase();
         var netVal = num(k.net_kar_tl != null ? k.net_kar_tl : k.net_pnl_usdt, 0);
@@ -421,7 +601,7 @@
           '<td>' + esc(fmtPara(tutVal, birim)) + '</td>' +
           '<td><strong>' + (netVal >= 0 ? "+" : "") + esc(fmtPara(netVal, birim)) + '</strong></td>' +
           '<td>' + durumRozeti(drm) + '</td>' +
-          '<td>' + ((modul === "iddaa" || modul === "tjk") ? '<button type="button" class="nx-a5-btn" data-gfis="' + esc(kno) + '">Fiş</button>' : '-') + '</td>' +
+          '<td><button type="button" class="nx-a5-btn" data-gfis="' + esc(kno) + '">Fiş</button></td>' +
           '</tr>';
       }).join("") : '<tr><td colspan="7" style="text-align:center;color:var(--nx-muted);padding:16px;">Geçmiş kayıt bulunamadı.</td></tr>';
 
@@ -441,22 +621,25 @@
         '    <button type="button" class="nx-rad-sort' + (state.gecmisSira === "oran_desc" ? " is-active" : "") + '" data-gs="oran_desc">Oran ↓</button>',
         '  </div>',
         '</div>',
-        '<div class="nx-rad-tbl-wrap"><table class="nx-rad-tbl"><thead><tr><th>Kupon No / Tarih</th><th>Seçimler</th><th>Oran</th><th>Misli</th><th>Net K/Z</th><th>Sonuç</th><th>Fiş</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        '<div class="nx-rad-tbl-wrap"><table class="nx-rad-tbl"><thead><tr><th>Kupon No / Tarih</th><th>Seçimler</th><th>Oran</th><th>Misli</th><th>Sonuçlanan K/Z</th><th>Sonuç</th><th>Fiş</th></tr></thead><tbody>' + rows + '</tbody></table></div>',
+        sayfalamaBarHtml("gecmis", pgG)
       ].join("\n");
 
       var ga = document.getElementById("nxGecmisAra");
       if (ga) ga.addEventListener("input", function () {
         state.gecmisAra = ga.value;
+        state.gecmisSayfa = 1;
         gecmisCiz();
         var el = document.getElementById("nxGecmisAra");
         if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
       });
       pane.querySelectorAll("[data-gd]").forEach(function (b) {
-        b.addEventListener("click", function () { state.gecmisDurum = b.getAttribute("data-gd"); gecmisCiz(); });
+        b.addEventListener("click", function () { state.gecmisDurum = b.getAttribute("data-gd"); state.gecmisSayfa = 1; gecmisCiz(); });
       });
       pane.querySelectorAll("[data-gs]").forEach(function (b) {
-        b.addEventListener("click", function () { state.gecmisSira = b.getAttribute("data-gs"); gecmisCiz(); });
+        b.addEventListener("click", function () { state.gecmisSira = b.getAttribute("data-gs"); state.gecmisSayfa = 1; gecmisCiz(); });
       });
+      sayfalamaBagla(pane, "gecmis", gecmisCiz);
       pane.querySelectorAll("[data-gfis]").forEach(function (b) {
         b.addEventListener("click", function () { fisModalAc(b.getAttribute("data-gfis")); });
       });
@@ -495,7 +678,25 @@
       var mevcutMesaj = sepetMesajKur();
       var manuelTelStr = state.manuelTelStr || "";
 
-      var alRows = state.alicilar.length ? state.alicilar.map(function (a, i) {
+      var alQ = trNorm(state.aliciAra);
+      var alSuz = state.alicilar.filter(function (a) {
+        var ak = a.aktif !== false;
+        if (state.aliciDurum === "aktif" && !ak) return false;
+        if (state.aliciDurum === "pasif" && ak) return false;
+        if (alQ) {
+          var hay = trNorm((a.ad_soyad || "") + " " + (a.telefon || "") + " " + (a.bitis_tarihi || ""));
+          if (hay.indexOf(alQ) === -1) return false;
+        }
+        return true;
+      }).slice();
+      alSuz.sort(function (a, b) {
+        if (state.aliciSira === "bitis_asc") return String(a.bitis_tarihi || "9999").localeCompare(String(b.bitis_tarihi || "9999"));
+        return String(a.ad_soyad || "").localeCompare(String(b.ad_soyad || ""), "tr");
+      });
+      var pgAl = sayfala(alSuz, state.aliciSayfa, state.aliciBoyut);
+      state.aliciSayfa = pgAl.sayfa;
+
+      var alRows = pgAl.parca.length ? pgAl.parca.map(function (a, i) {
         var idStr = String(a.id || ("loc-" + i));
         var aktif = a.aktif !== false;
         return '<tr class="' + (aktif ? "nx-row-kazandi" : "nx-row-iade") + '">' +
@@ -556,7 +757,21 @@
         '    <input type="date" id="nxAlBitis" class="nx-a5-input" title="Lisans Bitiş Tarihi">',
         '    <button type="submit" class="nx-a5-btn nx-a5-btn-primary">+ Alıcı Ekle (Aktif)</button>',
         '  </form>',
+        '  <div class="nx-rad-toolbar">',
+        '    <div class="nx-rad-chips">',
+        '      <input type="search" id="nxAlAra" class="nx-a5-input" value="' + esc(state.aliciAra) + '" placeholder="Alıcı ad, tel ara..." style="width:165px;padding:4px 8px;">',
+        '      <button type="button" class="nx-rad-chip' + (state.aliciDurum === "tumu" ? " is-active" : "") + '" data-al-f="tumu">Tümü (' + state.alicilar.length + ')</button>',
+        '      <button type="button" class="nx-rad-chip' + (state.aliciDurum === "aktif" ? " is-active" : "") + '" data-al-f="aktif">Aktif</button>',
+        '      <button type="button" class="nx-rad-chip' + (state.aliciDurum === "pasif" ? " is-active" : "") + '" data-al-f="pasif">Pasif</button>',
+        '    </div>',
+        '    <div class="nx-rad-sorts">',
+        '      <span style="font-size:11px;color:var(--nx-muted);">Sırala:</span>',
+        '      <button type="button" class="nx-rad-sort' + (state.aliciSira === "ad_asc" ? " is-active" : "") + '" data-al-s="ad_asc">Ad A-Z</button>',
+        '      <button type="button" class="nx-rad-sort' + (state.aliciSira === "bitis_asc" ? " is-active" : "") + '" data-al-s="bitis_asc">Bitiş ↑</button>',
+        '    </div>',
+        '  </div>',
         '  <div class="nx-rad-tbl-wrap"><table class="nx-rad-tbl"><thead><tr><th>Ad Soyad</th><th>Telefon</th><th>Lisans Bitiş</th><th>Durum</th><th>Sil</th></tr></thead><tbody>' + alRows + '</tbody></table></div>',
+        sayfalamaBarHtml("alici", pgAl),
         '</div>'
       ].join("\n");
 
@@ -666,6 +881,21 @@
       });
 
       document.getElementById("nxAlSunucuSync").addEventListener("click", sunucudanAlicilariYukle);
+      var alAra = document.getElementById("nxAlAra");
+      if (alAra) alAra.addEventListener("input", function () {
+        state.aliciAra = alAra.value;
+        state.aliciSayfa = 1;
+        waCiz();
+        var el = document.getElementById("nxAlAra");
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+      pane.querySelectorAll("[data-al-f]").forEach(function (b) {
+        b.addEventListener("click", function () { state.aliciDurum = b.getAttribute("data-al-f"); state.aliciSayfa = 1; waCiz(); });
+      });
+      pane.querySelectorAll("[data-al-s]").forEach(function (b) {
+        b.addEventListener("click", function () { state.aliciSira = b.getAttribute("data-al-s"); state.aliciSayfa = 1; waCiz(); });
+      });
+      sayfalamaBagla(pane, "alici", waCiz);
       document.getElementById("nxAlEkleForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
         var ad = document.getElementById("nxAlAd").value.trim();

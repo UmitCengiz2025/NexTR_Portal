@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-12T21:55:08Z",
+  "guncelleme_utc": "2026-12-12T22:11:07Z",
   "canli_maclar": [
     {
       "mac_kodu": "Adana-A1-K4",
@@ -1225,8 +1225,14 @@
     }
   ],
   "kasa_ozeti": {
+    "hesap_sahibi": "NexTR.tr",
     "bakiye_tl": 8300.05,
     "net_kar_tl": -1699.95,
+    "beklenen_kazanc_tl": 0,
+    "beklenen_getiri_tl": 0,
+    "sonuclanan_kazanc_tl": 0,
+    "sonuclanan_kayip_tl": -342.9,
+    "sonuclanan_net_tl": -1699.95,
     "acik_kupon_sayisi": 0,
     "sonuclanan_sayisi": 20,
     "kazanan_sayisi": 12,

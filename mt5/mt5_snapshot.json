@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "mt5",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-12T21:55:10Z",
+  "guncelleme_utc": "2026-12-12T22:11:09Z",
   "canli_maclar": [
     {
       "mac_kodu": "EURUSD",
@@ -780,16 +780,823 @@
       "yatirilan_tl": 0.81,
       "net_kar_tl": 7.27,
       "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11252357763",
+      "tarih_str": "2026-11-05 13:51:43",
+      "mac": "USDCHF BUY 0.05L (0.81557 -> 0.81609)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.32,
+      "net_kar_tl": 2.87,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11251668465",
+      "tarih_str": "2026-11-05 13:10:18",
+      "mac": "XAUUSD BUY 0.01L (4123.8 -> 4126.94)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": 2.74,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11251338723",
+      "tarih_str": "2026-11-05 14:03:02",
+      "mac": "XAGUSD BUY 0.02L (51.04 -> 51.062)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": 1.8,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11250866959",
+      "tarih_str": "2026-11-05 11:42:03",
+      "mac": "USDCAD SELL 0.06L (1.39531 -> 1.39497)",
+      "toplam_oran": 0.06,
+      "yatirilan_tl": 0.15,
+      "net_kar_tl": 1.31,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11250849137",
+      "tarih_str": "2026-11-05 12:22:16",
+      "mac": "AUDUSD BUY 0.08L (0.70136 -> 0.70181)",
+      "toplam_oran": 0.08,
+      "yatirilan_tl": 0.36,
+      "net_kar_tl": 3.24,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11249606359",
+      "tarih_str": "2026-11-05 10:42:15",
+      "mac": "EURJPY SELL 0.06L (177.884 -> 177.817)",
+      "toplam_oran": 0.06,
+      "yatirilan_tl": 0.26,
+      "net_kar_tl": 2.29,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11247656020",
+      "tarih_str": "2026-11-05 08:17:48",
+      "mac": "EURJPY SELL 0.05L (177.888 -> 177.816)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.23,
+      "net_kar_tl": 2.05,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11247176984",
+      "tarih_str": "2026-11-05 09:45:22",
+      "mac": "USDCAD SELL 0.05L (1.39574 -> 1.39534)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.14,
+      "net_kar_tl": 1.29,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11247176962",
+      "tarih_str": "2026-11-05 08:26:48",
+      "mac": "NZDUSD BUY 0.05L (0.56305 -> 0.56518)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 1.07,
+      "net_kar_tl": 9.58,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11246556301",
+      "tarih_str": "2026-11-05 06:27:12",
+      "mac": "GBPJPY SELL 0.05L (213.267 -> 213.105)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.51,
+      "net_kar_tl": 4.62,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11245071976",
+      "tarih_str": "2026-11-05 04:09:14",
+      "mac": "XAGUSD BUY 0.04L (50.857 -> 50.799)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 1.78,
+      "net_kar_tl": -13.38,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11244157374",
+      "tarih_str": "2026-11-05 01:21:58",
+      "mac": "XAGUSD BUY 0.04L (50.802 -> 50.827)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.86,
+      "net_kar_tl": 4.14,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11243531024",
+      "tarih_str": "2026-11-04 23:50:56",
+      "mac": "XAGUSD SELL 0.04L (50.785 -> 50.763)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.8,
+      "net_kar_tl": 3.6,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11243415551",
+      "tarih_str": "2026-11-05 06:27:02",
+      "mac": "USDJPY SELL 0.05L (158.331 -> 158.022)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 1.03,
+      "net_kar_tl": 8.75,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11241709117",
+      "tarih_str": "2026-11-04 22:38:22",
+      "mac": "XAGUSD BUY 0.04L (50.832 -> 50.856)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.84,
+      "net_kar_tl": 3.96,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11240911131",
+      "tarih_str": "2026-11-04 21:30:47",
+      "mac": "XAGUSD SELL 0.04L (50.653 -> 50.617)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 1.08,
+      "net_kar_tl": 6.12,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11239302760",
+      "tarih_str": "2026-11-04 21:01:01",
+      "mac": "XAGUSD BUY 0.04L (50.726 -> 50.744)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.72,
+      "net_kar_tl": 2.88,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11238811956",
+      "tarih_str": "2026-11-04 19:56:36",
+      "mac": "XAGUSD SELL 0.04L (50.697 -> 50.672)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.86,
+      "net_kar_tl": 4.14,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11238197696",
+      "tarih_str": "2026-11-04 19:35:49",
+      "mac": "XAGUSD BUY 0.04L (50.715 -> 50.74)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.86,
+      "net_kar_tl": 4.14,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11237478308",
+      "tarih_str": "2026-11-04 19:12:14",
+      "mac": "XAGUSD SELL 0.04L (50.688 -> 50.669)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.74,
+      "net_kar_tl": 3.06,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11237428684",
+      "tarih_str": "2026-11-04 22:54:35",
+      "mac": "USDJPY SELL 0.05L (158.399 -> 158.274)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": 3.55,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11237428647",
+      "tarih_str": "2026-11-05 11:00:13",
+      "mac": "AUDUSD BUY 0.05L (0.70174 -> 0.70084)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -3.55,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11233597124",
+      "tarih_str": "2026-11-04 18:41:51",
+      "mac": "USDCAD SELL 0.01L (1.39631 -> 1.39442)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.14,
+      "net_kar_tl": 1.22,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11233288994",
+      "tarih_str": "2026-11-04 18:52:44",
+      "mac": "NZDUSD BUY 0.01L (0.56308 -> 0.56353)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.05,
+      "net_kar_tl": 0.4,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11226605207",
+      "tarih_str": "2026-11-04 12:54:32",
+      "mac": "USDCHF SELL 0.01L (0.81692 -> 0.81617)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.09,
+      "net_kar_tl": 0.83,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11226512553",
+      "tarih_str": "2026-11-04 10:22:49",
+      "mac": "XAGUSD BUY 0.04L (49.574 -> 49.616)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 1.2,
+      "net_kar_tl": 7.2,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11226245908",
+      "tarih_str": "2026-11-04 09:48:26",
+      "mac": "XAGUSD BUY 0.04L (49.502 -> 49.479)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": -5.0,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11225827636",
+      "tarih_str": "2026-11-04 09:18:41",
+      "mac": "XAUUSD BUY 0.03L (3948.27 -> 3948.48)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.33,
+      "net_kar_tl": 0.3,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11225721233",
+      "tarih_str": "2026-11-04 09:15:12",
+      "mac": "GBPJPY BUY 0.01L (212.16 -> 212.201)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.03,
+      "net_kar_tl": 0.23,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11225613402",
+      "tarih_str": "2026-11-04 09:00:58",
+      "mac": "XAUUSD SELL 0.02L (3933.73 -> 3934.85)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 0.2,
+      "net_kar_tl": -2.44,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11225204949",
+      "tarih_str": "2026-11-04 08:22:55",
+      "mac": "XAUUSD BUY 0.03L (3935.97 -> 3936.6)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.46,
+      "net_kar_tl": 1.43,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11224997894",
+      "tarih_str": "2026-11-04 08:06:11",
+      "mac": "XAUUSD SELL 0.02L (3929.88 -> 3932.42)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 0.2,
+      "net_kar_tl": -5.28,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11224355976",
+      "tarih_str": "2026-11-04 08:16:30",
+      "mac": "EURUSD BUY 0.02L (1.12272 -> 1.12452)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 0.36,
+      "net_kar_tl": 3.24,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11224307413",
+      "tarih_str": "2026-11-04 07:05:22",
+      "mac": "XAGUSD BUY 0.04L (49.511 -> 49.489)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": -4.8,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11224254399",
+      "tarih_str": "2026-11-04 07:16:12",
+      "mac": "EURJPY BUY 0.02L (177.209 -> 177.312)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 0.13,
+      "net_kar_tl": 1.18,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11223826749",
+      "tarih_str": "2026-11-04 06:40:52",
+      "mac": "XAGUSD BUY 0.04L (49.652 -> 49.679)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.9,
+      "net_kar_tl": 4.5,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11223752938",
+      "tarih_str": "2026-11-04 06:26:15",
+      "mac": "XAUUSD BUY 0.03L (3949.0 -> 3951.49)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 1.02,
+      "net_kar_tl": 6.45,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11223514572",
+      "tarih_str": "2026-11-04 06:12:31",
+      "mac": "XAGUSD BUY 0.04L (49.533 -> 49.516)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": -3.8,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11223461689",
+      "tarih_str": "2026-11-04 06:08:14",
+      "mac": "XAUUSD BUY 0.03L (3928.03 -> 3926.71)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.3,
+      "net_kar_tl": -4.26,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11223309237",
+      "tarih_str": "2026-11-04 05:55:36",
+      "mac": "XAGUSD BUY 0.04L (49.509 -> 49.502)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": -1.8,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11223272274",
+      "tarih_str": "2026-11-04 05:52:38",
+      "mac": "XAUUSD SELL 0.01L (3926.48 -> 3928.76)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.1,
+      "net_kar_tl": -2.38,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11223091466",
+      "tarih_str": "2026-11-04 05:35:27",
+      "mac": "XAUUSD SELL 0.01L (3925.29 -> 3924.31)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.19,
+      "net_kar_tl": 0.79,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11222990695",
+      "tarih_str": "2026-11-04 05:43:49",
+      "mac": "USDJPY BUY 0.03L (158.345 -> 158.379)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.06,
+      "net_kar_tl": 0.58,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11222946610",
+      "tarih_str": "2026-11-04 06:38:05",
+      "mac": "USDCAD BUY 0.05L (1.39953 -> 1.39601)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -12.61,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11222804263",
+      "tarih_str": "2026-11-04 05:23:43",
+      "mac": "XAGUSD BUY 0.04L (49.588 -> 49.51)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": -16.0,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11222648632",
+      "tarih_str": "2026-11-04 04:46:46",
+      "mac": "XAGUSD BUY 0.04L (49.51 -> 49.502)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": -2.0,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11222313720",
+      "tarih_str": "2026-11-04 04:03:13",
+      "mac": "XAUUSD BUY 0.03L (3931.34 -> 3930.48)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.3,
+      "net_kar_tl": -2.88,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11222242761",
+      "tarih_str": "2026-11-04 04:00:25",
+      "mac": "XAGUSD BUY 0.04L (49.826 -> 49.758)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.4,
+      "net_kar_tl": -14.0,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11218481353",
+      "tarih_str": "2026-11-04 03:00:38",
+      "mac": "NZDUSD SELL 0.05L (0.56143 -> 0.55984)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 1.1,
+      "net_kar_tl": 6.85,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11218481347",
+      "tarih_str": "2026-11-04 05:19:24",
+      "mac": "GBPUSD SELL 0.05L (1.34084 -> 1.3443)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.11,
+      "net_kar_tl": -17.41,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11218481337",
+      "tarih_str": "2026-11-04 05:17:31",
+      "mac": "EURUSD SELL 0.05L (1.11815 -> 1.12097)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.05,
+      "net_kar_tl": -14.15,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204626397",
+      "tarih_str": "2026-11-03 05:30:30",
+      "mac": "USDCAD SELL 0.03L (1.39807 -> 1.39815)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -0.17,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204626377",
+      "tarih_str": "2026-11-03 16:12:13",
+      "mac": "USDJPY SELL 0.04L (157.822 -> 158.226)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -10.21,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204599669",
+      "tarih_str": "2026-11-03 19:48:10",
+      "mac": "EURJPY SELL 0.04L (176.694 -> 177.135)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -11.15,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204563978",
+      "tarih_str": "2026-11-03 05:26:25",
+      "mac": "XAUUSD BUY 0.01L (3953.06 -> 3954.87)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.27,
+      "net_kar_tl": 1.54,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11204558747",
+      "tarih_str": "2026-11-03 05:18:09",
+      "mac": "GBPJPY SELL 0.03L (211.689 -> 211.71)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -0.4,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204556431",
+      "tarih_str": "2026-11-03 06:00:55",
+      "mac": "XAGUSD BUY 0.01L (50.684 -> 50.492)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.1,
+      "net_kar_tl": -9.7,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204511757",
+      "tarih_str": "2026-11-03 05:07:37",
+      "mac": "USDJPY BUY 0.04L (157.901 -> 157.869)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -0.81,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204511750",
+      "tarih_str": "2026-11-03 05:21:45",
+      "mac": "NZDUSD SELL 0.08L (0.56189 -> 0.56207)",
+      "toplam_oran": 0.08,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -1.44,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204495348",
+      "tarih_str": "2026-11-03 05:06:28",
+      "mac": "EURJPY BUY 0.03L (176.761 -> 176.742)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -0.36,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204434992",
+      "tarih_str": "2026-11-03 05:00:43",
+      "mac": "XAGUSD SELL 0.01L (50.627 -> 50.644)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.1,
+      "net_kar_tl": -0.95,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204369937",
+      "tarih_str": "2026-11-03 04:36:21",
+      "mac": "XAGUSD BUY 0.01L (50.657 -> 50.63)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.1,
+      "net_kar_tl": -1.45,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204353149",
+      "tarih_str": "2026-11-03 04:33:59",
+      "mac": "GBPJPY SELL 0.03L (211.671 -> 211.711)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -0.76,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204304356",
+      "tarih_str": "2026-11-03 04:19:15",
+      "mac": "XAGUSD BUY 0.01L (50.658 -> 50.62)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.1,
+      "net_kar_tl": -2.0,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204225558",
+      "tarih_str": "2026-11-03 04:01:05",
+      "mac": "XAGUSD BUY 0.01L (50.742 -> 50.633)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.1,
+      "net_kar_tl": -5.55,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204116446",
+      "tarih_str": "2026-11-03 04:00:31",
+      "mac": "GBPJPY SELL 0.02L (211.603 -> 211.758)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -1.96,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204101457",
+      "tarih_str": "2026-11-03 05:07:37",
+      "mac": "USDCAD BUY 0.03L (1.39855 -> 1.3981)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.02,
+      "net_kar_tl": -0.99,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204101456",
+      "tarih_str": "2026-11-03 05:06:28",
+      "mac": "GBPUSD SELL 0.02L (1.34082 -> 1.34108)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 0.04,
+      "net_kar_tl": -0.56,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11204101453",
+      "tarih_str": "2026-11-03 03:05:08",
+      "mac": "EURUSD SELL 0.03L (1.11891 -> 1.11901)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.03,
+      "net_kar_tl": -0.33,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11203233984",
+      "tarih_str": "2026-11-03 00:51:31",
+      "mac": "XAUUSD SELL 0.01L (3944.67 -> 3941.87)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.37,
+      "net_kar_tl": 2.43,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11203041106",
+      "tarih_str": "2026-11-03 03:22:36",
+      "mac": "EURJPY SELL 0.03L (176.742 -> 176.754)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.02,
+      "net_kar_tl": -0.25,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11203034508",
+      "tarih_str": "2026-11-03 00:26:29",
+      "mac": "XAUUSD SELL 0.01L (3947.42 -> 3947.89)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.1,
+      "net_kar_tl": -0.57,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11202813671",
+      "tarih_str": "2026-11-03 00:07:10",
+      "mac": "EURJPY SELL 0.03L (176.779 -> 176.795)",
+      "toplam_oran": 0.03,
+      "yatirilan_tl": 0.0,
+      "net_kar_tl": -0.3,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11202766124",
+      "tarih_str": "2026-11-03 00:05:56",
+      "mac": "XAUUSD BUY 0.01L (3952.85 -> 3952.98)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.1,
+      "net_kar_tl": 0.03,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11202766094",
+      "tarih_str": "2026-11-03 00:05:53",
+      "mac": "XAUUSD BUY 0.01L (3952.85 -> 3952.97)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.1,
+      "net_kar_tl": 0.02,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11202726129",
+      "tarih_str": "2026-11-03 00:28:06",
+      "mac": "XAGUSD SELL 0.01L (50.655 -> 50.624)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.24,
+      "net_kar_tl": 1.31,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11200912063",
+      "tarih_str": "2026-11-03 03:01:11",
+      "mac": "AUDUSD SELL 0.06L (0.70156 -> 0.70026)",
+      "toplam_oran": 0.06,
+      "yatirilan_tl": 1.58,
+      "net_kar_tl": 6.22,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11200912028",
+      "tarih_str": "2026-11-03 02:53:16",
+      "mac": "NZDUSD SELL 0.08L (0.56271 -> 0.56184)",
+      "toplam_oran": 0.08,
+      "yatirilan_tl": 0.7,
+      "net_kar_tl": 6.26,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11180666139",
+      "tarih_str": "2026-11-02 14:00:05",
+      "mac": "GBPJPY BUY 0.04L (210.552 -> 211.919)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 3.47,
+      "net_kar_tl": 31.22,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11180665867",
+      "tarih_str": "2026-11-02 14:31:08",
+      "mac": "XAUUSD SELL 0.01L (3906.0 -> 3899.01)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 0.83,
+      "net_kar_tl": 6.16,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11180374073",
+      "tarih_str": "2026-10-30 22:24:08",
+      "mac": "XAGUSD SELL 0.02L (49.434 -> 49.257)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 1.95,
+      "net_kar_tl": 15.75,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11178020315",
+      "tarih_str": "2026-10-30 19:40:32",
+      "mac": "XAGUSD SELL 0.02L (49.506 -> 49.827)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 0.2,
+      "net_kar_tl": -32.3,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11176623870",
+      "tarih_str": "2026-11-02 10:35:41",
+      "mac": "EURJPY SELL 0.04L (175.756 -> 176.424)",
+      "toplam_oran": 0.04,
+      "yatirilan_tl": 0.03,
+      "net_kar_tl": -16.97,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11176623500",
+      "tarih_str": "2026-10-30 18:12:45",
+      "mac": "XAGUSD SELL 0.02L (50.022 -> 49.825)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 2.15,
+      "net_kar_tl": 17.55,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11176623466",
+      "tarih_str": "2026-10-30 20:30:06",
+      "mac": "XAUUSD SELL 0.01L (3955.82 -> 3905.38)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 5.13,
+      "net_kar_tl": 45.31,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11176623364",
+      "tarih_str": "2026-10-30 18:12:45",
+      "mac": "XAGUSD SELL 0.02L (50.022 -> 49.826)",
+      "toplam_oran": 0.02,
+      "yatirilan_tl": 2.14,
+      "net_kar_tl": 17.46,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11176623346",
+      "tarih_str": "2026-10-30 20:30:05",
+      "mac": "XAUUSD SELL 0.01L (3955.74 -> 3905.67)",
+      "toplam_oran": 0.01,
+      "yatirilan_tl": 5.1,
+      "net_kar_tl": 44.97,
+      "durum": "KAZANDI"
+    },
+    {
+      "kupon_no": "MT5-11176623252",
+      "tarih_str": "2026-11-02 10:41:51",
+      "mac": "USDJPY SELL 0.05L (157.216 -> 157.806)",
+      "toplam_oran": 0.05,
+      "yatirilan_tl": 0.02,
+      "net_kar_tl": -18.71,
+      "durum": "KAYBETTI"
+    },
+    {
+      "kupon_no": "MT5-11166407623",
+      "tarih_str": "2026-10-30 17:42:40",
+      "mac": "NZDUSD BUY 0.5L (0.56344 -> 0.56386)",
+      "toplam_oran": 0.5,
+      "yatirilan_tl": 2.1,
+      "net_kar_tl": 20.3,
+      "durum": "KAZANDI"
     }
   ],
   "kasa_ozeti": {
+    "hesap_sahibi": "NexTR.tr",
     "bakiye_tl": 3029.83,
     "net_kar_tl": 0.0,
+    "beklenen_kazanc_tl": 0,
+    "beklenen_getiri_tl": 0,
+    "sonuclanan_kazanc_tl": 485.11,
+    "sonuclanan_kayip_tl": -330.34,
+    "sonuclanan_net_tl": 0.0,
     "birim": "$",
     "acik_kupon_sayisi": 0,
-    "sonuclanan_sayisi": 60,
-    "kazanan_sayisi": 46,
-    "kaybeden_sayisi": 14,
+    "sonuclanan_sayisi": 149,
+    "kazanan_sayisi": 95,
+    "kaybeden_sayisi": 54,
     "iade_sayisi": 0
   }
 }
