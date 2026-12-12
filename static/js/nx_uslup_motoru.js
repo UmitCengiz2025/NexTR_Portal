@@ -267,6 +267,72 @@
     return ["orta", "yogun"];
   }
 
+  function hitapTemizle(metin) {
+    var s = String(metin || "");
+    if (!s) return "";
+    var H = "A-Za-z0-9ÇĞİÖŞÜçğıöşüÂÎÛâîû_";
+    var S_SOL = "(^|[^" + H + "])";
+    var S_SAG = "(?=$|[^" + H + "])";
+    s = s.replace(/\(\s*(?:Kullanıcı|Misafir|kullanıcı|misafir)\s*\)/g, "");
+    var ifadeler = [
+      "Gönlü\\s+güzel\\s+hocam",
+      "Canım\\s+kardeşim",
+      "Gözünü\\s+seveyum",
+      "Gözünü\\s+seveyim",
+      "Haydi\\s+aslanım",
+      "Bak\\s+buraya\\s+kızanım",
+      "Dinle\\s+bakalım\\s+kızanım",
+      "kızanım",
+      "be\\s+ya",
+      "uşağum",
+      "uşağım",
+      "gari",
+      "gardaşım",
+      "kardeşim",
+      "canım",
+      "evlat",
+      "evladım",
+      "hocam",
+      "sayın\\s+(?:odyolog|akademisyen|kullanıcı|hocam|üyemiz|danışan|meslektaşım|konuk)",
+      "kıymetli\\s+(?:odyolog|akademisyen|kullanıcı|hocam|üyemiz|meslektaşım)",
+      "değerli\\s+(?:odyolog|akademisyen|kullanıcı|hocam|üyemiz|meslektaşım)",
+      "sevgili\\s+(?:odyolog|akademisyen|kullanıcı|hocam|üyemiz|meslektaşım)",
+      "üstat",
+      "üstadım",
+      "efendim",
+      "dostum",
+      "paşam",
+      "aslanım",
+      "kaptan",
+      "meslektaşım",
+      "abe",
+      "abim",
+      "ablam",
+      "beyefendi",
+      "hanımefendi",
+      "hemşerim",
+      "ustam",
+      "azizim",
+      "şefim",
+      "başkanım",
+      "patron",
+      "koçum",
+      "yeğenim"
+    ];
+    var birlesik = new RegExp(S_SOL + "(?:" + ifadeler.join("|") + ")" + S_SAG, "gi");
+    s = s.replace(birlesik, "$1");
+    s = s.replace(/(^|[.!?]\s*)[,;:\-—]+\s*/g, "$1");
+    s = s.replace(/\s*,\s*,+/g, ",");
+    s = s.replace(/\(\s*\)/g, "");
+    s = s.replace(/([.!?])\s*[,;:]+/g, "$1");
+    s = s.replace(/\s+([.,;:!?])/g, "$1");
+    s = s.replace(/\s{2,}/g, " ").trim();
+    if (s && /^[a-zçğıöşü]/.test(s)) {
+      s = s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1);
+    }
+    return s;
+  }
+
   function varsayilanKonuBul() {
     var yol = ((global.location && global.location.pathname) || "").toLowerCase();
     var host = ((global.location && global.location.hostname) || "").toLowerCase();
@@ -303,13 +369,13 @@
     var rList = (sozlukCache.roller && sozlukCache.roller[rolKod]) || sozlukCache.roller.odyolog || [];
     var kList = (sozlukCache.konular && sozlukCache.konular[hedefKonu]) || sozlukCache.konular.sistem_genel || [];
 
-    var lehceParca = tekrarsizSec(lList, "L_" + lehceKod, kademe);
-    var konuParca = sablonDoldur(tekrarsizSec(kList, "K_" + hedefKonu), degiskenler, sozlukCache.varsayilan_degiskenler);
+    var lehceParca = hitapTemizle(tekrarsizSec(lList, "L_" + lehceKod, kademe));
+    var konuParca = hitapTemizle(sablonDoldur(tekrarsizSec(kList, "K_" + hedefKonu), degiskenler, sozlukCache.varsayilan_degiskenler));
     var tarzParca = (tarzKod !== "kapali" || doz >= 45 || Math.random() > 0.35)
-      ? tekrarsizSec(tList, "T_" + tarzKod, kademe)
+      ? hitapTemizle(tekrarsizSec(tList, "T_" + tarzKod, kademe))
       : "";
     var rolParca = (o.rolDahil !== false && Math.random() > 0.45)
-      ? tekrarsizSec(rList, "R_" + rolKod)
+      ? hitapTemizle(tekrarsizSec(rList, "R_" + rolKod))
       : "";
 
     var parcalar = [];
@@ -318,7 +384,7 @@
     if (rolParca) parcalar.push(rolParca);
     else if (tarzParca) parcalar.push(tarzParca);
 
-    var cikti = parcalar.join(" ").replace(/\s+/g, " ").trim();
+    var cikti = hitapTemizle(parcalar.join(" ").replace(/\s+/g, " ").trim());
     if (klinikZorunlu) cikti += " [Klinik Rapor Kilidi: Nötr]";
     return cikti;
   }
@@ -335,6 +401,7 @@
       "Anlatım tarzı: " + tarzAd + " (hiciv/üslup dozu %" + Math.round(cfg.satireDose) + ").",
       "Ses karakter parametrelerin: Sıcaklık %" + Math.round(k.sicaklik) + ", Canlılık %" + Math.round(k.canlilik) + ", Neşe/Cilveli tını %" + Math.round(k.cilve) + ".",
       "Konuşman kısa, net, papağanlık yapmayan, yol gösterici ve doğrudan ses dinlemeye uygun olsun. Kısaltmaları her zaman açık telaffuz et (örneğin dB HL değil desibel işitme eşiği de).",
+      "Her cümlede veya yanıtta tekrarlayan hitap (hocam, sayın, canım, kardeşim, kızanım, uşağum, evlat, dostum, efendim, üstat gibi) kesinlikle kullanma; doğrudan konuya gir.",
       cfg.clinicalLock ? "Tıbbi veya finansal kesin ölçüm değerlerini asla çarpıtma; değerleri net koru." : "Serbest anlatım aktif; kullanıcıyla doğal ve esprili akış kurabilirsin.",
       konu ? ("Aktif bağlam alanı: " + konu + ".") : ""
     ];
@@ -448,7 +515,7 @@
     } else if (d.mesaj) {
       eylemNotu = String(d.mesaj);
     }
-    return [eylemNotu, temel].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+    return hitapTemizle([eylemNotu, temel].filter(Boolean).join(" ").replace(/\s+/g, " ").trim());
   }
 
   function aiKonusuyorMu() {
@@ -539,6 +606,7 @@
     yukle: yukle,
     ayarOku: ayarOku,
     ayarYaz: ayarYaz,
+    hitapTemizle: hitapTemizle,
     uret: uret,
     olayIpucuUret: olayIpucuUret,
     olayTetikle: olayTetikle,

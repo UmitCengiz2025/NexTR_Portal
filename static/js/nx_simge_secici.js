@@ -200,6 +200,7 @@
     }
     var kayitliDurum = durumOku();
     var yolYigini = [];
+    var ileriYigini = [];
     if (durumSakla && Array.isArray(kayitliDurum.yol) && kayitliDurum.yol.length) {
       var tarama = ogeler;
       for (var yi = 0; yi < kayitliDurum.yol.length; yi++) {
@@ -269,23 +270,43 @@
     function geriButonuBildir(derinlik) {
       var ustGeriFn = function () {
         if (yolYigini.length > 0) {
-          yolYigini.pop();
+          var cikan = yolYigini.pop();
+          if (cikan !== undefined) ileriYigini.push(cikan);
           durumYaz(yolYigini, "");
           ciz();
         }
       };
+      var ustIleriFn = function () {
+        if (ileriYigini.length > 0) {
+          var sonraki = ileriYigini.pop();
+          if (sonraki !== undefined) {
+            yolYigini.push(sonraki);
+            durumYaz(yolYigini, "");
+            ciz();
+          }
+        }
+      };
       var ustAnaFn = function () {
-        if (yolYigini.length > 0) {
+        if (yolYigini.length > 0 || ileriYigini.length > 0) {
           yolYigini = [];
+          ileriYigini = [];
           durumYaz([], "");
           ciz();
         }
       };
       global.__nxAktifSimgeGeri = (derinlik > 0) ? ustGeriFn : null;
+      global.__nxAktifSimgeIleri = (ileriYigini.length > 0) ? ustIleriFn : null;
       global.__nxAktifSimgeAna = (derinlik > 0) ? ustAnaFn : null;
       try {
         global.dispatchEvent(new CustomEvent("nx-simge-derinlik", {
-          detail: { derinlik: derinlik, hostId: hostAdi, geriFn: ustGeriFn, anaFn: ustAnaFn }
+          detail: {
+            derinlik: derinlik,
+            ileriVar: ileriYigini.length > 0,
+            hostId: hostAdi,
+            geriFn: ustGeriFn,
+            ileriFn: ustIleriFn,
+            anaFn: ustAnaFn
+          }
         }));
       } catch (_) {}
     }
@@ -360,6 +381,7 @@
         if (!oge) return;
         var ogeId = ogeKimligi(oge, idx);
         if (oge.tip === "favoriler" || ogeId === "favoriler") {
+          ileriYigini = [];
           yolYigini.push(ogeId);
           durumYaz(yolYigini, "");
           ciz();
@@ -367,6 +389,7 @@
         }
         var altListe = Array.isArray(oge.altOgeler) ? oge.altOgeler : [];
         if (altListe.length > 0) {
+          ileriYigini = [];
           yolYigini.push(ogeId);
           durumYaz(yolYigini, "");
           ciz();
@@ -467,7 +490,8 @@
           if (oge) sec(seciliIdx, true);
         } else if (ev.key === "Backspace" && yolYigini.length > 0 && typeof ops.onSelect !== "function") {
           ev.preventDefault();
-          yolYigini.pop();
+          var geriCikan = yolYigini.pop();
+          if (geriCikan !== undefined) ileriYigini.push(geriCikan);
           durumYaz(yolYigini, "");
           ciz();
         }
@@ -820,9 +844,20 @@
       ciz: ciz,
       geri: function () {
         if (yolYigini.length > 0) {
-          yolYigini.pop();
+          var geriCikan = yolYigini.pop();
+          if (geriCikan !== undefined) ileriYigini.push(geriCikan);
           durumYaz(yolYigini, "");
           ciz();
+        }
+      },
+      ileri: function () {
+        if (ileriYigini.length > 0) {
+          var sonraki = ileriYigini.pop();
+          if (sonraki !== undefined) {
+            yolYigini.push(sonraki);
+            durumYaz(yolYigini, "");
+            ciz();
+          }
         }
       },
       aktif: function () { return seciliIdx >= 0 ? aktifListeRef[seciliIdx] : null; }
