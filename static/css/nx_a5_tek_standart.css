@@ -2172,6 +2172,7 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overflow-y: auto;
   background: color-mix(in srgb, var(--nx-bg, #f7f8fa) 94%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -2183,18 +2184,20 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
 
 .nx-welcome-card {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  margin: auto;
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
+  perspective: 950px;
   background: var(--nx-surface, #ffffff);
   border: 1px solid var(--nx-border, #d8dde4);
   border-radius: 16px;
-  padding: 28px 24px 22px;
+  padding: 26px 24px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 14px;
+  gap: 12px;
   box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
 }
 
@@ -2205,40 +2208,86 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
 }
 
 .nx-welcome-logo {
+  --h-mouse-x: 50%;
+  --h-mouse-y: 50%;
+  --h-hue-rotate: 180deg;
+  --h-logo-sx: 0px;
+  --h-logo-sy: 8px;
+  --h-logo-hx: 0px;
+  --h-logo-hy: -2px;
   position: relative;
-  overflow: hidden;
-  width: 168px;
-  height: 168px;
-  border-radius: 26px;
-  border: 1px solid var(--nx-border, #d8dde4);
-  background: var(--nx-surface-2, #f8fafc);
+  overflow: visible;
+  width: 224px;
+  height: 224px;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--nx-accent, #1d4ed8);
-  padding: 14px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s ease-out;
+  user-select: none;
+  touch-action: none;
 }
 
 .nx-welcome-logo svg,
 .nx-welcome-logo img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+  pointer-events: none;
+  filter:
+    hue-rotate(calc((var(--h-hue-rotate, 180deg) - 180deg) * 0.2))
+    saturate(1.16)
+    drop-shadow(var(--h-logo-sx, 0px) var(--h-logo-sy, 8px) 8px rgba(15, 23, 42, 0.36))
+    drop-shadow(var(--h-logo-hx, 0px) var(--h-logo-hy, -2px) 1.5px rgba(255, 255, 255, 0.72));
+}
+
+.nx-welcome-logo-holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(125deg, #ff6b9d 0%, #ffd166 20%, #06d6a0 40%, #38bdf8 60%, #a78bfa 80%, #ff6b9d 100%),
+    radial-gradient(240px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+      rgba(255, 255, 255, 0.6) 0%,
+      transparent 72%);
+  background-size: 140% 140%, 100% 100%;
+  background-position: var(--h-mouse-x, 50%) 50%, center;
+  -webkit-mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png"));
+  mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png"));
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mix-blend-mode: color;
+  opacity: 0.86;
+  filter: hue-rotate(var(--h-hue-rotate, 180deg)) saturate(1.32);
+  will-change: background-position, filter;
+  animation: nxHoloBantAkis 7s linear infinite;
 }
 
 .nx-welcome-logo-parilti {
   position: absolute;
-  inset: 14px;
+  inset: 0;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
   background: linear-gradient(
     115deg,
-    transparent 20%,
-    rgba(255, 245, 205, 0.45) 40%,
-    rgba(255, 255, 255, 0.96) 50%,
-    rgba(255, 245, 205, 0.45) 60%,
-    transparent 80%
+    transparent 18%,
+    rgba(255, 255, 255, 0.42) 38%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(255, 255, 255, 0.42) 62%,
+    transparent 82%
   );
   background-size: 260% 100%;
   -webkit-mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png"));
@@ -2251,9 +2300,10 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
   mask-position: center;
   mix-blend-mode: screen;
   will-change: background-position;
-  animation: nxLogoIsikAkis 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: nxLogoIsikAkis 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+html[data-motion="reduced"] .nx-welcome-logo-holo,
 html[data-motion="reduced"] .nx-welcome-logo-parilti {
   animation: none !important;
   opacity: 0;
@@ -2281,13 +2331,15 @@ html[data-motion="reduced"] .nx-welcome-logo-parilti {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 4px;
+  perspective: 950px;
 }
 
 .nx-welcome-holo-kart {
   width: 100%;
-  aspect-ratio: auto;
-  min-height: 156px;
-  padding: 16px 16px 12px;
+  margin: 0;
+  aspect-ratio: 1.618 / 1;
+  min-height: 142px;
+  padding: 16px 18px 13px;
   text-align: left;
   font-family: inherit;
   appearance: none;
@@ -2302,12 +2354,12 @@ html[data-motion="reduced"] .nx-welcome-logo-parilti {
 }
 
 .nx-welcome-holo-kart .nx-sck-bg-logo svg {
-  width: 104px;
-  height: 104px;
+  width: 108px;
+  height: 108px;
 }
 
 .nx-welcome-holo-kart .nx-sck-holo-ust {
-  height: 5px;
+  height: 6px;
 }
 
 .nx-welcome-holo-kart:nth-child(2) .nx-sck-holo-ust::after {
@@ -2374,16 +2426,14 @@ html[data-motion="reduced"] .nx-welcome-logo-parilti {
 
 @media (max-width: 560px) {
   .nx-welcome-card {
-    padding: 22px 16px 18px;
+    padding: 20px 16px 18px;
   }
   .nx-welcome-logo {
-    width: 144px;
-    height: 144px;
-    border-radius: 22px;
-    padding: 12px;
+    width: 192px;
+    height: 192px;
   }
   .nx-welcome-logo-parilti {
-    inset: 12px;
+    inset: 0;
   }
   .nx-welcome-grid {
     grid-template-columns: 1fr;

@@ -2975,6 +2975,7 @@
       '<div class="nx-welcome-card">' +
         '<div class="nx-welcome-logo" id="nxWlcLogoKutu">' +
           '<img id="nxWlcLogoImg" src="/static/img/logo_aa.png" alt="NexTR Logo" onerror="if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\'static/img/logo_aa.png\';}">' +
+          '<span class="nx-welcome-logo-holo" aria-hidden="true"></span>' +
           '<span class="nx-welcome-logo-parilti" aria-hidden="true"></span>' +
         '</div>' +
         '<h2 class="nx-welcome-baslik" id="nxWlcBaslik">' + htmlKacis(baslik) + '</h2>' +
@@ -3072,8 +3073,9 @@
       kartDesenYenile();
     }, 15000);
 
-    function kartTiltBagla(el) {
+    function kartTiltBagla(el, buyutAktif) {
       var curRx = 0, curRy = 0, hedRx = 0, hedRy = 0, curHue = 180, hedHue = 180, aktif = false, raf = 0;
+      var logoKutuMu = (el && el.id === "nxWlcLogoKutu");
       function adim() {
         if (!el.isConnected) { raf = 0; return; }
         curRx += (hedRx - curRx) * 0.22;
@@ -3085,13 +3087,13 @@
         el.style.setProperty("--h-hue-rotate", curHue.toFixed(1) + "deg");
         el.style.setProperty("--h-card-sx", (-curRy * 1.15).toFixed(1) + "px");
         el.style.setProperty("--h-card-sy", (14 + curRx * 0.85).toFixed(1) + "px");
-        el.style.setProperty("--h-logo-sx", (-curRy * 0.42).toFixed(1) + "px");
-        el.style.setProperty("--h-logo-sy", (4 + curRx * 0.42).toFixed(1) + "px");
-        el.style.setProperty("--h-logo-hx", (curRy * 0.14).toFixed(1) + "px");
-        el.style.setProperty("--h-logo-hy", (-1.5 - curRx * 0.14).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-sx", (-curRy * (logoKutuMu ? 0.65 : 0.42)).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-sy", ((logoKutuMu ? 8 : 4) + curRx * (logoKutuMu ? 0.65 : 0.42)).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-hx", (curRy * 0.16).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-hy", (-2 - curRx * 0.16).toFixed(1) + "px");
         el.style.setProperty("--h-logo-px", (curRy * 0.55).toFixed(1) + "px");
         el.style.setProperty("--h-logo-py", (-curRx * 0.45).toFixed(1) + "px");
-        el.style.transform = "perspective(900px) rotateX(" + curRx.toFixed(2) + "deg) rotateY(" + curRy.toFixed(2) + "deg)" + (aktif ? " scale(1.015)" : "");
+        el.style.transform = "perspective(900px) rotateX(" + curRx.toFixed(2) + "deg) rotateY(" + curRy.toFixed(2) + "deg)" + ((aktif && buyutAktif !== false) ? " scale(1.015)" : "");
         if (aktif || Math.abs(hedRx - curRx) > 0.05 || Math.abs(hedRy - curRy) > 0.05) {
           raf = global.requestAnimationFrame(adim);
         } else {
@@ -3100,39 +3102,81 @@
         }
       }
       function baslat() { if (!raf) raf = global.requestAnimationFrame(adim); }
-      el.addEventListener("pointermove", function (e) {
+      function konumaGoreEg(clientX, clientY, dogrudan) {
         var r = el.getBoundingClientRect();
         if (!r.width || !r.height) return;
-        aktif = true;
-        el.classList.add("is-tracking");
+        aktif = Boolean(dogrudan);
+        if (dogrudan) el.classList.add("is-tracking");
         var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / Math.max(r.width * 0.6, 140)));
-        var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / Math.max(r.height * 0.8, 120)));
-        hedRy = nx * 14; hedRx = -ny * 14;
-        hedHue = ((Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI) + 180) % 360;
-        el.style.setProperty("--h-mouse-x", Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)).toFixed(1) + "%");
-        el.style.setProperty("--h-mouse-y", Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)).toFixed(1) + "%");
+        var olcek = dogrudan ? 1 : 0.68;
+        var nx = Math.max(-1, Math.min(1, (clientX - cx) / Math.max(r.width * 0.6, 140)));
+        var ny = Math.max(-1, Math.min(1, (clientY - cy) / Math.max(r.height * 0.8, 120)));
+        hedRy = nx * 14 * olcek; hedRx = -ny * 14 * olcek;
+        hedHue = ((Math.atan2(clientY - cy, clientX - cx) * 180 / Math.PI) + 180) % 360;
+        el.style.setProperty("--h-mouse-x", Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100)).toFixed(1) + "%");
+        el.style.setProperty("--h-mouse-y", Math.max(0, Math.min(100, ((clientY - r.top) / r.height) * 100)).toFixed(1) + "%");
         baslat();
-      });
-      el.addEventListener("pointerleave", function () {
+      }
+      function sifirla() {
         aktif = false; hedRx = 0; hedRy = 0;
         el.classList.remove("is-tracking");
         baslat();
-      });
-      return function (gamma, beta) {
-        if (aktif) return;
-        hedRy = Math.max(-12, Math.min(12, gamma * 0.45));
-        hedRx = Math.max(-12, Math.min(12, (beta - 35) * 0.35));
-        hedHue = (180 + gamma * 4 + 360) % 360;
-        el.style.setProperty("--h-mouse-x", Math.max(5, Math.min(95, 50 + gamma * 1.4)).toFixed(1) + "%");
-        el.style.setProperty("--h-mouse-y", Math.max(5, Math.min(95, 50 + (beta - 35) * 1.2)).toFixed(1) + "%");
-        baslat();
+      }
+      el.addEventListener("pointermove", function (e) { konumaGoreEg(e.clientX, e.clientY, true); });
+      el.addEventListener("pointerleave", sifirla);
+      return {
+        point: konumaGoreEg,
+        reset: sifirla,
+        gyro: function (gamma, beta) {
+          if (aktif) return;
+          hedRy = Math.max(-12, Math.min(12, gamma * 0.45));
+          hedRx = Math.max(-12, Math.min(12, (beta - 35) * 0.35));
+          hedHue = (180 + gamma * 4 + 360) % 360;
+          el.style.setProperty("--h-mouse-x", Math.max(5, Math.min(95, 50 + gamma * 1.4)).toFixed(1) + "%");
+          el.style.setProperty("--h-mouse-y", Math.max(5, Math.min(95, 50 + (beta - 35) * 1.2)).toFixed(1) + "%");
+          baslat();
+        }
       };
     }
-    var gyroFns = kartlar.map(kartTiltBagla);
+    var logoTilt = logoKutu ? kartTiltBagla(logoKutu, true) : null;
+    var kartTilts = kartlar.map(function (k) { return { el: k, api: kartTiltBagla(k, true) }; });
+    var tiltApis = (logoTilt ? [logoTilt] : []).concat(kartTilts.map(function (x) { return x.api; }));
+
+    function noktadaWlcTiltUygula(cx, cy) {
+      if (logoTilt && logoKutu) {
+        var lr = logoKutu.getBoundingClientRect();
+        var lUstunde = cx >= lr.left && cx <= lr.right && cy >= lr.top && cy <= lr.bottom;
+        logoTilt.point(cx, cy, lUstunde);
+      }
+      for (var i = 0; i < kartTilts.length; i++) {
+        var kr = kartTilts[i].el.getBoundingClientRect();
+        if (cx >= kr.left && cx <= kr.right && cy >= kr.top && cy <= kr.bottom) {
+          kartTilts[i].api.point(cx, cy, true);
+        } else {
+          kartTilts[i].api.point(cx, cy, false);
+        }
+      }
+    }
+    function onWlcPointerMove(ev) {
+      if (!ov.isConnected || ev == null || typeof ev.clientX !== "number") return;
+      noktadaWlcTiltUygula(ev.clientX, ev.clientY);
+    }
+    function onWlcTouchMove(ev) {
+      if (!ov.isConnected || !ev.touches || !ev.touches.length) return;
+      noktadaWlcTiltUygula(ev.touches[0].clientX, ev.touches[0].clientY);
+    }
+    function onWlcLeaveAll() {
+      for (var i = 0; i < tiltApis.length; i++) tiltApis[i].reset();
+    }
+    ov.addEventListener("pointermove", onWlcPointerMove, { passive: true });
+    ov.addEventListener("pointerleave", onWlcLeaveAll);
+    ov.addEventListener("touchmove", onWlcTouchMove, { passive: true });
+    ov.addEventListener("touchend", onWlcLeaveAll, { passive: true });
+    ov.addEventListener("touchcancel", onWlcLeaveAll, { passive: true });
+
     function onWlcGyro(ev) {
       if (!ov.isConnected || ev == null || typeof ev.gamma !== "number" || typeof ev.beta !== "number") return;
-      for (var i = 0; i < gyroFns.length; i++) gyroFns[i](ev.gamma, ev.beta);
+      for (var i = 0; i < tiltApis.length; i++) tiltApis[i].gyro(ev.gamma, ev.beta);
     }
     if (typeof global.DeviceOrientationEvent !== "undefined") {
       global.addEventListener("deviceorientation", onWlcGyro, { passive: true });
@@ -3142,6 +3186,11 @@
       try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
       try { global.clearInterval(wlcDesenTimer); } catch (_) {}
       try { global.removeEventListener("deviceorientation", onWlcGyro); } catch (_) {}
+      try { ov.removeEventListener("pointermove", onWlcPointerMove); } catch (_) {}
+      try { ov.removeEventListener("pointerleave", onWlcLeaveAll); } catch (_) {}
+      try { ov.removeEventListener("touchmove", onWlcTouchMove); } catch (_) {}
+      try { ov.removeEventListener("touchend", onWlcLeaveAll); } catch (_) {}
+      try { ov.removeEventListener("touchcancel", onWlcLeaveAll); } catch (_) {}
       menuDurumlariniTemizle();
       if (typeof global.__nxAktifSimgeAna === "function") {
         try { global.__nxAktifSimgeAna(); } catch (_) {}
