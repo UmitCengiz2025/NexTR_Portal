@@ -11,7 +11,7 @@
   var CANLI_PROJELER = [
     { name: "NexTR Ana Portal", url: "https://nextr.tr", desc: "NexTR dijital çözüm merkezi, kurumsal vitrin ve dış erişim kapısı." },
     { name: "Kasa Defteri (PWA)", url: "https://kasa.nextr.tr", desc: "Çoklu döviz (TRY/USD/EUR) destekli, cihaz HES ve Google Drive kilitli mobil kasa." },
-    { name: "Sudeloji · Odyoloji Platformu", url: "https://odyoloji.nextr.tr", desc: "Medikal odyoloji simülasyon, 20 klinik cihaz konsolu ve akademik eğitim." },
+    { name: "Sudeloji · Odyoloji Platformu", url: "https://odyoloji.nextr.tr", desc: "Medikal odyoloji simülasyon, 27 klinik cihaz konsolu ve akademik eğitim." },
     { name: "Sudeloji · Klinik Cihazlar (K2)", url: "https://odyoloji.nextr.tr/cihaz/", desc: "AC40 odyometri, ABR, OAE, timpanometri, REM-FIT ve vestibüler modüller." },
     { name: "Sudeloji · Akademi & OSCE (K5)", url: "https://odyoloji.nextr.tr/akademi/", desc: "Öğrenci arşivi, QR eşleştirme ve akademik değerlendirme merkezi." },
     { name: "Sudeloji · Yedek Alan Adı", url: "https://sudeloji.nextr.tr", desc: "Sudeloji alternatif kurumsal web erişim noktası." }

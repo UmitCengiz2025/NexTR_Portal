@@ -771,7 +771,7 @@
           kaydirmaDx = 0;
           kaydirmaDy = 0;
           kaydirmaEksen = "";
-          if (liste.length > 1 && Math.abs(fdx) >= 48 && Math.abs(fdx) > Math.abs(fdy) * 1.15) {
+          if (liste.length > 1 && Math.abs(fdx) > 45 && Math.abs(fdx) > Math.abs(fdy) * 1.15) {
             suruklendi = true;
             kaydirmaSec(fdx < 0 ? 1 : -1);
           } else if (Math.abs(fdy) >= 44 && Math.abs(fdy) > Math.abs(fdx) * 1.15) {
@@ -847,7 +847,7 @@
           if (uzerinde && t) {
             var dx = t.clientX - downX;
             var dy = t.clientY - downY;
-            if (liste.length > 1 && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+            if (liste.length > 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.15) {
               suruklendi = true;
               kaydirmaDx = 0;
               kaydirmaDy = 0;

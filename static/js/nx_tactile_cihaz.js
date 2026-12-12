@@ -450,7 +450,7 @@
     }
   }
 
-  /* Tüm 20 Cihazda Canlı Dış Ortam Gürültüsü (Ortam SPL · dB SPL) Şeridi */
+  /* Tüm 27 Cihazda Canlı Dış Ortam Gürültüsü (Ortam SPL · dB SPL) Şeridi */
   function initOrtamSplBar() {
     var lcd = document.querySelector(".nx-lcd");
     if (!lcd || document.getElementById("nxOrtamSplBar")) return;
@@ -675,7 +675,7 @@
     });
   }
 
-  /* Tüm 25 Cihazda Ayarlar -> LCD Altı Kullanıcı Favori Ayar Alanı */
+  /* Tüm 27 Cihazda Ayarlar -> LCD Altı Kullanıcı Favori Ayar Alanı */
   function initFavoriAyarAlani() {
     var paneKontrol = document.getElementById("paneKontrol");
     var paneAyar = document.getElementById("paneAyarlar") || document.getElementById("paneAyar");
