@@ -750,10 +750,10 @@
     var st = document.createElement("style");
     st.id = "nx-ses-vis-style";
     st.textContent = [
-      ".nx-vis-kokpit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:460px;margin:4px auto;padding:2px 0;background:transparent;border:none;outline:none;user-select:none;transition:opacity .28s ease;}",
+      ".nx-vis-kokpit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:480px;margin:4px auto;padding:2px 0;background:transparent;border:none;outline:none;user-select:none;z-index:2;transition:opacity .28s ease;}",
       ".nx-vis-kokpit.is-hidden .nx-vis-sahne{display:none;}",
-      ".nx-vis-sahne{position:relative;width:100%;height:var(--nx-vis-h,132px);display:flex;align-items:center;justify-content:center;background:transparent;border:none;overflow:hidden;}",
-      ".nx-vis-canvas,.nx-vis-gl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;background:transparent;border:none;}",
+      ".nx-vis-sahne{position:relative;width:100%;min-height:110px;height:var(--nx-vis-h,132px);display:flex;align-items:center;justify-content:center;background:transparent;border:none;overflow:hidden;z-index:2;}",
+      ".nx-vis-canvas,.nx-vis-gl-canvas{position:absolute;inset:0;width:100%;height:100%;min-height:44px;display:block;pointer-events:none;background:transparent;border:none;z-index:2;}",
       ".nx-vis-gl-canvas{display:none;}",
       ".nx-vis-kokpit[data-mode='butterchurn'] .nx-vis-gl-canvas.is-gl-active{display:block;}",
       ".nx-vis-kokpit[data-mode='butterchurn'] .nx-vis-canvas.is-2d-suppressed{opacity:0;}",
@@ -765,7 +765,7 @@
       ".nx-vis-btn.is-mic-on{color:#b45309;background:rgba(180,83,9,.12);}",
       ".nx-vis-btn-preset{display:none;}",
       ".nx-vis-kokpit[data-mode='butterchurn'] .nx-vis-btn-preset{display:inline-flex;}",
-      ".nx-vis-kokpit.is-compact .nx-vis-sahne{height:84px;}"
+      ".nx-vis-kokpit.is-compact .nx-vis-sahne{min-height:44px;height:84px;}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -889,10 +889,12 @@
     var kok = document.createElement("div");
     kok.className = "nx-vis-kokpit" + (this.visible ? "" : " is-hidden");
     kok.setAttribute("data-mode", this.mode);
+    kok.setAttribute("data-no-swipe", "1");
     kok.style.setProperty("--nx-vis-h", this.height + "px");
 
     var sahne = document.createElement("div");
     sahne.className = "nx-vis-sahne";
+    sahne.setAttribute("data-no-swipe", "1");
 
     var canvas2d = document.createElement("canvas");
     canvas2d.className = "nx-vis-canvas";
