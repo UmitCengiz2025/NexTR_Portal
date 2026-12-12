@@ -2531,4 +2531,54 @@ a.nx-opt-ico-btn:hover {
   height: 21px;
 }
 
+/* ==========================================================================
+   v73: Kart Metin Taşma Koruması, 27 Cihaz Görseli & Görünür Argon Ses Grafiği
+   ========================================================================== */
+.nx-secili-cihaz-kart,
+.nx-proj-card,
+.nx-a5-sec {
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.nx-sck-baslik,
+.nx-sck-alt,
+.nx-sck-aciklama,
+.nx-proj-card-baslik,
+.nx-proj-card-alt {
+  overflow-wrap: break-word;
+  word-break: normal;
+  min-width: 0;
+}
+
+.nx-sck-dev-thumb {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  position: relative;
+  z-index: 2;
+}
+
+.nx-sck-dev-thumb img {
+  max-height: 66px;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#nxMainArgonVisHost {
+  margin: 8px 0 10px;
+  min-height: 112px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
 

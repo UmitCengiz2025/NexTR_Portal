@@ -513,9 +513,10 @@
                 '<div class="nx-sck-baslik" data-sck-baslik="1"></div>' +
                 '<div class="nx-sck-alt" data-sck-alt="1"></div>' +
               '</div>' +
+              '<div class="nx-sck-dev-thumb" data-sck-thumb="1" style="display:none;"><img alt="" loading="eager" draggable="false" /></div>' +
               '<div class="nx-sck-aciklama" data-sck-aciklama="1"></div>' +
               '<div class="nx-sck-altbar">' +
-                '<span data-sck-ipucu="1">Kaydır: değiştir · Tıkla: aç · Eğ: hologram</span>' +
+                '<span data-sck-ipucu="1">Sağa: İleri · Sola: Geri · Yukarı: Üst · Aşağı: Alt · Tıkla: Aç</span>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -527,13 +528,39 @@
         var icoEl = alan.querySelector("[data-sck-ico]");
         var baslikEl = alan.querySelector("[data-sck-baslik]");
         var altEl = alan.querySelector("[data-sck-alt]");
+        var thumbWrapEl = alan.querySelector("[data-sck-thumb]");
+        var thumbImgEl = thumbWrapEl ? thumbWrapEl.querySelector("img") : null;
         var acikEl = alan.querySelector("[data-sck-aciklama]");
         var kokSayfaMi = /^\/(?:index\.html)?$/i.test(String((global.location && global.location.pathname) || "/"));
+        var KLINIK_CIHAZ_SLUGLAR = {
+          "ac40": 1, "abr": 1, "assr": 1, "capd": 1, "coupler-box": 1, "hit": 1,
+          "hood": 1, "koklear-implant": 1, "konusma": 1, "ling6": 1, "oae": 1,
+          "otoskop": 1, "rem-fit": 1, "rgdt": 1, "rt60": 1, "sisi": 1, "snr": 1,
+          "ten": 1, "timpanometri": 1, "tinnitus": 1, "vemp": 1, "vestibuler": 1,
+          "vhit": 1, "vng": 1, "vokoder": 1, "wbt": 1, "yenidogan-tarama": 1
+        };
+
+        function cihazSlugBul(oge) {
+          if (!oge) return "";
+          var href = String(oge.href || "");
+          var m = href.match(/\/cihaz\/([a-z0-9_-]+)/i);
+          var cand = m ? m[1].toLowerCase().replace(/_/g, "-") : "";
+          if (cand && KLINIK_CIHAZ_SLUGLAR[cand]) return cand;
+          var idCand = String(oge.id || "").toLowerCase().replace(/_/g, "-");
+          return KLINIK_CIHAZ_SLUGLAR[idCand] ? idCand : "";
+        }
+
+        function cihazGorselKokUrl(slug, svgModu) {
+          var ext = svgModu ? ".svg" : ".webp";
+          var hostAd = String((global.location && global.location.hostname) || "").toLowerCase();
+          var base = (hostAd.indexOf("odyoloji") !== -1 || hostAd === "127.0.0.1" || hostAd === "localhost" || !hostAd)
+            ? ""
+            : "https://odyoloji.nextr.tr";
+          return base + "/static/img/devices/" + slug + ext;
+        }
 
         function ipucuMetni(gyroVar) {
-          var taban = (derinlik > 0 || !kokSayfaMi)
-            ? "←/→ değiştir · ↑ alt menü · ↓ üst menü"
-            : "←/→ değiştir · ↑ aç · Tıkla: aç";
+          var taban = "Sağa: İleri · Sola: Geri · Yukarı: Üst · Aşağı: Alt · Tıkla: Aç";
           return gyroVar ? (taban + " · Jiroskop") : taban;
         }
         if (ipucuEl) ipucuEl.textContent = ipucuMetni(false);
@@ -567,6 +594,26 @@
           baslikEl.innerHTML = kartMetinBicimle(oge.baslik || oge.kisa || "");
           altEl.innerHTML = kartMetinBicimle(oge.alt || "");
           altEl.style.display = oge.alt ? "" : "none";
+          if (thumbWrapEl && thumbImgEl) {
+            var cSlug = cihazSlugBul(oge);
+            if (cSlug) {
+              thumbImgEl.alt = cAd;
+              thumbImgEl.dataset.slug = cSlug;
+              thumbImgEl.dataset.fb = "";
+              thumbImgEl.onerror = function () {
+                if (this.dataset.fb !== "1" && this.dataset.slug) {
+                  this.dataset.fb = "1";
+                  this.src = cihazGorselKokUrl(this.dataset.slug, true);
+                } else {
+                  if (this.parentElement) this.parentElement.style.display = "none";
+                }
+              };
+              thumbImgEl.src = cihazGorselKokUrl(cSlug, false);
+              thumbWrapEl.style.display = "flex";
+            } else {
+              thumbWrapEl.style.display = "none";
+            }
+          }
           acikEl.innerHTML = kartMetinBicimle(oge.aciklama || "");
           acikEl.style.display = oge.aciklama ? "" : "none";
           desenUygula();
@@ -773,11 +820,11 @@
           kaydirmaEksen = "";
           if (liste.length > 1 && Math.abs(fdx) > 45 && Math.abs(fdx) > Math.abs(fdy) * 1.15) {
             suruklendi = true;
-            kaydirmaSec(fdx < 0 ? 1 : -1);
+            kaydirmaSec(fdx > 0 ? 1 : -1);
           } else if (Math.abs(fdy) >= 44 && Math.abs(fdy) > Math.abs(fdx) * 1.15) {
             suruklendi = true;
             onAlandanCik();
-            dikeyMenuGecis(fdy < 0 ? "alt" : "ust");
+            dikeyMenuGecis(fdy < 0 ? "ust" : "alt");
             return;
           } else {
             onAlandanCik();
@@ -852,7 +899,7 @@
               kaydirmaDx = 0;
               kaydirmaDy = 0;
               kaydirmaEksen = "";
-              kaydirmaSec(dx < 0 ? 1 : -1);
+              kaydirmaSec(dx > 0 ? 1 : -1);
               onAlandanCik();
               return;
             } else if (Math.abs(dy) >= 44 && Math.abs(dy) > Math.abs(dx) * 1.15) {
@@ -861,7 +908,7 @@
               kaydirmaDy = 0;
               kaydirmaEksen = "";
               onAlandanCik();
-              dikeyMenuGecis(dy < 0 ? "alt" : "ust");
+              dikeyMenuGecis(dy < 0 ? "ust" : "alt");
               return;
             }
           }
@@ -888,6 +935,7 @@
           aciBaslat();
         }
 
+        kartEl.addEventListener("dragstart", function (e) { e.preventDefault(); });
         kartEl.addEventListener("mousedown", onFareBasla);
         global.addEventListener("mouseup", onFareBirak);
         host.addEventListener("mousemove", onFareHareket);
