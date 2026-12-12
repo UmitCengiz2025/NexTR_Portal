@@ -30,6 +30,16 @@
               "ikon": "fa-solid fa-flask"
             },
             {
+              "ad": "10 Yıllık WFO & Seans Lab",
+              "yol": "/modul/wfo-lab",
+              "ikon": "fa-solid fa-chart-area"
+            },
+            {
+              "ad": "Kantitatif Risk & Kelly Aracı",
+              "yol": "/modul/kantitatif-arac",
+              "ikon": "fa-solid fa-calculator"
+            },
+            {
               "ad": "Risk Kalkanı",
               "yol": "/modul/kshield",
               "ikon": "fa-solid fa-shield-halved"
@@ -99,6 +109,11 @@
               "ad": "TJK 6'lı Ganyan",
               "yol": "/modul/tjk",
               "ikon": "fa-solid fa-horse-head"
+            },
+            {
+              "ad": "TJK Benter & SİB Analitik",
+              "yol": "/modul/tjk-radar",
+              "ikon": "fa-solid fa-magnifying-glass-chart"
             }
           ]
         }
@@ -308,6 +323,39 @@
       ]
     },
     {
+      "id": "saha_esp",
+      "baslik": "Saha, ADAS & ESP",
+      "ikon": "fa-solid fa-satellite",
+      "alt_gruplar": [
+        {
+          "id": "saha_operasyon",
+          "baslik": "Saha Operasyon, ADAS & Filo",
+          "moduller": [
+            {
+              "ad": "Proje 27 ADAS YolAR Kokpiti",
+              "yol": "/modul/adas-yolar",
+              "ikon": "fa-solid fa-road"
+            },
+            {
+              "ad": "ESP Harita & 2FA Kapalı Grup Merkezi",
+              "yol": "/modul/esp-merkezi",
+              "ikon": "fa-solid fa-microchip"
+            },
+            {
+              "ad": "Saha Filo & Araç Takip",
+              "yol": "/modul/filo-takip",
+              "ikon": "fa-solid fa-truck-fast"
+            },
+            {
+              "ad": "Saha Personel Puantaj",
+              "yol": "/modul/personel-puantaj",
+              "ikon": "fa-solid fa-clipboard-user"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "sistem_arac",
       "baslik": "Sistem ve Araçlar",
       "ikon": "fa-solid fa-sliders",
@@ -322,6 +370,11 @@
               "ikon": "fa-solid fa-database"
             },
             {
+              "ad": "Altyapı, Port & WAL Durum Monitörü",
+              "yol": "/modul/altyapi-durum",
+              "ikon": "fa-solid fa-server"
+            },
+            {
               "ad": "Bağlantı Köprüsü",
               "yol": "/modul/ipc-gecidi",
               "ikon": "fa-solid fa-network-wired"
@@ -330,6 +383,11 @@
               "ad": "Donanım Durumu",
               "yol": "/modul/donanim",
               "ikon": "fa-solid fa-microchip"
+            },
+            {
+              "ad": "TÜBİTAK BİGG Otonom Protokol Sunumu",
+              "yol": "/modul/tubitak-sunum",
+              "ikon": "fa-solid fa-award"
             }
           ]
         },
@@ -341,6 +399,11 @@
               "ad": "Öz-Öğrenme Merkezi",
               "yol": "/modul/oz-ogrenme",
               "ikon": "fa-solid fa-brain"
+            },
+            {
+              "ad": "Formül & Konsensüs Merkezi",
+              "yol": "/modul/formul-merkezi",
+              "ikon": "fa-solid fa-square-root-variable"
             },
             {
               "ad": "Model Kalibrasyonu",

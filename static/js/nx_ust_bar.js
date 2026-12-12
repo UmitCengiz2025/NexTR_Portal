@@ -4716,6 +4716,35 @@
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       navigator.serviceWorker.register("/sw.js").catch(function () {});
     }
+    otomatikEkranaSigdir();
+    if (!global.__nxOtoSigdirBagli) {
+      global.__nxOtoSigdirBagli = true;
+      var _sigdirZamanlayici = null;
+      var tetikle = function () {
+        if (_sigdirZamanlayici) clearTimeout(_sigdirZamanlayici);
+        _sigdirZamanlayici = setTimeout(otomatikEkranaSigdir, 90);
+      };
+      global.addEventListener("resize", tetikle);
+      global.addEventListener("orientationchange", tetikle);
+      global.addEventListener("nx-ekran-degisti", tetikle);
+    }
+  }
+
+  function otomatikEkranaSigdir() {
+    try {
+      var wrap = document.querySelector(".nx-a5-wrap") || document.body;
+      if (!wrap || document.documentElement.getAttribute("data-nx-no-autofit") === "1") return;
+      wrap.style.zoom = "";
+      var ih = global.innerHeight || document.documentElement.clientHeight || 0;
+      if (ih < 420) return;
+      var sh = document.documentElement.scrollHeight || wrap.scrollHeight || 0;
+      var tasma = sh - ih;
+      /* Sadece 1-3 satırlık hafif taşmalarda (2px..175px) otomatik ölçekle; uzun vitrin/liste sayfalarını küçültme */
+      if (tasma >= 2 && tasma <= 175) {
+        var oran = Math.max(0.84, Math.min(0.995, (ih - 6) / sh));
+        wrap.style.zoom = oran.toFixed(3);
+      }
+    } catch (_) {}
   }
 
   if (document.readyState === "loading") {
@@ -5048,7 +5077,8 @@
     pwaUrlCevir: pwaUrlCevir,
     ustPencereyeGit: ustPencereyeGit,
     vitrinModuAcikMi: vitrinModuAcikMi,
-    vitrinModuUygula: vitrinModuUygula
+    vitrinModuUygula: vitrinModuUygula,
+    otomatikEkranaSigdir: otomatikEkranaSigdir
   };
 
   global.NexTRDil = {
