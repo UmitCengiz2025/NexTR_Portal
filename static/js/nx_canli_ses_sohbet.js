@@ -167,6 +167,9 @@
   }
 
   function mikrofonKaynakTemizle() {
+    if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.disconnectStream === "function") {
+      global.NexTRAudioRouter.disconnectStream("canli_sohbet_mik");
+    }
     if (aktifProc) {
       try { aktifProc.disconnect(); } catch (_) {}
       aktifProc = null;
@@ -252,6 +255,9 @@
             var s = ctx.createBufferSource();
             s.buffer = abuf;
             s.connect(ctx.destination);
+            if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.tapBufferSource === "function") {
+              global.NexTRAudioRouter.tapBufferSource(ctx, s, "canli_sohbet_tts");
+            }
             aktifKaynaklar.push(s);
             barBesle(0.55);
             s.onended = function () {
@@ -298,6 +304,9 @@
     return global.navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (stream) {
       if (!aktif) { stream.getTracks().forEach(function (t) { t.stop(); }); return false; }
       aktifStream = stream;
+      if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.connectStream === "function") {
+        global.NexTRAudioRouter.connectStream(stream, "canli_sohbet_mik");
+      }
       aktifAudioCtx = new Ctx();
       var src = aktifAudioCtx.createMediaStreamSource(stream);
       aktifProc = aktifAudioCtx.createScriptProcessor(4096, 1, 1);

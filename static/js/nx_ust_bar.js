@@ -1201,6 +1201,9 @@
         barTtsAnalyser.smoothingTimeConstant = 0.65;
         barTtsAnalyser.connect(barAudioCtx.destination);
       }
+      if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.registerAnalyser === "function") {
+        global.NexTRAudioRouter.registerAnalyser("ustbar_tts", barTtsAnalyser, barAudioCtx, "tts");
+      }
       if (barAudioCtx.state === "suspended") {
         try { barAudioCtx.resume(); } catch (_) {}
       }
@@ -1933,6 +1936,9 @@
         aktifTtsKaynak = src;
         aiKonusuyor = true;
         bekleyenYorum = "";
+        if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+          global.NexTRAudioRouter.notifyActive("ustbar_tts", true);
+        }
         src.onended = function () {
           if (aktifTtsKaynak === src) {
             try { src.disconnect(); } catch (_) {}
@@ -1940,6 +1946,9 @@
             aktifTtsKaynak = null;
             aiKonusuyor = false;
             aiKonusmaBitisMs = Date.now();
+            if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+              global.NexTRAudioRouter.notifyActive("ustbar_tts", false);
+            }
           }
         };
         src.start(0);
@@ -2773,6 +2782,7 @@
           '<button type="button" class="nx-a5-btn" id="nxDrawerCloseBtn" style="height:26px;font-size:11.5px;">Kapat</button>' +
         '</div>' +
       '</div>' +
+      '<div id="nxBarArgonVisHost"></div>' +
       '<div class="nx-tool-chat-log" id="nxChatLog">Komut yazın, mikrofona basın veya alttaki seçenekleri seçin.</div>' +
       '<form class="nx-tool-chat-form" id="nxChatForm">' +
         '<input type="text" class="nx-a5-input" id="nxChatInput" placeholder="Örn: frekans 2000, şiddet 35, tonu aç, eşiği işaretle, doğrula..." autocomplete="off">' +
@@ -2787,6 +2797,15 @@
       '</div>';
 
     document.getElementById("nxDrawerCloseBtn").addEventListener("click", cekmeceKapat);
+    var barVisHost = document.getElementById("nxBarArgonVisHost");
+    if (barVisHost && typeof global.nxArgonGorsellestiriciBagla === "function") {
+      global.nxArgonGorsellestiriciBagla({
+        container: barVisHost,
+        mode: "orb",
+        height: 112,
+        autoBindRouter: true
+      });
+    }
     drw.querySelectorAll(".nx-kc-rol-btn").forEach(function (rb) {
       rb.addEventListener("click", function () { rolAyarla(rb.getAttribute("data-rol")); });
     });
@@ -3388,6 +3407,9 @@
       global.NexTRSesMotoru.mikrofonKes();
     }
     mikAnalyser = null;
+    if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.disconnectStream === "function") {
+      global.NexTRAudioRouter.disconnectStream("ustbar_mik");
+    }
     if (mikStream) {
       try { mikStream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
       mikStream = null;
@@ -3417,6 +3439,9 @@
     if (cikisAnalyser) {
       try { cikisAnalyser.disconnect(); } catch (_) {}
       cikisAnalyser = null;
+    }
+    if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+      global.NexTRAudioRouter.notifyActive("ustbar_cikis", false);
     }
     if (cikisStream) {
       try { cikisStream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
@@ -3454,6 +3479,10 @@
       cikisAnalyser.fftSize = 512;
       cikisAnalyser.smoothingTimeConstant = 0.65;
       cikisSource.connect(cikisAnalyser);
+      if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.registerAnalyser === "function") {
+        global.NexTRAudioRouter.registerAnalyser("ustbar_cikis", cikisAnalyser, barAudioCtx, "stream");
+        global.NexTRAudioRouter.notifyActive("ustbar_cikis", true);
+      }
       for (var j = 0; j < sesIzleri.length; j++) {
         sesIzleri[j].onended = function () { cikisDinleDurdur(); };
       }
@@ -3476,6 +3505,9 @@
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
         mikStream = stream;
+        if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.connectStream === "function") {
+          global.NexTRAudioRouter.connectStream(stream, "ustbar_mik");
+        }
         if (global.NexTRSesMotoru && typeof global.NexTRSesMotoru.mikrofonBagla === "function") {
           mikAnalyser = global.NexTRSesMotoru.mikrofonBagla(stream);
         }
