@@ -2,6 +2,11 @@
 (function (global) {
   "use strict";
 
+  var _ilkAnaSorgu = false;
+  try {
+    _ilkAnaSorgu = /[?&]ana=1(?:&|$)/.test(String((global.location && global.location.search) || ""));
+  } catch (_) {}
+
   var TTS_ANAHTAR = "nx_ai_tts";
   var OTO_YORUM_ANAHTAR = "nx_ai_oto_yorum";
   var USLUP_ANAHTAR = "nx_ai_uslup";
@@ -79,6 +84,9 @@
     "Açık": "On",
     "Çıkış": "Exit",
     "Giriş": "Sign In",
+    "Admin": "Admin",
+    "Üye Girişi": "Sign In",
+    "Yeni Üye": "New Member",
     "Sıfırla": "Reset",
     "Test": "Test",
     "Kim Konuşuyor": "Who Speaks",
@@ -291,6 +299,7 @@
     gunes: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/>',
     giris: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>',
     cikis: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+    admin: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
     vitrin: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/>'
   };
 
@@ -2879,6 +2888,123 @@
     return "/uye-roller/index.html";
   }
 
+  function adminAdresiniBul() {
+    return "/admin/index.html";
+  }
+
+  function uyeSekmeAdresi(sekme) {
+    var base = girisAdresiniBul();
+    var sep = base.indexOf("?") !== -1 ? "&" : "?";
+    return base + sep + "tab=" + encodeURIComponent(sekme || "giris");
+  }
+
+  var KAR_LOGO_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' +
+    '<polygon points="32,6 39,20 55,15 44,29 58,32 44,35 55,49 39,44 32,58 25,44 9,49 20,35 6,32 20,29 9,15 25,20"/>' +
+    '<circle cx="32" cy="32" r="8"/>' +
+    '</svg>';
+  var YENI_UYE_SVG = '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/>';
+
+  function karsilamaMetniniGuncelle(durumObj) {
+    var ov = document.getElementById("nxKarsilamaOverlay");
+    if (!ov) return;
+    var d = (durumObj && typeof durumObj === "object") ? durumObj : oturumDurumOku();
+    var girisli = Boolean(d && d.authenticated);
+    var adStr = String(d.full_name || d.member_id || "Üye").trim();
+    var rolKod = String(d.role || "").toLowerCase();
+    var rolStr = ROL_ETIKETLERI[rolKod] || (rolKod && rolKod !== "misafir" ? rolKod : "Üye");
+    var altEl = document.getElementById("nxWlcAltYazi");
+    var girisAdEl = document.getElementById("nxWlcGirisAd");
+    var girisAcikEl = document.getElementById("nxWlcGirisAcik");
+    if (altEl) {
+      altEl.textContent = girisli
+        ? ("Hoş geldiniz, " + adStr + " (" + rolStr + "). Portala doğrudan devam edebilir veya yeni üyelik açabilirsiniz.")
+        : "Üye girişi yapabilir, yeni üyelik oluşturabilir veya üyeliksiz deneme moduyla devam edebilirsiniz.";
+    }
+    if (girisAdEl) girisAdEl.textContent = girisli ? "Devam Et" : "Üye Girişi";
+    if (girisAcikEl) girisAcikEl.textContent = girisli ? (adStr + " · " + rolStr) : "WhatsApp / E-posta Kod & QR";
+  }
+
+  function karsilamaEkraniKur() {
+    if (!document.body || global.self !== global.top) return;
+    var host = String((global.location && global.location.hostname) || "").toLowerCase();
+    var kasaMi = host === "kasa.nextr.tr" || host.indexOf("kasa.") === 0 || Boolean(document.getElementById("kasaBarAlt"));
+    if (kasaMi || !kokYolSayfasiMi()) return;
+    var gecildi = "";
+    try { gecildi = String(global.sessionStorage.getItem("nx_karsilama_gecildi") || ""); } catch (_) {}
+    if (_ilkAnaSorgu) {
+      try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
+      return;
+    }
+    if (gecildi === "1") return;
+
+    menuDurumlariniTemizle();
+    if (typeof global.__nxAktifSimgeAna === "function") {
+      try { global.__nxAktifSimgeAna(); } catch (_) {}
+    }
+    if (document.getElementById("nxKarsilamaOverlay")) {
+      karsilamaMetniniGuncelle();
+      return;
+    }
+
+    var odyMi = odyolojiHostMu() || Boolean(document.getElementById("sudHubSimgeHost"));
+    var baslik = odyMi ? "Sudeloji Klinik Odyoloji" : "NexTR Dijital Ekosistem";
+    var ov = document.createElement("div");
+    ov.id = "nxKarsilamaOverlay";
+    ov.className = "nx-welcome-overlay";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-labelledby", "nxWlcBaslik");
+    ov.innerHTML =
+      '<div class="nx-welcome-card">' +
+        '<div class="nx-welcome-logo">' + KAR_LOGO_SVG + '</div>' +
+        '<h2 class="nx-welcome-baslik" id="nxWlcBaslik">' + htmlKacis(baslik) + '</h2>' +
+        '<p class="nx-welcome-alt" id="nxWlcAltYazi"></p>' +
+        '<div class="nx-welcome-grid">' +
+          '<button type="button" class="nx-welcome-opt" id="nxWlcGirisBtn">' +
+            '<span class="nx-welcome-opt-ico"><svg viewBox="0 0 24 24">' + IKONLAR.giris + '</svg></span>' +
+            '<span class="nx-welcome-opt-ad" id="nxWlcGirisAd">Üye Girişi</span>' +
+            '<span class="nx-welcome-opt-acik" id="nxWlcGirisAcik">WhatsApp / E-posta Kod & QR</span>' +
+          '</button>' +
+          '<button type="button" class="nx-welcome-opt" id="nxWlcKayitBtn">' +
+            '<span class="nx-welcome-opt-ico"><svg viewBox="0 0 24 24">' + YENI_UYE_SVG + '</svg></span>' +
+            '<span class="nx-welcome-opt-ad">+ Yeni Üye</span>' +
+            '<span class="nx-welcome-opt-acik">Hızlı Kayıt & Cihaz HES</span>' +
+          '</button>' +
+        '</div>' +
+        '<button type="button" class="nx-welcome-guest" id="nxWlcMisafirBtn">Üyeliksiz Deneme ile Devam Et</button>' +
+      '</div>';
+
+    document.body.appendChild(ov);
+    karsilamaMetniniGuncelle();
+
+    function kapatVeKokAc() {
+      try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
+      menuDurumlariniTemizle();
+      if (typeof global.__nxAktifSimgeAna === "function") {
+        try { global.__nxAktifSimgeAna(); } catch (_) {}
+      }
+      ov.hidden = true;
+      ov.remove();
+    }
+
+    document.getElementById("nxWlcGirisBtn").addEventListener("click", function () {
+      var d = oturumDurumOku();
+      if (d && d.authenticated) {
+        kapatVeKokAc();
+        return;
+      }
+      try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
+      ustPencereyeGit(uyeSekmeAdresi("giris"));
+    });
+
+    document.getElementById("nxWlcKayitBtn").addEventListener("click", function () {
+      try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
+      ustPencereyeGit(uyeSekmeAdresi("kayit"));
+    });
+
+    document.getElementById("nxWlcMisafirBtn").addEventListener("click", kapatVeKokAc);
+  }
+
   function oturumArayuzuGuncelle(durumObj) {
     var d = (durumObj && typeof durumObj === "object") ? durumObj : oturumDurumOku();
     var girisli = Boolean(d && d.authenticated);
@@ -4045,6 +4171,12 @@
         location.href = u;
       }
     });
+    var adminBtn = butonOlustur("nxAdminBtn", "Admin", IKONLAR.admin, "Yönetim Konsolu (Admin)", function () {
+      ustPencereyeGit(adminAdresiniBul());
+    });
+    adminBtn.setAttribute("data-admin-only", "1");
+    adminBtn.hidden = true;
+    adminBtn.style.display = "none";
     var oturumBtn = butonOlustur("nxBarOturumBtn", "Giriş", IKONLAR.giris, "Üye / Hesap Girişi", function () {
       var d = oturumDurumOku();
       if (d && d.authenticated) {
@@ -4060,6 +4192,7 @@
     nav.appendChild(yardimBtn);
     nav.appendChild(aciklamaBtn);
     nav.appendChild(ayarBtn);
+    nav.appendChild(adminBtn);
     nav.appendChild(oturumBtn);
 
     var sonTekGeri = nav.querySelector("#nxBarGeriBtn, [data-nx-geri='1']");
@@ -4069,12 +4202,14 @@
 
     oturumArayuzuGuncelle();
     rolKapisiGarantile();
+    karsilamaEkraniKur();
     uslupMotoruGarantile();
     vitrinModuUygula(false, false);
     if (!global.__nxOturumDinleyici) {
       global.__nxOturumDinleyici = true;
       global.addEventListener("nx-role-guncellendi", function (ev) {
         oturumArayuzuGuncelle(ev && ev.detail);
+        karsilamaMetniniGuncelle(ev && ev.detail);
       });
     }
     if (!global.__nxGlobalAyarSyncBagli) {

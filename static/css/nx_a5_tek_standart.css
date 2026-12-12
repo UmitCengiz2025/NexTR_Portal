@@ -2117,4 +2117,172 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   }
 }
 
+/* ============================================================
+   KARŞILAMA EKRANI (ANA PORTAL İLK AÇILIŞ OVERLAY)
+   ============================================================ */
+.nx-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--nx-bg, #f7f8fa) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nx-welcome-overlay[hidden] {
+  display: none !important;
+}
+
+.nx-welcome-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--nx-surface, #ffffff);
+  border: 1px solid var(--nx-border, #d8dde4);
+  border-radius: 16px;
+  padding: 28px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+}
+
+.nx-welcome-logo {
+  width: 116px;
+  height: 116px;
+  border-radius: 22px;
+  border: 1px solid var(--nx-border, #d8dde4);
+  background: var(--nx-lcd, #eef2f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nx-accent, #1d4ed8);
+  padding: 16px;
+}
+
+.nx-welcome-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nx-welcome-baslik {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--nx-ink, #0f172a);
+  letter-spacing: -0.01em;
+}
+
+.nx-welcome-alt {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--nx-muted, #475569);
+  max-width: 400px;
+}
+
+.nx-welcome-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.nx-welcome-opt {
+  appearance: none;
+  border: 1px solid var(--nx-border, #d8dde4);
+  background: var(--nx-surface-2, #f8fafc);
+  color: var(--nx-ink, #0f172a);
+  border-radius: 12px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.nx-welcome-opt:hover {
+  border-color: var(--nx-accent, #1d4ed8);
+  background: var(--nx-surface, #ffffff);
+  transform: translateY(-1px);
+}
+
+.nx-welcome-opt-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--nx-border, #d8dde4);
+  background: var(--nx-surface, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nx-accent, #1d4ed8);
+}
+
+.nx-welcome-opt-ico svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nx-welcome-opt-ad {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nx-ink, #0f172a);
+}
+
+.nx-welcome-opt-acik {
+  font-size: 12px;
+  color: var(--nx-muted, #64748b);
+}
+
+.nx-welcome-guest {
+  appearance: none;
+  border: 1px solid var(--nx-border, #d8dde4);
+  background: transparent;
+  color: var(--nx-muted, #475569);
+  border-radius: 9px;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 2px;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.nx-welcome-guest:hover {
+  border-color: var(--nx-ink, #0f172a);
+  color: var(--nx-ink, #0f172a);
+}
+
+@media (max-width: 560px) {
+  .nx-welcome-card {
+    padding: 22px 16px 18px;
+  }
+  .nx-welcome-logo {
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
+    padding: 12px;
+  }
+  .nx-welcome-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 

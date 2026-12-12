@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+  <title>Yönetim Konsolu (Admin) · NexTR / Sudeloji</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v51">
+  <style>
+    .nx-a5-wrap{padding:8px 14px 14px;}
+    .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
+    .nx-a5-sec{padding:10px 14px;}
+    .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+    .nx-adm-pane{display:none;}
+    .nx-adm-pane.is-active{display:block;}
+    .nx-adm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:10px;}
+    .nx-adm-kpi{border:1px solid var(--nx-border);border-radius:10px;padding:9px 11px;background:var(--nx-surface-alt);}
+    .nx-adm-kpi-lbl{font-size:11px;color:var(--nx-muted);display:block;}
+    .nx-adm-kpi-val{font-size:18px;font-weight:600;color:var(--nx-text);margin-top:2px;display:block;}
+    .nx-adm-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;}
+    .nx-adm-toolbar .nx-a5-input{max-width:260px;}
+    .nx-adm-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--nx-border);border-radius:10px;background:var(--nx-surface);}
+    .nx-adm-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left;}
+    .nx-adm-table th,.nx-adm-table td{padding:7px 9px;border-bottom:1px solid var(--nx-border);vertical-align:middle;}
+    .nx-adm-table th{background:var(--nx-surface-alt);color:var(--nx-muted);font-weight:600;white-space:nowrap;}
+    .nx-adm-table tr:last-child td{border-bottom:none;}
+    .nx-adm-pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;border:1px solid var(--nx-border);font-size:11px;background:var(--nx-surface-alt);color:var(--nx-text-2);white-space:nowrap;}
+    .nx-adm-pill.ok{border-color:var(--nx-ok);color:var(--nx-ok);}
+    .nx-adm-pill.warn{border-color:var(--nx-warn);color:var(--nx-warn);}
+    .nx-adm-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:10px;}
+    .nx-adm-lock{border:1px solid var(--nx-border);border-radius:12px;padding:22px 16px;text-align:center;background:var(--nx-surface-alt);margin:8px 0;}
+    .nx-adm-lock h2{margin:0 0 6px;font-size:16px;font-weight:600;}
+    .nx-adm-lock p{margin:0 0 12px;font-size:12.5px;color:var(--nx-muted);}
+    .nx-a5-btn-compact{height:30px;padding:0 9px;font-size:11.5px;white-space:nowrap;}
+  </style>
+  <script src="/config.js?v=20261210v32"></script>
+  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="/static/js/role_gate_ui.js?v=20261212v50"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v51" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Yönetim Konsolu (Admin)</span>
+          <span class="nx-a5-subtitle">İkon dizini, üye ve lisans kotaları, HES logları ve kurtarma merkezi</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="/index.html" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="adm-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="adm-h1">Yönetim Konsolu · Admin</h1>
+        <span class="nx-adm-pill" id="admAuthPill">Yetki kontrol ediliyor...</span>
+      </div>
+
+      <!-- YETKİSİZ ERİŞİM KİLİDİ -->
+      <div id="admKilitKutu" class="nx-adm-lock" hidden>
+        <h2>Yönetici Yetkisi Gerekli</h2>
+        <p id="admKilitAcik">Bu sayfa yalnızca kurucu veya yönetici (admin) oturumu açıkken görüntülenir.</p>
+        <div class="nx-a5-actions" style="justify-content:center;">
+          <a href="/uyelik/index.html?tab=giris" id="admGirisLink" class="nx-a5-btn nx-a5-btn-primary" style="text-decoration:none;">Yönetici / Üye Girişi Aç</a>
+          <a href="/?ana=1" class="nx-a5-btn" style="text-decoration:none;">Ana Sayfaya Dön</a>
+        </div>
+      </div>
+
+      <!-- ADMİN İÇERİK ALANI -->
+      <div id="admIcerikAlani" hidden>
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-opt-ico-grid" id="grpAdmSekme" role="tablist" aria-label="Admin Sekmeleri">
+            <button type="button" class="nx-opt-ico-btn is-active" role="tab" data-tab="dizin" aria-selected="true">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="13" width="7" height="7" rx="1"/><rect x="14" y="13" width="7" height="7" rx="1"/></svg></span>
+              <span>İkon Dizini</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" role="tab" data-tab="uyeler" aria-selected="false">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 20h6a4 4 0 0 0-5-3.8"/></svg></span>
+              <span>Üyeler &amp; Kota</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" role="tab" data-tab="loglar" aria-selected="false">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></span>
+              <span>Giriş / HES Log</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" role="tab" data-tab="sistem" aria-selected="false">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <span>Yedek &amp; Kurtarma</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SEKME 1: İKON DİZİNİ -->
+        <div id="paneDizin" class="nx-adm-pane is-active">
+          <div class="nx-ac-ctrl-kutu">
+            <div class="nx-opt-ico-grid" id="grpDizinKat" role="group" aria-label="Hiyerarşi Kategorisi">
+              <button type="button" class="nx-opt-ico-btn is-active" data-kat="kullanicilar">
+                <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+                <span>Kullanıcılar</span>
+              </button>
+              <button type="button" class="nx-opt-ico-btn" data-kat="akademiler">
+                <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg></span>
+                <span>Akademiler</span>
+              </button>
+              <button type="button" class="nx-opt-ico-btn" data-kat="klinikler">
+                <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 10v4"/><path d="M10 12h4"/></svg></span>
+                <span>Klinikler</span>
+              </button>
+              <button type="button" class="nx-opt-ico-btn" data-kat="akademisyenler">
+                <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/><path d="M12 14v6"/></svg></span>
+                <span>Akademisyenler</span>
+              </button>
+            </div>
+          </div>
+          <div class="nx-adm-table-wrap" id="dizinTabloHost">
+            <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Hiyerarşi dizini yükleniyor...</div>
+          </div>
+        </div>
+
+        <!-- SEKME 2: ÜYELER & LİSANS KOTA -->
+        <div id="paneUyeler" class="nx-adm-pane">
+          <div class="nx-adm-kpis" id="uyeKpiHost"></div>
+          <div class="nx-adm-grid-2">
+            <div class="nx-ac-ctrl-kutu">
+              <div class="nx-ac-ctrl-ust"><span>Üye Ara &amp; Listele</span><button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnUyeYenile">Yenile</button></div>
+              <div class="nx-adm-toolbar">
+                <input type="text" id="admUyeAra" class="nx-a5-input" placeholder="Ad, üye kodu, e-posta veya HES...">
+                <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnUyeAra">Ara</button>
+              </div>
+            </div>
+            <div class="nx-ac-ctrl-kutu">
+              <div class="nx-ac-ctrl-ust"><span>Akademisyen / Klinik Kotası Ata</span></div>
+              <div class="nx-adm-toolbar">
+                <input type="text" id="kotaMemberId" class="nx-a5-input" placeholder="Üye Kodu (SUD-...)" style="max-width:150px;">
+                <input type="number" id="kotaSayi" class="nx-a5-input" placeholder="Kota (ör. 25)" value="25" min="0" style="max-width:110px;">
+                <button type="button" class="nx-a5-btn nx-a5-btn-primary nx-a5-btn-compact" id="btnKotaAta">Kota Ata</button>
+              </div>
+            </div>
+          </div>
+          <div class="nx-adm-table-wrap" id="uyelerTabloHost"></div>
+        </div>
+
+        <!-- SEKME 3: GİRİŞ / ÇIKIŞ & HES LOGLARI -->
+        <div id="paneLoglar" class="nx-adm-pane">
+          <div class="nx-ac-ctrl-kutu">
+            <div class="nx-adm-toolbar">
+              <div class="nx-opt-ico-grid" id="grpLogFiltre">
+                <button type="button" class="nx-opt-ico-btn is-active" data-ev=""><span>Tümü</span></button>
+                <button type="button" class="nx-opt-ico-btn" data-ev="LOGIN"><span>LOGIN</span></button>
+                <button type="button" class="nx-opt-ico-btn" data-ev="LOGOUT"><span>LOGOUT</span></button>
+                <button type="button" class="nx-opt-ico-btn" data-ev="DEVICE_SWITCH"><span>Cihaz Devri</span></button>
+                <button type="button" class="nx-opt-ico-btn" data-ev="QUOTA_ASSIGN"><span>Kota</span></button>
+              </div>
+              <input type="text" id="logAraInput" class="nx-a5-input" placeholder="Üye veya HES filtrele...">
+              <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnLogYenile">Yenile</button>
+            </div>
+          </div>
+          <div class="nx-adm-table-wrap" id="logTabloHost"></div>
+        </div>
+
+        <!-- SEKME 4: YEDEKLEME, ÖNBELLEK & KURTARMA -->
+        <div id="paneSistem" class="nx-adm-pane">
+          <div class="nx-adm-grid-2">
+            <div class="nx-ac-ctrl-kutu">
+              <div class="nx-ac-ctrl-ust"><span>Yedekleme &amp; Dil/TTS Önbellek Durumu</span><button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnSistemYenile">Yenile</button></div>
+              <div id="sistemOzetHost" style="font-size:12.5px;line-height:1.55;color:var(--nx-text-2);margin-bottom:8px;">Yükleniyor...</div>
+              <div class="nx-a5-actions">
+                <button type="button" class="nx-a5-btn nx-a5-btn-primary nx-a5-btn-compact" id="btnAnlikYedek">Anlık Şifreli Yedek Al</button>
+              </div>
+            </div>
+            <div class="nx-ac-ctrl-kutu">
+              <div class="nx-ac-ctrl-ust"><span>Kurtarma Anahtarını E-postaya Gönder</span></div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <input type="email" id="kurtarmaEmail" class="nx-a5-input" placeholder="umitcengiztr@gmail.com">
+                <input type="password" id="kurtarmaParola" class="nx-a5-input" placeholder="Şifreleme Parolası (en az 8 karakter)">
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;"><input type="checkbox" id="kurtarmaOnay"> Şifreli kurtarma paketini e-postama göndermeyi onaylıyorum</label>
+                <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnKurtarmaMail">E-postama Gönder</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-a5-result" id="admSonuc">Yönetim konsolu hazır.</div>
+      <div class="nx-a5-footer"><span>Admin Yönetim Konsolu · 0xCF</span></div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var AKTIF_DIZIN_KAT = "kullanicilar";
+      var AKTIF_LOG_EV = "";
+      var SON_DIZIN = null;
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function apiTaban() {
+        var b = window.SUDELOJI_API_BASE || window.NexTR_API_BASE || (window.NEXTR_CONFIG && window.NEXTR_CONFIG.ACTIVE_URL) || "";
+        if (!b && window.location && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") && window.location.port === "5055") {
+          b = window.location.origin;
+        }
+        return String(b || "https://odyoloji-api.nextr.tr").replace(/\/+$/, "");
+      }
+
+      function girisSayfasiAdresi() {
+        var host = String((window.location && window.location.hostname) || "").toLowerCase();
+        if (host === "odyoloji.nextr.tr" || host === "sudeloji.nextr.tr" || host === "127.0.0.1" || host === "localhost") {
+          return "/uyelik/index.html?tab=giris";
+        }
+        return "https://odyoloji.nextr.tr/uyelik/index.html?tab=giris";
+      }
+
+      function goster(msg) {
+        var el = document.getElementById("admSonuc");
+        if (el) el.textContent = String(msg || "");
+      }
+
+      async function api(url, method, body) {
+        var hdrs = window.NexTRRoleGate ? window.NexTRRoleGate.oturumBasliklari({}) : {};
+        var opts = { method: method || "GET", credentials: "include", headers: hdrs };
+        if (body !== undefined) {
+          opts.headers["Content-Type"] = "application/json";
+          opts.body = JSON.stringify(body);
+        }
+        var hedef = String(url || "");
+        if (hedef.charAt(0) === "/") hedef = apiTaban() + hedef;
+        var r = await fetch(hedef, opts);
+        var data = {};
+        try { data = await r.json(); } catch (_) {}
+        if (!r.ok) throw new Error(data.error || ("İstek başarısız (" + r.status + ")"));
+        return data;
+      }
+
+      function sekmeAc(tab) {
+        var btns = document.querySelectorAll("#grpAdmSekme .nx-opt-ico-btn[data-tab]");
+        for (var i = 0; i < btns.length; i++) {
+          var a = btns[i].getAttribute("data-tab") === tab;
+          btns[i].classList.toggle("is-active", a);
+          btns[i].setAttribute("aria-selected", a ? "true" : "false");
+        }
+        var map = { dizin: "paneDizin", uyeler: "paneUyeler", loglar: "paneLoglar", sistem: "paneSistem" };
+        for (var k in map) {
+          var p = document.getElementById(map[k]);
+          if (p) p.classList.toggle("is-active", k === tab);
+        }
+      }
+
+      document.getElementById("grpAdmSekme").addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-tab]") : null;
+        if (!b) return;
+        var t = b.getAttribute("data-tab");
+        sekmeAc(t);
+        if (t === "dizin") diziniYukle();
+        else if (t === "uyeler") uyeleriYukle();
+        else if (t === "loglar") loglariYukle();
+        else if (t === "sistem") sistemDurumuYukle();
+      });
+
+      function diziniCiz(kat) {
+        AKTIF_DIZIN_KAT = kat || AKTIF_DIZIN_KAT;
+        var btns = document.querySelectorAll("#grpDizinKat .nx-opt-ico-btn[data-kat]");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("is-active", btns[i].getAttribute("data-kat") === AKTIF_DIZIN_KAT);
+        }
+        var host = document.getElementById("dizinTabloHost");
+        if (!SON_DIZIN) { host.innerHTML = '<div style="padding:12px;font-size:12px;color:var(--nx-muted);">Veri yok.</div>'; return; }
+        var rows = SON_DIZIN[AKTIF_DIZIN_KAT] || [];
+        if (!rows.length) {
+          host.innerHTML = '<div style="padding:12px;font-size:12px;color:var(--nx-muted);">Bu kategoride kayıt bulunamadı.</div>';
+          return;
+        }
+        var html = '<table class="nx-adm-table">';
+        if (AKTIF_DIZIN_KAT === "kullanicilar") {
+          html += '<thead><tr><th>Ad Soyad</th><th>Üye ID</th><th>Rol</th><th>Aktif HES</th><th>Durum</th><th>Son Giriş</th></tr></thead><tbody>';
+          rows.forEach(function (r) {
+            html += '<tr><td>' + esc(r.full_name || r.username || "-") + '</td><td><code>' + esc(r.member_id) + '</code></td><td><span class="nx-adm-pill">' + esc(r.role) + '</span></td><td><code>' + esc(r.active_session_hes || r.device_hes || "-") + '</code></td><td><span class="nx-adm-pill ' + (r.status === "active" ? "ok" : "warn") + '">' + esc(r.status) + '</span></td><td>' + esc(String(r.last_login_at || "").slice(0, 16) || "-") + '</td></tr>';
+          });
+        } else if (AKTIF_DIZIN_KAT === "akademisyenler") {
+          html += '<thead><tr><th>Ad Soyad</th><th>Rol</th><th>Kurum</th><th>Kullanılan / Kota</th><th>HES</th></tr></thead><tbody>';
+          rows.forEach(function (r) {
+            html += '<tr><td>' + esc(r.full_name) + '</td><td>' + esc(r.role) + '</td><td>' + esc(r.org_name || "-") + '</td><td>' + esc(r.quota_used) + ' / ' + esc(r.license_quota) + '</td><td><code>' + esc(r.device_hes || "-") + '</code></td></tr>';
+          });
+        } else {
+          html += '<thead><tr><th>Kurum Adı</th><th>Şehir</th><th>Kota</th><th>Durum</th><th>Üye / Cihaz</th></tr></thead><tbody>';
+          rows.forEach(function (r) {
+            var adet = (r.academics ? r.academics.length : 0) + (r.students ? r.students.length : 0) + (r.clinicians ? r.clinicians.length : 0);
+            html += '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.city || "-") + '</td><td>' + esc(r.seat_quota) + '</td><td>' + esc(r.license_status) + '</td><td>' + esc(adet) + ' kişi · ' + esc((r.licensed_devices || []).length) + ' cihaz</td></tr>';
+          });
+        }
+        html += '</tbody></table>';
+        host.innerHTML = html;
+      }
+
+      document.getElementById("grpDizinKat").addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-kat]") : null;
+        if (!b) return;
+        diziniCiz(b.getAttribute("data-kat"));
+      });
+
+      async function diziniYukle() {
+        try {
+          SON_DIZIN = await api("/api/admin/hierarchy-directory", "GET");
+          diziniCiz(AKTIF_DIZIN_KAT);
+        } catch (err) {
+          goster(err.message);
+        }
+      }
+
+      async function uyeleriYukle() {
+        try {
+          var q = encodeURIComponent(String(document.getElementById("admUyeAra").value || "").trim());
+          var [ov, ml] = await Promise.all([
+            api("/api/admin/overview", "GET").catch(function () { return {}; }),
+            api("/api/admin/members" + (q ? ("?q=" + q) : ""), "GET")
+          ]);
+          var c = (ov && ov.counts) || {};
+          document.getElementById("uyeKpiHost").innerHTML =
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Toplam Üye</span><span class="nx-adm-kpi-val">' + esc(c.total_members != null ? c.total_members : (ml.members || []).length) + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Aktif Lisans</span><span class="nx-adm-kpi-val">' + esc(c.active_members != null ? c.active_members : "-") + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Deneme</span><span class="nx-adm-kpi-val">' + esc(c.trial_members != null ? c.trial_members : "-") + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Onay Bekleyen</span><span class="nx-adm-kpi-val">' + esc(c.pending_verifications != null ? c.pending_verifications : 0) + '</span></div>';
+
+          var list = ml.members || [];
+          var html = '<table class="nx-adm-table"><thead><tr><th>Üye ID</th><th>Ad Soyad</th><th>Rol</th><th>İletişim / HES</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>';
+          list.forEach(function (m) {
+            var aktifMi = m.status === "active";
+            html += '<tr><td><code>' + esc(m.member_id) + '</code></td><td>' + esc(m.full_name || "-") + '</td><td><span class="nx-adm-pill">' + esc(m.role || m.account_type) + '</span></td><td>' + esc(m.email || m.phone || "-") + '<br><small><code>' + esc(m.device_hes || "-") + '</code></small></td><td><span class="nx-adm-pill ' + (aktifMi ? "ok" : "warn") + '">' + esc(m.status) + '</span></td>' +
+              '<td style="white-space:nowrap;"><button type="button" class="nx-a5-btn nx-a5-btn-compact" data-act-sinirsiz="' + esc(m.member_id) + '">Sınırsız Aç</button> ' +
+              '<button type="button" class="nx-a5-btn nx-a5-btn-compact" data-act-durum="' + esc(m.member_id) + '" data-next="' + (m.status === "suspended" ? "active" : "suspended") + '">' + (m.status === "suspended" ? "Aktifleştir" : "Askıya Al") + '</button></td></tr>';
+          });
+          html += '</tbody></table>';
+          document.getElementById("uyelerTabloHost").innerHTML = html;
+        } catch (err) {
+          goster(err.message);
+        }
+      }
+
+      document.getElementById("uyelerTabloHost").addEventListener("click", async function (ev) {
+        var bSin = ev.target && ev.target.closest ? ev.target.closest("[data-act-sinirsiz]") : null;
+        if (bSin) {
+          var mid = bSin.getAttribute("data-act-sinirsiz");
+          try {
+            await api("/api/admin/licenses/issue", "POST", { member_id: mid, duration_days: 36500, pay_ref: "ADMIN_SINIRSIZ" });
+            goster(mid + " için sınırsız lisans tanımlandı.");
+            uyeleriYukle();
+          } catch (err) { goster(err.message); }
+          return;
+        }
+        var bDur = ev.target && ev.target.closest ? ev.target.closest("[data-act-durum]") : null;
+        if (bDur) {
+          var id2 = bDur.getAttribute("data-act-durum");
+          var nxt = bDur.getAttribute("data-next");
+          try {
+            await api("/api/admin/members/" + encodeURIComponent(id2) + "/status", "POST", { status: nxt });
+            goster(id2 + " durumu güncellendi: " + nxt);
+            uyeleriYukle();
+          } catch (err) { goster(err.message); }
+        }
+      });
+
+      document.getElementById("btnUyeAra").addEventListener("click", uyeleriYukle);
+      document.getElementById("btnUyeYenile").addEventListener("click", uyeleriYukle);
+      document.getElementById("btnKotaAta").addEventListener("click", async function () {
+        var mid = String(document.getElementById("kotaMemberId").value || "").trim().toUpperCase();
+        var quota = Number(document.getElementById("kotaSayi").value || 0);
+        if (!mid) { goster("Üye kodu girin."); return; }
+        try {
+          await api("/api/admin/quota/assign", "POST", { member_id: mid, quota: quota });
+          goster(mid + " için " + quota + " lisans kotası atandı.");
+          uyeleriYukle();
+        } catch (err) { goster(err.message); }
+      });
+
+      async function loglariYukle() {
+        try {
+          var q = encodeURIComponent(String(document.getElementById("logAraInput").value || "").trim());
+          var ev = encodeURIComponent(AKTIF_LOG_EV || "");
+          var res = await api("/api/admin/audit-logs?event_type=" + ev + "&q=" + q + "&limit=100", "GET");
+          var logs = res.logs || [];
+          var html = '<table class="nx-adm-table"><thead><tr><th>Tarih</th><th>Olay</th><th>Üye ID</th><th>Rol</th><th>Cihaz HES</th><th>IP</th></tr></thead><tbody>';
+          logs.forEach(function (l) {
+            html += '<tr><td>' + esc(String(l.created_at || "").slice(0, 19)) + '</td><td><span class="nx-adm-pill">' + esc(l.event_type) + '</span></td><td><code>' + esc(l.member_id || "-") + '</code></td><td>' + esc(l.role || "-") + '</td><td><code>' + esc(l.device_hes || "-") + '</code></td><td>' + esc(l.ip_mask || "-") + '</td></tr>';
+          });
+          if (!logs.length) html += '<tr><td colspan="6">Kayıt bulunamadı.</td></tr>';
+          html += '</tbody></table>';
+          document.getElementById("logTabloHost").innerHTML = html;
+        } catch (err) { goster(err.message); }
+      }
+
+      document.getElementById("grpLogFiltre").addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-ev]") : null;
+        if (!b) return;
+        AKTIF_LOG_EV = b.getAttribute("data-ev") || "";
+        var btns = document.querySelectorAll("#grpLogFiltre .nx-opt-ico-btn[data-ev]");
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("is-active", btns[i] === b);
+        loglariYukle();
+      });
+      document.getElementById("btnLogYenile").addEventListener("click", loglariYukle);
+
+      async function sistemDurumuYukle() {
+        var host = document.getElementById("sistemOzetHost");
+        try {
+          var [bk, cs] = await Promise.all([
+            api("/api/backup/status", "GET").catch(function (e) { return { error: e.message }; }),
+            api("/api/i18n/cache-stats", "GET").catch(function (e) { return { error: e.message }; })
+          ]);
+          var diller = (cs && cs.languages_count != null) ? (cs.languages_count + " dil paketi · " + (cs.audio_cache_files || 0) + " ses dosyası (" + (cs.audio_cache_mb || 0) + " MB)") : (cs.error || "-");
+          var ydk = (bk && bk.queue_count != null) ? ("Kuyruk: " + bk.queue_count + " dosya · Hedefler: " + Object.keys(bk.targets || {}).length) : (bk.error || "-");
+          host.innerHTML = "<strong>Yedekleme:</strong> " + esc(ydk) + "<br><strong>Dil &amp; TTS Önbellek:</strong> " + esc(diller);
+        } catch (err) {
+          host.textContent = err.message;
+        }
+      }
+
+      document.getElementById("btnSistemYenile").addEventListener("click", sistemDurumuYukle);
+      document.getElementById("btnAnlikYedek").addEventListener("click", async function () {
+        try {
+          var res = await api("/api/admin/backup", "POST", {});
+          goster("Şifreli yedekleme tamamlandı: " + (res.archive_name || res.status || "OK"));
+          sistemDurumuYukle();
+        } catch (err) { goster(err.message); }
+      });
+      document.getElementById("btnKurtarmaMail").addEventListener("click", async function () {
+        var mail = String(document.getElementById("kurtarmaEmail").value || "").trim();
+        var parola = String(document.getElementById("kurtarmaParola").value || "").trim();
+        var onay = Boolean(document.getElementById("kurtarmaOnay").checked);
+        try {
+          var res = await api("/api/backup/send-key", "POST", { email: mail, passphrase: parola, consent_confirmed: onay });
+          goster(res.message || "Kurtarma anahtarı e-posta ile gönderildi.");
+        } catch (err) { goster(err.message); }
+      });
+
+      async function baslat() {
+        var gl = document.getElementById("admGirisLink");
+        if (gl) gl.href = girisSayfasiAdresi();
+        var durum = null;
+        if (window.NexTRRoleGate && typeof window.NexTRRoleGate.yenile === "function") {
+          durum = await window.NexTRRoleGate.yenile();
+        } else {
+          try { durum = await api("/api/auth/me", "GET"); } catch (_) {}
+        }
+        var adminMi = Boolean(durum && durum.authenticated && String(durum.role || "").toLowerCase() === "admin");
+        var pill = document.getElementById("admAuthPill");
+        var kilit = document.getElementById("admKilitKutu");
+        var alan = document.getElementById("admIcerikAlani");
+        if (!adminMi) {
+          if (pill) { pill.textContent = "Yetkisiz / Misafir"; pill.className = "nx-adm-pill warn"; }
+          if (kilit) kilit.hidden = false;
+          if (alan) alan.hidden = true;
+          goster("Yönetim konsolu kilitli. Lütfen admin oturumu açın.");
+          return;
+        }
+        if (pill) {
+          pill.textContent = "Admin Aktif · " + (durum.full_name || "Yönetici") + " · Sınırsız";
+          pill.className = "nx-adm-pill ok";
+        }
+        if (kilit) kilit.hidden = true;
+        if (alan) alan.hidden = false;
+        diziniYukle();
+      }
+
+      baslat();
+    });
+  </script>
+</body>
+</html>
