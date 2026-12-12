@@ -2952,6 +2952,19 @@
 
     var odyMi = odyolojiHostMu() || Boolean(document.getElementById("sudHubSimgeHost"));
     var baslik = odyMi ? "Sudeloji Klinik Odyoloji" : "NexTR Dijital Ekosistem";
+    var wlcUid = String(Date.now()).slice(-6);
+    function holoGradSvg(ic, gradId) {
+      return '<svg viewBox="0 0 24 24" stroke="url(#' + gradId + ')" aria-hidden="true">' +
+        '<defs><linearGradient id="' + gradId + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">' +
+          '<stop offset="0%" stop-color="#ff6b9d"/>' +
+          '<stop offset="22%" stop-color="#ffd166"/>' +
+          '<stop offset="44%" stop-color="#06d6a0"/>' +
+          '<stop offset="68%" stop-color="#38bdf8"/>' +
+          '<stop offset="88%" stop-color="#a78bfa"/>' +
+          '<stop offset="100%" stop-color="#ff6b9d"/>' +
+        '</linearGradient></defs>' + ic + '</svg>';
+    }
+
     var ov = document.createElement("div");
     ov.id = "nxKarsilamaOverlay";
     ov.className = "nx-welcome-overlay";
@@ -2960,22 +2973,32 @@
     ov.setAttribute("aria-labelledby", "nxWlcBaslik");
     ov.innerHTML =
       '<div class="nx-welcome-card">' +
-        '<span class="nx-sck-holo-ust" aria-hidden="true"></span>' +
-        '<div class="nx-welcome-logo"><img src="/static/img/logo_aa.png" alt="NexTR Logo" onerror="if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\'static/img/logo_aa.png\';}"></div>' +
+        '<div class="nx-welcome-logo" id="nxWlcLogoKutu">' +
+          '<img id="nxWlcLogoImg" src="/static/img/logo_aa.png" alt="NexTR Logo" onerror="if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\'static/img/logo_aa.png\';}">' +
+          '<span class="nx-welcome-logo-parilti" aria-hidden="true"></span>' +
+        '</div>' +
         '<h2 class="nx-welcome-baslik" id="nxWlcBaslik">' + htmlKacis(baslik) + '</h2>' +
         '<p class="nx-welcome-alt" id="nxWlcAltYazi"></p>' +
         '<div class="nx-welcome-grid">' +
-          '<button type="button" class="nx-welcome-opt" id="nxWlcGirisBtn">' +
-            '<span class="nx-sck-holo-ust" aria-hidden="true"></span>' +
-            '<span class="nx-welcome-opt-ico"><svg viewBox="0 0 24 24">' + IKONLAR.giris + '</svg></span>' +
-            '<span class="nx-welcome-opt-ad" id="nxWlcGirisAd">Üye Girişi</span>' +
-            '<span class="nx-welcome-opt-acik" id="nxWlcGirisAcik">WhatsApp / E-posta Kod & QR</span>' +
+          '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="0" id="nxWlcGirisBtn">' +
+            '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
+            '<div class="nx-sck-bg-logo" aria-hidden="true">' + holoGradSvg(IKONLAR.giris, "nxWlcGradG_" + wlcUid) + '</div>' +
+            '<div class="nx-sck-holo-pul" aria-hidden="true"><span>GİRİŞ</span></div>' +
+            '<div class="nx-sck-ust">' +
+              '<div class="nx-sck-baslik" id="nxWlcGirisAd">Üye Girişi</div>' +
+              '<div class="nx-sck-alt" id="nxWlcGirisAcik">WhatsApp / E-posta Kod &amp; QR</div>' +
+            '</div>' +
+            '<div class="nx-sck-altbar"><span>Tıkla: aç · Eğ: hologram</span></div>' +
           '</button>' +
-          '<button type="button" class="nx-welcome-opt" id="nxWlcKayitBtn">' +
-            '<span class="nx-sck-holo-ust" aria-hidden="true"></span>' +
-            '<span class="nx-welcome-opt-ico"><svg viewBox="0 0 24 24">' + YENI_UYE_SVG + '</svg></span>' +
-            '<span class="nx-welcome-opt-ad">+ Yeni Üye</span>' +
-            '<span class="nx-welcome-opt-acik">Hızlı Kayıt & Cihaz HES</span>' +
+          '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="1" id="nxWlcKayitBtn">' +
+            '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
+            '<div class="nx-sck-bg-logo" aria-hidden="true">' + holoGradSvg(YENI_UYE_SVG, "nxWlcGradK_" + wlcUid) + '</div>' +
+            '<div class="nx-sck-holo-pul" aria-hidden="true"><span>+ÜYE</span></div>' +
+            '<div class="nx-sck-ust">' +
+              '<div class="nx-sck-baslik">+ Yeni Üye</div>' +
+              '<div class="nx-sck-alt">Hızlı Kayıt &amp; Cihaz HES</div>' +
+            '</div>' +
+            '<div class="nx-sck-altbar"><span>Tıkla: aç · Eğ: hologram</span></div>' +
           '</button>' +
         '</div>' +
         '<button type="button" class="nx-welcome-guest" id="nxWlcMisafirBtn">Üyeliksiz Deneme ile Devam Et</button>' +
@@ -2984,8 +3007,141 @@
     document.body.appendChild(ov);
     karsilamaMetniniGuncelle();
 
+    var logoKutu = document.getElementById("nxWlcLogoKutu");
+    var logoImg = document.getElementById("nxWlcLogoImg");
+    function logoMaskEsitle() {
+      if (logoKutu && logoImg) {
+        var u = logoImg.currentSrc || logoImg.src || "/static/img/logo_aa.png";
+        logoKutu.style.setProperty("--nx-logo-mask", 'url("' + u + '")');
+      }
+    }
+    if (logoImg) {
+      logoImg.addEventListener("load", logoMaskEsitle);
+      logoMaskEsitle();
+    }
+
+    var kartlar = [
+      document.getElementById("nxWlcGirisBtn"),
+      document.getElementById("nxWlcKayitBtn")
+    ].filter(Boolean);
+    var desenHavuz = [];
+    var sonDesen = "";
+    function kriptoRastgeleIdx(max) {
+      if (max <= 1) return 0;
+      if (global.crypto && typeof global.crypto.getRandomValues === "function") {
+        var a = new Uint32Array(1);
+        global.crypto.getRandomValues(a);
+        return a[0] % max;
+      }
+      return Math.floor(Date.now() % max);
+    }
+    function wlcDesenSec() {
+      var arsiv = (Array.isArray(global.SUD_VITRIN_SVG_ARSIV) && global.SUD_VITRIN_SVG_ARSIV.length)
+        ? global.SUD_VITRIN_SVG_ARSIV
+        : ["circuit-board.svg", "graph-paper.svg", "bubbles.svg", "stripes.svg"];
+      if (!desenHavuz.length) {
+        var k = arsiv.slice();
+        for (var i = k.length - 1; i > 0; i--) {
+          var j = kriptoRastgeleIdx(i + 1);
+          var t = k[i]; k[i] = k[j]; k[j] = t;
+        }
+        if (k.length > 1 && k[0] === sonDesen) k.push(k.shift());
+        desenHavuz = k;
+      }
+      var sec = desenHavuz.shift() || "graph-paper.svg";
+      sonDesen = sec;
+      return sec;
+    }
+    function kartDesenYenile() {
+      kartlar.forEach(function (el) {
+        var dosya = wlcDesenSec();
+        el.style.setProperty("--c-svg-url", 'url("/static/img/vitrin_ikonlar/' + encodeURIComponent(dosya) + '")');
+        el.style.setProperty("--c-svg-size", "26px");
+      });
+    }
+    kartDesenYenile();
+    if (!(Array.isArray(global.SUD_VITRIN_SVG_ARSIV) && global.SUD_VITRIN_SVG_ARSIV.length >= 100) && !document.getElementById("nxVitrinArsivListeJs")) {
+      var sc = document.createElement("script");
+      sc.id = "nxVitrinArsivListeJs";
+      sc.src = "/static/img/vitrin_ikonlar/liste.js?v=20261211v1";
+      sc.onload = function () { desenHavuz = []; kartDesenYenile(); };
+      document.head.appendChild(sc);
+    }
+    var wlcDesenTimer = global.setInterval(function () {
+      if (!ov.isConnected) { global.clearInterval(wlcDesenTimer); return; }
+      kartDesenYenile();
+    }, 15000);
+
+    function kartTiltBagla(el) {
+      var curRx = 0, curRy = 0, hedRx = 0, hedRy = 0, curHue = 180, hedHue = 180, aktif = false, raf = 0;
+      function adim() {
+        if (!el.isConnected) { raf = 0; return; }
+        curRx += (hedRx - curRx) * 0.22;
+        curRy += (hedRy - curRy) * 0.22;
+        var dh = hedHue - curHue;
+        if (dh > 180) dh -= 360;
+        if (dh < -180) dh += 360;
+        curHue = (curHue + dh * 0.2 + 360) % 360;
+        el.style.setProperty("--h-hue-rotate", curHue.toFixed(1) + "deg");
+        el.style.setProperty("--h-card-sx", (-curRy * 1.15).toFixed(1) + "px");
+        el.style.setProperty("--h-card-sy", (14 + curRx * 0.85).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-sx", (-curRy * 0.42).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-sy", (4 + curRx * 0.42).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-hx", (curRy * 0.14).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-hy", (-1.5 - curRx * 0.14).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-px", (curRy * 0.55).toFixed(1) + "px");
+        el.style.setProperty("--h-logo-py", (-curRx * 0.45).toFixed(1) + "px");
+        el.style.transform = "perspective(900px) rotateX(" + curRx.toFixed(2) + "deg) rotateY(" + curRy.toFixed(2) + "deg)" + (aktif ? " scale(1.015)" : "");
+        if (aktif || Math.abs(hedRx - curRx) > 0.05 || Math.abs(hedRy - curRy) > 0.05) {
+          raf = global.requestAnimationFrame(adim);
+        } else {
+          el.style.transform = "";
+          raf = 0;
+        }
+      }
+      function baslat() { if (!raf) raf = global.requestAnimationFrame(adim); }
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        aktif = true;
+        el.classList.add("is-tracking");
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / Math.max(r.width * 0.6, 140)));
+        var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / Math.max(r.height * 0.8, 120)));
+        hedRy = nx * 14; hedRx = -ny * 14;
+        hedHue = ((Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI) + 180) % 360;
+        el.style.setProperty("--h-mouse-x", Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)).toFixed(1) + "%");
+        el.style.setProperty("--h-mouse-y", Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)).toFixed(1) + "%");
+        baslat();
+      });
+      el.addEventListener("pointerleave", function () {
+        aktif = false; hedRx = 0; hedRy = 0;
+        el.classList.remove("is-tracking");
+        baslat();
+      });
+      return function (gamma, beta) {
+        if (aktif) return;
+        hedRy = Math.max(-12, Math.min(12, gamma * 0.45));
+        hedRx = Math.max(-12, Math.min(12, (beta - 35) * 0.35));
+        hedHue = (180 + gamma * 4 + 360) % 360;
+        el.style.setProperty("--h-mouse-x", Math.max(5, Math.min(95, 50 + gamma * 1.4)).toFixed(1) + "%");
+        el.style.setProperty("--h-mouse-y", Math.max(5, Math.min(95, 50 + (beta - 35) * 1.2)).toFixed(1) + "%");
+        baslat();
+      };
+    }
+    var gyroFns = kartlar.map(kartTiltBagla);
+    function onWlcGyro(ev) {
+      if (!ov.isConnected || ev == null || typeof ev.gamma !== "number" || typeof ev.beta !== "number") return;
+      for (var i = 0; i < gyroFns.length; i++) gyroFns[i](ev.gamma, ev.beta);
+    }
+    if (typeof global.DeviceOrientationEvent !== "undefined") {
+      global.addEventListener("deviceorientation", onWlcGyro, { passive: true });
+    }
+
     function kapatVeKokAc() {
       try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
+      try { global.clearInterval(wlcDesenTimer); } catch (_) {}
+      try { global.removeEventListener("deviceorientation", onWlcGyro); } catch (_) {}
       menuDurumlariniTemizle();
       if (typeof global.__nxAktifSimgeAna === "function") {
         try { global.__nxAktifSimgeAna(); } catch (_) {}

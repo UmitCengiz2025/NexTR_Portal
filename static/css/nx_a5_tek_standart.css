@@ -2198,17 +2198,25 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
   box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
 }
 
+@keyframes nxLogoIsikAkis {
+  0%   { background-position: 180% 0%; opacity: 0.35; }
+  50%  { opacity: 1; }
+  100% { background-position: -80% 0%; opacity: 0.35; }
+}
+
 .nx-welcome-logo {
-  width: 112px;
-  height: 112px;
-  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  width: 168px;
+  height: 168px;
+  border-radius: 26px;
   border: 1px solid var(--nx-border, #d8dde4);
   background: var(--nx-surface-2, #f8fafc);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--nx-accent, #1d4ed8);
-  padding: 12px;
+  padding: 14px;
 }
 
 .nx-welcome-logo svg,
@@ -2217,6 +2225,38 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+.nx-welcome-logo-parilti {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 245, 205, 0.45) 40%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(255, 245, 205, 0.45) 60%,
+    transparent 80%
+  );
+  background-size: 260% 100%;
+  -webkit-mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png"));
+  mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png"));
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mix-blend-mode: screen;
+  will-change: background-position;
+  animation: nxLogoIsikAkis 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+html[data-motion="reduced"] .nx-welcome-logo-parilti {
+  animation: none !important;
+  opacity: 0;
 }
 
 .nx-welcome-baslik {
@@ -2243,30 +2283,34 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
   margin-top: 4px;
 }
 
-.nx-welcome-opt {
-  position: relative;
-  overflow: hidden;
-  appearance: none;
-  border: 1px solid var(--nx-border, #d8dde4);
-  background: var(--nx-surface-2, #f8fafc);
-  color: var(--nx-ink, #0f172a);
-  border-radius: 12px;
-  padding: 20px 14px 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  cursor: pointer;
+.nx-welcome-holo-kart {
+  width: 100%;
+  aspect-ratio: auto;
+  min-height: 156px;
+  padding: 16px 16px 12px;
+  text-align: left;
   font-family: inherit;
-  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+  appearance: none;
 }
 
-.nx-welcome-opt .nx-sck-holo-ust {
-  height: 4px;
+.nx-welcome-holo-kart .nx-sck-baslik {
+  font-size: 18px;
 }
 
-.nx-welcome-opt:nth-child(2) .nx-sck-holo-ust::after {
+.nx-welcome-holo-kart .nx-sck-alt {
+  font-size: 13px;
+}
+
+.nx-welcome-holo-kart .nx-sck-bg-logo svg {
+  width: 104px;
+  height: 104px;
+}
+
+.nx-welcome-holo-kart .nx-sck-holo-ust {
+  height: 5px;
+}
+
+.nx-welcome-holo-kart:nth-child(2) .nx-sck-holo-ust::after {
   animation-delay: 1.1s;
 }
 
@@ -2333,10 +2377,13 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
     padding: 22px 16px 18px;
   }
   .nx-welcome-logo {
-    width: 96px;
-    height: 96px;
-    border-radius: 18px;
+    width: 144px;
+    height: 144px;
+    border-radius: 22px;
     padding: 12px;
+  }
+  .nx-welcome-logo-parilti {
+    inset: 12px;
   }
   .nx-welcome-grid {
     grid-template-columns: 1fr;
