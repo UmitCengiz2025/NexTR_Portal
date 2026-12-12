@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>İddaa Olasılık ve Kupon · nextr.tr</title>
   <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261236">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261237">
   <link rel="stylesheet" href="../../static/css/nx_glass_select.css?v=20261212v48">
   <style>
     .nx-a5-wrap{padding:10px 14px 16px;}
@@ -29,8 +29,8 @@
   <script src="../../static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="../../static/js/nx_glass_select.js?v=20261212v48"></script>
   <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261236"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261236" defer></script>
+  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261237"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261237" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -55,8 +55,6 @@
   </header>
 
     <section class="nx-a5-sec" aria-labelledby="mod-h1">
-      <div id="nxOsArgonVisHost" data-no-swipe="1" style="min-height:36px;" aria-label="Argon Canlı Ses Grafiği"></div>
-
       <div class="nx-a5-sec-head">
         <div style="display:flex;align-items:center;gap:10px;">
           <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><polygon points="16,10 21,14 19,20 13,20 11,14"/></svg>
@@ -371,11 +369,6 @@
       }
 
       document.addEventListener("DOMContentLoaded", function () {
-        var visEl = document.getElementById("nxOsArgonVisHost");
-        if (visEl && typeof window.nxArgonGorsellestiriciBagla === "function") {
-          window.nxArgonGorsellestiriciBagla({ container: visEl, mode: "waveform", ignoreStoredMode: true, height: 40, showControls: false, showStatus: false, autoBindRouter: true });
-        }
-
         document.getElementById("idSekmeCubuk").addEventListener("click", function (ev) {
           var btn = ev.target && ev.target.closest ? ev.target.closest("[data-id-tab]") : null;
           if (!btn) return;

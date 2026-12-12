@@ -664,25 +664,40 @@ a:hover {
   font-size: 11.5px;
 }
 
-/* Sabit Ortalanmış Gerçek Ses Osiloskop Çizgisi (Üst Barın Hemen Altında) */
+/* Sabit Ortalanmış Argon Dalga Çubuğu (Üst Barın Hemen Altında) */
 .nx-konusan-cizgi-bar {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 30px;
-  margin-bottom: 10px;
-  padding: 3px 12px;
+  width: 100%;
+  max-width: 1025px;
+  height: 38px;
+  min-height: 38px;
+  margin: 0 auto 8px auto;
+  padding: 2px 8px;
   border: 1px solid var(--nx-border);
   border-radius: 7px;
   background: var(--nx-surface-alt);
   cursor: pointer;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#nxTopArgonWaveHost {
+  width: 100%;
+  height: 34px;
+  cursor: pointer;
+}
+
+#nxTopArgonWaveHost .nx-vis-shell {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
 }
 
 .nx-osc-canvas {
-  display: block;
-  width: 100%;
-  max-width: 520px;
-  height: 22px;
+  display: none;
 }
 
 .nx-kc-roles {
@@ -1103,7 +1118,8 @@ a:hover {
     text-overflow: ellipsis;
   }
   .nx-konusan-cizgi-bar {
-    flex-wrap: wrap;
+    width: 100%;
+    padding: 2px 6px;
   }
 }
 
@@ -2620,12 +2636,20 @@ a.nx-opt-ico-btn:hover {
     grid-template-columns: minmax(0, 1fr) !important;
   }
   .nx-a5-bar-sag {
-    gap: 4px !important;
-    flex-wrap: wrap !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 6px 4px !important;
   }
   .nx-a5-nav-link {
-    padding: 4px 7px !important;
-    font-size: 11px !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    font-size: 10px !important;
+  }
+  .nx-a5-bar-sag .nx-a5-nav-link .nx-a5-ico {
+    width: 32px !important;
+    max-width: 32px !important;
+    height: 32px !important;
+    padding: 5px !important;
   }
 }
 

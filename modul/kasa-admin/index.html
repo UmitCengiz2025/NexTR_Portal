@@ -8,11 +8,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kasa Lisans Merkezi · nextr.tr</title>
   <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261236">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261237">
   <script src="../../config.js"></script>
   <script src="../../static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261236"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261236" defer></script>
+  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261237"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261237" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -30,7 +30,6 @@
       </nav>
     </header>
     <section class="nx-a5-sec" aria-labelledby="m-h1">
-      <div id="nxOsArgonVisHost" data-no-swipe="1" style="min-height:36px;" aria-label="Argon Canlı Ses Grafiği"></div>
       <div class="nx-a5-sec-head">
         <span>Modül Kodu: <code>/modul/kasa-admin</code></span>
         <span class="nx-a5-badge" id="modTelDurum">Yerel API Yoklanıyor...</span>
@@ -47,10 +46,6 @@
   </main>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      var visEl = document.getElementById("nxOsArgonVisHost");
-      if (visEl && typeof window.nxArgonGorsellestiriciBagla === "function") {
-        window.nxArgonGorsellestiriciBagla({ container: visEl, mode: "waveform", ignoreStoredMode: true, height: 40, showControls: false, showStatus: false, autoBindRouter: true });
-      }
       var base = (localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000").replace(/\/+$/, "");
       fetch(base + "/api/modul/kasa-admin/telemetri")
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })

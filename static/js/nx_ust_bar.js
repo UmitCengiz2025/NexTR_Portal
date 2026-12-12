@@ -2766,6 +2766,41 @@
     });
   }
 
+  function argonSesMotoruYukle(cb) {
+    if (typeof global.nxArgonGorsellestiriciBagla === "function") {
+      if (typeof cb === "function") cb();
+      return;
+    }
+    var mevcut = document.querySelector('script[data-nx-argon-loader="1"]');
+    if (mevcut) {
+      mevcut.addEventListener("load", function () { if (typeof cb === "function") cb(); });
+      return;
+    }
+    var src = "/static/js/nx_ses_gorsellestirici.js?v=20261237";
+    try {
+      var scripts = document.scripts || [];
+      for (var i = 0; i < scripts.length; i++) {
+        var s = String(scripts[i].getAttribute("src") || "");
+        if (s.indexOf("nx_ust_bar.js") !== -1) {
+          src = s.replace(/nx_ust_bar\.js(\?.*)?$/i, "nx_ses_gorsellestirici.js?v=20261237");
+          break;
+        }
+      }
+    } catch (_) {}
+    var sc = document.createElement("script");
+    sc.src = src;
+    sc.async = true;
+    sc.setAttribute("data-nx-argon-loader", "1");
+    sc.onload = function () { if (typeof cb === "function") cb(); };
+    (document.head || document.documentElement).appendChild(sc);
+  }
+
+  function maestroAyarAdresiBul() {
+    var base = ayarlarAdresiniBul();
+    if (base === "/ayarlar/index.html") return "/ayarlar/maestro/index.html";
+    return base;
+  }
+
   function sohbetAc(baslangicMetni) {
     var drw = cekmeceSagla();
     if (!drw) return;
@@ -2778,6 +2813,7 @@
     if (btn) btn.classList.add("is-active");
 
     var rol = rolBilgisi(rolOku());
+    var maestroAyarUrl = maestroAyarAdresiBul();
     var rolButonlari = ROLLER.map(function (r) {
       return '<button type="button" class="nx-kc-rol-btn' + (r.id === rol.id ? ' is-active' : '') + '" data-rol="' + r.id + '">' + r.ad + '</button>';
     }).join("");
@@ -2787,6 +2823,7 @@
         '<strong id="nxSohbetRolBaslik">Maestro Odyolog AI · ' + htmlKacis(rol.ad) + ' Modu</strong>' +
         '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
           '<div class="nx-kc-roles" role="group" aria-label="Maestro Modları">' + rolButonlari + '</div>' +
+          '<a class="nx-a5-btn" href="' + htmlKacis(maestroAyarUrl) + '" style="height:26px;font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;">Maestro &amp; Ses Ayarları</a>' +
           '<button type="button" class="nx-a5-btn" id="nxDrawerCloseBtn" style="height:26px;font-size:11.5px;">Kapat</button>' +
         '</div>' +
       '</div>' +
@@ -2806,12 +2843,18 @@
 
     document.getElementById("nxDrawerCloseBtn").addEventListener("click", cekmeceKapat);
     var barVisHost = document.getElementById("nxBarArgonVisHost");
-    if (barVisHost && typeof global.nxArgonGorsellestiriciBagla === "function") {
-      global.nxArgonGorsellestiriciBagla({
-        container: barVisHost,
-        mode: "orb",
-        height: 112,
-        autoBindRouter: true
+    if (barVisHost) {
+      argonSesMotoruYukle(function () {
+        if (document.body.contains(barVisHost) && typeof global.nxArgonGorsellestiriciBagla === "function") {
+          global.nxArgonGorsellestiriciBagla({
+            container: barVisHost,
+            mode: "waveform",
+            height: 84,
+            showControls: true,
+            showStatus: true,
+            autoBindRouter: true
+          });
+        }
       });
     }
     drw.querySelectorAll(".nx-kc-rol-btn").forEach(function (rb) {
@@ -3847,17 +3890,33 @@
     var kc = document.createElement("div");
     kc.id = "nxKonusanCizgiBar";
     kc.className = "nx-konusan-cizgi-bar";
-    kc.title = "Gerçek Ses Osiloskobu · Maestro AI için tıklayın";
+    kc.title = "Argon Dalga · Ayarlar ve Maestro AI sohbet paneli için tıklayın";
     kc.setAttribute("role", "button");
     kc.setAttribute("tabindex", "0");
-    kc.setAttribute("aria-label", "Gerçek Ses Osiloskobu");
-    kc.innerHTML = '<canvas id="nxOscCanvas" class="nx-osc-canvas" width="520" height="22"></canvas>';
+    kc.setAttribute("aria-label", "Argon Dalga · Maestro AI Sohbet ve Ayarlar");
+    kc.setAttribute("data-no-swipe", "1");
+    kc.innerHTML = '<div id="nxTopArgonWaveHost" data-no-swipe="1" style="width:100%;height:34px;"></div>';
 
     bar.parentNode.insertBefore(kc, bar.nextSibling);
     kc.addEventListener("click", function () { sohbetAc(); });
     kc.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sohbetAc(); } });
 
-    if (!rafId) rafId = global.requestAnimationFrame(osiloskopDongusu);
+    var waveHost = document.getElementById("nxTopArgonWaveHost");
+    if (waveHost) {
+      argonSesMotoruYukle(function () {
+        if (document.body.contains(waveHost) && typeof global.nxArgonGorsellestiriciBagla === "function") {
+          global.nxArgonGorsellestiriciBagla({
+            container: waveHost,
+            mode: "waveform",
+            ignoreStoredMode: true,
+            height: 34,
+            showControls: false,
+            showStatus: false,
+            autoBindRouter: true
+          });
+        }
+      });
+    }
   }
 
   function anaSayfaMi(nav) {
