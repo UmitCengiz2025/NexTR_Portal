@@ -10,12 +10,26 @@
   <title>Sözleşmeler &amp; KVKK · nextr.tr</title>
   <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
   <link rel="manifest" href="../manifest.json">
-  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261212v52">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261212v59">
   <style>
     .nx-a5-wrap{padding:10px 16px 14px;}
     .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;}
     .nx-a5-sec{padding:12px 16px;}
-    .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;}
+    .nx-a5-sec-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-bottom:10px;margin-bottom:10px;}
+    .nx-sz-hdr-sol{display:flex;align-items:center;gap:10px;}
+    .nx-sz-hdr-sag{text-align:right;justify-self:end;font-size:11.5px;line-height:1.45;font-family:Consolas,monospace;color:var(--nx-text-2);}
+    .nx-sz-logo-kutu{position:relative;width:54px;height:54px;flex-shrink:0;transform-style:preserve-3d;--h-mouse-x:50%;--h-mouse-y:50%;--h-hue-rotate:180deg;}
+    .nx-sz-logo-kutu img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;}
+    .nx-sz-logo-holo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ff6b9d,#ffd166,#06d6a0,#38bdf8,#a78bfa,#ff6b9d);background-size:160% 160%;-webkit-mask-image:url("../static/img/logo_aa.png?v=20261212v59");mask-image:url("../static/img/logo_aa.png?v=20261212v59");-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;mix-blend-mode:color;opacity:.85;filter:hue-rotate(var(--h-hue-rotate));}
+    .nx-sz-logo-parilti{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.42) 47.5%,rgba(255,255,255,.96) 50%,rgba(255,255,255,.42) 52.5%,transparent 56%);background-size:280% 100%;-webkit-mask-image:url("../static/img/logo_aa.png?v=20261212v59");mask-image:url("../static/img/logo_aa.png?v=20261212v59");-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;mix-blend-mode:screen;animation:nxSzSweep 3.2s linear infinite;}
+    .nx-sz-muhur{position:relative;width:72px;height:72px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#141720;border:1.5px solid rgba(255,255,255,.5);box-shadow:0 6px 18px rgba(15,23,42,.22);transform-style:preserve-3d;--h-mouse-x:50%;--h-mouse-y:50%;--h-hue-rotate:0deg;flex-shrink:0;}
+    .nx-sz-muhur-glow{position:absolute;inset:-30%;background:radial-gradient(200px circle at var(--h-mouse-x) var(--h-mouse-y),#ff6b9d 0%,#ffd166 25%,#06d6a0 50%,#38bdf8 75%,#a78bfa 100%);filter:hue-rotate(var(--h-hue-rotate));opacity:.78;}
+    .nx-sz-muhur-sweep{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.42) 47.5%,rgba(255,255,255,.96) 50%,rgba(255,255,255,.42) 52.5%,transparent 56%);background-size:280% 100%;mix-blend-mode:screen;animation:nxSzSweep 3.2s linear infinite;}
+    .nx-sz-muhur img{position:relative;z-index:3;width:66%;height:66%;object-fit:contain;pointer-events:none;}
+    .nx-sz-logo-kutu.pasif-gri,.nx-sz-muhur.pasif-gri{filter:grayscale(1) saturate(0) opacity(.62);}
+    .nx-sz-logo-kutu.pasif-gri .nx-sz-logo-holo,.nx-sz-logo-kutu.pasif-gri .nx-sz-logo-parilti,.nx-sz-muhur.pasif-gri .nx-sz-muhur-sweep{display:none;}
+    @keyframes nxSzSweep{0%{background-position:180% 0%;}100%{background-position:-80% 0%;}}
+    @media (max-width:680px){.nx-a5-sec-head{grid-template-columns:1fr;}.nx-sz-hdr-sag{justify-self:end;text-align:right;}}
     .nx-sz-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
     .nx-sz-tab.is-active{background:var(--nx-accent);border-color:var(--nx-accent);color:#fff;}
     .nx-sz-box{border:1px solid var(--nx-border);border-radius:6px;padding:12px 14px;background:var(--nx-surface-alt);min-height:175px;font-size:12.5px;line-height:1.55;color:var(--nx-text-2);margin-bottom:8px;}
@@ -27,7 +41,7 @@
   <script src="../config.js"></script>
   <script src="../static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../static/js/nx_ust_bar.js?v=20261212v53" defer></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261212v59" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -53,9 +67,24 @@
 
   <section class="nx-a5-sec" aria-labelledby="soz-h1">
     <div class="nx-a5-sec-head">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"/><path d="M19 4v5h5"/><path d="M11 14h10"/><path d="M11 18h10"/><path d="M11 22h6"/></svg>
+      <div class="nx-sz-hdr-sol">
+        <div class="nx-sz-logo-kutu pasif-gri" id="szHoloLogo">
+          <img src="../static/img/logo_aa.png?v=20261212v59" alt="NexTR Logo">
+          <span class="nx-sz-logo-holo" aria-hidden="true"></span>
+          <span class="nx-sz-logo-parilti" aria-hidden="true"></span>
+        </div>
         <h1 id="soz-h1">Hukuki Metinler ve Dijital Onay</h1>
+      </div>
+      <div class="nx-sz-muhur pasif-gri" id="szHoloSealTop" title="Başta Ortada Hologram Onay Damgası">
+        <div class="nx-sz-muhur-glow"></div>
+        <div class="nx-sz-muhur-sweep"></div>
+        <img src="../static/img/logo_aa.png?v=20261212v59" alt="Üst Hologram Mührü">
+      </div>
+      <div class="nx-sz-hdr-sag">
+        <div>Belge No: <strong>NX-LEG-2026/V21</strong></div>
+        <div>Damga Tarihi: <strong id="szMetaTarih">—</strong></div>
+        <div>Cihaz HES: <strong id="szMetaHes">HES-YEREL</strong></div>
+        <div>Statü: <strong id="szMetaStatu">Onay Bekliyor</strong></div>
       </div>
     </div>
 
@@ -73,7 +102,12 @@
         <input type="checkbox" id="chkSozlesmeOnay">
         <span>Yukarıdaki sözleşme, KVKK ve mesafeli satış şartlarını okudum, onaylıyorum.</span>
       </label>
-      <div style="display:flex;gap:6px;align-items:center;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div class="nx-sz-muhur pasif-gri" id="szHoloSealAlt" style="width:52px;height:52px;" title="Alt Hologram Mührü">
+          <div class="nx-sz-muhur-glow"></div>
+          <div class="nx-sz-muhur-sweep"></div>
+          <img src="../static/img/logo_aa.png?v=20261212v59" alt="Alt Hologram Mührü">
+        </div>
         <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnSozlesmeKaydet">Onayı Mühürle</button>
         <button type="button" class="nx-a5-btn" id="btnSozlesmeYazdir">A4 Yazdır</button>
       </div>
@@ -148,6 +182,35 @@
       });
     }
 
+    var szHoloEls = ["szHoloLogo", "szHoloSealTop", "szHoloSealAlt"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    function szHoloTilt(nx, ny) {
+      var rx = (-ny * 16).toFixed(2), ry = (nx * 16).toFixed(2);
+      var mx = (50 + nx * 38).toFixed(1) + "%", my = (50 + ny * 38).toFixed(1) + "%";
+      var hue = (nx * 140 + ny * 90 + 180).toFixed(1) + "deg";
+      szHoloEls.forEach(function (el) {
+        if (el.classList.contains("pasif-gri")) { el.style.transform = ""; return; }
+        el.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+        el.style.setProperty("--h-mouse-x", mx);
+        el.style.setProperty("--h-mouse-y", my);
+        el.style.setProperty("--h-hue-rotate", hue);
+      });
+    }
+    window.addEventListener("pointermove", function (e) {
+      var hw = (window.innerWidth || 1) * 0.5, hh = (window.innerHeight || 1) * 0.5;
+      szHoloTilt(Math.max(-1, Math.min(1, (e.clientX - hw) / hw)), Math.max(-1, Math.min(1, (e.clientY - hh) / hh)));
+    }, { passive: true });
+    window.addEventListener("touchmove", function (e) {
+      if (!e.touches || !e.touches.length) return;
+      var hw = (window.innerWidth || 1) * 0.5, hh = (window.innerHeight || 1) * 0.5;
+      szHoloTilt(Math.max(-1, Math.min(1, (e.touches[0].clientX - hw) / hw)), Math.max(-1, Math.min(1, (e.touches[0].clientY - hh) / hh)));
+    }, { passive: true });
+    if (typeof window.DeviceOrientationEvent !== "undefined") {
+      window.addEventListener("deviceorientation", function (ev) {
+        if (!ev || typeof ev.gamma !== "number" || typeof ev.beta !== "number") return;
+        szHoloTilt(Math.max(-1, Math.min(1, ev.gamma / 35)), Math.max(-1, Math.min(1, (ev.beta - 35) / 35)));
+      }, { passive: true });
+    }
+
     function onayDurumuYukle() {
       var chk = document.getElementById("chkSozlesmeOnay");
       var dEl = document.getElementById("szDurum");
@@ -155,11 +218,19 @@
         var kayit = JSON.parse(localStorage.getItem("nx_sozlesme_onay") || "null");
         if (kayit && kayit.onay === true) {
           chk.checked = true;
-          dEl.textContent = "Onaylı · Tarih: " + kayit.tarih + " · HES: " + (kayit.hes || "Yerel Cihaz");
+          szHoloEls.forEach(function (el) { el.classList.remove("pasif-gri"); });
+          document.getElementById("szMetaTarih").textContent = kayit.tarih || "—";
+          document.getElementById("szMetaHes").textContent = kayit.hes || "HES-YEREL";
+          document.getElementById("szMetaStatu").textContent = "● MÜHÜRLÜ (SİLİNEMEZ)";
+          document.getElementById("szMetaStatu").style.color = "#15803d";
+          var b = document.getElementById("btnSozlesmeKaydet");
+          if (b) { b.disabled = true; b.textContent = "Mühürlendi · Silinemez Damga"; }
+          dEl.textContent = "Onaylı (Silinemez Damga) · Tarih: " + kayit.tarih + " · HES: " + (kayit.hes || "Yerel Cihaz");
           return;
         }
       } catch (_) {}
-      dEl.textContent = "Sözleşme ve KVKK dijital onayı henüz mühürlenmedi.";
+      szHoloEls.forEach(function (el) { el.classList.add("pasif-gri"); });
+      dEl.textContent = "Sözleşme ve KVKK dijital onayı henüz mühürlenmedi (logo & mühür pasif gri).";
     }
 
     document.addEventListener("DOMContentLoaded", function () {
