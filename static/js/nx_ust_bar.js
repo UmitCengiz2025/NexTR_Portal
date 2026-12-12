@@ -2960,16 +2960,19 @@
     ov.setAttribute("aria-labelledby", "nxWlcBaslik");
     ov.innerHTML =
       '<div class="nx-welcome-card">' +
-        '<div class="nx-welcome-logo">' + KAR_LOGO_SVG + '</div>' +
+        '<span class="nx-sck-holo-ust" aria-hidden="true"></span>' +
+        '<div class="nx-welcome-logo"><img src="/static/img/logo_aa.png" alt="NexTR Logo" onerror="if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\'static/img/logo_aa.png\';}"></div>' +
         '<h2 class="nx-welcome-baslik" id="nxWlcBaslik">' + htmlKacis(baslik) + '</h2>' +
         '<p class="nx-welcome-alt" id="nxWlcAltYazi"></p>' +
         '<div class="nx-welcome-grid">' +
           '<button type="button" class="nx-welcome-opt" id="nxWlcGirisBtn">' +
+            '<span class="nx-sck-holo-ust" aria-hidden="true"></span>' +
             '<span class="nx-welcome-opt-ico"><svg viewBox="0 0 24 24">' + IKONLAR.giris + '</svg></span>' +
             '<span class="nx-welcome-opt-ad" id="nxWlcGirisAd">Üye Girişi</span>' +
             '<span class="nx-welcome-opt-acik" id="nxWlcGirisAcik">WhatsApp / E-posta Kod & QR</span>' +
           '</button>' +
           '<button type="button" class="nx-welcome-opt" id="nxWlcKayitBtn">' +
+            '<span class="nx-sck-holo-ust" aria-hidden="true"></span>' +
             '<span class="nx-welcome-opt-ico"><svg viewBox="0 0 24 24">' + YENI_UYE_SVG + '</svg></span>' +
             '<span class="nx-welcome-opt-ad">+ Yeni Üye</span>' +
             '<span class="nx-welcome-opt-acik">Hızlı Kayıt & Cihaz HES</span>' +

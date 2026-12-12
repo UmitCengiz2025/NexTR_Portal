@@ -611,7 +611,16 @@
         }
         if (kilit) kilit.hidden = true;
         if (alan) alan.hidden = false;
-        diziniYukle();
+        var tabReq = "";
+        try {
+          var spAdm = new URLSearchParams(window.location.search || "");
+          tabReq = String(spAdm.get("tab") || window.location.hash.replace(/^#/, "") || "").trim().toLowerCase();
+        } catch (_) {}
+        if (tabReq && { uyeler: 1, loglar: 1, sistem: 1, sunucu: 1 }[tabReq]) {
+          sekmeAc(tabReq);
+        } else {
+          diziniYukle();
+        }
       }
 
       baslat();
