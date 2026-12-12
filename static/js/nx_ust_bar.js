@@ -2924,18 +2924,22 @@
     if (girisAcikEl) girisAcikEl.textContent = girisli ? (adStr + " · " + rolStr) : "WhatsApp / E-posta Kod & QR";
   }
 
-  function karsilamaEkraniKur() {
+  function karsilamaEkraniKur(zorla) {
     if (!document.body || global.self !== global.top) return;
     var host = String((global.location && global.location.hostname) || "").toLowerCase();
     var kasaMi = host === "kasa.nextr.tr" || host.indexOf("kasa.") === 0 || Boolean(document.getElementById("kasaBarAlt"));
     if (kasaMi || !kokYolSayfasiMi()) return;
-    var gecildi = "";
-    try { gecildi = String(global.sessionStorage.getItem("nx_karsilama_gecildi") || ""); } catch (_) {}
-    if (_ilkAnaSorgu) {
-      try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
-      return;
+    if (zorla === true) {
+      try { global.sessionStorage.removeItem("nx_karsilama_gecildi"); } catch (_) {}
+    } else {
+      var gecildi = "";
+      try { gecildi = String(global.sessionStorage.getItem("nx_karsilama_gecildi") || ""); } catch (_) {}
+      if (_ilkAnaSorgu) {
+        try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
+        return;
+      }
+      if (gecildi === "1") return;
     }
-    if (gecildi === "1") return;
 
     menuDurumlariniTemizle();
     if (typeof global.__nxAktifSimgeAna === "function") {
@@ -3358,6 +3362,13 @@
     if (ayarAltSayfasiMi()) {
       if (ev && ev.preventDefault) ev.preventDefault();
       global.location.href = ayarUstAdresiBul();
+      return;
+    }
+    var gHost = String((global.location && global.location.hostname) || "").toLowerCase();
+    var gKasa = gHost === "kasa.nextr.tr" || gHost.indexOf("kasa.") === 0 || Boolean(document.getElementById("kasaBarAlt"));
+    if (kokYolSayfasiMi() && !gKasa) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      karsilamaEkraniKur(true);
       return;
     }
     if (ev && ev.currentTarget && ev.currentTarget.tagName === "A") {
@@ -4050,8 +4061,7 @@
     }
     var tekGeriEl = nav.querySelector("#nxBarGeriBtn, [data-nx-geri='1']");
     if (tekGeriEl) {
-      if (isAna) navButonGizle(tekGeriEl, !(typeof global.__nxAktifSimgeGeri === "function"));
-      else navButonGizle(tekGeriEl, false);
+      navButonGizle(tekGeriEl, false);
     }
 
     if (!anaButonuVarMi(nav)) {
@@ -4083,7 +4093,7 @@
         var ab = navEl && navEl.querySelector("#nxBarAnaBtn, [data-nx-ana='1']");
         var der = (ev && ev.detail && Number(ev.detail.derinlik)) || 0;
         if (portalKokSayfasiMi()) {
-          navButonGizle(gb, !(der > 0));
+          navButonGizle(gb, false);
           navButonGizle(ab, !(der > 0));
         } else {
           navButonGizle(gb, false);

@@ -41,7 +41,7 @@
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="/static/js/role_gate_ui.js?v=20261212v50"></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v51" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v53" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -96,6 +96,10 @@
             <button type="button" class="nx-opt-ico-btn" role="tab" data-tab="sistem" aria-selected="false">
               <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
               <span>Yedek &amp; Kurtarma</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" role="tab" data-tab="sunucu" aria-selected="false">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="0.8"/><circle cx="7" cy="17" r="0.8"/></svg></span>
+              <span>Sunucu Kontrol</span>
             </button>
           </div>
         </div>
@@ -189,6 +193,31 @@
             </div>
           </div>
         </div>
+
+        <!-- SEKME 5: SUNUCU KONTROL & KİRALIK VPS PANELİ -->
+        <div id="paneSunucu" class="nx-adm-pane">
+          <div class="nx-adm-kpis" id="sunucuKpiHost"></div>
+          <div class="nx-ac-ctrl-kutu">
+            <div class="nx-ac-ctrl-ust">
+              <span>Yerel Servis Portları &amp; Cloudflare Tünel Rotaları</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <a href="https://ide.nextr.tr" target="_blank" rel="noopener noreferrer" class="nx-a5-btn nx-a5-btn-compact" style="text-decoration:none;">IDE Terminal Aç</a>
+                <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnSunucuYenile">Durumu Yenile</button>
+              </div>
+            </div>
+            <div class="nx-adm-table-wrap" id="sunucuTabloHost">
+              <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Sunucu durumu yoklanıyor...</div>
+            </div>
+          </div>
+          <div class="nx-ac-ctrl-kutu">
+            <div class="nx-ac-ctrl-ust">
+              <span>Kiralık Sunucu (VPS) Geçiş Profili &amp; Tek Tık Yeniden Başlatma Komutu</span>
+              <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnRestartKopyala">Komutu Kopyala</button>
+            </div>
+            <div id="sunucuVpsBilgi" style="font-size:12.5px;line-height:1.55;color:var(--nx-text-2);margin-bottom:8px;">Yükleniyor...</div>
+            <pre id="sunucuKomutPre" style="margin:0;padding:8px 10px;border:1px solid var(--nx-border);border-radius:8px;background:var(--nx-surface-alt);font-size:11.5px;overflow-x:auto;white-space:pre-wrap;"></pre>
+          </div>
+        </div>
       </div>
 
       <div class="nx-a5-result" id="admSonuc">Yönetim konsolu hazır.</div>
@@ -250,7 +279,7 @@
           btns[i].classList.toggle("is-active", a);
           btns[i].setAttribute("aria-selected", a ? "true" : "false");
         }
-        var map = { dizin: "paneDizin", uyeler: "paneUyeler", loglar: "paneLoglar", sistem: "paneSistem" };
+        var map = { dizin: "paneDizin", uyeler: "paneUyeler", loglar: "paneLoglar", sistem: "paneSistem", sunucu: "paneSunucu" };
         for (var k in map) {
           var p = document.getElementById(map[k]);
           if (p) p.classList.toggle("is-active", k === tab);
@@ -266,6 +295,7 @@
         else if (t === "uyeler") uyeleriYukle();
         else if (t === "loglar") loglariYukle();
         else if (t === "sistem") sistemDurumuYukle();
+        else if (t === "sunucu") sunucuDurumuYukle();
       });
 
       function diziniCiz(kat) {
@@ -440,6 +470,50 @@
           var res = await api("/api/backup/send-key", "POST", { email: mail, passphrase: parola, consent_confirmed: onay });
           goster(res.message || "Kurtarma anahtarı e-posta ile gönderildi.");
         } catch (err) { goster(err.message); }
+      });
+
+      async function sunucuDurumuYukle() {
+        var kpiHost = document.getElementById("sunucuKpiHost");
+        var tblHost = document.getElementById("sunucuTabloHost");
+        var vpsEl = document.getElementById("sunucuVpsBilgi");
+        var preEl = document.getElementById("sunucuKomutPre");
+        try {
+          var d = await api("/api/admin/server-status", "GET");
+          var list = d.servisler || [];
+          var acikSay = list.filter(function (s) { return s.aktif; }).length;
+          kpiHost.innerHTML =
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Aktif Servis</span><span class="nx-adm-kpi-val">' + esc(acikSay + " / " + list.length) + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Boş Disk</span><span class="nx-adm-kpi-val">' + esc((d.disk_bos_gb != null ? d.disk_bos_gb : "-") + " GB") + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Disk Doluluk</span><span class="nx-adm-kpi-val">' + esc((d.disk_kullanim_pct != null ? "%" + d.disk_kullanim_pct : "-")) + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Python</span><span class="nx-adm-kpi-val">' + esc(d.python_ver || "-") + '</span></div>';
+
+          var html = '<table class="nx-adm-table"><thead><tr><th>Servis</th><th>Port</th><th>Tünel / Adres</th><th>Durum</th></tr></thead><tbody>';
+          list.forEach(function (s) {
+            html += '<tr><td>' + esc(s.ad) + '</td><td><code>:' + esc(s.port) + '</code></td><td><code>' + esc(s.alan) + '</code></td><td><span class="nx-adm-pill ' + (s.aktif ? "ok" : "warn") + '">' + (s.aktif ? "ÇALIŞIYOR" : "KAPALI") + '</span></td></tr>';
+          });
+          html += '</tbody></table>';
+          tblHost.innerHTML = html;
+
+          var vp = d.vps_profil || {};
+          vpsEl.innerHTML =
+            '<strong>Çalışma Modu:</strong> ' + esc(vp.mevcut_mod || "-") +
+            '<br><strong>Önerilen Kiralık VPS:</strong> ' + esc(vp.onerilen || "-") +
+            '<br><strong>Taşıma Notu:</strong> ' + esc(vp.tasima_notu || "-");
+          preEl.textContent = String(d.yeniden_baslat_komut || "");
+        } catch (err) {
+          tblHost.innerHTML = '<div style="padding:12px;font-size:12px;color:var(--nx-warn);">' + esc(err.message) + '</div>';
+        }
+      }
+
+      document.getElementById("btnSunucuYenile").addEventListener("click", sunucuDurumuYukle);
+      document.getElementById("btnRestartKopyala").addEventListener("click", function () {
+        var txt = String(document.getElementById("sunucuKomutPre").textContent || "");
+        if (!txt) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            goster("PowerShell servis yeniden başlatma komutu panoya kopyalandı.");
+          }).catch(function () {});
+        }
       });
 
       async function baslat() {
