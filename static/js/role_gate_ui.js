@@ -9,6 +9,8 @@
   var ADMIN_PIN_SS = "sudeloji_admin_pin";
   var DURUM_LS = "nx_auth_me_cache";
   var REMEMBER_LS = "nx_auth_remember_me";
+  var HES_AUTO_LS = "nx_hes_oto_tani";
+  var MANUEL_CIKIS_SS = "nx_manuel_cikis";
   var KOTA_ROLLER = { admin: 1, akademi_yoneticisi: 1, klinik_yoneticisi: 1, akademisyen: 1 };
 
   var sonDurum = {
@@ -66,11 +68,35 @@
     try { return global.localStorage.getItem(REMEMBER_LS) !== "0"; } catch (_) { return true; }
   }
 
+  function hesOtoTaniDurumu() {
+    try { return global.localStorage.getItem(HES_AUTO_LS) !== "0"; } catch (_) { return true; }
+  }
+
+  function hesOtoTaniAyarla(aktif) {
+    var acik = (aktif !== false);
+    try {
+      global.localStorage.setItem(HES_AUTO_LS, acik ? "1" : "0");
+      if (acik) global.sessionStorage.removeItem(MANUEL_CIKIS_SS);
+    } catch (_) {}
+    return acik;
+  }
+
+  function hesKaydet(hes) {
+    var temiz = String(hes || "").trim().toUpperCase();
+    if (!temiz) return "";
+    try {
+      global.localStorage.setItem(HES_LS, temiz);
+      global.localStorage.setItem("sud_device_hes", temiz);
+    } catch (_) {}
+    return temiz;
+  }
+
   function oturumSakla(token, rememberMe) {
     var tok = String(token || "").trim();
     var hatirla = (rememberMe !== false);
     try {
       global.localStorage.setItem(REMEMBER_LS, hatirla ? "1" : "0");
+      global.sessionStorage.removeItem(MANUEL_CIKIS_SS);
     } catch (_) {}
     if (!tok) return;
     if (hatirla) {
@@ -176,6 +202,53 @@
     }).catch(function () {});
   }
 
+  function hesOtoGirisDene(mevcutData) {
+    if (typeof global.fetch !== "function") return Promise.resolve(mevcutData);
+    var manuelCikis = false;
+    try { manuelCikis = (global.sessionStorage.getItem(MANUEL_CIKIS_SS) === "1"); } catch (_) {}
+    if (manuelCikis || !beniHatirlaDurumu() || !hesOtoTaniDurumu() || global.__nxHesOtoDenendi) {
+      return Promise.resolve(mevcutData);
+    }
+    global.__nxHesOtoDenendi = true;
+    var taban = apiTabanBul();
+    var hes = hesOku() || String((mevcutData && mevcutData.device_hes) || "").trim().toUpperCase();
+    var hesP = hes
+      ? Promise.resolve(hesKaydet(hes))
+      : global.fetch(taban + "/api/health", { method: "GET", credentials: "include" })
+          .then(function (r) { return (r && r.ok) ? r.json() : null; })
+          .then(function (h) { return hesKaydet(h && h.device_hes); })
+          .catch(function () { return ""; });
+
+    return hesP.then(function (cozumHes) {
+      if (!cozumHes) return mevcutData;
+      return global.fetch(taban + "/api/auth/hes-login", {
+        method: "POST",
+        credentials: "include",
+        headers: oturumBasliklari({ "Content-Type": "application/json" }),
+        body: JSON.stringify({
+          device_hes: cozumHes,
+          remember_me: true,
+          device_label: (global.navigator && global.navigator.platform) || "Web Tarayıcı"
+        })
+      }).then(function (r) {
+        if (!r || !r.ok) return null;
+        return r.json();
+      }).then(function (girisRes) {
+        if (!(girisRes && girisRes.ok && girisRes.session_token)) return mevcutData;
+        oturumSakla(girisRes.session_token, true);
+        return global.fetch(taban + "/api/auth/me", {
+          method: "GET",
+          credentials: "include",
+          headers: oturumBasliklari()
+        }).then(function (r2) {
+          return (r2 && r2.ok) ? r2.json() : null;
+        }).then(function (me2) {
+          return (me2 && me2.role) ? me2 : mevcutData;
+        }).catch(function () { return mevcutData; });
+      }).catch(function () { return mevcutData; });
+    });
+  }
+
   function yenile() {
     try {
       var cached = global.localStorage.getItem(DURUM_LS);
@@ -202,13 +275,19 @@
       if (!r || !r.ok) return null;
       return r.json();
     }).then(function (data) {
-      if (data && data.role) {
-        sonDurum = data;
-        try { global.localStorage.setItem(DURUM_LS, JSON.stringify(data)); } catch (_) {}
-        if (!data.authenticated && tokenOku()) {
+      if (data && !data.authenticated) {
+        if (tokenOku()) {
           try { global.localStorage.removeItem(SESSION_LS); } catch (_) {}
           try { global.sessionStorage.removeItem(SESSION_LS); } catch (_) {}
         }
+        return hesOtoGirisDene(data);
+      }
+      return data;
+    }).then(function (data) {
+      if (data && data.role) {
+        sonDurum = data;
+        if (data.device_hes) hesKaydet(data.device_hes);
+        try { global.localStorage.setItem(DURUM_LS, JSON.stringify(data)); } catch (_) {}
       }
       domIzolasyonuUygula(sonDurum);
       sayfaErisimLogla(sonDurum);
@@ -223,6 +302,7 @@
   function cikisYap() {
     var hdrs = oturumBasliklari({ "Content-Type": "application/json" });
     try {
+      global.sessionStorage.setItem(MANUEL_CIKIS_SS, "1");
       global.localStorage.removeItem(SESSION_LS);
       global.sessionStorage.removeItem(SESSION_LS);
       global.localStorage.removeItem(DURUM_LS);
@@ -246,10 +326,12 @@
     var hdrs = oturumBasliklari({ "Content-Type": "application/json" });
     var hes = hesOku();
     try {
+      global.sessionStorage.setItem(MANUEL_CIKIS_SS, "1");
+      global.localStorage.setItem(HES_AUTO_LS, "0");
+      global.localStorage.setItem(REMEMBER_LS, "0");
       global.localStorage.removeItem(SESSION_LS);
       global.localStorage.removeItem(DURUM_LS);
       global.localStorage.removeItem("sud_static_member_v1");
-      global.localStorage.removeItem(REMEMBER_LS);
       global.sessionStorage.removeItem(SESSION_LS);
       global.sessionStorage.removeItem(ADMIN_PIN_SS);
       global.sessionStorage.removeItem("nx_karsilama_gecildi");
@@ -282,6 +364,9 @@
     beniUnut: beniUnut,
     oturumSakla: oturumSakla,
     beniHatirlaDurumu: beniHatirlaDurumu,
+    hesOtoTaniDurumu: hesOtoTaniDurumu,
+    hesOtoTaniAyarla: hesOtoTaniAyarla,
+    hesKaydet: hesKaydet,
     domIzolasyonuUygula: domIzolasyonuUygula,
     oturumBasliklari: oturumBasliklari,
     adminMi: function () { return Boolean(sonDurum.authenticated && sonDurum.is_admin); },

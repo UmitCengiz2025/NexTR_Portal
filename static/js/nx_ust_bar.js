@@ -325,7 +325,7 @@
     if (global.__nxRoleGateYukleniyor) return;
     global.__nxRoleGateYukleniyor = true;
     var s = document.createElement("script");
-    s.src = "/static/js/role_gate_ui.js?v=20261212v59";
+    s.src = "/static/js/role_gate_ui.js?v=20261212v64";
     s.async = true;
     s.onload = function () {
       global.__nxRoleGateYukleniyor = false;
@@ -3233,24 +3233,24 @@
       btn.setAttribute("aria-label", btn.title);
       btn.setAttribute("data-oturum-acik", girisli ? "1" : "0");
       btn.classList.toggle("is-active", girisli);
+      if (btn.parentNode && btn.parentNode.lastElementChild !== btn) {
+        btn.parentNode.appendChild(btn);
+      }
     }
 
     var bar = document.querySelector(".nx-a5-bar");
     if (!bar) return;
-    var host = String((global.location && global.location.hostname) || "").toLowerCase();
-    var kasaMi = host === "kasa.nextr.tr" || host.indexOf("kasa.") === 0 || Boolean(document.getElementById("kasaBarAlt"));
-    var anaKokMu = kokYolSayfasiMi() && !kasaMi;
+    var sagEl = bar.querySelector(".nx-a5-bar-sag");
     var usrEl = document.getElementById("nxBarKullaniciBlok");
-    if (!anaKokMu) {
-      if (usrEl) { usrEl.hidden = true; usrEl.style.display = "none"; }
-      return;
-    }
     if (!usrEl) {
       usrEl = document.createElement("a");
       usrEl.id = "nxBarKullaniciBlok";
       usrEl.className = "nx-a5-bar-kullanici";
       usrEl.innerHTML = '<span class="nx-a5-usr-ad"></span><span class="nx-a5-usr-rol"></span>';
-      bar.appendChild(usrEl);
+      if (sagEl) bar.insertBefore(usrEl, sagEl);
+      else bar.appendChild(usrEl);
+    } else if (sagEl && usrEl.nextElementSibling !== sagEl) {
+      bar.insertBefore(usrEl, sagEl);
     }
     if (girisli) {
       var adStr = String(d.full_name || d.member_id || "Kullanıcı").trim();
@@ -3299,6 +3299,7 @@
           global.localStorage.removeItem("sud_auth_session_token");
           global.localStorage.removeItem("nx_auth_me_cache");
           global.sessionStorage.clear();
+          global.sessionStorage.setItem("nx_manuel_cikis", "1");
         } catch (_) {}
         cekmeceKapat();
         oturumArayuzuGuncelle({ authenticated: false, role: "misafir", full_name: "" });
