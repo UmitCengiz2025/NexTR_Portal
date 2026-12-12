@@ -8,6 +8,7 @@
   var HES_LS = "sud_hes_v1";
   var ADMIN_PIN_SS = "sudeloji_admin_pin";
   var DURUM_LS = "nx_auth_me_cache";
+  var REMEMBER_LS = "nx_auth_remember_me";
   var KOTA_ROLLER = { admin: 1, akademi_yoneticisi: 1, klinik_yoneticisi: 1, akademisyen: 1 };
 
   var sonDurum = {
@@ -52,7 +53,33 @@
   }
 
   function tokenOku() {
-    try { return String(global.localStorage.getItem(SESSION_LS) || "").trim(); } catch (_) { return ""; }
+    try {
+      var lt = String(global.localStorage.getItem(SESSION_LS) || "").trim();
+      if (lt) return lt;
+    } catch (_) {}
+    try {
+      return String(global.sessionStorage.getItem(SESSION_LS) || "").trim();
+    } catch (_) { return ""; }
+  }
+
+  function beniHatirlaDurumu() {
+    try { return global.localStorage.getItem(REMEMBER_LS) !== "0"; } catch (_) { return true; }
+  }
+
+  function oturumSakla(token, rememberMe) {
+    var tok = String(token || "").trim();
+    var hatirla = (rememberMe !== false);
+    try {
+      global.localStorage.setItem(REMEMBER_LS, hatirla ? "1" : "0");
+    } catch (_) {}
+    if (!tok) return;
+    if (hatirla) {
+      try { global.localStorage.setItem(SESSION_LS, tok); } catch (_) {}
+      try { global.sessionStorage.removeItem(SESSION_LS); } catch (_) {}
+    } else {
+      try { global.sessionStorage.setItem(SESSION_LS, tok); } catch (_) {}
+      try { global.localStorage.removeItem(SESSION_LS); } catch (_) {}
+    }
   }
 
   function hesOku() {
@@ -180,6 +207,7 @@
         try { global.localStorage.setItem(DURUM_LS, JSON.stringify(data)); } catch (_) {}
         if (!data.authenticated && tokenOku()) {
           try { global.localStorage.removeItem(SESSION_LS); } catch (_) {}
+          try { global.sessionStorage.removeItem(SESSION_LS); } catch (_) {}
         }
       }
       domIzolasyonuUygula(sonDurum);
@@ -196,6 +224,7 @@
     var hdrs = oturumBasliklari({ "Content-Type": "application/json" });
     try {
       global.localStorage.removeItem(SESSION_LS);
+      global.sessionStorage.removeItem(SESSION_LS);
       global.localStorage.removeItem(DURUM_LS);
       global.sessionStorage.removeItem(ADMIN_PIN_SS);
     } catch (_) {}
@@ -213,6 +242,33 @@
     }).catch(function () { return true; });
   }
 
+  function beniUnut() {
+    var hdrs = oturumBasliklari({ "Content-Type": "application/json" });
+    var hes = hesOku();
+    try {
+      global.localStorage.removeItem(SESSION_LS);
+      global.localStorage.removeItem(DURUM_LS);
+      global.localStorage.removeItem("sud_static_member_v1");
+      global.localStorage.removeItem(REMEMBER_LS);
+      global.sessionStorage.removeItem(SESSION_LS);
+      global.sessionStorage.removeItem(ADMIN_PIN_SS);
+      global.sessionStorage.removeItem("nx_karsilama_gecildi");
+    } catch (_) {}
+    sonDurum = { authenticated: false, member_id: "", role: "misafir", is_admin: false, full_name: "Misafir", device_hes: hes, modules: [] };
+    domIzolasyonuUygula(sonDurum);
+    try { global.dispatchEvent(new CustomEvent("nx-role-guncellendi", { detail: sonDurum })); } catch (_) {}
+    if (typeof global.fetch !== "function") return Promise.resolve(true);
+    return global.fetch(apiTabanBul() + "/api/auth/forget-device", {
+      method: "POST",
+      credentials: "include",
+      headers: hdrs,
+      body: JSON.stringify({ device_hes: hes })
+    }).then(function () {
+      try { global.dispatchEvent(new CustomEvent("nx-role-guncellendi", { detail: sonDurum })); } catch (_) {}
+      return true;
+    }).catch(function () { return true; });
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { yenile(); });
   } else {
@@ -223,6 +279,9 @@
     durumAl: function () { return sonDurum; },
     yenile: yenile,
     cikisYap: cikisYap,
+    beniUnut: beniUnut,
+    oturumSakla: oturumSakla,
+    beniHatirlaDurumu: beniHatirlaDurumu,
     domIzolasyonuUygula: domIzolasyonuUygula,
     oturumBasliklari: oturumBasliklari,
     adminMi: function () { return Boolean(sonDurum.authenticated && sonDurum.is_admin); },

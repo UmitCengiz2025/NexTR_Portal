@@ -2261,8 +2261,8 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
       transparent 72%);
   background-size: 140% 140%, 100% 100%;
   background-position: var(--h-mouse-x, 50%) 50%, center;
-  -webkit-mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png"));
-  mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png"));
+  -webkit-mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png?v=20261212v59"));
+  mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png?v=20261212v59"));
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -2283,15 +2283,15 @@ html[data-motion="reduced"] .nx-sck-holo-ust::after {
   z-index: 3;
   background: linear-gradient(
     115deg,
-    transparent 18%,
-    rgba(255, 255, 255, 0.42) 38%,
-    rgba(255, 255, 255, 0.98) 50%,
-    rgba(255, 255, 255, 0.42) 62%,
-    transparent 82%
+    transparent 44%,
+    rgba(255, 255, 255, 0.38) 47.5%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(255, 255, 255, 0.38) 52.5%,
+    transparent 56%
   );
-  background-size: 260% 100%;
-  -webkit-mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png"));
-  mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png"));
+  background-size: 280% 100%;
+  -webkit-mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png?v=20261212v59"));
+  mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png?v=20261212v59"));
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -2313,7 +2313,7 @@ html[data-motion="reduced"] .nx-welcome-logo-parilti {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
-  color: var(--nx-ink, #0f172a);
+  color: var(--nx-text, #0f172a);
   letter-spacing: -0.01em;
 }
 
@@ -2420,8 +2420,8 @@ html[data-motion="reduced"] .nx-welcome-logo-parilti {
 }
 
 .nx-welcome-guest:hover {
-  border-color: var(--nx-ink, #0f172a);
-  color: var(--nx-ink, #0f172a);
+  border-color: var(--nx-text, #0f172a);
+  color: var(--nx-text, #0f172a);
 }
 
 @media (max-width: 560px) {

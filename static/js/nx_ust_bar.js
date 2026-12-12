@@ -325,7 +325,7 @@
     if (global.__nxRoleGateYukleniyor) return;
     global.__nxRoleGateYukleniyor = true;
     var s = document.createElement("script");
-    s.src = "/static/js/role_gate_ui.js?v=20261212v50";
+    s.src = "/static/js/role_gate_ui.js?v=20261212v59";
     s.async = true;
     s.onload = function () {
       global.__nxRoleGateYukleniyor = false;
@@ -2974,7 +2974,7 @@
     ov.innerHTML =
       '<div class="nx-welcome-card">' +
         '<div class="nx-welcome-logo" id="nxWlcLogoKutu">' +
-          '<img id="nxWlcLogoImg" src="/static/img/logo_aa.png" alt="NexTR Logo" onerror="if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\'static/img/logo_aa.png\';}">' +
+          '<img id="nxWlcLogoImg" src="/static/img/logo_aa.png?v=20261212v59" alt="NexTR Logo" onerror="if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\'static/img/logo_aa.png?v=20261212v59\';}">' +
           '<span class="nx-welcome-logo-holo" aria-hidden="true"></span>' +
           '<span class="nx-welcome-logo-parilti" aria-hidden="true"></span>' +
         '</div>' +
@@ -3012,7 +3012,7 @@
     var logoImg = document.getElementById("nxWlcLogoImg");
     function logoMaskEsitle() {
       if (logoKutu && logoImg) {
-        var u = logoImg.currentSrc || logoImg.src || "/static/img/logo_aa.png";
+        var u = logoImg.currentSrc || logoImg.src || "/static/img/logo_aa.png?v=20261212v59";
         logoKutu.style.setProperty("--nx-logo-mask", 'url("' + u + '")');
       }
     }
