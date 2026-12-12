@@ -192,6 +192,33 @@
               </div>
             </div>
           </div>
+          <div class="nx-ac-ctrl-kutu" style="margin-top:12px;">
+            <div class="nx-ac-ctrl-ust">
+              <span>E-posta (SMTP) Gönderim &amp; Test Ayarları (nextr.tr AI)</span>
+              <span id="smtpDurumBilgi" class="nx-adm-badge">Kontrol ediliyor...</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--nx-muted);margin-bottom:8px;line-height:1.45;">
+              E-posta OTP giriş kodları ve kurtarma paketleri buradaki SMTP ayarlarıyla gönderilir. Gmail için sunucu <strong>smtp.gmail.com</strong>, port <strong>587</strong> (TLS) ve şifre alanına <strong>16 haneli Google Uygulama Şifresi</strong> girilmelidir.
+            </div>
+            <div class="nx-adm-grid-2">
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <input type="text" id="smtpHost" class="nx-a5-input" placeholder="SMTP Sunucu (ör. smtp.gmail.com)">
+                <input type="number" id="smtpPort" class="nx-a5-input" placeholder="Port (ör. 587)" value="587">
+                <input type="email" id="smtpUser" class="nx-a5-input" placeholder="SMTP Kullanıcı / Gmail (umitcengiztr@gmail.com)">
+                <input type="password" id="smtpPass" class="nx-a5-input" placeholder="Uygulama Şifresi (boş bırakılırsa mevcut korunur)">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <input type="email" id="smtpFrom" class="nx-a5-input" placeholder="Gönderen E-posta (opsiyonel)">
+                <input type="email" id="smtpTestAlici" class="nx-a5-input" placeholder="Test Alıcı E-posta (umitcengiztr@gmail.com)">
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;"><input type="checkbox" id="smtpSslChk"> Doğrudan SSL kullan (Port 465 için)</label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;"><input type="checkbox" id="smtpRizaChk" checked> Otomatik e-posta (OTP / kurtarma) gönderim rızasını onaylıyorum</label>
+                <div class="nx-a5-actions">
+                  <button type="button" class="nx-a5-btn nx-a5-btn-primary nx-a5-btn-compact" id="btnSmtpKaydet">SMTP Ayarlarını Kaydet</button>
+                  <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnSmtpTest">Test E-postası Gönder</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- SEKME 5: SUNUCU KONTROL & KİRALIK VPS PANELİ -->
@@ -442,13 +469,29 @@
       async function sistemDurumuYukle() {
         var host = document.getElementById("sistemOzetHost");
         try {
-          var [bk, cs] = await Promise.all([
+          var [bk, cs, nt] = await Promise.all([
             api("/api/backup/status", "GET").catch(function (e) { return { error: e.message }; }),
-            api("/api/i18n/cache-stats", "GET").catch(function (e) { return { error: e.message }; })
+            api("/api/i18n/cache-stats", "GET").catch(function (e) { return { error: e.message }; }),
+            api("/api/notifier/settings", "GET").catch(function (e) { return { error: e.message }; })
           ]);
           var diller = (cs && cs.languages_count != null) ? (cs.languages_count + " dil paketi · " + (cs.audio_cache_files || 0) + " ses dosyası (" + (cs.audio_cache_mb || 0) + " MB)") : (cs.error || "-");
           var ydk = (bk && bk.queue_count != null) ? ("Kuyruk: " + bk.queue_count + " dosya · Hedefler: " + Object.keys(bk.targets || {}).length) : (bk.error || "-");
           host.innerHTML = "<strong>Yedekleme:</strong> " + esc(ydk) + "<br><strong>Dil &amp; TTS Önbellek:</strong> " + esc(diller);
+
+          var smtpBadge = document.getElementById("smtpDurumBilgi");
+          if (smtpBadge && nt && !nt.error) {
+            smtpBadge.textContent = nt.smtp_configured ? ("Hazır (" + (nt.smtp_username || nt.smtp_host || "OK") + ")") : "Eksik · Uygulama Şifresi Gerekli";
+            if (nt.smtp_host) document.getElementById("smtpHost").value = nt.smtp_host;
+            if (nt.smtp_port) document.getElementById("smtpPort").value = String(nt.smtp_port);
+            if (nt.smtp_username) document.getElementById("smtpUser").value = nt.smtp_username;
+            if (nt.smtp_from_email) document.getElementById("smtpFrom").value = nt.smtp_from_email;
+            document.getElementById("smtpSslChk").checked = Boolean(nt.smtp_use_ssl);
+            document.getElementById("smtpRizaChk").checked = nt.recipient_consent !== false;
+            var testEl = document.getElementById("smtpTestAlici");
+            if (testEl && !testEl.value) testEl.value = nt.default_recipient_email || nt.smtp_username || "umitcengiztr@gmail.com";
+          } else if (smtpBadge) {
+            smtpBadge.textContent = (nt && nt.error) ? nt.error : "Bilgi alınamadı";
+          }
         } catch (err) {
           host.textContent = err.message;
         }
@@ -469,6 +512,32 @@
         try {
           var res = await api("/api/backup/send-key", "POST", { email: mail, passphrase: parola, consent_confirmed: onay });
           goster(res.message || "Kurtarma anahtarı e-posta ile gönderildi.");
+        } catch (err) { goster(err.message); }
+      });
+      document.getElementById("btnSmtpKaydet").addEventListener("click", async function () {
+        var payload = {
+          smtp_host: String(document.getElementById("smtpHost").value || "").trim(),
+          smtp_port: parseInt(document.getElementById("smtpPort").value || "587", 10) || 587,
+          smtp_use_ssl: Boolean(document.getElementById("smtpSslChk").checked),
+          smtp_username: String(document.getElementById("smtpUser").value || "").trim(),
+          smtp_from_email: String(document.getElementById("smtpFrom").value || "").trim(),
+          default_recipient_email: String(document.getElementById("smtpTestAlici").value || "").trim(),
+          recipient_consent: Boolean(document.getElementById("smtpRizaChk").checked)
+        };
+        var pwd = String(document.getElementById("smtpPass").value || "").trim();
+        if (pwd) payload.smtp_password = pwd;
+        try {
+          var res = await api("/api/notifier/settings", "POST", payload);
+          document.getElementById("smtpPass").value = "";
+          goster(res.smtp_configured ? "SMTP ayarları kaydedildi ve aktif." : "Ayarlar kaydedildi (şifre eksikse gönderim açılmaz).");
+          sistemDurumuYukle();
+        } catch (err) { goster(err.message); }
+      });
+      document.getElementById("btnSmtpTest").addEventListener("click", async function () {
+        var alici = String(document.getElementById("smtpTestAlici").value || document.getElementById("smtpUser").value || "").trim();
+        try {
+          var res = await api("/api/admin/smtp-test", "POST", { to_email: alici });
+          goster("Test e-postası gönderildi (" + (res.channel || "smtp") + ").");
         } catch (err) { goster(err.message); }
       });
 

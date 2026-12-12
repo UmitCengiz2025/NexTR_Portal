@@ -59,7 +59,7 @@
 
     <section class="nx-a5-sec nx-ss-kart" aria-labelledby="ss-h1">
       <div class="nx-a5-sec-head">
-        <h1 id="ss-h1" style="margin:0;font-size:16px;">Canlı Ses-Ses Görüşme</h1>
+        <h1 id="ss-h1" style="margin:0;font-size:16px;">Canlı Ses-Ses Görüşme · nextr.tr AI</h1>
         <span class="nx-ss-pill" id="ssDurumPill">Oturum doğrulanıyor...</span>
       </div>
 
@@ -70,7 +70,7 @@
 
       <div id="ssAnaAlan" hidden>
         <div class="nx-ss-durum-satir">
-          <span id="ssBilgiOzet">Sekreter bağlantısı hazır.</span>
+          <span id="ssBilgiOzet">nextr.tr AI · Otomatik Sesli Asistan bağlantısı hazır.</span>
           <span class="nx-ss-pill" id="ssTurPill">Kalan Tur: —</span>
         </div>
 
@@ -152,6 +152,33 @@
         log.scrollTop = log.scrollHeight;
       }
 
+      function aiGirisTonuCal() {
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return 0;
+          var ctx = new Ctx();
+          var t0 = ctx.currentTime + 0.01;
+          var notas = [[523.25, 0.0, 0.095], [659.25, 0.11, 0.095]];
+          for (var i = 0; i < notas.length; i++) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(notas[i][0], t0 + notas[i][1]);
+            gain.gain.setValueAtTime(0.0001, t0 + notas[i][1]);
+            gain.gain.linearRampToValueAtTime(0.055, t0 + notas[i][1] + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + notas[i][1] + notas[i][2]);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0 + notas[i][1]);
+            osc.stop(t0 + notas[i][1] + notas[i][2] + 0.02);
+          }
+          setTimeout(function () { try { ctx.close(); } catch (_) {} }, 420);
+          return 230;
+        } catch (_) {
+          return 0;
+        }
+      }
+
       function sesOynat(b64, mime, fallbackText) {
         var player = document.getElementById("ssAudioPlayer");
         if (b64 && player) {
@@ -162,10 +189,13 @@
         }
         if (fallbackText && "speechSynthesis" in window) {
           try {
+            var bekleMs = aiGirisTonuCal();
             window.speechSynthesis.cancel();
-            var u = new SpeechSynthesisUtterance(fallbackText);
+            var u = new SpeechSynthesisUtterance("nextr.tr yapay zeka asistanı bildiriyor. " + fallbackText);
             u.lang = "tr-TR";
-            window.speechSynthesis.speak(u);
+            setTimeout(function () {
+              try { window.speechSynthesis.speak(u); } catch (_) {}
+            }, bekleMs);
           } catch (_) {}
         }
       }
