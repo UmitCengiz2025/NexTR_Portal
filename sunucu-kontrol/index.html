@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+  <title>Sunucu &amp; IDE Kontrol Paneli · NexTR / Sudeloji</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v61">
+  <style>
+    .nx-a5-wrap{padding:8px 14px 14px;}
+    .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
+    .nx-a5-sec{padding:10px 14px;}
+    .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+    .nx-srv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:10px;}
+    .nx-srv-kpi{border:1px solid var(--nx-border);border-radius:10px;padding:9px 11px;background:var(--nx-surface-alt);}
+    .nx-srv-kpi-lbl{font-size:11px;color:var(--nx-muted);display:block;}
+    .nx-srv-kpi-val{font-size:17px;font-weight:600;color:var(--nx-text);margin-top:2px;display:block;}
+    .nx-srv-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--nx-border);border-radius:10px;background:var(--nx-surface);}
+    .nx-srv-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left;}
+    .nx-srv-table th,.nx-srv-table td{padding:7px 9px;border-bottom:1px solid var(--nx-border);vertical-align:middle;}
+    .nx-srv-table th{background:var(--nx-surface-alt);color:var(--nx-muted);font-weight:600;white-space:nowrap;}
+    .nx-srv-table tr:last-child td{border-bottom:none;}
+    .nx-srv-pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;border:1px solid var(--nx-border);font-size:11px;background:var(--nx-surface-alt);color:var(--nx-text-2);white-space:nowrap;}
+    .nx-srv-pill.ok{border-color:var(--nx-ok);color:var(--nx-ok);}
+    .nx-srv-pill.warn{border-color:var(--nx-warn);color:var(--nx-warn);}
+    .nx-srv-lock{border:1px solid var(--nx-border);border-radius:12px;padding:22px 16px;text-align:center;background:var(--nx-surface-alt);margin:8px 0;}
+    .nx-srv-lock h2{margin:0 0 6px;font-size:16px;font-weight:600;}
+    .nx-srv-lock p{margin:0 0 12px;font-size:12.5px;color:var(--nx-muted);}
+    .nx-a5-btn-compact{height:30px;padding:0 9px;font-size:11.5px;white-space:nowrap;}
+  </style>
+  <script src="/config.js?v=20261210v32"></script>
+  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="/static/js/role_gate_ui.js?v=20261212v59"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v59" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Sunucu &amp; IDE Kontrol Paneli</span>
+          <span class="nx-a5-subtitle">Canlı portlar, CPU/RAM/Disk, Cloudflare tüneli ve VPS yönetim merkezi</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="/admin/index.html?tab=sunucu" data-admin-only="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg>
+          <span>Admin</span>
+        </a>
+        <a class="nx-a5-nav-link" href="/index.html" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="srv-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="srv-h1">Sunucu &amp; IDE Kontrol Paneli</h1>
+        <span class="nx-srv-pill" id="srvAuthPill">Yetki kontrol ediliyor...</span>
+      </div>
+
+      <div id="srvKilitKutu" class="nx-srv-lock" hidden>
+        <h2>Yönetici (Admin) Yetkisi Gerekli</h2>
+        <p>Sunucu portları, Cloudflare tünel rotaları ve sistem telemetrisi yalnızca yönetici oturumuna açıktır.</p>
+        <div class="nx-a5-actions" style="justify-content:center;">
+          <a href="/uyelik/index.html?tab=giris" id="srvGirisLink" class="nx-a5-btn nx-a5-btn-primary" style="text-decoration:none;">Yönetici Girişi Aç</a>
+          <a href="/?ana=1" class="nx-a5-btn" style="text-decoration:none;">Ana Sayfaya Dön</a>
+        </div>
+      </div>
+
+      <div id="srvIcerik" hidden>
+        <div class="nx-srv-kpis" id="srvKpiHost"></div>
+
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust">
+            <span>Yerel Servis Portları (5055 · 5000 · 3001 · 3000 · 5555)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://ide.nextr.tr" target="_blank" rel="noopener noreferrer" class="nx-a5-btn nx-a5-btn-compact" style="text-decoration:none;">IDE (ide.nextr.tr)</a>
+              <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnSrvOto" aria-pressed="false">Oto Yenile: Kapalı (15 sn)</button>
+              <button type="button" class="nx-a5-btn nx-a5-btn-compact nx-a5-btn-primary" id="btnSrvYenile">Yenile</button>
+            </div>
+          </div>
+          <div class="nx-srv-table-wrap" id="srvTabloHost">
+            <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Yükleniyor...</div>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust">
+            <span>Cloudflare Tünel Rotaları (config.yml)</span>
+            <span class="nx-srv-pill" id="srvTunelPill">—</span>
+          </div>
+          <div class="nx-srv-table-wrap" id="srvTunelHost">
+            <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Yükleniyor...</div>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust">
+            <span>Kiralık Sunucu (VPS) Geçiş Profili &amp; PowerShell Başlatma Komutu</span>
+            <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnSrvKopyala">Komutu Kopyala</button>
+          </div>
+          <div id="srvVpsBilgi" style="font-size:12.5px;line-height:1.55;color:var(--nx-text-2);margin-bottom:8px;">—</div>
+          <pre id="srvKomutPre" style="margin:0;padding:8px 10px;border:1px solid var(--nx-border);border-radius:8px;background:var(--nx-surface-alt);font-size:11.5px;overflow-x:auto;white-space:pre-wrap;"></pre>
+        </div>
+      </div>
+
+      <div class="nx-a5-result" id="srvSonuc">Sunucu paneli hazır.</div>
+      <div class="nx-a5-footer"><span>NexTR / Sudeloji · 0xCF Sunucu Kontrol GUI</span></div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var otoTimer = 0;
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function apiTaban() {
+        var b = window.SUDELOJI_API_BASE || window.NexTR_API_BASE || (window.NEXTR_CONFIG && window.NEXTR_CONFIG.ACTIVE_URL) || "";
+        if (!b && window.location && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") && window.location.port === "5055") {
+          b = window.location.origin;
+        }
+        return String(b || "https://odyoloji-api.nextr.tr").replace(/\/+$/, "");
+      }
+
+      function goster(msg) {
+        var el = document.getElementById("srvSonuc");
+        if (el) el.textContent = String(msg || "");
+      }
+
+      async function api(url) {
+        var hdrs = window.NexTRRoleGate ? window.NexTRRoleGate.oturumBasliklari({}) : {};
+        var hedef = String(url || "");
+        if (hedef.charAt(0) === "/") hedef = apiTaban() + hedef;
+        var r = await fetch(hedef, { method: "GET", credentials: "include", headers: hdrs });
+        var data = {};
+        try { data = await r.json(); } catch (_) {}
+        if (!r.ok) throw new Error(data.error || ("İstek başarısız (" + r.status + ")"));
+        return data;
+      }
+
+      async function yukle() {
+        try {
+          var d = await api("/api/admin/server-status");
+          var list = d.servisler || [];
+          var acik = list.filter(function (s) { return s.aktif; }).length;
+          var cpu = (d.cpu_pct != null) ? ("%" + d.cpu_pct) : "-";
+          var ram = (d.ram_kullanim_pct != null)
+            ? ("%" + d.ram_kullanim_pct + (d.ram_toplam_gb != null ? (" · " + (d.ram_kullanilan_gb || 0) + "/" + d.ram_toplam_gb + " GB") : ""))
+            : "-";
+          var up = (d.uptime_saat != null) ? (d.uptime_saat + " sa") : "-";
+          var tunOk = Boolean(d.cloudflared_aktif);
+
+          document.getElementById("srvKpiHost").innerHTML =
+            '<div class="nx-srv-kpi"><span class="nx-srv-kpi-lbl">Aktif Servis</span><span class="nx-srv-kpi-val">' + esc(acik + " / " + list.length) + '</span></div>' +
+            '<div class="nx-srv-kpi"><span class="nx-srv-kpi-lbl">CPU Yükü</span><span class="nx-srv-kpi-val">' + esc(cpu) + '</span></div>' +
+            '<div class="nx-srv-kpi"><span class="nx-srv-kpi-lbl">RAM Kullanımı</span><span class="nx-srv-kpi-val">' + esc(ram) + '</span></div>' +
+            '<div class="nx-srv-kpi"><span class="nx-srv-kpi-lbl">Boş Disk</span><span class="nx-srv-kpi-val">' + esc((d.disk_bos_gb != null ? d.disk_bos_gb : "-") + " GB") + '</span></div>' +
+            '<div class="nx-srv-kpi"><span class="nx-srv-kpi-lbl">Cloudflare Tünel</span><span class="nx-srv-kpi-val">' + (tunOk ? "AKTİF" : "KAPALI") + '</span></div>' +
+            '<div class="nx-srv-kpi"><span class="nx-srv-kpi-lbl">Uptime / Python</span><span class="nx-srv-kpi-val">' + esc(up + " · " + (d.python_ver || "")) + '</span></div>';
+
+          var th = '<table class="nx-srv-table"><thead><tr><th>Servis</th><th>Port</th><th>Adres / Alan</th><th>Durum</th></tr></thead><tbody>';
+          list.forEach(function (s) {
+            var linkHtml = (String(s.alan || "").indexOf("nextr.tr") !== -1)
+              ? '<a href="https://' + esc(s.alan) + '" target="_blank" rel="noopener noreferrer">' + esc(s.alan) + '</a>'
+              : '<code>' + esc(s.alan) + '</code>';
+            th += '<tr><td>' + esc(s.ad) + '</td><td><code>:' + esc(s.port) + '</code></td><td>' + linkHtml + '</td><td><span class="nx-srv-pill ' + (s.aktif ? "ok" : "warn") + '">' + (s.aktif ? "ÇALIŞIYOR" : "KAPALI") + '</span></td></tr>';
+          });
+          th += '</tbody></table>';
+          document.getElementById("srvTabloHost").innerHTML = th;
+
+          var tp = document.getElementById("srvTunelPill");
+          tp.textContent = tunOk ? "cloudflared Aktif" : "cloudflared Kapalı";
+          tp.className = "nx-srv-pill " + (tunOk ? "ok" : "warn");
+
+          var rotalar = d.cloudflared_rotalar || [];
+          var rh = rotalar.length
+            ? ('<table class="nx-srv-table"><thead><tr><th>Hostname</th><th>Hedef Servis</th></tr></thead><tbody>' + rotalar.map(function (rt) {
+                return '<tr><td><code>' + esc(rt.hostname) + '</code></td><td><code>' + esc(rt.service) + '</code></td></tr>';
+              }).join("") + '</tbody></table>')
+            : '<div style="padding:10px;font-size:12px;color:var(--nx-muted);">Tünel rota kaydı yok.</div>';
+          document.getElementById("srvTunelHost").innerHTML = rh;
+
+          var vp = d.vps_profil || {};
+          document.getElementById("srvVpsBilgi").innerHTML =
+            '<strong>Çalışma Modu:</strong> ' + esc(vp.mevcut_mod || "-") +
+            '<br><strong>Önerilen Kiralık VPS:</strong> ' + esc(vp.onerilen || "-") +
+            '<br><strong>Taşıma Notu:</strong> ' + esc(vp.tasima_notu || "-");
+          document.getElementById("srvKomutPre").textContent = String(d.yeniden_baslat_komut || "");
+          goster("Sunucu telemetrisi güncellendi (" + new Date().toLocaleTimeString("tr-TR") + ").");
+        } catch (err) {
+          goster(err.message);
+        }
+      }
+
+      document.getElementById("btnSrvYenile").addEventListener("click", yukle);
+      document.getElementById("btnSrvOto").addEventListener("click", function () {
+        if (otoTimer) {
+          clearInterval(otoTimer);
+          otoTimer = 0;
+          this.setAttribute("aria-pressed", "false");
+          this.textContent = "Oto Yenile: Kapalı (15 sn)";
+        } else {
+          otoTimer = setInterval(yukle, 15000);
+          this.setAttribute("aria-pressed", "true");
+          this.textContent = "Oto Yenile: Aktif (15 sn)";
+          yukle();
+        }
+      });
+      document.getElementById("btnSrvKopyala").addEventListener("click", function () {
+        var txt = String(document.getElementById("srvKomutPre").textContent || "");
+        if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            goster("PowerShell başlatma komutu panoya kopyalandı.");
+          }).catch(function () {});
+        }
+      });
+
+      (async function baslat() {
+        var gl = document.getElementById("srvGirisLink");
+        if (gl) {
+          var h = String((window.location && window.location.hostname) || "").toLowerCase();
+          gl.href = (h === "odyoloji.nextr.tr" || h === "sudeloji.nextr.tr" || h === "127.0.0.1" || h === "localhost")
+            ? "/uyelik/index.html?tab=giris"
+            : "https://odyoloji.nextr.tr/uyelik/index.html?tab=giris";
+        }
+        var d = (window.NexTRRoleGate && typeof window.NexTRRoleGate.yenile === "function")
+          ? await window.NexTRRoleGate.yenile()
+          : await api("/api/auth/me").catch(function () { return null; });
+        var adminMi = Boolean(d && d.authenticated && String(d.role || "").toLowerCase() === "admin");
+        var pill = document.getElementById("srvAuthPill");
+        if (!adminMi) {
+          pill.textContent = "Yetkisiz / Misafir";
+          pill.className = "nx-srv-pill warn";
+          document.getElementById("srvKilitKutu").hidden = false;
+          document.getElementById("srvIcerik").hidden = true;
+          goster("Sunucu kontrol paneli kilitli.");
+          return;
+        }
+        pill.textContent = "Admin Aktif · " + (d.full_name || "Yönetici");
+        pill.className = "nx-srv-pill ok";
+        document.getElementById("srvKilitKutu").hidden = true;
+        document.getElementById("srvIcerik").hidden = false;
+        yukle();
+      })();
+    });
+  </script>
+</body>
+</html>

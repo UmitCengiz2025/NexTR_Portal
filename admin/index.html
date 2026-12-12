@@ -9,7 +9,7 @@
   <title>Yönetim Konsolu (Admin) · NexTR / Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v52">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v61">
   <style>
     .nx-a5-wrap{padding:8px 14px 14px;}
     .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
@@ -39,9 +39,9 @@
   </style>
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="/static/js/role_gate_ui.js?v=20261212v50"></script>
+  <script src="/static/js/role_gate_ui.js?v=20261212v59"></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v53" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v59" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -226,14 +226,25 @@
           <div class="nx-adm-kpis" id="sunucuKpiHost"></div>
           <div class="nx-ac-ctrl-kutu">
             <div class="nx-ac-ctrl-ust">
-              <span>Yerel Servis Portları &amp; Cloudflare Tünel Rotaları</span>
+              <span>Yerel Servis Portları &amp; Canlı Erişim</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="https://ide.nextr.tr" target="_blank" rel="noopener noreferrer" class="nx-a5-btn nx-a5-btn-compact" style="text-decoration:none;">IDE Terminal Aç</a>
+                <a href="/sunucu-kontrol/index.html" class="nx-a5-btn nx-a5-btn-compact" style="text-decoration:none;">Tam Ekran Sunucu GUI</a>
+                <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnSunucuOtoYenile" aria-pressed="false">Oto Yenile: Kapalı (15 sn)</button>
                 <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnSunucuYenile">Durumu Yenile</button>
               </div>
             </div>
             <div class="nx-adm-table-wrap" id="sunucuTabloHost">
               <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Sunucu durumu yoklanıyor...</div>
+            </div>
+          </div>
+          <div class="nx-ac-ctrl-kutu">
+            <div class="nx-ac-ctrl-ust">
+              <span>Cloudflare Tüneli (config.yml) Aktif Rotalar</span>
+              <span class="nx-adm-pill" id="sunucuTunelDurumPill">Tünel kontrol ediliyor...</span>
+            </div>
+            <div class="nx-adm-table-wrap" id="sunucuTunelHost">
+              <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Tünel rotaları yükleniyor...</div>
             </div>
           </div>
           <div class="nx-ac-ctrl-kutu">
@@ -541,20 +552,32 @@
         } catch (err) { goster(err.message); }
       });
 
+      var sunucuOtoTimer = 0;
       async function sunucuDurumuYukle() {
         var kpiHost = document.getElementById("sunucuKpiHost");
         var tblHost = document.getElementById("sunucuTabloHost");
+        var tunHost = document.getElementById("sunucuTunelHost");
+        var tunPill = document.getElementById("sunucuTunelDurumPill");
         var vpsEl = document.getElementById("sunucuVpsBilgi");
         var preEl = document.getElementById("sunucuKomutPre");
         try {
           var d = await api("/api/admin/server-status", "GET");
           var list = d.servisler || [];
           var acikSay = list.filter(function (s) { return s.aktif; }).length;
+          var cpuStr = (d.cpu_pct != null) ? ("%" + d.cpu_pct) : "-";
+          var ramStr = (d.ram_kullanim_pct != null)
+            ? ("%" + d.ram_kullanim_pct + (d.ram_toplam_gb != null ? (" · " + (d.ram_kullanilan_gb || 0) + "/" + d.ram_toplam_gb + " GB") : ""))
+            : "-";
+          var upStr = (d.uptime_saat != null) ? (d.uptime_saat + " sa") : (d.python_ver || "-");
+          var tunAcik = Boolean(d.cloudflared_aktif);
+
           kpiHost.innerHTML =
             '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Aktif Servis</span><span class="nx-adm-kpi-val">' + esc(acikSay + " / " + list.length) + '</span></div>' +
-            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Boş Disk</span><span class="nx-adm-kpi-val">' + esc((d.disk_bos_gb != null ? d.disk_bos_gb : "-") + " GB") + '</span></div>' +
-            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Disk Doluluk</span><span class="nx-adm-kpi-val">' + esc((d.disk_kullanim_pct != null ? "%" + d.disk_kullanim_pct : "-")) + '</span></div>' +
-            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Python</span><span class="nx-adm-kpi-val">' + esc(d.python_ver || "-") + '</span></div>';
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">CPU Yükü</span><span class="nx-adm-kpi-val">' + esc(cpuStr) + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">RAM Kullanımı</span><span class="nx-adm-kpi-val">' + esc(ramStr) + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Boş Disk</span><span class="nx-adm-kpi-val">' + esc((d.disk_bos_gb != null ? d.disk_bos_gb : "-") + " GB (" + (d.disk_kullanim_pct != null ? ("%" + d.disk_kullanim_pct) : "-") + ")") + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Cloudflare Tünel</span><span class="nx-adm-kpi-val">' + (tunAcik ? "AKTİF" : "KAPALI") + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Çalışma Süresi / Py</span><span class="nx-adm-kpi-val">' + esc(upStr + " · " + (d.python_ver || "")) + '</span></div>';
 
           var html = '<table class="nx-adm-table"><thead><tr><th>Servis</th><th>Port</th><th>Tünel / Adres</th><th>Durum</th></tr></thead><tbody>';
           list.forEach(function (s) {
@@ -562,6 +585,24 @@
           });
           html += '</tbody></table>';
           tblHost.innerHTML = html;
+
+          if (tunPill) {
+            tunPill.textContent = tunAcik ? "cloudflared Aktif" : "cloudflared Kapalı";
+            tunPill.className = "nx-adm-pill " + (tunAcik ? "ok" : "warn");
+          }
+          if (tunHost) {
+            var rotalar = d.cloudflared_rotalar || [];
+            if (rotalar.length) {
+              var th = '<table class="nx-adm-table"><thead><tr><th>Dış Adres (Hostname)</th><th>Yerel Hedef (Service)</th></tr></thead><tbody>';
+              rotalar.forEach(function (rt) {
+                th += '<tr><td><code>' + esc(rt.hostname) + '</code></td><td><code>' + esc(rt.service) + '</code></td></tr>';
+              });
+              th += '</tbody></table>';
+              tunHost.innerHTML = th;
+            } else {
+              tunHost.innerHTML = '<div style="padding:10px;font-size:12px;color:var(--nx-muted);">Tünel rota bilgisi bulunamadı.</div>';
+            }
+          }
 
           var vp = d.vps_profil || {};
           vpsEl.innerHTML =
@@ -575,6 +616,22 @@
       }
 
       document.getElementById("btnSunucuYenile").addEventListener("click", sunucuDurumuYukle);
+      var otoBtn = document.getElementById("btnSunucuOtoYenile");
+      if (otoBtn) {
+        otoBtn.addEventListener("click", function () {
+          if (sunucuOtoTimer) {
+            clearInterval(sunucuOtoTimer);
+            sunucuOtoTimer = 0;
+            otoBtn.setAttribute("aria-pressed", "false");
+            otoBtn.textContent = "Oto Yenile: Kapalı (15 sn)";
+          } else {
+            sunucuOtoTimer = setInterval(sunucuDurumuYukle, 15000);
+            otoBtn.setAttribute("aria-pressed", "true");
+            otoBtn.textContent = "Oto Yenile: Aktif (15 sn)";
+            sunucuDurumuYukle();
+          }
+        });
+      }
       document.getElementById("btnRestartKopyala").addEventListener("click", function () {
         var txt = String(document.getElementById("sunucuKomutPre").textContent || "");
         if (!txt) return;
@@ -618,6 +675,10 @@
         } catch (_) {}
         if (tabReq && { uyeler: 1, loglar: 1, sistem: 1, sunucu: 1 }[tabReq]) {
           sekmeAc(tabReq);
+          if (tabReq === "uyeler") uyeleriYukle();
+          else if (tabReq === "loglar") loglariYukle();
+          else if (tabReq === "sistem") sistemDurumuYukle();
+          else if (tabReq === "sunucu") sunucuDurumuYukle();
         } else {
           diziniYukle();
         }
