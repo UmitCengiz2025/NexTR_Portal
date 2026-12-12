@@ -1,8 +1,8 @@
 (function (global) {
   "use strict";
 
-  // NexTR & Argon Hibrit Canlı Ses Görselleştirici ve Merkezi Ses Yönlendirici (Sıfır-Simülasyon)
-  // Tüm çizimler yalnızca gerçek AudioContext + AnalyserNode (FFT & RMS) verileriyle sürülür.
+  // NexTR OS, Argon & Sudeloji Hibrit Canlı Ses Görselleştirici ve Merkezi Ses Yönlendirici (Sıfır-Simülasyon)
+  // Tüm çizimler yalnızca gerçek AudioContext + AnalyserNode (FFT & Float Time-Domain) verileriyle sürülür.
 
   var MODLAR = ["orb", "waveform", "spectrum", "butterchurn"];
   var MOD_ETIKETLERI = {
@@ -11,6 +11,7 @@
     spectrum: "Spektrum",
     butterchurn: "Akış"
   };
+  var VIS_MODE_STORAGE_KEY = "nx_argon_vis_mode";
 
   function clamp(v, mn, mx) {
     return v < mn ? mn : v > mx ? mx : v;
@@ -18,6 +19,21 @@
 
   function lerp(a, b, t) {
     return a + (b - a) * t;
+  }
+
+  function depodanModOku() {
+    try {
+      var m = global.localStorage && global.localStorage.getItem(VIS_MODE_STORAGE_KEY);
+      if (m && MODLAR.indexOf(m) !== -1) return m;
+    } catch (_) {}
+    return "orb";
+  }
+
+  function depoyaModYaz(mod) {
+    if (MODLAR.indexOf(mod) === -1) return;
+    try {
+      if (global.localStorage) global.localStorage.setItem(VIS_MODE_STORAGE_KEY, mod);
+    } catch (_) {}
   }
 
   // RGB / Hex / CSS renk ayrıştırıcı (tema değişkenlerini dinamik okur)
@@ -59,9 +75,25 @@
     return yedek;
   }
 
+  function base64ToUint8Array(b64) {
+    var s = String(b64 || "").trim();
+    var virgulIdx = s.indexOf(",");
+    if (s.indexOf("data:") === 0 && virgulIdx !== -1) {
+      s = s.slice(virgulIdx + 1);
+    }
+    s = s.replace(/\s+/g, "");
+    var bin = global.atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) {
+      out[i] = bin.charCodeAt(i);
+    }
+    return out;
+  }
+
   // ============================================================================
   // 1. MERKEZİ SES YÖNLENDİRİCİSİ (NexTRAudioRouter)
-  // Aynı HTMLAudioElement için ikinci kez createMediaElementSource() çağrılmasını önler.
+  // Aynı HTMLAudioElement için ikinci kez createMediaElementSource() çağrılmasını önler,
+  // NexTRSesMotoru ve Argon audio_base64 çıktılarının analizör köprüsünü yönetir.
   // ============================================================================
   function createAudioRouter() {
     var kaynaklar = Object.create(null);
@@ -69,6 +101,8 @@
     var ctxCikisHaritasi = typeof WeakMap !== "undefined" ? new WeakMap() : null;
     var dinleyiciler = [];
     var siraNo = 0;
+    var b64OynatCtx = null;
+    var aktifBase64Src = null;
 
     function bildir(olay, detay) {
       for (var i = 0; i < dinleyiciler.length; i++) {
@@ -80,7 +114,8 @@
 
     function oncelikPuani(tur) {
       if (tur === "argon" || tur === "tts") return 40;
-      if (tur === "buffer") return 30;
+      if (tur === "buffer") return 32;
+      if (tur === "motor") return 25;
       if (tur === "mic" || tur === "stream") return 20;
       return 10;
     }
@@ -100,6 +135,19 @@
       };
       bildir("register", kaynaklar[anahtar]);
       return kaynaklar[anahtar];
+    }
+
+    function attachSesMotoru() {
+      var motor = global.NexTRSesMotoru;
+      if (!motor) return null;
+      try {
+        var an = typeof motor.getAnalyser === "function" ? motor.getAnalyser() : null;
+        var ctx = typeof motor.getAudioContext === "function" ? motor.getAudioContext() : (an && an.context);
+        if (an) {
+          return registerAnalyser("ses_motoru", an, ctx || null, "motor");
+        }
+      } catch (_) {}
+      return null;
     }
 
     function connectAudioElement(el, id, tur) {
@@ -211,10 +259,146 @@
       }
     }
 
+    function stopBase64Audio() {
+      if (aktifBase64Src) {
+        try {
+          if (typeof aktifBase64Src.stop === "function") aktifBase64Src.stop(0);
+          else if (typeof aktifBase64Src.pause === "function") aktifBase64Src.pause();
+        } catch (_) {}
+        aktifBase64Src = null;
+      }
+      notifyActive("argon_base64", false);
+    }
+
+    // nx_kognitif_modulu.py -> audio_base64 (MP3/WAV) oynatımı ve gerçek AnalyserNode bağlantısı
+    function playBase64Audio(b64, opts) {
+      opts = opts || {};
+      var veri = String(b64 || "").trim();
+      if (!veri) return Promise.resolve(false);
+      var id = String(opts.id || "argon_base64");
+      var mime = String(opts.mime || "audio/mpeg");
+      stopBase64Audio();
+
+      var bytes;
+      try {
+        bytes = base64ToUint8Array(veri);
+      } catch (_) {
+        return Promise.resolve(false);
+      }
+
+      var ctx = null;
+      try {
+        if (global.NexTRSesMotoru && typeof global.NexTRSesMotoru.getAudioContext === "function") {
+          ctx = global.NexTRSesMotoru.getAudioContext();
+        }
+      } catch (_) {}
+      var AC = global.AudioContext || global.webkitAudioContext;
+      if (!ctx && AC) {
+        if (!b64OynatCtx) b64OynatCtx = new AC();
+        ctx = b64OynatCtx;
+      }
+
+      if (ctx && typeof ctx.decodeAudioData === "function") {
+        if (ctx.state === "suspended") {
+          try { ctx.resume(); } catch (_) {}
+        }
+        var hamKopya = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+        return ctx.decodeAudioData(hamKopya).then(function (audioBuf) {
+          return new Promise(function (resolve) {
+            var src = ctx.createBufferSource();
+            src.buffer = audioBuf;
+            tapBufferSource(ctx, src, id);
+            aktifBase64Src = src;
+            src.onended = function () {
+              if (aktifBase64Src === src) aktifBase64Src = null;
+              try { src.disconnect(); } catch (_) {}
+              notifyActive(id, false);
+              if (typeof opts.onend === "function") opts.onend();
+              resolve(true);
+            };
+            if (typeof opts.onstart === "function") opts.onstart();
+            src.start(0);
+          });
+        }).catch(function () {
+          // Decode başarısız olursa HTMLAudioElement veri URL'si üzerinden bağla
+          return htmlAudioFallbackOynat(veri, mime, id, opts);
+        });
+      }
+      return htmlAudioFallbackOynat(veri, mime, id, opts);
+    }
+
+    function htmlAudioFallbackOynat(b64, mime, id, opts) {
+      if (typeof global.Audio !== "function") return Promise.resolve(false);
+      return new Promise(function (resolve) {
+        try {
+          var srcUrl = b64.indexOf("data:") === 0 ? b64 : ("data:" + mime + ";base64," + b64);
+          var el = new global.Audio(srcUrl);
+          aktifBase64Src = el;
+          connectAudioElement(el, id, "argon");
+          var bitir = function (basari) {
+            if (aktifBase64Src === el) aktifBase64Src = null;
+            notifyActive(id, false);
+            if (typeof opts.onend === "function") opts.onend();
+            resolve(basari);
+          };
+          el.onended = function () { bitir(true); };
+          el.onerror = function () { bitir(false); };
+          if (typeof opts.onstart === "function") opts.onstart();
+          el.play().catch(function () { bitir(false); });
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    // kognitif_sentez_endpoint JSON yanıtındaki audio_base64 ve audio_base64_ikinci hatlarını oynatır
+    function playKognitifPayload(payload, opts) {
+      if (!payload || typeof payload !== "object") return Promise.resolve(false);
+      opts = opts || {};
+      var birinci = payload.audio_base64 || "";
+      var ikinci = payload.audio_base64_ikinci || "";
+      if (!birinci && !ikinci) return Promise.resolve(false);
+      var vaat = birinci
+        ? playBase64Audio(birinci, { id: opts.id || "argon_base64", onstart: opts.onstart })
+        : Promise.resolve(true);
+      return vaat.then(function () {
+        if (ikinci) {
+          return playBase64Audio(ikinci, { id: opts.id2 || "argon_base64_ikinci", onend: opts.onend });
+        }
+        if (typeof opts.onend === "function") opts.onend();
+        return true;
+      });
+    }
+
+    // Tarayıcı speechSynthesis fallback hattı için sahte çizim olmadan gerçek yaşam döngüsü bildirimi
+    function bindSpeechSynthesis(utterance, id) {
+      if (!utterance) return utterance;
+      var anahtar = String(id || "speech_fallback");
+      var mevcutOnStart = utterance.onstart;
+      var mevcutOnEnd = utterance.onend;
+      var mevcutOnErr = utterance.onerror;
+      utterance.onstart = function (ev) {
+        bildir("speech_start", { id: anahtar });
+        if (typeof mevcutOnStart === "function") mevcutOnStart.call(this, ev);
+      };
+      utterance.onend = function (ev) {
+        bildir("speech_end", { id: anahtar });
+        if (typeof mevcutOnEnd === "function") mevcutOnEnd.call(this, ev);
+      };
+      utterance.onerror = function (ev) {
+        bildir("speech_end", { id: anahtar });
+        if (typeof mevcutOnErr === "function") mevcutOnErr.call(this, ev);
+      };
+      return utterance;
+    }
+
     function notifyActive(id, aktifMi) {
       var anahtar = String(id || "");
       var k = kaynaklar[anahtar];
-      if (!k) return;
+      if (!k) {
+        bildir(aktifMi ? "active" : "inactive", { id: anahtar, aktif: !!aktifMi });
+        return;
+      }
       k.aktif = !!aktifMi;
       k.guncellemeMs = Date.now();
       if (aktifMi && k.ctx && k.ctx.state === "suspended") {
@@ -231,9 +415,15 @@
           try { k.ctx.resume(); } catch (_) {}
         }
       }
+      if (b64OynatCtx && b64OynatCtx.state === "suspended") {
+        try { b64OynatCtx.resume(); } catch (_) {}
+      }
     }
 
     function getActiveSource() {
+      if (!kaynaklar.ses_motoru) {
+        attachSesMotoru();
+      }
       var anahtarlar = Object.keys(kaynaklar);
       var enIyi = null;
       var enYuksekPuan = -1;
@@ -247,7 +437,6 @@
         }
       }
       if (enIyi) return enIyi;
-      // Aktif bayrağı henüz set edilmediyse öncelik sırasına göre hazır analizörü döndür
       for (var j = 0; j < anahtarlar.length; j++) {
         var aday = kaynaklar[anahtarlar[j]];
         if (!aday || !aday.analyser) continue;
@@ -271,10 +460,15 @@
 
     return {
       registerAnalyser: registerAnalyser,
+      attachSesMotoru: attachSesMotoru,
       connectAudioElement: connectAudioElement,
       connectStream: connectStream,
       disconnectStream: disconnectStream,
       tapBufferSource: tapBufferSource,
+      playBase64Audio: playBase64Audio,
+      playKognitifPayload: playKognitifPayload,
+      stopBase64Audio: stopBase64Audio,
+      bindSpeechSynthesis: bindSpeechSynthesis,
       notifyActive: notifyActive,
       resumeAll: resumeAll,
       getActiveSource: getActiveSource,
@@ -299,8 +493,28 @@
   kullaniciJestiKur();
 
   // ============================================================================
-  // 2. BUTTERCHURN LAZY YÜKLEYİCİ & GERÇEK-FFT WEBGL SHADER YEDEĞİ
+  // 2. SAKİN BUTTERCHURN PRESET FİLTRESİ & YEREL/CDN YÜKLEYİCİ + WEBGL YEDEĞİ
   // ============================================================================
+  var KACINILACAK_PRESET_RE = /(strobe|strobing|flash|flicker|psych|acid|epilep|seizure|rave|chaos|glitch|laser|explod|trippy|disco|shatter|hyper|warp|psychedelic|rainbow|crazy)/i;
+  var SAKIN_PRESET_RE = /(calm|soft|smooth|flow|fluid|silk|aurora|nebula|mist|ocean|wave|zen|chill|ambient|gentle|halo|dream|serene|liquid|horizon|drift|float|glow|cloud|still)/i;
+
+  function sakinPresetleriFiltrele(pObj) {
+    if (!pObj || typeof pObj !== "object") return [];
+    var tumu = Object.keys(pObj);
+    var tercihli = [];
+    var guvenli = [];
+    for (var i = 0; i < tumu.length; i++) {
+      var ad = tumu[i];
+      if (KACINILACAK_PRESET_RE.test(ad)) continue;
+      if (SAKIN_PRESET_RE.test(ad)) tercihli.push(ad);
+      else guvenli.push(ad);
+    }
+    if (tercihli.length > 0) {
+      return tercihli.concat(guvenli);
+    }
+    return guvenli.length > 0 ? guvenli : tumu;
+  }
+
   var bcDurum = {
     yukleniyor: false,
     hazir: false,
@@ -328,12 +542,17 @@
     });
   }
 
+  function ikiliScriptYukle(bcUrl, presetsUrl) {
+    return hariciScriptYukle(bcUrl).then(function () {
+      return hariciScriptYukle(presetsUrl);
+    });
+  }
+
   function butterchurnYukle() {
     if (bcDurum.hazir) return Promise.resolve(bcDurum);
     if (bcDurum.vaat) return bcDurum.vaat;
     bcDurum.yukleniyor = true;
     bcDurum.vaat = (function () {
-      // Öncelik: global ya da dinamik ESM import, ardından güvenli CDN UMD fallback
       if (global.butterchurn && global.butterchurnPresets) {
         bcDurum.butterchurn = global.butterchurn.default || global.butterchurn;
         bcDurum.presets = global.butterchurnPresets.default || global.butterchurnPresets;
@@ -341,33 +560,37 @@
         bcDurum.yukleniyor = false;
         return Promise.resolve(bcDurum);
       }
-      return hariciScriptYukle("https://unpkg.com/butterchurn@2.6.7/lib/butterchurn.min.js")
-        .then(function () {
-          return hariciScriptYukle("https://unpkg.com/butterchurn-presets@2.4.7/lib/butterchurnPresets.min.js");
-        })
-        .then(function () {
-          var bc = global.butterchurn && (global.butterchurn.default || global.butterchurn);
-          var pr = global.butterchurnPresets && (global.butterchurnPresets.default || global.butterchurnPresets);
-          if (bc && pr) {
-            bcDurum.butterchurn = bc;
-            bcDurum.presets = pr;
-            bcDurum.hazir = true;
-          } else {
-            bcDurum.hata = true;
-          }
-          bcDurum.yukleniyor = false;
-          return bcDurum;
-        })
-        .catch(function () {
+      // Önce yerel paket yolu, yoksa CDN fallback denenir
+      return ikiliScriptYukle(
+        "/static/js/vendor/butterchurn.min.js",
+        "/static/js/vendor/butterchurnPresets.min.js"
+      ).catch(function () {
+        return ikiliScriptYukle(
+          "https://unpkg.com/butterchurn@2.6.7/lib/butterchurn.min.js",
+          "https://unpkg.com/butterchurn-presets@2.4.7/lib/butterchurnPresets.min.js"
+        );
+      }).then(function () {
+        var bc = global.butterchurn && (global.butterchurn.default || global.butterchurn);
+        var pr = global.butterchurnPresets && (global.butterchurnPresets.default || global.butterchurnPresets);
+        if (bc && pr) {
+          bcDurum.butterchurn = bc;
+          bcDurum.presets = pr;
+          bcDurum.hazir = true;
+        } else {
           bcDurum.hata = true;
-          bcDurum.yukleniyor = false;
-          return bcDurum;
-        });
+        }
+        bcDurum.yukleniyor = false;
+        return bcDurum;
+      }).catch(function () {
+        bcDurum.hata = true;
+        bcDurum.yukleniyor = false;
+        return bcDurum;
+      });
     })();
     return bcDurum.vaat;
   }
 
-  // Sıfır-Simülasyon WebGL GLSL Fraktal Akış Katmanı (Butterchurn kütüphanesi erişilemezse GPU üzerinde gerçek FFT ile çalışır)
+  // Sıfır-Simülasyon WebGL GLSL Sakin Akış Katmanı (Butterchurn erişilemezse GPU üzerinde gerçek FFT + u_aspect ile çalışır)
   function WebGLAkisMotoru(glCanvas) {
     this.canvas = glCanvas;
     this.gl = null;
@@ -417,19 +640,19 @@
       "  float ang = atan(p.y, p.x);",
       "  float bandIdx = clamp(abs(ang) / 3.14159265, 0.0, 1.0);",
       "  float fftVal = texture2D(u_fft, vec2(bandIdx, 0.5)).r;",
-      "  float radialFft = texture2D(u_fft, vec2(clamp(r * 0.8, 0.0, 1.0), 0.5)).r;",
+      "  float radialFft = texture2D(u_fft, vec2(clamp(r * 0.78, 0.0, 1.0), 0.5)).r;",
       "  float f = 0.0;",
       "  vec2 z = p;",
       "  for(int i = 0; i < 4; i++){",
       "    float fi = float(i) + 1.0;",
-      "    z = vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y) * 0.52 + vec2(cos(u_time * 0.45 * fi + u_mid * 3.0), sin(u_time * 0.35 * fi + u_low * 3.2)) * (0.28 + u_energy * 0.45);",
-      "    f += exp(-1.8 * length(z - p * (0.5 + fftVal * 0.4)));",
+      "    z = vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y) * 0.50 + vec2(cos(u_time * 0.36 * fi + u_mid * 2.4), sin(u_time * 0.28 * fi + u_low * 2.6)) * (0.26 + u_energy * 0.38);",
+      "    f += exp(-1.9 * length(z - p * (0.48 + fftVal * 0.36)));",
       "  }",
-      "  float halo = smoothstep(0.95, 0.05, r) * (0.18 + radialFft * 0.65 + u_energy * 0.85);",
-      "  float ring = exp(-18.0 * abs(r - (0.34 + u_low * 0.22 + fftVal * 0.16)));",
-      "  vec3 col = mix(u_bg, u_accent, clamp(f * 0.22 * (0.3 + u_energy * 1.4), 0.0, 0.85));",
-      "  col = mix(col, u_accent2, clamp(ring * (0.4 + u_high * 1.1) + halo * 0.35, 0.0, 0.9));",
-      "  float alpha = clamp((halo + ring * 0.8 + f * 0.14 * u_energy) * smoothstep(1.05, 0.55, r), 0.0, 0.92);",
+      "  float halo = smoothstep(0.95, 0.05, r) * (0.16 + radialFft * 0.58 + u_energy * 0.78);",
+      "  float ring = exp(-18.0 * abs(r - (0.34 + u_low * 0.20 + fftVal * 0.14)));",
+      "  vec3 col = mix(u_bg, u_accent, clamp(f * 0.20 * (0.28 + u_energy * 1.25), 0.0, 0.80));",
+      "  col = mix(col, u_accent2, clamp(ring * (0.38 + u_high * 0.95) + halo * 0.32, 0.0, 0.85));",
+      "  float alpha = clamp((halo + ring * 0.75 + f * 0.12 * u_energy) * smoothstep(1.05, 0.55, r), 0.0, 0.88);",
       "  gl_FragColor = vec4(col, alpha);",
       "}"
     ].join("\n");
@@ -557,7 +780,18 @@
     this.container = typeof ayarlar.container === "string"
       ? document.querySelector(ayarlar.container)
       : (ayarlar.container || ayarlar.host || null);
-    this.mode = MODLAR.indexOf(ayarlar.mode) !== -1 ? ayarlar.mode : "orb";
+
+    var baslangicModu = "orb";
+    if (!ayarlar.ignoreStoredMode) {
+      baslangicModu = depodanModOku();
+    }
+    if (ayarlar.mode && MODLAR.indexOf(ayarlar.mode) !== -1 && (ayarlar.ignoreStoredMode || baslangicModu === "orb")) {
+      // İlk açılışta kayıt yoksa varsayılan "orb" veya açıkça istenen geçerli mod kullanılır
+      if (ayarlar.ignoreStoredMode || !global.localStorage || !global.localStorage.getItem(VIS_MODE_STORAGE_KEY)) {
+        baslangicModu = ayarlar.mode;
+      }
+    }
+    this.mode = baslangicModu;
     this.visible = ayarlar.visible !== false;
     this.height = Number(ayarlar.height) > 40 ? Number(ayarlar.height) : (ayarlar.compact ? 88 : 132);
     this.showControls = ayarlar.showControls !== false;
@@ -567,6 +801,7 @@
     this.audioCtx = null;
     this.freqData = null;
     this.timeData = null;
+    this.floatTimeData = null;
 
     this.isRunning = false;
     this.externalActive = false;
@@ -574,7 +809,7 @@
     this.lastDrawMs = 0;
     this.yokEdildi = false;
 
-    // Vokal dinamik durumları (Sıfır-Simülasyon: gerçek FFT + asimetrik attack/decay)
+    // Vokal dinamik durumları (Sıfır-Simülasyon: gerçek FFT + Float Time-Domain + dt tabanlı sönümleme)
     this.vokal = {
       rawEnergy: 0,
       smoothEnergy: 0,
@@ -594,7 +829,7 @@
     this.bcLastCtx = null;
     this.glMotor = null;
 
-    // Mikrofon durumu (Medya/Mikrofon modu)
+    // Mikrofon durumu
     this.micStream = null;
     this.micAktif = false;
 
@@ -607,8 +842,15 @@
       this._routerBagla();
     }
 
+    if (this.mode === "butterchurn") {
+      this._butterchurnHazirla();
+    }
+
     this._idleCiz();
   }
+
+  NexTRAudioVisualizer.filterCalmPresets = sakinPresetleriFiltrele;
+  NexTRAudioVisualizer.STORAGE_KEY = VIS_MODE_STORAGE_KEY;
 
   NexTRAudioVisualizer.prototype._temaOku = function () {
     var koyuMu = false;
@@ -701,7 +943,7 @@
       presetBtn.type = "button";
       presetBtn.className = "nx-vis-btn nx-vis-btn-preset";
       presetBtn.textContent = "Sonraki Akış";
-      presetBtn.title = "Butterchurn görsel akış şablonunu değiştir";
+      presetBtn.title = "Sakin Butterchurn görsel akış şablonunu değiştir";
       presetBtn.addEventListener("click", function () {
         Router.resumeAll();
         self.nextPreset();
@@ -773,6 +1015,7 @@
 
   NexTRAudioVisualizer.prototype._routerBagla = function () {
     var self = this;
+    Router.attachSesMotoru();
     var ilk = Router.getActiveSource();
     if (ilk && ilk.analyser) {
       this.connectAnalyser(ilk.analyser, ilk.ctx);
@@ -791,6 +1034,10 @@
         } else {
           self.notifyEnd();
         }
+      } else if (olay === "speech_start") {
+        if (self.durumEl) self.durumEl.textContent = "Tarayıcı Sesi Aktif";
+      } else if (olay === "speech_end") {
+        if (!self.externalActive && self.durumEl) self.durumEl.textContent = "Argon Ses Beklemede";
       }
     });
   };
@@ -838,6 +1085,9 @@
     }
     if (!this.timeData || this.timeData.length !== tLen) {
       this.timeData = new Uint8Array(tLen);
+    }
+    if (!this.floatTimeData || this.floatTimeData.length !== tLen) {
+      this.floatTimeData = new Float32Array(tLen);
     }
     if (this.bcVis && typeof this.bcVis.connectAudio === "function") {
       try {
@@ -910,6 +1160,7 @@
   NexTRAudioVisualizer.prototype.setMode = function (yeniMod) {
     if (MODLAR.indexOf(yeniMod) === -1) return this;
     this.mode = yeniMod;
+    depoyaModYaz(yeniMod);
     if (this.rootEl) this.rootEl.setAttribute("data-mode", yeniMod);
 
     var anahtarlar = Object.keys(this.modBtnMap || {});
@@ -980,8 +1231,8 @@
           });
           self.bcLastCtx = self.audioCtx;
           var pObj = sonuc.presets.getPresets ? sonuc.presets.getPresets() : sonuc.presets;
-          self.bcPresetKeys = Object.keys(pObj || {});
           self._presetObj = pObj || {};
+          self.bcPresetKeys = sakinPresetleriFiltrele(self._presetObj);
           if (self.bcPresetKeys.length > 0) {
             self.bcVis.loadPreset(self._presetObj[self.bcPresetKeys[self.bcPresetIdx % self.bcPresetKeys.length]], 0.0);
           }
@@ -1003,7 +1254,7 @@
     var p = this._presetObj[this.bcPresetKeys[this.bcPresetIdx]];
     if (p) {
       try {
-        this.bcVis.loadPreset(p, 1.2);
+        this.bcVis.loadPreset(p, 2.4);
         return true;
       } catch (_) {}
     }
@@ -1035,7 +1286,7 @@
     var dt = clamp(Number(dtSec) || 0.0167, 0.008, 0.08);
     var atk = 1 - Math.exp(-dt * 28.0);
     var dec = 1 - Math.exp(-dt * 7.2);
-    if (!this.analyser || !this.freqData || !this.timeData) {
+    if (!this.analyser || !this.freqData || !this.floatTimeData) {
       v.rawEnergy = 0;
       v.low = lerp(v.low, 0, dec);
       v.mid = lerp(v.mid, 0, dec);
@@ -1046,7 +1297,14 @@
     }
 
     this.analyser.getByteFrequencyData(this.freqData);
-    this.analyser.getByteTimeDomainData(this.timeData);
+    if (typeof this.analyser.getFloatTimeDomainData === "function") {
+      this.analyser.getFloatTimeDomainData(this.floatTimeData);
+    } else if (this.timeData) {
+      this.analyser.getByteTimeDomainData(this.timeData);
+      for (var fi = 0; fi < this.timeData.length; fi++) {
+        this.floatTimeData[fi] = (this.timeData[fi] - 128) / 128;
+      }
+    }
 
     var ctx = this.audioCtx || this.analyser.context;
     var sr = (ctx && ctx.sampleRate) ? ctx.sampleRate : 48000;
@@ -1081,13 +1339,13 @@
     var rawMid = midCnt > 0 ? midSum / midCnt : 0;
     var rawHigh = highCnt > 0 ? highSum / highCnt : 0;
 
-    // Zaman domeni RMS hesabı
+    // Float Zaman Domeni RMS hesabı
     var sumSq = 0;
-    for (var t = 0; t < this.timeData.length; t++) {
-      var centered = (this.timeData[t] - 128) / 128;
-      sumSq += centered * centered;
+    for (var t = 0; t < this.floatTimeData.length; t++) {
+      var fSample = this.floatTimeData[t];
+      sumSq += fSample * fSample;
     }
-    var rms = Math.sqrt(sumSq / this.timeData.length);
+    var rms = Math.sqrt(sumSq / this.floatTimeData.length);
 
     // Ağırlıklı vokal enerji (konuşma orta bandı 1.35x vurgulu)
     var vocalWeighted = clamp(rawLow * 0.25 + rawMid * 1.35 * 0.55 + rawHigh * 0.20 + rms * 0.55, 0, 1);
@@ -1191,7 +1449,6 @@
         this.glMotor.ciz(zamanSn, this.vokal, this.tema, this.freqData);
         return;
       }
-      // WebGL yoksa 2D organik spektrum katmanına düş (sıfır simülasyon)
       if (this.canvas) this.canvas.classList.remove("is-2d-suppressed");
       this._orbCiz(zamanSn);
       return;
@@ -1215,12 +1472,11 @@
     var cy = h * 0.5;
     var v = this.vokal;
     var t = this.tema;
-    var baseR = Math.min(w, h) * 0.23;
+    var baseR = Math.min(w, h) * 0.22;
 
     ctx.clearRect(0, 0, w, h);
 
-    // Yumuşak nefes halosu (gerçek RMS + orta band enerjisi)
-    var disR = baseR * (1.28 + v.smoothEnergy * 0.85 + v.low * 0.35);
+    var disR = baseR * (1.28 + v.smoothEnergy * 0.82 + v.low * 0.32);
     var grad = ctx.createRadialGradient(cx, cy, baseR * 0.12, cx, cy, disR);
     grad.addColorStop(0, rgbaStr(t.accent, 0.24 + v.smoothEnergy * 0.36));
     grad.addColorStop(0.55, rgbaStr(t.accent2, 0.10 + v.mid * 0.24));
@@ -1230,13 +1486,13 @@
     ctx.arc(cx, cy, disR, 0, Math.PI * 2);
     ctx.fill();
 
-    // Çok katmanlı organik vektör halkaları (gerçek FFT bin'leri ile şekillenir)
     var noktalar = 64;
     var fLen = this.freqData ? this.freqData.length : 0;
+    var td = this.floatTimeData;
     var katmanlar = [
-      { oran: 1.0 + v.mid * 0.36, alfa: 0.78, kalinlik: 1.6, renk: t.accent, faz: 0 },
-      { oran: 0.82 + v.low * 0.32, alfa: 0.52, kalinlik: 1.15, renk: t.accent2, faz: 1.1 },
-      { oran: 1.16 + v.high * 0.28, alfa: 0.30, kalinlik: 0.9, renk: t.text, faz: 2.2 }
+      { oran: 1.0 + v.mid * 0.34, alfa: 0.78, kalinlik: 1.6, renk: t.accent, faz: 0 },
+      { oran: 0.82 + v.low * 0.30, alfa: 0.52, kalinlik: 1.15, renk: t.accent2, faz: 1.1 },
+      { oran: 1.14 + v.high * 0.26, alfa: 0.30, kalinlik: 0.9, renk: t.text, faz: 2.2 }
     ];
 
     for (var k = 0; k < katmanlar.length; k++) {
@@ -1247,8 +1503,8 @@
         var aci = (idx / noktalar) * Math.PI * 2 + kat.faz * 0.15;
         var binIdx = fLen > 0 ? Math.min(fLen - 1, Math.floor((idx / noktalar) * Math.min(fLen, 72))) : 0;
         var binNorm = fLen > 0 ? (this.freqData[binIdx] / 255) : 0;
-        var tBin = this.timeData ? ((this.timeData[idx % this.timeData.length] - 128) / 128) : 0;
-        var mod = binNorm * (8 + v.smoothEnergy * 18) + tBin * (4 + v.rms * 10);
+        var tBin = td && td.length > 0 ? td[idx % td.length] : 0;
+        var mod = binNorm * (8 + v.smoothEnergy * 16) + tBin * (4 + v.rms * 9);
         var r = baseR * kat.oran + mod;
         var px = cx + Math.cos(aci + zamanSn * 0.25 * (k === 1 ? -1 : 1)) * r;
         var py = cy + Math.sin(aci + zamanSn * 0.25 * (k === 1 ? -1 : 1)) * r;
@@ -1261,21 +1517,20 @@
       ctx.stroke();
     }
 
-    // Merkez Argon çekirdek halkası
     ctx.beginPath();
     ctx.arc(cx, cy, Math.max(3, 4.5 + v.smoothEnergy * 7.5), 0, Math.PI * 2);
     ctx.fillStyle = rgbaStr(t.accent, 0.55 + v.smoothEnergy * 0.4);
     ctx.fill();
   };
 
-  // MOD 2: İnce Vokal Dalga Formu (Silk Waveform)
+  // MOD 2: İnce Vokal Dalga Formu (Float Time-Domain Silk Waveform)
   NexTRAudioVisualizer.prototype._waveformCiz = function () {
     var ctx = this.ctx2d;
     var w = this.cssWidth;
     var h = this.cssHeight;
     var cy = h * 0.5;
     var t = this.tema;
-    var td = this.timeData;
+    var td = this.floatTimeData;
 
     ctx.clearRect(0, 0, w, h);
     if (!td || td.length === 0) {
@@ -1295,7 +1550,6 @@
       { carp: -0.45, kayma: 8, alfa: 0.24, kalinlik: 0.9, renk: t.muted }
     ];
 
-    // Yatay kenarlarda incelerek kaybolan sönüm maskesi için parça çizimi
     for (var k = 0; k < katmanlar.length; k++) {
       var kat = katmanlar[k];
       var grad = ctx.createLinearGradient(xBas, cy, xBas + gen, cy);
@@ -1310,10 +1564,9 @@
       var prevY = cy;
       for (var i = 0; i <= ornekSayisi; i++) {
         var frac = i / ornekSayisi;
-        // Hanning penceresi ile uçları incelerek sıfıra bağla
         var pencere = 0.5 * (1 - Math.cos(Math.PI * 2 * frac));
         var idx = Math.min(td.length - 1, (i * adim + kat.kayma) % td.length);
-        var norm = (td[idx] - 128) / 128;
+        var norm = clamp(td[idx], -1.25, 1.25);
         var x = xBas + frac * gen;
         var y = cy + norm * ampMax * kat.carp * pencere;
         if (i === 0) {
@@ -1359,7 +1612,6 @@
     var fftSize = this.analyser ? (this.analyser.fftSize || 512) : 512;
     var hzPerBin = sr / fftSize;
 
-    // 20 Hz -> 20 kHz logaritmik örnekleme
     var logMin = Math.log(20);
     var logMax = Math.log(Math.min(20000, sr * 0.48));
 
@@ -1369,7 +1621,6 @@
       var bin = clamp(Math.round(freq / hzPerBin), 0, fd.length - 1);
       var norm = fd[bin] / 255;
 
-      // Peak-hold yerçekimi düşüşü
       if (norm >= this.peakHold[b]) {
         this.peakHold[b] = norm;
         this.peakVel[b] = 0;
@@ -1381,7 +1632,6 @@
       var barYarimH = Math.max(1.5, norm * (h * 0.42));
       var peakYarimH = Math.max(2.0, this.peakHold[b] * (h * 0.42));
 
-      // Merkezden simetrik sol ve sağ çubuklar
       var sagX = w * 0.5 + b * slotW + (slotW - barW) * 0.5;
       var solX = w * 0.5 - (b + 1) * slotW + (slotW - barW) * 0.5;
 
@@ -1389,7 +1639,6 @@
       ctx.fillRect(sagX, cy - barYarimH, barW, barYarimH * 2);
       ctx.fillRect(solX, cy - barYarimH, barW, barYarimH * 2);
 
-      // Tepe noktası ince çizgisi
       ctx.fillStyle = rgbaStr(t.accent2, 0.72);
       ctx.fillRect(sagX, cy - peakYarimH - 1.5, barW, 1.5);
       ctx.fillRect(sagX, cy + peakYarimH, barW, 1.5);
@@ -1436,7 +1685,7 @@
 
   global.NexTRAudioVisualizer = NexTRAudioVisualizer;
 
-  // Yardımcı tekil host bağlayıcısı (Base, Index, Üst Bar kolayca bağlanır)
+  // Yardımcı tekil host bağlayıcısı (Base, Index, Üst Bar ve Sudeloji Edge Shell kolayca bağlanır)
   global.nxArgonGorsellestiriciBagla = function (secenekler) {
     secenekler = secenekler || {};
     var hedef = typeof secenekler.container === "string"
