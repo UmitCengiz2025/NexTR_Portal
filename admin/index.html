@@ -36,6 +36,8 @@
     .nx-adm-lock h2{margin:0 0 6px;font-size:16px;font-weight:600;}
     .nx-adm-lock p{margin:0 0 12px;font-size:12.5px;color:var(--nx-muted);}
     .nx-a5-btn-compact{height:30px;padding:0 9px;font-size:11.5px;white-space:nowrap;}
+    .nx-adm-pager{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;padding:6px 10px;border:1px solid var(--nx-border);border-radius:8px;background:var(--nx-surface-alt);font-size:12px;}
+    .nx-adm-pager-info{color:var(--nx-muted);}
   </style>
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
@@ -168,12 +170,27 @@
                 <button type="button" class="nx-opt-ico-btn" data-ev="LOGOUT"><span>LOGOUT</span></button>
                 <button type="button" class="nx-opt-ico-btn" data-ev="DEVICE_SWITCH"><span>Cihaz Devri</span></button>
                 <button type="button" class="nx-opt-ico-btn" data-ev="QUOTA_ASSIGN"><span>Kota</span></button>
+                <button type="button" class="nx-opt-ico-btn" data-ev="PAGE_ACCESS"><span>Sayfa</span></button>
               </div>
-              <input type="text" id="logAraInput" class="nx-a5-input" placeholder="Üye veya HES filtrele...">
+            </div>
+            <div class="nx-adm-toolbar" style="margin-bottom:0;">
+              <select id="logKurumFiltre" class="nx-a5-input" style="max-width:170px;" title="Kurum Filtresi">
+                <option value="">Tüm Kurumlar</option>
+              </select>
+              <input type="date" id="logTarihBas" class="nx-a5-input" style="max-width:142px;" title="Başlangıç Tarihi">
+              <input type="date" id="logTarihBit" class="nx-a5-input" style="max-width:142px;" title="Bitiş Tarihi">
+              <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnLogTarihTemizle">Sıfırla</button>
+              <input type="search" id="logAraInput" class="nx-a5-input" placeholder="Bul (üye, kurum, HES, IP)..." style="max-width:210px;">
+              <select id="logSayfaBoyut" class="nx-a5-input" style="max-width:105px;" title="Sayfa Başına Satır">
+                <option value="20" selected>20 satır</option>
+                <option value="50">50 satır</option>
+                <option value="100">100 satır</option>
+              </select>
               <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnLogYenile">Yenile</button>
             </div>
           </div>
           <div class="nx-adm-table-wrap" id="logTabloHost"></div>
+          <div id="logSayfalamaHost"></div>
         </div>
 
         <!-- SEKME 4: YEDEKLEME, ÖNBELLEK & KURTARMA -->
@@ -299,7 +316,11 @@
                 <span class="nx-adm-pill" id="waApiDurumPill">Hazır</span>
               </div>
               <form id="frmWaAliciEkle" style="display:flex;flex-direction:column;gap:8px;">
-                <input type="text" id="waAdSoyad" class="nx-a5-input" placeholder="Ad Soyad" required>
+                <input type="hidden" id="waEditId" value="">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;">
+                  <input type="text" id="waAdSoyad" class="nx-a5-input" placeholder="Ad Soyad" required>
+                  <input type="text" id="waKurum" class="nx-a5-input" placeholder="Kurum / Birim (ör. NexTR Merkez)">
+                </div>
                 <input type="text" id="waTelefon" class="nx-a5-input" placeholder="Telefon (+905xxxxxxxxx)" required>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;" id="waModullerChkGrp">
                   <label><input type="checkbox" name="waMod" value="iddaa" checked> İddaa Otonom Radar</label>
@@ -311,7 +332,8 @@
                 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <input type="date" id="waBitisTarih" class="nx-a5-input" style="max-width:170px;" title="Lisans Bitiş Tarihi">
                   <label style="font-size:12px;"><input type="checkbox" id="waAktifChk" checked> Aktif</label>
-                  <button type="submit" class="nx-a5-btn nx-a5-btn-primary">+ Alıcı Kaydet</button>
+                  <button type="submit" id="btnWaKaydet" class="nx-a5-btn nx-a5-btn-primary">+ Alıcı Kaydet</button>
+                  <button type="button" id="btnWaDuzenleIptal" class="nx-a5-btn nx-a5-btn-compact" hidden>İptal</button>
                 </div>
               </form>
             </div>
@@ -337,8 +359,10 @@
           </div>
 
           <div class="nx-adm-toolbar">
-            <label for="waFiltreModul" style="font-size:12px;font-weight:600;">Modül Filtresi:</label>
-            <select id="waFiltreModul" class="nx-a5-input" style="max-width:210px;">
+            <select id="waFiltreKurum" class="nx-a5-input" style="max-width:175px;" title="Kurum Filtresi">
+              <option value="">Tüm Kurumlar</option>
+            </select>
+            <select id="waFiltreModul" class="nx-a5-input" style="max-width:175px;" title="Modül Filtresi">
               <option value="">Tüm Modüller</option>
               <option value="iddaa">İddaa Otonom Radar</option>
               <option value="mt5">MT5 / ZZ200</option>
@@ -346,11 +370,23 @@
               <option value="tjk">TJK SİB</option>
               <option value="sudeloji">Sudeloji Klinik</option>
             </select>
+            <select id="waFiltreDurum" class="nx-a5-input" style="max-width:120px;" title="Durum Filtresi">
+              <option value="">Tüm Durumlar</option>
+              <option value="aktif">Aktif</option>
+              <option value="pasif">Pasif</option>
+            </select>
+            <input type="search" id="waAraInput" class="nx-a5-input" placeholder="Bul (ad, kurum, tel, modül)..." style="max-width:210px;">
+            <select id="waSayfaBoyut" class="nx-a5-input" style="max-width:105px;" title="Sayfa Başına Satır">
+              <option value="20" selected>20 satır</option>
+              <option value="50">50 satır</option>
+              <option value="100">100 satır</option>
+            </select>
             <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnWaYenile">Listeyi Yenile</button>
           </div>
-          <div class="nx-adm-table-wrap" id="waAliciTabloHost" style="margin-bottom:10px;">
+          <div class="nx-adm-table-wrap" id="waAliciTabloHost" style="margin-bottom:6px;">
             <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Lisans listesi yükleniyor...</div>
           </div>
+          <div id="waSayfalamaHost" style="margin-bottom:10px;"></div>
           <div class="nx-ac-ctrl-ust" style="margin-bottom:4px;"><span>Son Toplu WhatsApp Gönderim Logları</span></div>
           <div class="nx-adm-table-wrap" id="waLogTabloHost">
             <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Gönderim logu yok.</div>
@@ -368,9 +404,35 @@
       var AKTIF_DIZIN_KAT = "kullanicilar";
       var AKTIF_LOG_EV = "";
       var SON_DIZIN = null;
+      var HAM_LOGLAR = [];
+      var LOG_SAYFA = 1;
+      var WA_SAYFA = 1;
+      var WA_HAM_ALICILAR = [];
+      var WA_HAM_LOGLAR = [];
 
       function esc(s) {
         return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function trNorm(s) {
+        return String(s == null ? "" : s).toLocaleLowerCase("tr-TR").replace(/\u0307/g, "");
+      }
+
+      function sayfalamaCiz(hostId, sayfa, sayfaBoyutu, toplam, onDegis) {
+        var el = document.getElementById(hostId);
+        if (!el) return;
+        var topSayfa = Math.max(1, Math.ceil(toplam / sayfaBoyutu));
+        var bas = toplam ? ((sayfa - 1) * sayfaBoyutu + 1) : 0;
+        var bit = Math.min(toplam, sayfa * sayfaBoyutu);
+        el.innerHTML = '<div class="nx-adm-pager">' +
+          '<button type="button" class="nx-a5-btn nx-a5-btn-compact" data-pg="prev"' + (sayfa <= 1 ? ' disabled' : '') + '>← Önceki</button>' +
+          '<span class="nx-adm-pager-info">Sayfa <strong>' + sayfa + '</strong> / ' + topSayfa + ' · ' + bas + '–' + bit + ' / ' + toplam + ' kayıt</span>' +
+          '<button type="button" class="nx-a5-btn nx-a5-btn-compact" data-pg="next"' + (sayfa >= topSayfa ? ' disabled' : '') + '>Sonraki →</button>' +
+          '</div>';
+        var bPrev = el.querySelector('[data-pg="prev"]');
+        var bNext = el.querySelector('[data-pg="next"]');
+        if (bPrev) bPrev.addEventListener("click", function () { if (sayfa > 1) onDegis(sayfa - 1); });
+        if (bNext) bNext.addEventListener("click", function () { if (sayfa < topSayfa) onDegis(sayfa + 1); });
       }
 
       function apiTaban() {
@@ -552,19 +614,97 @@
         } catch (err) { goster(err.message); }
       });
 
+      function logKurumHaritasi() {
+        var map = {};
+        if (SON_DIZIN && Array.isArray(SON_DIZIN.kullanicilar)) {
+          SON_DIZIN.kullanicilar.forEach(function (u) {
+            if (u && u.member_id && u.org_name) map[String(u.member_id)] = String(u.org_name);
+          });
+        }
+        if (SON_DIZIN && Array.isArray(SON_DIZIN.akademisyenler)) {
+          SON_DIZIN.akademisyenler.forEach(function (u) {
+            if (u && u.member_id && u.org_name) map[String(u.member_id)] = String(u.org_name);
+          });
+        }
+        return map;
+      }
+
+      function logKurumuCoz(l, kMap) {
+        var d = (l && l.detail) || {};
+        var k = String(l.kurum || l.org_name || d.org_name || (kMap && l.member_id ? kMap[String(l.member_id)] : "") || "").trim();
+        if (k) return k;
+        if (String(l.role || "").toLowerCase() === "admin" || String(l.member_id || "").indexOf("ADMIN") === 0) return "NexTR Merkez";
+        return "-";
+      }
+
+      function logKurumSecenekleriniGuncelle(logs, kMap) {
+        var sel = document.getElementById("logKurumFiltre");
+        if (!sel) return;
+        var onceki = sel.value || "";
+        var kum = {};
+        (logs || []).forEach(function (l) {
+          var k = logKurumuCoz(l, kMap);
+          if (k && k !== "-") kum[k] = true;
+        });
+        Object.keys(kMap || {}).forEach(function (mid) { if (kMap[mid]) kum[kMap[mid]] = true; });
+        var list = Object.keys(kum).sort();
+        sel.innerHTML = '<option value="">Tüm Kurumlar</option>' + list.map(function (k) { return '<option value="' + esc(k) + '">' + esc(k) + '</option>'; }).join("");
+        if (onceki && kum[onceki]) sel.value = onceki;
+      }
+
+      function loglariCiz() {
+        var kMap = logKurumHaritasi();
+        var q = trNorm(String((document.getElementById("logAraInput") || {}).value || "").trim());
+        var kf = String((document.getElementById("logKurumFiltre") || {}).value || "").trim();
+        var tBas = String((document.getElementById("logTarihBas") || {}).value || "").trim();
+        var tBit = String((document.getElementById("logTarihBit") || {}).value || "").trim();
+        var boyut = Math.max(10, parseInt(String((document.getElementById("logSayfaBoyut") || {}).value || "20"), 10) || 20);
+
+        var suz = (HAM_LOGLAR || []).filter(function (l) {
+          var ev = String(l.event_type || "").toUpperCase();
+          if (AKTIF_LOG_EV && ev !== AKTIF_LOG_EV) return false;
+          var krm = logKurumuCoz(l, kMap);
+          if (kf && krm !== kf) return false;
+          var tGun = String(l.created_at || "").slice(0, 10);
+          if (tBas && tGun && tGun < tBas) return false;
+          if (tBit && tGun && tGun > tBit) return false;
+          if (q) {
+            var birlesik = trNorm((l.created_at || "") + " " + ev + " " + krm + " " + (l.member_id || "") + " " + (l.role || "") + " " + (l.device_hes || "") + " " + (l.ip_mask || ""));
+            if (birlesik.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        var topSayfa = Math.max(1, Math.ceil(suz.length / boyut));
+        if (LOG_SAYFA > topSayfa) LOG_SAYFA = topSayfa;
+        if (LOG_SAYFA < 1) LOG_SAYFA = 1;
+        var basIdx = (LOG_SAYFA - 1) * boyut;
+        var dilim = suz.slice(basIdx, basIdx + boyut);
+
+        var html = '<table class="nx-adm-table"><thead><tr><th>Tarih</th><th>Olay</th><th>Kurum</th><th>Üye ID</th><th>Rol</th><th>Cihaz HES</th><th>IP</th></tr></thead><tbody>';
+        dilim.forEach(function (l) {
+          var krm = logKurumuCoz(l, kMap);
+          html += '<tr><td>' + esc(String(l.created_at || "").slice(0, 19)) + '</td><td><span class="nx-adm-pill">' + esc(l.event_type) + '</span></td><td>' + esc(krm) + '</td><td><code>' + esc(l.member_id || "-") + '</code></td><td>' + esc(l.role || "-") + '</td><td><code>' + esc(l.device_hes || "-") + '</code></td><td>' + esc(l.ip_mask || "-") + '</td></tr>';
+        });
+        if (!dilim.length) html += '<tr><td colspan="7" style="text-align:center;color:var(--nx-muted);">Kayıt bulunamadı.</td></tr>';
+        html += '</tbody></table>';
+        document.getElementById("logTabloHost").innerHTML = html;
+        sayfalamaCiz("logSayfalamaHost", LOG_SAYFA, boyut, suz.length, function (yeniSayfa) {
+          LOG_SAYFA = yeniSayfa;
+          loglariCiz();
+        });
+      }
+
       async function loglariYukle() {
         try {
-          var q = encodeURIComponent(String(document.getElementById("logAraInput").value || "").trim());
-          var ev = encodeURIComponent(AKTIF_LOG_EV || "");
-          var res = await api("/api/admin/audit-logs?event_type=" + ev + "&q=" + q + "&limit=100", "GET");
-          var logs = res.logs || [];
-          var html = '<table class="nx-adm-table"><thead><tr><th>Tarih</th><th>Olay</th><th>Üye ID</th><th>Rol</th><th>Cihaz HES</th><th>IP</th></tr></thead><tbody>';
-          logs.forEach(function (l) {
-            html += '<tr><td>' + esc(String(l.created_at || "").slice(0, 19)) + '</td><td><span class="nx-adm-pill">' + esc(l.event_type) + '</span></td><td><code>' + esc(l.member_id || "-") + '</code></td><td>' + esc(l.role || "-") + '</td><td><code>' + esc(l.device_hes || "-") + '</code></td><td>' + esc(l.ip_mask || "-") + '</td></tr>';
-          });
-          if (!logs.length) html += '<tr><td colspan="6">Kayıt bulunamadı.</td></tr>';
-          html += '</tbody></table>';
-          document.getElementById("logTabloHost").innerHTML = html;
+          if (!SON_DIZIN) {
+            SON_DIZIN = await api("/api/admin/hierarchy-directory", "GET").catch(function () { return null; });
+          }
+          var res = await api("/api/admin/audit-logs?limit=500", "GET");
+          HAM_LOGLAR = res.logs || [];
+          LOG_SAYFA = 1;
+          logKurumSecenekleriniGuncelle(HAM_LOGLAR, logKurumHaritasi());
+          loglariCiz();
         } catch (err) { goster(err.message); }
       }
 
@@ -574,9 +714,23 @@
         AKTIF_LOG_EV = b.getAttribute("data-ev") || "";
         var btns = document.querySelectorAll("#grpLogFiltre .nx-opt-ico-btn[data-ev]");
         for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("is-active", btns[i] === b);
-        loglariYukle();
+        LOG_SAYFA = 1;
+        loglariCiz();
       });
       document.getElementById("btnLogYenile").addEventListener("click", loglariYukle);
+      document.getElementById("logAraInput").addEventListener("input", function () { LOG_SAYFA = 1; loglariCiz(); });
+      document.getElementById("logKurumFiltre").addEventListener("change", function () { LOG_SAYFA = 1; loglariCiz(); });
+      document.getElementById("logTarihBas").addEventListener("change", function () { LOG_SAYFA = 1; loglariCiz(); });
+      document.getElementById("logTarihBit").addEventListener("change", function () { LOG_SAYFA = 1; loglariCiz(); });
+      document.getElementById("logSayfaBoyut").addEventListener("change", function () { LOG_SAYFA = 1; loglariCiz(); });
+      document.getElementById("btnLogTarihTemizle").addEventListener("click", function () {
+        document.getElementById("logTarihBas").value = "";
+        document.getElementById("logTarihBit").value = "";
+        document.getElementById("logKurumFiltre").value = "";
+        document.getElementById("logAraInput").value = "";
+        LOG_SAYFA = 1;
+        loglariCiz();
+      });
 
       async function sistemDurumuYukle() {
         var host = document.getElementById("sistemOzetHost");
@@ -739,34 +893,97 @@
       function waLsYaz(d) {
         try { localStorage.setItem(WA_LS_KEY, JSON.stringify(d || { alicilar: [], loglar: [] })); } catch (_) {}
       }
+      function waFormTemizle() {
+        document.getElementById("waEditId").value = "";
+        document.getElementById("waAdSoyad").value = "";
+        document.getElementById("waKurum").value = "";
+        document.getElementById("waTelefon").value = "";
+        document.getElementById("waBitisTarih").value = "";
+        document.getElementById("waAktifChk").checked = true;
+        document.querySelectorAll('#waModullerChkGrp input[name="waMod"]').forEach(function (cb) {
+          cb.checked = (cb.value === "iddaa");
+        });
+        document.getElementById("btnWaKaydet").textContent = "+ Alıcı Kaydet";
+        document.getElementById("btnWaDuzenleIptal").hidden = true;
+      }
+
+      function waKurumSecenekleriniGuncelle(alicilar) {
+        var sel = document.getElementById("waFiltreKurum");
+        if (!sel) return;
+        var onceki = sel.value || "";
+        var kum = {};
+        (alicilar || []).forEach(function (a) {
+          var k = String(a.kurum || "").trim();
+          if (k) kum[k] = true;
+        });
+        var list = Object.keys(kum).sort();
+        sel.innerHTML = '<option value="">Tüm Kurumlar</option>' + list.map(function (k) { return '<option value="' + esc(k) + '">' + esc(k) + '</option>'; }).join("");
+        if (onceki && kum[onceki]) sel.value = onceki;
+      }
+
       function waTablolariCiz(alicilar, loglar) {
+        if (Array.isArray(alicilar)) WA_HAM_ALICILAR = alicilar;
+        if (Array.isArray(loglar)) WA_HAM_LOGLAR = loglar;
+        waKurumSecenekleriniGuncelle(WA_HAM_ALICILAR);
+
+        var modF = (document.getElementById("waFiltreModul") || {}).value || "";
+        var kurF = (document.getElementById("waFiltreKurum") || {}).value || "";
+        var drmF = (document.getElementById("waFiltreDurum") || {}).value || "";
+        var araQ = trNorm(String((document.getElementById("waAraInput") || {}).value || "").trim());
+        var boyut = Math.max(10, parseInt(String((document.getElementById("waSayfaBoyut") || {}).value || "20"), 10) || 20);
+
+        var suz = (WA_HAM_ALICILAR || []).filter(function (a) {
+          if (modF && (a.moduller || []).indexOf(modF) === -1) return false;
+          if (kurF && String(a.kurum || "").trim() !== kurF) return false;
+          var akt = a.aktif !== false;
+          if (drmF === "aktif" && !akt) return false;
+          if (drmF === "pasif" && akt) return false;
+          if (araQ) {
+            var bir = trNorm((a.ad_soyad || "") + " " + (a.kurum || "") + " " + (a.telefon || "") + " " + (a.moduller || []).join(" "));
+            if (bir.indexOf(araQ) === -1) return false;
+          }
+          return true;
+        });
+
         var kpi = document.getElementById("waBildirimKpiHost");
-        var aktifSay = (alicilar || []).filter(function (a) { return a.aktif !== false; }).length;
+        var aktifSay = (WA_HAM_ALICILAR || []).filter(function (a) { return a.aktif !== false; }).length;
         if (kpi) {
           kpi.innerHTML =
-            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Toplam Lisanslı Alıcı</span><span class="nx-adm-kpi-val">' + esc((alicilar || []).length) + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Toplam Lisanslı Alıcı</span><span class="nx-adm-kpi-val">' + esc(WA_HAM_ALICILAR.length) + '</span></div>' +
             '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Aktif Alıcı</span><span class="nx-adm-kpi-val">' + esc(aktifSay) + '</span></div>' +
-            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Son Gönderim Logu</span><span class="nx-adm-kpi-val">' + esc((loglar || []).length) + '</span></div>';
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Son Gönderim Logu</span><span class="nx-adm-kpi-val">' + esc(WA_HAM_LOGLAR.length) + '</span></div>';
         }
+
+        var topSayfa = Math.max(1, Math.ceil(suz.length / boyut));
+        if (WA_SAYFA > topSayfa) WA_SAYFA = topSayfa;
+        if (WA_SAYFA < 1) WA_SAYFA = 1;
+        var basIdx = (WA_SAYFA - 1) * boyut;
+        var dilim = suz.slice(basIdx, basIdx + boyut);
+
         var host = document.getElementById("waAliciTabloHost");
         if (host) {
-          if (!alicilar || !alicilar.length) {
+          if (!dilim.length) {
             host.innerHTML = '<div style="padding:12px;font-size:12px;color:var(--nx-muted);">Seçili filtre için lisanslı alıcı kaydı yok.</div>';
           } else {
-            var h = '<table class="nx-adm-table"><thead><tr><th>Ad Soyad</th><th>Telefon</th><th>Modüller</th><th>Bitiş</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>';
-            alicilar.forEach(function (a) {
-              h += '<tr><td>' + esc(a.ad_soyad) + '</td><td><code>' + esc(a.telefon) + '</code></td><td>' + esc((a.moduller || []).join(", ")) + '</td><td>' + esc(a.bitis_tarihi || "Süresiz") + '</td><td><span class="nx-adm-pill ' + (a.aktif !== false ? 'ok' : 'warn') + '">' + (a.aktif !== false ? 'Aktif' : 'Pasif') + '</span></td><td><div style="display:flex;gap:4px;"><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-toggle-btn" data-id="' + esc(a.id) + '" data-aktif="' + (a.aktif !== false ? '1' : '0') + '">' + (a.aktif !== false ? 'Pasifleştir' : 'Aktifleştir') + '</button><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-del-btn" data-id="' + esc(a.id) + '">Sil</button></div></td></tr>';
+            var h = '<table class="nx-adm-table"><thead><tr><th>Ad Soyad</th><th>Kurum</th><th>Telefon</th><th>Modüller</th><th>Bitiş</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>';
+            dilim.forEach(function (a) {
+              h += '<tr><td>' + esc(a.ad_soyad) + '</td><td>' + esc(a.kurum || "-") + '</td><td><code>' + esc(a.telefon) + '</code></td><td>' + esc((a.moduller || []).join(", ")) + '</td><td>' + esc(a.bitis_tarihi || "Süresiz") + '</td><td><span class="nx-adm-pill ' + (a.aktif !== false ? 'ok' : 'warn') + '">' + (a.aktif !== false ? 'Aktif' : 'Pasif') + '</span></td><td><div style="display:flex;gap:4px;flex-wrap:wrap;"><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-edit-btn" data-id="' + esc(a.id) + '">Düzenle</button><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-toggle-btn" data-id="' + esc(a.id) + '" data-aktif="' + (a.aktif !== false ? '1' : '0') + '">' + (a.aktif !== false ? 'Pasifleştir' : 'Aktifleştir') + '</button><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-del-btn" data-id="' + esc(a.id) + '">Sil</button></div></td></tr>';
             });
             host.innerHTML = h + '</tbody></table>';
           }
         }
+        sayfalamaCiz("waSayfalamaHost", WA_SAYFA, boyut, suz.length, function (yeniSayfa) {
+          WA_SAYFA = yeniSayfa;
+          waTablolariCiz(null, null);
+        });
+
         var lHost = document.getElementById("waLogTabloHost");
         if (lHost) {
-          if (!loglar || !loglar.length) {
+          if (!WA_HAM_LOGLAR || !WA_HAM_LOGLAR.length) {
             lHost.innerHTML = '<div style="padding:12px;font-size:12px;color:var(--nx-muted);">Henüz gönderim logu kaydedilmedi.</div>';
           } else {
             var lh = '<table class="nx-adm-table"><thead><tr><th>Zaman</th><th>Modül</th><th>Alıcı</th><th>Durum</th><th>Detay</th></tr></thead><tbody>';
-            loglar.slice(0, 40).forEach(function (lg) {
+            WA_HAM_LOGLAR.slice(0, 40).forEach(function (lg) {
               lh += '<tr><td>' + esc(lg.zaman) + '</td><td>' + esc(lg.modul_ad || lg.modul) + '</td><td>' + esc((lg.ad_soyad || '') + ' ' + (lg.telefon || '')) + '</td><td><span class="nx-adm-pill ' + (lg.durum === 'ILETILDI' ? 'ok' : 'warn') + '">' + esc(lg.durum) + '</span></td><td>' + esc(lg.detay || lg.ozet || '-') + '</td></tr>';
             });
             lHost.innerHTML = lh + '</tbody></table>';
@@ -774,10 +991,9 @@
         }
       }
       async function waBildirimYukle() {
-        var modF = (document.getElementById("waFiltreModul") || {}).value || "";
         var pill = document.getElementById("waApiDurumPill");
         try {
-          var r = await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi" + (modF ? ("?modul=" + encodeURIComponent(modF)) : ""), { credentials: "include" });
+          var r = await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi", { credentials: "include" });
           if (!r.ok) throw new Error("HTTP " + r.status);
           var d = await r.json();
           if (pill) { pill.textContent = "Canlı API (:5000)"; pill.className = "nx-adm-pill ok"; }
@@ -786,20 +1002,23 @@
         } catch (_) {
           if (pill) { pill.textContent = "Yerel Görünüm (:5000 kapalı)"; pill.className = "nx-adm-pill warn"; }
           var loc = waLsOku();
-          var al = modF ? loc.alicilar.filter(function (a) { return (a.moduller || []).indexOf(modF) !== -1; }) : loc.alicilar;
-          waTablolariCiz(al, loc.loglar || []);
+          waTablolariCiz(loc.alicilar || [], loc.loglar || []);
         }
       }
+      document.getElementById("btnWaDuzenleIptal").addEventListener("click", waFormTemizle);
       document.getElementById("frmWaAliciEkle").addEventListener("submit", async function (ev) {
         ev.preventDefault();
+        var editId = String(document.getElementById("waEditId").value || "").trim();
         var modlar = Array.from(document.querySelectorAll('#waModullerChkGrp input[name="waMod"]:checked')).map(function (c) { return c.value; });
         var payload = {
           ad_soyad: String(document.getElementById("waAdSoyad").value || "").trim(),
+          kurum: String(document.getElementById("waKurum").value || "").trim(),
           telefon: String(document.getElementById("waTelefon").value || "").trim(),
           moduller: modlar,
           bitis_tarihi: String(document.getElementById("waBitisTarih").value || "").trim(),
           aktif: Boolean(document.getElementById("waAktifChk").checked)
         };
+        if (editId && editId.indexOf("LOC-") !== 0) payload.id = editId;
         try {
           var r = await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi", {
             method: "POST",
@@ -809,29 +1028,68 @@
           });
           var d = await r.json();
           if (!r.ok || !d.ok) throw new Error(d.hata || ("HTTP " + r.status));
-          goster("Lisanslı WhatsApp alıcısı kaydedildi: " + payload.ad_soyad);
-          document.getElementById("waAdSoyad").value = "";
-          document.getElementById("waTelefon").value = "";
+          goster((editId ? "Lisanslı WhatsApp alıcısı güncellendi: " : "Lisanslı WhatsApp alıcısı kaydedildi: ") + payload.ad_soyad);
+          waFormTemizle();
           await waBildirimYukle();
         } catch (err) {
           var loc = waLsOku();
-          loc.alicilar.unshift({
-            id: "LOC-" + Date.now(),
-            ad_soyad: payload.ad_soyad,
-            telefon: payload.telefon,
-            moduller: payload.moduller,
-            bitis_tarihi: payload.bitis_tarihi,
-            aktif: payload.aktif
-          });
+          var gunc = false;
+          if (editId) {
+            for (var idx = 0; idx < loc.alicilar.length; idx++) {
+              if (String(loc.alicilar[idx].id) === editId) {
+                loc.alicilar[idx].ad_soyad = payload.ad_soyad;
+                loc.alicilar[idx].kurum = payload.kurum;
+                loc.alicilar[idx].telefon = payload.telefon;
+                loc.alicilar[idx].moduller = payload.moduller;
+                loc.alicilar[idx].bitis_tarihi = payload.bitis_tarihi;
+                loc.alicilar[idx].aktif = payload.aktif;
+                gunc = true;
+                break;
+              }
+            }
+          }
+          if (!gunc) {
+            loc.alicilar.unshift({
+              id: editId || ("LOC-" + Date.now()),
+              ad_soyad: payload.ad_soyad,
+              kurum: payload.kurum,
+              telefon: payload.telefon,
+              moduller: payload.moduller,
+              bitis_tarihi: payload.bitis_tarihi,
+              aktif: payload.aktif
+            });
+          }
           waLsYaz(loc);
+          waFormTemizle();
           waTablolariCiz(loc.alicilar, loc.loglar);
-          goster("Yerel listeye eklendi (canlı sunucu yanıtı: " + (err && err.message ? err.message : "erişilemedi") + ").");
+          goster((gunc ? "Yerel listede güncellendi" : "Yerel listeye eklendi") + " (canlı sunucu yanıtı: " + (err && err.message ? err.message : "erişilemedi") + ").");
         }
       });
       document.getElementById("waAliciTabloHost").addEventListener("click", async function (ev) {
+        var editBtn = ev.target && ev.target.closest ? ev.target.closest(".wa-edit-btn") : null;
         var delBtn = ev.target && ev.target.closest ? ev.target.closest(".wa-del-btn") : null;
         var togBtn = ev.target && ev.target.closest ? ev.target.closest(".wa-toggle-btn") : null;
-        if (delBtn) {
+        if (editBtn) {
+          var idEd = editBtn.getAttribute("data-id");
+          var hedef = (WA_HAM_ALICILAR || []).find(function (a) { return String(a.id) === String(idEd); });
+          if (hedef) {
+            document.getElementById("waEditId").value = String(hedef.id || "");
+            document.getElementById("waAdSoyad").value = String(hedef.ad_soyad || "");
+            document.getElementById("waKurum").value = String(hedef.kurum || "");
+            document.getElementById("waTelefon").value = String(hedef.telefon || "");
+            document.getElementById("waBitisTarih").value = String(hedef.bitis_tarihi || "").slice(0, 10);
+            document.getElementById("waAktifChk").checked = (hedef.aktif !== false);
+            var hModlar = Array.isArray(hedef.moduller) ? hedef.moduller : [];
+            document.querySelectorAll('#waModullerChkGrp input[name="waMod"]').forEach(function (cb) {
+              cb.checked = (hModlar.indexOf(cb.value) !== -1);
+            });
+            document.getElementById("btnWaKaydet").textContent = "Değişiklikleri Kaydet";
+            document.getElementById("btnWaDuzenleIptal").hidden = false;
+            var frmEl = document.getElementById("frmWaAliciEkle");
+            if (frmEl && frmEl.scrollIntoView) frmEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            goster("Düzenleniyor: " + (hedef.ad_soyad || ""));
+          }
+        } else if (delBtn) {
           var idDel = delBtn.getAttribute("data-id");
           try {
             await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi/" + encodeURIComponent(idDel), { method: "DELETE", credentials: "include" });
@@ -845,7 +1103,7 @@
           var idTog = togBtn.getAttribute("data-id");
           var yeniAktif = togBtn.getAttribute("data-aktif") !== "1";
           var loc2 = waLsOku();
-          var found = loc2.alicilar.find(function (a) { return String(a.id) === String(idTog); });
+          var found = (WA_HAM_ALICILAR || []).find(function (a) { return String(a.id) === String(idTog); }) || loc2.alicilar.find(function (a) { return String(a.id) === String(idTog); });
           if (found) {
             found.aktif = yeniAktif;
             try {
@@ -855,12 +1113,20 @@
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(found)
               });
-            } catch (_) { waLsYaz(loc2); }
+            } catch (_) {
+              var lf = loc2.alicilar.find(function (a) { return String(a.id) === String(idTog); });
+              if (lf) lf.aktif = yeniAktif;
+              waLsYaz(loc2);
+            }
             await waBildirimYukle();
           }
         }
       });
-      document.getElementById("waFiltreModul").addEventListener("change", waBildirimYukle);
+      document.getElementById("waFiltreModul").addEventListener("change", function () { WA_SAYFA = 1; waTablolariCiz(null, null); });
+      document.getElementById("waFiltreKurum").addEventListener("change", function () { WA_SAYFA = 1; waTablolariCiz(null, null); });
+      document.getElementById("waFiltreDurum").addEventListener("change", function () { WA_SAYFA = 1; waTablolariCiz(null, null); });
+      document.getElementById("waAraInput").addEventListener("input", function () { WA_SAYFA = 1; waTablolariCiz(null, null); });
+      document.getElementById("waSayfaBoyut").addEventListener("change", function () { WA_SAYFA = 1; waTablolariCiz(null, null); });
       document.getElementById("btnWaYenile").addEventListener("click", waBildirimYukle);
       document.getElementById("btnWaTopluGonder").addEventListener("click", async function () {
         var modK = document.getElementById("waGonderModul").value;
