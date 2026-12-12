@@ -3,16 +3,19 @@
 <head>
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}</style>
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>TJK Benter &amp; SİB Analitik · nextr.tr</title>
+  <title>TJK Yarış Analizi · nextr.tr</title>
   <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261237">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261239">
+  <link rel="stylesheet" href="../../static/css/nx_radar_ortak.css?v=20261239">
   <script src="../../config.js"></script>
-  <script src="../../static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261237"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261237" defer></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261239"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261239"></script>
+  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261239"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261239" defer></script>
+  <script src="../../static/js/nx_radar_ortak.js?v=20261239" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -20,42 +23,42 @@
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
-          <h1 id="m-h1" class="nx-a5-brand" style="margin:0;font-size:17px;">TJK Benter &amp; SİB Analitik</h1>
-          <span class="nx-a5-subtitle">/modul/tjk-radar · NexTR Ekosistem Modülü</span>
+          <span class="nx-a5-brand">TJK Yarış Analizi &amp; Benter</span>
+          <span class="nx-a5-subtitle">Hipodrom, pist uyumu, AGF/Benter % &amp; 6'lı kupon fişi</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-        <a class="nx-a5-nav-link" href="../index.html"><span>Tüm Modüller</span></a>
-        <a class="nx-a5-nav-link" href="../../index.html"><span>Ana Sayfa</span></a>
+        <a class="nx-a5-nav-link" href="../../index.html">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Geri</span>
+        </a>
+        <a class="nx-a5-nav-link" href="../../index.html">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
       </nav>
     </header>
-    <section class="nx-a5-sec" aria-labelledby="m-h1">
+    <section class="nx-a5-sec" aria-labelledby="mod-h1">
       <div class="nx-a5-sec-head">
-        <span>Modül Kodu: <code>/modul/tjk-radar</code></span>
-        <span class="nx-a5-badge" id="modTelDurum">Yerel API Yoklanıyor...</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M10 20c2-5 5-8 10-8-1 4-3 7-7 9"/><path d="M16 12l2-3"/></svg>
+          <h1 id="mod-h1">TJK Canlı Radar &amp; Altılı Kuponlar</h1>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="nx-a5-badge" id="idVeriKaynakRozet">Yükleniyor...</span>
+          <span class="nx-a5-badge" id="modSayiRozet">0 Kayıt</span>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
-        <a class="nx-a5-btn nx-a5-btn-primary" href="../../tjk/index.html" style="text-decoration:none;">Modül Panelini Aç</a>
-        <a class="nx-a5-btn" href="../index.html" style="text-decoration:none;">Tüm Modül Fihristi</a>
+      <div id="nxRadarAppHost"></div>
+      <div class="nx-a5-footer">
+        <span>nextr.tr · TJK Benter Çoklu Lojit &amp; Kupon Defteri</span>
+        <a href="../../index.html">Ana Portal</a>
       </div>
-      <div id="modTelKutusu" class="nx-a5-result" style="font-size:12.5px;line-height:1.5;">
-        Lokal Flask köprüsü (<code>http://127.0.0.1:5000</code>) açık olduğunda canlı modül telemetrisi otomatik yüklenir.
-      </div>
-      <div class="nx-a5-footer"><span>nextr.tr · /modul/tjk-radar</span><a href="../../index.html">Ana Portal</a></div>
     </section>
   </main>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      var base = (localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000").replace(/\/+$/, "");
-      fetch(base + "/api/modul/tjk-radar/telemetri")
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function (d) {
-          document.getElementById("modTelDurum").textContent = "Canlı API Aktif";
-          document.getElementById("modTelKutusu").textContent = JSON.stringify(d, null, 2);
-        })
-        .catch(function () {
-          document.getElementById("modTelDurum").textContent = "Statik Görünüm (:5000 kapalı)";
-        });
+      if (window.NexTRRadarOrtak) window.NexTRRadarOrtak.mount({ modul: "tjk" });
     });
   </script>
 </body>

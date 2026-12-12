@@ -690,8 +690,9 @@ a:hover {
 
 .nx-osc-canvas {
   display: block;
+}
 
-  #nxTopArgonWaveHost {
+#nxTopArgonWaveHost {
     width: 100%;
     max-width: 520px;
     height: 22px;
@@ -704,10 +705,6 @@ a:hover {
     padding: 0 !important;
     border: none !important;
     background: transparent !important;
-  }
-
-  .nx-osc-canvas {
-    display: none;
   }
 
   .nx-kc-roles {

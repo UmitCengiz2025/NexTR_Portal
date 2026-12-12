@@ -4,18 +4,18 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>MT5 Ticaret Motoru · nextr.tr</title>
   <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261212v67">
-  <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;} .nx-a5-sec{padding:14px 16px;} .nx-a5-sec-head{padding-bottom:8px;margin-bottom:10px;} .nx-a5-footer{margin-top:12px;padding-top:8px;}</style>
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261239">
+  <link rel="stylesheet" href="../static/css/nx_radar_ortak.css?v=20261239">
   <script src="../config.js"></script>
-  <script src="../static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../static/js/nx_simge_secici.js?v=20261212v67"></script>
-  <script src="../static/js/nx_ust_bar.js?v=20261212v66" defer></script>
+  <script src="../static/js/nx_tema_tekil.js?v=20261239"></script>
+  <script src="../static/js/nx_ikon_yonetici.js?v=20261239"></script>
+  <script src="../static/js/nx_ses_gorsellestirici.js?v=20261239"></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261239" defer></script>
+  <script src="../static/js/nx_radar_ortak.js?v=20261239" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -23,8 +23,8 @@
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
-          <h1 id="mt5-h1" class="nx-a5-brand" style="margin:0;font-size:17px;">MT5 Ticaret Motoru</h1>
-          <span class="nx-a5-subtitle">Pisagor v33.10 · AMA(50/400) Alt Modül Seçimi</span>
+          <span class="nx-a5-brand">MT5 Ticaret Motoru</span>
+          <span class="nx-a5-subtitle">AMA(50/400) · Mod 3 Hayalet ATR · 13 parite matrisi &amp; kapalı işlem defteri</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -32,64 +32,37 @@
           <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
           <span>Geri</span>
         </a>
+        <a class="nx-a5-nav-link" href="../index.html">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
       </nav>
     </header>
-
-    <section class="nx-a5-sec" aria-labelledby="mt5-h1">
-      <div id="mt5AltGrupHost"></div>
+    <section class="nx-a5-sec" aria-labelledby="mod-h1">
+      <div class="nx-a5-sec-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24V15"/><path d="M11 24V10"/><path d="M17 24V13"/><path d="M23 24V7"/><path d="M5 13l6-5 6 4 6-6"/></svg>
+          <h1 id="mod-h1">MT5 Canlı Matris &amp; İşlem Defteri</h1>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <a class="nx-a5-btn" href="kopru/index.html">Köprü</a>
+          <a class="nx-a5-btn" href="backtest/index.html">Backtest</a>
+          <a class="nx-a5-btn" href="kalkan/index.html">Kalkan</a>
+          <a class="nx-a5-btn" href="pozisyon/index.html">Pozisyon</a>
+          <span class="nx-a5-badge" id="idVeriKaynakRozet">Yükleniyor...</span>
+          <span class="nx-a5-badge" id="modSayiRozet">0 Kayıt</span>
+        </div>
+      </div>
+      <div id="nxRadarAppHost"></div>
       <div class="nx-a5-footer">
         <span>Tekil Otorite: AMA(50/400) + Mod 3 Hayalet ATR TP/SL · Spread ≤ %12 · Swap ≤ %8</span>
         <span>v33.10 · nextr.tr</span>
       </div>
     </section>
   </main>
-
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      if (window.NexTRSimgeSecici) {
-        window.NexTRSimgeSecici.bagla("mt5AltGrupHost", [
-          {
-            id: "mt5_kopru",
-            kisa: "Canlı Köprü",
-            baslik: "Canlı Köprü & Mutabakat",
-            alt: "AMA 50/400 & Hayalet TP/SL",
-            aciklama: "Named Pipe, 8 sütunlu TSV ve kapalı devre emir doğrulama durumu",
-            href: "kopru/index.html",
-            svg: "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 12h3l1.5-4 3 8 1.5-4H17\"/>",
-            viewBox: "0 0 24 24"
-          },
-          {
-            id: "mt5_backtest",
-            kisa: "Backtest & WFO",
-            baslik: "AMA H4 Backtest & WFO",
-            alt: "2000–2026 Test Sonuçları",
-            aciklama: "13 parite, Walk-Forward (2005–2026) ve 60 kombinasyon Hayalet ATR TP/SL matrisi",
-            href: "backtest/index.html",
-            svg: "<path d=\"M4 18h4v-4h4v-4h4V6h4\"/><path d=\"M3 20h18\"/>",
-            viewBox: "0 0 24 24"
-          },
-          {
-            id: "mt5_kalkan",
-            kisa: "Spread & Swap",
-            baslik: "Spread & Swap Kalkanı",
-            alt: "%12 Spread / %8 Swap",
-            aciklama: "Anlık spread/ATR %12 sınırı, günlük/3x Çarşamba swap %8 koruma kuralları",
-            href: "kalkan/index.html",
-            svg: "<path d=\"M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z\"/><path d=\"M9 12l2 2 4-4\"/>",
-            viewBox: "0 0 24 24"
-          },
-          {
-            id: "mt5_pozisyon",
-            kisa: "Pozisyon & Risk",
-            baslik: "Pozisyon & Risk İzleme",
-            alt: "Bot + Manuel (0) Takip",
-            aciklama: "Magic 204000 ve manuel (0) işlemlerin ortak Hayalet SL, Dead-Man ve kayıt defteri",
-            href: "pozisyon/index.html",
-            svg: "<path d=\"M5 24V15\"/><path d=\"M11 24V10\"/><path d=\"M17 24V13\"/><path d=\"M23 24V7\"/><path d=\"M5 13l6-5 6 4 6-6\"/>",
-            viewBox: "0 0 32 32"
-          }
-        ], { baslangicIdx: -1, sutun: 4, durumSakla: false });
-      }
+      if (window.NexTRRadarOrtak) window.NexTRRadarOrtak.mount({ modul: "mt5" });
     });
   </script>
 </body>

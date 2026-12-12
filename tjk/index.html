@@ -4,374 +4,62 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>TJK Yarış Analizi · nextr.tr</title>
   <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261212v67">
-  <link rel="stylesheet" href="../static/css/nx_glass_select.css?v=20261212v48">
-  <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:10px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;} .nx-a5-table th,.nx-a5-table td{padding:5px 7px;font-size:12px;} .nx-a5-footer{margin-top:8px;padding-top:6px;}</style>
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261239">
+  <link rel="stylesheet" href="../static/css/nx_radar_ortak.css?v=20261239">
   <script src="../config.js"></script>
-  <script src="../static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="../static/js/nx_glass_select.js?v=20261212v48"></script>
-  <script src="../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../static/js/nx_ust_bar.js?v=20261212v66" defer></script>
+  <script src="../static/js/nx_tema_tekil.js?v=20261239"></script>
+  <script src="../static/js/nx_ikon_yonetici.js?v=20261239"></script>
+  <script src="../static/js/nx_ses_gorsellestirici.js?v=20261239"></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261239" defer></script>
+  <script src="../static/js/nx_radar_ortak.js?v=20261239" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
-  <header class="nx-a5-bar">
-    <div class="nx-a5-bar-sol">
-      <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
-      <div class="nx-a5-title-group">
-        <span class="nx-a5-brand">TJK Yarış Analizi</span>
-        <span class="nx-a5-subtitle">Hipodrom, pist, mesafe, AGF ve derece skorlama defteri</span>
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">TJK Yarış Analizi &amp; Benter</span>
+          <span class="nx-a5-subtitle">Hipodrom, pist uyumu, AGF/Benter % &amp; 6'lı kupon fişi</span>
+        </div>
       </div>
-    </div>
-    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" href="../index.html">
-        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span>Geri</span>
-      </a>
-      <a class="nx-a5-nav-link" href="https://nextr.tr">
-        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        <span>Ana Sayfa</span>
-      </a>
-    </nav>
-  </header>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="../index.html">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Geri</span>
+        </a>
+        <a class="nx-a5-nav-link" href="../index.html">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
     <section class="nx-a5-sec" aria-labelledby="mod-h1">
       <div class="nx-a5-sec-head">
         <div style="display:flex;align-items:center;gap:10px;">
           <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M10 20c2-5 5-8 10-8-1 4-3 7-7 9"/><path d="M16 12l2-3"/></svg>
-          <h1 id="mod-h1">TJK Yarış Analizi</h1>
+          <h1 id="mod-h1">TJK Canlı Radar &amp; Altılı Kuponlar</h1>
         </div>
-        <span class="nx-a5-badge" id="modSayiRozet">0 Kayıt</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="nx-a5-badge" id="idVeriKaynakRozet">Yükleniyor...</span>
+          <span class="nx-a5-badge" id="modSayiRozet">0 Kayıt</span>
+        </div>
       </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
-        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Değerlendirme</div><div style="font-weight:600;font-size:13px;">Pist + AGF + Derece</div></div><div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Kapsam</div><div style="font-weight:600;font-size:13px;">İstanbul / Ankara / İzmir</div></div><div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Tablo Sınırı</div><div style="font-weight:600;font-size:13px;">20 Satır Sayfalı</div></div><div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Dışa Aktar</div><div style="font-weight:600;font-size:13px;">JSON / CSV</div></div>
-      </div>
-
-      <form id="modKayitForm" class="nx-a5-actions" style="margin-bottom:8px;">
-        <input type="text" id="inpKod" class="nx-a5-input" placeholder="Koşu Kodu (ör. IZM-K3)" style="width:130px;padding:6px 8px;" required>
-        <input type="text" id="inpBaslik" class="nx-a5-input" placeholder="At / Altılı Notu" style="width:180px;padding:6px 8px;" required>
-        <input type="text" id="inpDetay" class="nx-a5-input" placeholder="Açıklama / değer" style="flex:1 1 160px;padding:6px 8px;">
-        <div class="nx-glass-select" id="inpDurum" data-nx-select="1" style="min-width:110px;">
-<button type="button" class="nx-gs-opt is-selected" data-value="Aktif" data-selected="1">Aktif</button><button type="button" class="nx-gs-opt" data-value="İzleme">İzleme</button><button type="button" class="nx-gs-opt" data-value="Tamam">Tamam</button>
-        </div>
-        <button type="submit" class="nx-a5-btn nx-a5-btn-primary" style="padding:6px 12px;">+ Ekle</button>
-      </form>
-
-      <div class="nx-a5-actions" style="margin-bottom:8px;">
-        <input type="text" id="modAra" class="nx-a5-input" placeholder="Kayıtlarda ara..." style="width:180px;padding:6px 8px;">
-        <div class="nx-glass-select" id="modFiltre" data-nx-select="1" data-value="ALL" style="min-width:120px;">
-<button type="button" class="nx-gs-opt is-selected" data-value="ALL" data-selected="1">Tümü</button><button type="button" class="nx-gs-opt" data-value="Aktif">Aktif</button><button type="button" class="nx-gs-opt" data-value="İzleme">İzleme</button><button type="button" class="nx-gs-opt" data-value="Tamam">Tamam</button>
-        </div>
-        <button type="button" class="nx-a5-btn" id="btnModJson">JSON İndir</button>
-        <button type="button" class="nx-a5-btn" id="btnModCsv">CSV İndir</button>
-        <button type="button" class="nx-a5-btn" id="btnLokalPing">Lokal Kontrol</button>
-        <span id="lokalDurumTxt" style="font-size:12px;color:var(--nx-muted);"></span>
-      </div>
-
-      <table class="nx-a5-table">
-        <thead>
-          <tr><th>Kod</th><th>Başlık</th><th>Detay</th><th>Durum</th><th>İşlem</th></tr>
-        </thead>
-        <tbody id="modTabloBody"></tbody>
-      </table>
-      <div id="modSayfalama" class="nx-a5-actions" style="justify-content:space-between;margin-top:8px;margin-bottom:0;"></div>
-
-      <div id="kuponSepetBar" class="nx-a5-result" style="margin-top:10px;padding:10px 12px;border:1px solid var(--nx-border);">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <strong style="font-size:13px;">TJK Kupon Sepeti &amp; WhatsApp Gönderimi</strong>
-          <span id="kuponOzetTxt" style="font-size:12px;color:var(--nx-muted);">0 Ayak • Birim: ₺1,25 • Tutar: ₺0,00</span>
-        </div>
-        <div class="nx-a5-actions" style="margin-bottom:6px;flex-wrap:wrap;gap:8px;">
-          <input type="number" id="inpBirim" class="nx-a5-input" min="0.25" step="0.25" value="1.25" placeholder="Birim (TL)" style="width:90px;padding:6px 8px;" title="Birim Fiyat (TL)">
-          <input type="number" id="inpMisli" class="nx-a5-input" min="1" step="1" value="1" placeholder="Misli" style="width:80px;padding:6px 8px;" title="Misli Çarpanı">
-          <input type="text" id="inpWaTel" class="nx-a5-input" placeholder="WhatsApp Tel (905xxxxxxxxx)" style="width:205px;padding:6px 8px;">
-          <a id="btnWaMe" class="nx-a5-btn nx-a5-btn-primary" href="https://wa.me/?text=NexTR%20TJK%20Kuponu" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:6px 12px;">WhatsApp Gönder (wa.me)</a>
-          <button type="button" class="nx-a5-btn" id="btnLokalWa" style="padding:6px 12px;">Lokal PNG Gönder (:5000)</button>
-          <button type="button" class="nx-a5-btn" id="btnKuponTemizle" style="padding:6px 10px;">Temizle</button>
-        </div>
-        <div id="waDurumTxt" style="font-size:12px;color:var(--nx-muted);">Tablodan "+ Kupon" ile koşu/safkan seçip doğrudan WhatsApp'tan paylaşabilirsiniz.</div>
-      </div>
-
+      <div id="nxRadarAppHost"></div>
       <div class="nx-a5-footer">
-        <span>nextr.tr · TJK Yarış Analizi (20 satır sayfalı · yerel + JSON/CSV)</span>
+        <span>nextr.tr · TJK Benter Çoklu Lojit &amp; Kupon Defteri</span>
+        <a href="../index.html">Ana Portal</a>
       </div>
     </section>
   </main>
   <script>
-    window.NX_MOD_KEY = "nx_mod_tjk_v1";
-    window.NX_MOD_AD = "TJK Yar\u0131\u015f Analizi";
-    window.NX_MOD_VARSAYILAN = [{"id": 1, "kod": "VEL-K1", "baslik": "Veliefendi 1. Koşu (1600 Çim)", "detay": "Galoplar ve jokey uyum puanı yüksek", "durum": "Aktif"}, {"id": 2, "kod": "ANK-K4", "baslik": "Ankara 4. Koşu (2000 Kum)", "detay": "Son 800m sprint derecesi önde", "durum": "İzleme"}];
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NexTRRadarOrtak) window.NexTRRadarOrtak.mount({ modul: "tjk" });
+    });
   </script>
-
-  <script>
-    (function () {
-      var STORE_KEY = window.NX_MOD_KEY;
-      var MOD_AD = window.NX_MOD_AD || "Modül";
-      var VARSAYILAN_SATIRLAR = window.NX_MOD_VARSAYILAN || [];
-      var SAYFA = 20;
-      var aktifSayfa = 1;
-
-      function esc(s) {
-        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-        });
-      }
-
-      function okuListe() {
-        try {
-          var r = localStorage.getItem(STORE_KEY);
-          if (r) {
-            var a = JSON.parse(r);
-            if (Array.isArray(a)) return a;
-          }
-        } catch (_) {}
-        return JSON.parse(JSON.stringify(VARSAYILAN_SATIRLAR));
-      }
-
-      function yazListe(a) {
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(a)); } catch (_) {}
-      }
-
-      function cizTablo() {
-        var tum = okuListe();
-        var q = (document.getElementById("modAra") ? document.getElementById("modAra").value : "").trim().toLowerCase();
-        var dSel = document.getElementById("modFiltre") ? document.getElementById("modFiltre").value : "ALL";
-        var flt = tum.filter(function (x) {
-          if (dSel !== "ALL" && String(x.durum || "") !== dSel) return false;
-          if (q && (String(x.baslik || "") + " " + String(x.detay || "")).toLowerCase().indexOf(q) === -1) return false;
-          return true;
-        });
-        var topS = Math.max(1, Math.ceil(flt.length / SAYFA));
-        if (aktifSayfa > topS) aktifSayfa = topS;
-        var bas = (aktifSayfa - 1) * SAYFA;
-        var dilim = flt.slice(bas, bas + SAYFA);
-
-        var tb = document.getElementById("modTabloBody");
-        if (!tb) return;
-        tb.innerHTML = dilim.length ? dilim.map(function (r) {
-          var sepette = sepetIdler.indexOf(String(r.id)) !== -1;
-          return "<tr><td><strong>" + esc(r.kod) + "</strong></td><td>" + esc(r.baslik) + "</td><td>" + esc(r.detay) +
-            "</td><td><span class=\"nx-a5-badge\">" + esc(r.durum) + "</span></td><td style=\"display:flex;gap:5px;flex-wrap:wrap;\">" +
-            '<button type="button" class="nx-a5-btn' + (sepette ? ' nx-a5-btn-primary' : '') + '" data-kupon-id="' + esc(r.id) + '" style="padding:2px 7px;font-size:11px;">' + (sepette ? '✓ Kuponda' : '+ Kupon') + '</button>' +
-            '<button type="button" class="nx-a5-btn" data-sil-id="' + esc(r.id) + '" style="padding:2px 7px;font-size:11px;">Sil</button></td></tr>';
-        }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Kayıt bulunamadı.</td></tr>';
-
-        var roz = document.getElementById("modSayiRozet");
-        if (roz) roz.textContent = flt.length + " Kayıt";
-
-        var pg = document.getElementById("modSayfalama");
-        if (pg) {
-          pg.innerHTML = flt.length > SAYFA
-            ? '<button type="button" class="nx-a5-btn" id="modOnceki"' + (aktifSayfa <= 1 ? ' disabled' : '') + '>← Önceki</button>' +
-              '<span style="font-size:12px;color:var(--nx-muted);">Sayfa ' + aktifSayfa + ' / ' + topS + '</span>' +
-              '<button type="button" class="nx-a5-btn" id="modSonraki"' + (aktifSayfa >= topS ? ' disabled' : '') + '>Sonraki →</button>'
-            : '';
-          var o = document.getElementById("modOnceki");
-          var s = document.getElementById("modSonraki");
-          if (o) o.addEventListener("click", function () { aktifSayfa--; cizTablo(); });
-          if (s) s.addEventListener("click", function () { aktifSayfa++; cizTablo(); });
-        }
-
-        tb.querySelectorAll("[data-kupon-id]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var id = String(b.getAttribute("data-kupon-id") || "");
-            var idx = sepetIdler.indexOf(id);
-            if (idx >= 0) sepetIdler.splice(idx, 1);
-            else sepetIdler.push(id);
-            yazSepet(sepetIdler);
-            cizTablo();
-            cizKuponSepeti();
-          });
-        });
-
-        tb.querySelectorAll("[data-sil-id]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var id = b.getAttribute("data-sil-id");
-            yazListe(okuListe().filter(function (x) { return String(x.id) !== String(id); }));
-            sepetIdler = sepetIdler.filter(function (x) { return String(x) !== String(id); });
-            yazSepet(sepetIdler);
-            cizTablo();
-            cizKuponSepeti();
-          });
-        });
-      }
-
-      var SEPET_KEY = "nx_mod_tjk_sepet_v1";
-      var sepetIdler = [];
-      try {
-        var sHam = JSON.parse(localStorage.getItem(SEPET_KEY) || "[]");
-        if (Array.isArray(sHam)) sepetIdler = sHam.map(String);
-      } catch (_) {}
-
-      function yazSepet(arr) {
-        try { localStorage.setItem(SEPET_KEY, JSON.stringify(arr)); } catch (_) {}
-      }
-
-      function temizTel(v) {
-        return String(v || "").replace(/[^0-9]/g, "");
-      }
-
-      function seciliKayitlariAl() {
-        var tum = okuListe();
-        return tum.filter(function (x) { return sepetIdler.indexOf(String(x.id)) !== -1; });
-      }
-
-      function cizKuponSepeti() {
-        var sec = seciliKayitlariAl();
-        var birim = Math.max(0.25, Number((document.getElementById("inpBirim") || {}).value || 1.25));
-        var misli = Math.max(1, parseInt((document.getElementById("inpMisli") || {}).value || "1", 10) || 1);
-        var komb = sec.length ? 1 : 0;
-        sec.forEach(function (r) {
-          var atlar = String(r.baslik || "").split(/[,+/]/).filter(function (s) { return s.trim().length > 0; });
-          komb *= Math.max(1, atlar.length);
-        });
-        var tutar = komb * birim * misli;
-        var ozetEl = document.getElementById("kuponOzetTxt");
-        if (ozetEl) {
-          ozetEl.textContent = sec.length + " Ayak • " + komb + " Komb. × ₺" + birim.toFixed(2)
-            + " × " + misli + " = ₺" + tutar.toFixed(2);
-        }
-        var btnWa = document.getElementById("btnWaMe");
-        if (btnWa) {
-          var tel = temizTel((document.getElementById("inpWaTel") || {}).value || "");
-          var satir = sec.map(function (r, idx) {
-            return (idx + 1) + ". [" + r.kod + "] " + r.baslik + " (" + r.detay + ")";
-          });
-          var txt = sec.length
-            ? ("NexTR TJK Kuponu\n" + satir.join("\n")
-              + "\nKombinasyon: " + komb + " | Misli: x" + misli + " | Tutar: ₺" + tutar.toFixed(2))
-            : "NexTR TJK Kuponu";
-          btnWa.href = "https://wa.me/" + tel + "?text=" + encodeURIComponent(txt);
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        if (window.NxGlassSelect) window.NxGlassSelect.init();
-        var frm = document.getElementById("modKayitForm");
-        if (frm) {
-          frm.addEventListener("submit", function (ev) {
-            ev.preventDefault();
-            var b = document.getElementById("inpKod").value.trim();
-            var t = document.getElementById("inpBaslik").value.trim();
-            var d = document.getElementById("inpDetay").value.trim();
-            var st = document.getElementById("inpDurum") ? document.getElementById("inpDurum").value : "Aktif";
-            if (!b || !t) return;
-            var l = okuListe();
-            l.unshift({ id: Date.now(), kod: b, baslik: t, detay: d || "-", durum: st });
-            yazListe(l);
-            document.getElementById("inpKod").value = "";
-            document.getElementById("inpBaslik").value = "";
-            document.getElementById("inpDetay").value = "";
-            cizTablo();
-          });
-        }
-        var ara = document.getElementById("modAra");
-        if (ara) ara.addEventListener("input", function () { aktifSayfa = 1; cizTablo(); });
-        var flt = document.getElementById("modFiltre");
-        if (flt) flt.addEventListener("change", function () { aktifSayfa = 1; cizTablo(); });
-
-        var jBtn = document.getElementById("btnModJson");
-        if (jBtn) jBtn.addEventListener("click", function () {
-          var blob = new Blob([JSON.stringify({ modul: MOD_AD, tarih: new Date().toISOString(), kayitlar: okuListe() }, null, 2)], { type: "application/json;charset=utf-8" });
-          var a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = STORE_KEY + ".json";
-          a.click();
-        });
-        var cBtn = document.getElementById("btnModCsv");
-        if (cBtn) cBtn.addEventListener("click", function () {
-          var l = okuListe();
-          var sat = ['"Kod";"Başlık";"Detay";"Durum"'].concat(l.map(function (r) {
-            return [r.kod, r.baslik, r.detay, r.durum].map(function (x) { return '"' + String(x || "").replace(/"/g, '""') + '"'; }).join(";");
-          }));
-          var blob = new Blob(["\uFEFF" + sat.join("\r\n")], { type: "text/csv;charset=utf-8" });
-          var a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = STORE_KEY + ".csv";
-          a.click();
-        });
-        var testBtn = document.getElementById("btnLokalPing");
-        if (testBtn) testBtn.addEventListener("click", function () {
-          var base = localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000";
-          var msg = document.getElementById("lokalDurumTxt");
-          if (msg) msg.textContent = "Lokal adres deneniyor (" + base + ")...";
-          fetch(base, { mode: "no-cors" }).then(function () {
-            if (msg) msg.textContent = "Lokal sunucu erişilebilir (" + base + ").";
-          }).catch(function () {
-            if (msg) msg.textContent = "Lokal sunucu kapalı; veriler tarayıcıda tutuluyor.";
-          });
-        });
-
-        ["inpBirim", "inpMisli", "inpWaTel"].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.addEventListener("input", cizKuponSepeti);
-        });
-        var temBtn = document.getElementById("btnKuponTemizle");
-        if (temBtn) temBtn.addEventListener("click", function () {
-          sepetIdler = [];
-          yazSepet(sepetIdler);
-          cizTablo();
-          cizKuponSepeti();
-          var dTxt = document.getElementById("waDurumTxt");
-          if (dTxt) dTxt.textContent = "TJK kupon sepeti temizlendi.";
-        });
-        var lokWaBtn = document.getElementById("btnLokalWa");
-        if (lokWaBtn) lokWaBtn.addEventListener("click", function () {
-          var sec = seciliKayitlariAl();
-          var dTxt = document.getElementById("waDurumTxt");
-          if (!sec.length) {
-            if (dTxt) dTxt.textContent = "Önce tablodan + Kupon ile en az 1 ayak ekleyin.";
-            return;
-          }
-          var base = (localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000").replace(/\/$/, "");
-          var birim = Math.max(0.25, Number((document.getElementById("inpBirim") || {}).value || 1.25));
-          var misli = Math.max(1, parseInt((document.getElementById("inpMisli") || {}).value || "1", 10) || 1);
-          var tel = temizTel((document.getElementById("inpWaTel") || {}).value || "");
-          var oyunTur = sec.length >= 6 ? "6LI_GANYAN" : (sec.length === 4 ? "4LU_GANYAN" : (sec.length === 3 ? "3LU_GANYAN" : (sec.length === 2 ? "CIFTE" : "TEK_GANYAN")));
-          var payload = {
-            hipodrom: "TJK Program",
-            oyun_turu: oyunTur,
-            ayaklar: sec.map(function (r, idx) {
-              var atlar = String(r.baslik || "").split(/[,+/]/).map(function (s) { return s.trim(); }).filter(Boolean);
-              return { ayak_no: idx + 1, kosu_no: idx + 1, saat: "", secilen_atlar: atlar.length ? atlar : [r.kod], benter_p: 0.35 };
-            }),
-            birim_fiyat_tl: birim,
-            misli_carpan: misli,
-            hedef_tel: tel,
-            wa_gonder: true
-          };
-          lokWaBtn.disabled = true;
-          if (dTxt) dTxt.textContent = "Lokal köprüye TJK PNG fiş ve WhatsApp isteği gönderiliyor (" + base + ")...";
-          fetch(base + "/api/tjk/ozel-kupon-olustur-ve-wa", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "include",
-            body: JSON.stringify(payload)
-          }).then(function (r) {
-            return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; });
-          }).then(function (res) {
-            if (!res.ok) {
-              if (dTxt) dTxt.textContent = "Lokal köprü yanıtı (HTTP " + res.status + "): " + (res.body.hata || "Oturum gerekli olabilir, wa.me ile paylaşabilirsiniz.");
-              return;
-            }
-            if (dTxt) dTxt.textContent = "Lokal TJK Kupon OK: " + (res.body.kupon_no || "-") + " • PNG & WhatsApp iletildi.";
-          }).catch(function () {
-            if (dTxt) dTxt.textContent = "Lokal sunucu (:5000) ulaşılamadı; WhatsApp Gönder (wa.me) butonunu kullanabilirsiniz.";
-          }).finally(function () {
-            lokWaBtn.disabled = false;
-          });
-        });
-
-        cizTablo();
-        cizKuponSepeti();
-      });
-    })();
-  </script>
-
 </body>
 </html>

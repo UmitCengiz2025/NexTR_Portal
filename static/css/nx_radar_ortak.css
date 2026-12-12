@@ -1,0 +1,270 @@
+/* NexTR Ortak Radar, Kupon, Pastel Sonuc, Siralama/Filtre ve Toplu WA Bildirim Stili (0xCF Minimalist) */
+.nx-rad-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.nx-rad-kpi {
+  padding: 8px 10px;
+  border: 1px solid var(--nx-border);
+  border-radius: 7px;
+  background: var(--nx-surface-alt);
+  min-width: 0;
+}
+
+.nx-rad-kpi-lbl {
+  font-size: 11px;
+  color: var(--nx-muted);
+  margin-bottom: 2px;
+}
+
+.nx-rad-kpi-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--nx-text);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.nx-rad-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+.nx-rad-tab {
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface-alt);
+  color: var(--nx-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nx-rad-tab.is-active {
+  background: var(--nx-text);
+  color: var(--nx-surface);
+  border-color: var(--nx-text);
+}
+
+.nx-rad-pane {
+  display: none;
+}
+
+.nx-rad-pane.is-active {
+  display: block;
+}
+
+.nx-rad-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--nx-border);
+  border-radius: 7px;
+  background: var(--nx-surface-alt);
+}
+
+.nx-rad-chips,
+.nx-rad-sorts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.nx-rad-chip,
+.nx-rad-sort {
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.nx-rad-chip.is-active,
+.nx-rad-sort.is-active {
+  border-color: var(--nx-accent, #1d4ed8);
+  background: rgba(29, 78, 216, 0.1);
+  color: var(--nx-accent, #1d4ed8);
+  font-weight: 600;
+}
+
+.nx-rad-tbl-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--nx-border);
+  border-radius: 7px;
+}
+
+.nx-rad-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nx-rad-tbl th,
+.nx-rad-tbl td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--nx-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.nx-rad-tbl th {
+  background: var(--nx-surface-alt);
+  color: var(--nx-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Pastel Sonuc Satir Renkleri */
+.nx-row-kazandi td {
+  background-color: #eafaf1 !important;
+  color: #064e3b;
+}
+
+.nx-row-kaybetti td {
+  background-color: #fdecec !important;
+  color: #7f1d1d;
+}
+
+.nx-row-iade td {
+  background-color: #f1f5f9 !important;
+  color: #334155;
+}
+
+.nx-row-canli td:first-child {
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+
+html[data-theme="dark"] .nx-row-kazandi td {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  color: #d1fae5;
+}
+
+html[data-theme="dark"] .nx-row-kaybetti td {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+  color: #fee2e2;
+}
+
+html[data-theme="dark"] .nx-row-iade td {
+  background-color: rgba(148, 163, 184, 0.14) !important;
+  color: #e2e8f0;
+}
+
+.nx-pill {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface-alt);
+  white-space: nowrap;
+}
+
+.nx-pill-ok {
+  border-color: rgba(5, 150, 105, 0.35);
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.nx-pill-bad {
+  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
+.nx-pill-warn {
+  border-color: rgba(217, 119, 6, 0.4);
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+
+.nx-pill-live {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+html[data-theme="dark"] .nx-pill-ok { color: #6ee7b7; }
+html[data-theme="dark"] .nx-pill-bad { color: #fca5a5; }
+html[data-theme="dark"] .nx-pill-warn { color: #fcd34d; }
+html[data-theme="dark"] .nx-pill-live { color: #93c5fd; }
+
+.nx-rad-wa-top {
+  border: 1px solid var(--nx-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--nx-surface-alt);
+  margin-bottom: 10px;
+}
+
+.nx-rad-legal {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--nx-border);
+  border-radius: 6px;
+  background: var(--nx-surface);
+  font-size: 11px;
+  color: var(--nx-muted);
+  line-height: 1.42;
+}
+
+.nx-rad-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.nx-rad-modal-bg.is-open {
+  display: flex;
+}
+
+.nx-rad-modal-card {
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: 10px;
+  max-width: 96vw;
+  max-height: 92vh;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 620px) {
+  .nx-rad-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nx-rad-tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+  .nx-rad-tbl th,
+  .nx-rad-tbl td {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+}
