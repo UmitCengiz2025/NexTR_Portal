@@ -157,6 +157,7 @@
         if (cp && cp.role) {
           sonDurum = cp;
           domIzolasyonuUygula(sonDurum);
+          try { global.dispatchEvent(new CustomEvent("nx-role-guncellendi", { detail: sonDurum })); } catch (_) {}
         }
       }
     } catch (_) {}
@@ -200,6 +201,7 @@
     } catch (_) {}
     sonDurum = { authenticated: false, member_id: "", role: "misafir", is_admin: false, full_name: "Misafir", device_hes: "", modules: [] };
     domIzolasyonuUygula(sonDurum);
+    try { global.dispatchEvent(new CustomEvent("nx-role-guncellendi", { detail: sonDurum })); } catch (_) {}
     if (typeof global.fetch !== "function") return Promise.resolve(true);
     return global.fetch(apiTabanBul() + "/api/auth/logout", {
       method: "POST",

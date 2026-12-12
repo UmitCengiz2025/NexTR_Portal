@@ -164,6 +164,52 @@ a:hover {
   overscroll-behavior: none;
 }
 
+.nx-a5-bar-kullanici {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+  gap: 1px;
+  padding-left: 10px;
+  margin-left: 4px;
+  border-left: 1px solid var(--nx-border);
+  flex-shrink: 0;
+  max-width: 190px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nx-a5-bar-kullanici[hidden] {
+  display: none !important;
+}
+
+.nx-a5-bar-kullanici:hover {
+  text-decoration: none;
+}
+
+.nx-a5-usr-ad {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nx-text);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.nx-a5-usr-rol {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--nx-muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
 .nx-a5-nav-link {
   display: inline-flex;
   flex-direction: column;
@@ -986,7 +1032,19 @@ a:hover {
   .nx-a5-bar {
     flex-wrap: wrap;
   }
+  .nx-a5-bar-sol {
+    flex: 1 1 auto;
+    order: 1;
+  }
+  .nx-a5-bar-kullanici {
+    order: 2;
+    margin-left: auto;
+    padding-left: 8px;
+    border-left: none;
+    max-width: 44%;
+  }
   .nx-a5-bar-sag {
+    order: 3;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
     align-items: start;
