@@ -2573,12 +2573,60 @@ a.nx-opt-ico-btn:hover {
   display: block;
 }
 
-#nxMainArgonVisHost {
-  margin: 8px 0 10px;
-  min-height: 112px;
+#nxMainArgonVisHost,
+#nxOsArgonVisHost {
+  margin: 4px 0 6px;
+  min-height: 36px;
+  max-height: 44px;
   width: 100%;
   position: relative;
   z-index: 2;
+}
+
+/* ==========================================================================
+   v74: Samsung Galaxy A32 (360x800) Dar Ekran Yerlesimi & Sifir Yatay Tasma
+   ========================================================================== */
+@media (max-width: 400px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+    box-sizing: border-box !important;
+  }
+  .nx-a5-wrap {
+    padding: 6px 8px 14px !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+  .nx-a5-sec {
+    padding: clamp(8px, 2.6vw, 12px) !important;
+    min-width: 0 !important;
+  }
+  .nx-a5-sec-head h1,
+  #portal-baslik,
+  .nx-sck-baslik {
+    font-size: clamp(15px, 4.4vw, 19px) !important;
+  }
+  .nx-sck-alt {
+    font-size: clamp(12.5px, 3.5vw, 14.5px) !important;
+  }
+  .nx-sck-aciklama {
+    font-size: clamp(11.5px, 3.2vw, 13px) !important;
+  }
+  .nx-proj-grid,
+  .nx-proj-grid-2,
+  .nx-adm-grid-2,
+  .nx-adm-kpis,
+  .nx-tb-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .nx-a5-bar-sag {
+    gap: 4px !important;
+    flex-wrap: wrap !important;
+  }
+  .nx-a5-nav-link {
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+  }
 }
 
 

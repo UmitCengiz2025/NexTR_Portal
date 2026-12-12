@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MT5 Canlı Ekran · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261236">
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261236"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261236" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <h1 id="m-h1" class="nx-a5-brand" style="margin:0;font-size:17px;">MT5 Canlı Ekran</h1>
+          <span class="nx-a5-subtitle">/modul/mt5-kokpit · NexTR Ekosistem Modülü</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="../index.html"><span>Tüm Modüller</span></a>
+        <a class="nx-a5-nav-link" href="../../index.html"><span>Ana Sayfa</span></a>
+      </nav>
+    </header>
+    <section class="nx-a5-sec" aria-labelledby="m-h1">
+      <div id="nxOsArgonVisHost" data-no-swipe="1" style="min-height:36px;" aria-label="Argon Canlı Ses Grafiği"></div>
+      <div class="nx-a5-sec-head">
+        <span>Modül Kodu: <code>/modul/mt5-kokpit</code></span>
+        <span class="nx-a5-badge" id="modTelDurum">Yerel API Yoklanıyor...</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+        <a class="nx-a5-btn nx-a5-btn-primary" href="../../mt5/index.html" style="text-decoration:none;">Modül Panelini Aç</a>
+        <a class="nx-a5-btn" href="../index.html" style="text-decoration:none;">Tüm Modül Fihristi</a>
+      </div>
+      <div id="modTelKutusu" class="nx-a5-result" style="font-size:12.5px;line-height:1.5;">
+        Lokal Flask köprüsü (<code>http://127.0.0.1:5000</code>) açık olduğunda canlı modül telemetrisi otomatik yüklenir.
+      </div>
+      <div class="nx-a5-footer"><span>nextr.tr · /modul/mt5-kokpit</span><a href="../../index.html">Ana Portal</a></div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var visEl = document.getElementById("nxOsArgonVisHost");
+      if (visEl && typeof window.nxArgonGorsellestiriciBagla === "function") {
+        window.nxArgonGorsellestiriciBagla({ container: visEl, mode: "waveform", ignoreStoredMode: true, height: 40, showControls: false, showStatus: false, autoBindRouter: true });
+      }
+      var base = (localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000").replace(/\/+$/, "");
+      fetch(base + "/api/modul/mt5-kokpit/telemetri")
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (d) {
+          document.getElementById("modTelDurum").textContent = "Canlı API Aktif";
+          document.getElementById("modTelKutusu").textContent = JSON.stringify(d, null, 2);
+        })
+        .catch(function () {
+          document.getElementById("modTelDurum").textContent = "Statik Görünüm (:5000 kapalı)";
+        });
+    });
+  </script>
+</body>
+</html>

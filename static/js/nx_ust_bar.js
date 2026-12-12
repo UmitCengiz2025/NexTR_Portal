@@ -1884,6 +1884,9 @@
         aiKonusuyor = false;
         aiKonusmaBitisMs = Date.now();
       };
+      if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.bindSpeechSynthesis === "function") {
+        global.NexTRAudioRouter.bindSpeechSynthesis(u, "ustbar_speech");
+      }
       aiKonusmaBitisMs = Date.now();
       global.speechSynthesis.speak(u);
       if (o.otomatik) {
@@ -1936,8 +1939,13 @@
         aktifTtsKaynak = src;
         aiKonusuyor = true;
         bekleyenYorum = "";
-        if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
-          global.NexTRAudioRouter.notifyActive("ustbar_tts", true);
+        if (global.NexTRAudioRouter) {
+          if (typeof global.NexTRAudioRouter.registerAnalyser === "function") {
+            global.NexTRAudioRouter.registerAnalyser("ustbar_tts", barTtsAnalyser, barAudioCtx, "tts");
+          }
+          if (typeof global.NexTRAudioRouter.notifyActive === "function") {
+            global.NexTRAudioRouter.notifyActive("ustbar_tts", true);
+          }
         }
         src.onended = function () {
           if (aktifTtsKaynak === src) {

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>İddaa Olasılık ve Kupon · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261236">
+  <link rel="stylesheet" href="../../static/css/nx_glass_select.css?v=20261212v48">
+  <style>
+    .nx-a5-wrap{padding:10px 14px 16px;}
+    .nx-a5-bar{margin-bottom:10px;padding:6px 0 8px;}
+    .nx-a5-sec{padding:12px 14px;}
+    .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;}
+    .nx-id-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;}
+    .nx-id-tab{padding:6px 12px;border-radius:8px;border:1px solid var(--nx-border,#cbd5e1);background:var(--nx-surface-alt,#f8fafc);color:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+    .nx-id-tab.is-active{background:#0f172a;color:#ffffff;border-color:#0f172a;}
+    .nx-id-pane{display:none;}
+    .nx-id-pane.is-active{display:block;}
+    .nx-id-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px;}
+    .nx-id-tbl-wrap{width:100%;overflow-x:auto;}
+    .nx-a5-table th,.nx-a5-table td{padding:5px 7px;font-size:12px;}
+    .nx-a5-footer{margin-top:8px;padding-top:6px;}
+  </style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="../../static/js/nx_glass_select.js?v=20261212v48"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261236"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261236" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">İddaa Olasılık ve Kupon</span>
+        <span class="nx-a5-subtitle">Canlı maçlar, aktif kuponlar, kupon geçmişi &amp; WhatsApp fiş paylaşımı</span>
+      </div>
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="../../index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span>Geri</span>
+      </a>
+      <a class="nx-a5-nav-link" href="../../index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+    </nav>
+  </header>
+
+    <section class="nx-a5-sec" aria-labelledby="mod-h1">
+      <div id="nxOsArgonVisHost" data-no-swipe="1" style="min-height:36px;" aria-label="Argon Canlı Ses Grafiği"></div>
+
+      <div class="nx-a5-sec-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><polygon points="16,10 21,14 19,20 13,20 11,14"/></svg>
+          <h1 id="mod-h1">İddaa Canlı Radar &amp; Kupon</h1>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="nx-a5-badge" id="idVeriKaynakRozet">Veri Yükleniyor...</span>
+          <span class="nx-a5-badge" id="modSayiRozet">0 Kayıt</span>
+        </div>
+      </div>
+
+      <div class="nx-id-kpis" id="idKpiHost">
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Sanal Kasa</div><div style="font-weight:700;font-size:13.5px;" id="idKasaBakiye">-</div></div>
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Net Kâr / Zarar</div><div style="font-weight:700;font-size:13.5px;" id="idKasaKar">-</div></div>
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Açık Kupon</div><div style="font-weight:700;font-size:13.5px;" id="idAcikSayi">0</div></div>
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Sonuçlanan (T/K)</div><div style="font-weight:700;font-size:13.5px;" id="idSonucSayi">0 / 0</div></div>
+      </div>
+
+      <div class="nx-id-tabs" id="idSekmeCubuk" role="tablist" aria-label="İddaa Sekmeleri">
+        <button type="button" class="nx-id-tab is-active" role="tab" data-id-tab="maclar" aria-selected="true">Canlı Maçlar &amp; Otonom Radar</button>
+        <button type="button" class="nx-id-tab" role="tab" data-id-tab="aktif" aria-selected="false">Aktif / Yapılan Kuponlar</button>
+        <button type="button" class="nx-id-tab" role="tab" data-id-tab="gecmis" aria-selected="false">Kupon Geçmişi &amp; Kasa Özeti</button>
+        <button type="button" class="nx-a5-btn" id="btnIdYenile" style="margin-left:auto;">Yenile</button>
+      </div>
+
+      <!-- SEKME 1: CANLI MACLAR -->
+      <div id="idPaneMaclar" class="nx-id-pane is-active">
+        <div class="nx-id-tbl-wrap">
+          <table class="nx-a5-table">
+            <thead>
+              <tr><th>Maç</th><th>Lig / Branş</th><th>Saat / Dk</th><th>MS1 / Oran</th><th>MSX</th><th>MS2</th><th>2.5 Üst / Alt</th><th>Sepet</th></tr>
+            </thead>
+            <tbody id="idCanliMacBody">
+              <tr><td colspan="8" style="color:var(--nx-muted);">Canlı maç verileri yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SEKME 2: AKTIF KUPONLAR -->
+      <div id="idPaneAktif" class="nx-id-pane">
+        <div class="nx-id-tbl-wrap">
+          <table class="nx-a5-table">
+            <thead>
+              <tr><th>Kupon No</th><th>Tarih</th><th>Seçimler</th><th>Oran</th><th>Misli / Getiri</th><th>Durum</th></tr>
+            </thead>
+            <tbody id="idAktifKuponBody">
+              <tr><td colspan="6" style="color:var(--nx-muted);">Aktif kuponlar yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SEKME 3: KUPON GECMISI -->
+      <div id="idPaneGecmis" class="nx-id-pane">
+        <div class="nx-id-tbl-wrap">
+          <table class="nx-a5-table">
+            <thead>
+              <tr><th>Kupon No</th><th>Tarih</th><th>Seçimler</th><th>Oran</th><th>Misli</th><th>Net Kâr</th><th>Sonuç</th></tr>
+            </thead>
+            <tbody id="idGecmisKuponBody">
+              <tr><td colspan="7" style="color:var(--nx-muted);">Kupon geçmişi yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--nx-border,#cbd5e1);margin:12px 0;">
+
+      <form id="modKayitForm" class="nx-a5-actions" style="margin-bottom:8px;">
+        <input type="text" id="inpKod" class="nx-a5-input" placeholder="Maç Kodu (ör. BJK-GS)" style="width:130px;padding:6px 8px;" required>
+        <input type="text" id="inpBaslik" class="nx-a5-input" placeholder="Tahmin / Oran" style="width:180px;padding:6px 8px;" required>
+        <input type="text" id="inpDetay" class="nx-a5-input" placeholder="Açıklama / değer" style="flex:1 1 160px;padding:6px 8px;">
+        <div class="nx-glass-select" id="inpDurum" data-nx-select="1" style="min-width:110px;">
+          <button type="button" class="nx-gs-opt is-selected" data-value="Aktif" data-selected="1">Aktif</button>
+          <button type="button" class="nx-gs-opt" data-value="İzleme">İzleme</button>
+          <button type="button" class="nx-gs-opt" data-value="Tamam">Tamam</button>
+        </div>
+        <button type="submit" class="nx-a5-btn nx-a5-btn-primary" style="padding:6px 12px;">+ Ekle</button>
+      </form>
+
+      <div class="nx-a5-actions" style="margin-bottom:8px;">
+        <input type="text" id="modAra" class="nx-a5-input" placeholder="Kendi tahminlerimde ara..." style="width:180px;padding:6px 8px;">
+        <button type="button" class="nx-a5-btn" id="btnModJson">JSON İndir</button>
+        <button type="button" class="nx-a5-btn" id="btnModCsv">CSV İndir</button>
+      </div>
+
+      <div class="nx-id-tbl-wrap">
+        <table class="nx-a5-table">
+          <thead><tr><th>Kod</th><th>Başlık</th><th>Detay</th><th>Durum</th><th>İşlem</th></tr></thead>
+          <tbody id="modTabloBody"></tbody>
+        </table>
+      </div>
+      <div id="modSayfalama" class="nx-a5-actions" style="justify-content:space-between;margin-top:8px;margin-bottom:0;"></div>
+
+      <div id="kuponSepetBar" class="nx-a5-result" style="margin-top:10px;padding:10px 12px;border:1px solid var(--nx-border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:13px;">Kupon Sepeti &amp; WhatsApp Gönderimi</strong>
+          <span id="kuponOzetTxt" style="font-size:12px;color:var(--nx-muted);">0 Seçim • Toplam Oran: @1.00 • Olası: ₺50,00</span>
+        </div>
+        <div class="nx-a5-actions" style="margin-bottom:6px;flex-wrap:wrap;gap:8px;">
+          <input type="number" id="inpMisli" class="nx-a5-input" min="10" step="5" value="50" placeholder="Misli (TL)" style="width:95px;padding:6px 8px;" title="Misli (TL)">
+          <input type="text" id="inpWaTel" class="nx-a5-input" placeholder="WhatsApp Tel (+905xxxxxxxxx)" style="width:205px;padding:6px 8px;">
+          <a id="btnWaMe" class="nx-a5-btn nx-a5-btn-primary" href="https://wa.me/?text=NexTR%20%C4%B0ddaa%20Kuponu" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:6px 12px;">WhatsApp Gönder (wa.me)</a>
+          <button type="button" class="nx-a5-btn" id="btnLokalWa" style="padding:6px 12px;">Lokal PNG Gönder (:5000)</button>
+          <button type="button" class="nx-a5-btn" id="btnKuponTemizle" style="padding:6px 10px;">Temizle</button>
+        </div>
+        <div id="waDurumTxt" style="font-size:12px;color:var(--nx-muted);">Canlı maç veya kayıt tablosundan "+ Kupon" ile seçim ekleyebilirsiniz.</div>
+      </div>
+
+      <div class="nx-a5-footer">
+        <span>nextr.tr · İddaa Canlı Radar &amp; Otonom Kupon Defteri</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var STORE_KEY = "nx_mod_iddaa_v1";
+      var SEPET_KEY = "nx_iddaa_kupon_sepeti_v1";
+      var VARSAYILAN_SATIRLAR = [];
+      var SAYFA = 20;
+      var aktifSayfa = 1;
+      var CANLI_DAT = null;
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function fmtTl(v) {
+        var n = Number(v || 0);
+        return (isFinite(n) ? n.toFixed(2) : "0.00") + " ₺";
+      }
+      function okuListe() {
+        try {
+          var a = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+          if (Array.isArray(a)) return a;
+        } catch (_) {}
+        return VARSAYILAN_SATIRLAR.slice();
+      }
+      function yazListe(a) { try { localStorage.setItem(STORE_KEY, JSON.stringify(a || [])); } catch (_) {} }
+      function okuSepet() {
+        try {
+          var s = JSON.parse(localStorage.getItem(SEPET_KEY) || "[]");
+          return Array.isArray(s) ? s : [];
+        } catch (_) { return []; }
+      }
+      function yazSepet(arr) { try { localStorage.setItem(SEPET_KEY, JSON.stringify(arr || [])); } catch (_) {} }
+
+      var sepet = okuSepet();
+
+      function cizSepet() {
+        var misli = Math.max(10, Number((document.getElementById("inpMisli") || {}).value || 50));
+        var topOran = 1.0;
+        sepet.forEach(function (x) {
+          var o = Number(x.oran || 1.5);
+          if (isFinite(o) && o > 1.0) topOran *= o;
+        });
+        var olasi = (topOran * misli).toFixed(2);
+        var oz = document.getElementById("kuponOzetTxt");
+        if (oz) oz.textContent = sepet.length + " Seçim • Toplam Oran: @" + topOran.toFixed(2) + " • Olası: " + olasi + " ₺";
+        var tel = String((document.getElementById("inpWaTel") || {}).value || "").replace(/[^0-9]/g, "");
+        var txt = "[NexTR.tr] İddaa Kuponu\n" +
+          sepet.map(function (x, i) { return (i + 1) + ") " + x.mac + " -> " + (x.market || "Tahmin") + " @" + Number(x.oran || 1.5).toFixed(2); }).join("\n") +
+          "\nToplam Oran: @" + topOran.toFixed(2) + " | Misli: " + misli + " TL | Olası: " + olasi + " TL";
+        var waLink = document.getElementById("btnWaMe");
+        if (waLink) waLink.href = (tel ? "https://wa.me/" + tel : "https://wa.me/") + "?text=" + encodeURIComponent(txt);
+      }
+
+      function sepeteEkle(kayit) {
+        if (!sepet.some(function (x) { return x.id === kayit.id; })) {
+          sepet.push(kayit);
+          yazSepet(sepet);
+          cizSepet();
+        }
+      }
+
+      function iddaaDurumCiz(d) {
+        CANLI_DAT = d || {};
+        var rozet = document.getElementById("idVeriKaynakRozet");
+        if (rozet) rozet.textContent = d.kaynak === "canli_api" ? "Canlı API (:5000)" : "Güncel Snapshot";
+        var kz = d.kasa_ozeti || {};
+        document.getElementById("idKasaBakiye").textContent = fmtTl(kz.bakiye_tl);
+        var nk = Number(kz.net_kar_tl || 0);
+        document.getElementById("idKasaKar").textContent = (nk >= 0 ? "+" : "") + fmtTl(nk);
+        document.getElementById("idAcikSayi").textContent = String(kz.acik_kupon_sayisi != null ? kz.acik_kupon_sayisi : (d.aktif_kuponlar || []).length);
+        document.getElementById("idSonucSayi").textContent = String(kz.kazanan_sayisi || 0) + " / " + String(kz.kaybeden_sayisi || 0);
+
+        var maclar = Array.isArray(d.canli_maclar) ? d.canli_maclar : [];
+        var mBody = document.getElementById("idCanliMacBody");
+        if (mBody) {
+          if (!maclar.length) {
+            mBody.innerHTML = '<tr><td colspan="8" style="color:var(--nx-muted);">Şu anda listelenecek canlı maç yok.</td></tr>';
+          } else {
+            mBody.innerHTML = maclar.map(function (m, idx) {
+              var orn = Number(m.ms1 || m.ust_25 || 1.75);
+              var sId = "CANLI-" + idx;
+              return '<tr>' +
+                '<td><strong>' + esc(m.mac || "-") + '</strong></td>' +
+                '<td>' + esc(m.turnuva || "-") + '</td>' +
+                '<td>' + esc(m.saat || "-") + '</td>' +
+                '<td>' + esc(m.ms1 != null ? Number(m.ms1).toFixed(2) : "-") + '</td>' +
+                '<td>' + esc(m.msx != null ? Number(m.msx).toFixed(2) : "-") + '</td>' +
+                '<td>' + esc(m.ms2 != null ? Number(m.ms2).toFixed(2) : "-") + '</td>' +
+                '<td>' + esc((m.ust_25 != null ? Number(m.ust_25).toFixed(2) : "-") + " / " + (m.alt_25 != null ? Number(m.alt_25).toFixed(2) : "-")) + '</td>' +
+                '<td><button type="button" class="nx-a5-btn id-add-btn" data-idx="' + idx + '" data-sid="' + sId + '" data-oran="' + orn + '" style="padding:2px 8px;font-size:11px;">+ Kupon</button></td>' +
+              '</tr>';
+            }).join("");
+            mBody.querySelectorAll(".id-add-btn").forEach(function (b) {
+              b.addEventListener("click", function () {
+                var i = Number(b.getAttribute("data-idx"));
+                var m = maclar[i] || {};
+                sepeteEkle({
+                  id: b.getAttribute("data-sid"),
+                  mac: m.mac || "Maç",
+                  market: m.market || "MS1",
+                  oran: Number(b.getAttribute("data-oran") || 1.75)
+                });
+              });
+            });
+          }
+        }
+
+        function kuponSecimOzeti(secimler) {
+          return (secimler || []).map(function (s) {
+            return esc(s.mac || s.mac_adi || "-") + " (" + esc(s.market || "-") + " @" + Number(s.oran || 1).toFixed(2) + ")";
+          }).join("<br>");
+        }
+
+        var aktifK = Array.isArray(d.aktif_kuponlar) ? d.aktif_kuponlar : [];
+        var aBody = document.getElementById("idAktifKuponBody");
+        if (aBody) {
+          aBody.innerHTML = aktifK.length ? aktifK.map(function (k) {
+            return '<tr><td><code>' + esc(k.kupon_no) + '</code></td><td>' + esc(k.tarih_str || "-") + '</td><td>' + kuponSecimOzeti(k.secimler) + '</td><td><strong>@' + Number(k.toplam_oran || 1).toFixed(2) + '</strong></td><td>' + fmtTl(k.yatirilan_tl) + ' / ' + fmtTl(k.olasi_getiri_tl) + '</td><td>' + esc(k.durum || "ACIK") + '</td></tr>';
+          }).join("") : '<tr><td colspan="6" style="color:var(--nx-muted);">Aktif bekleyen kupon yok.</td></tr>';
+        }
+
+        var gecK = Array.isArray(d.kupon_gecmisi) ? d.kupon_gecmisi : [];
+        var gBody = document.getElementById("idGecmisKuponBody");
+        if (gBody) {
+          gBody.innerHTML = gecK.length ? gecK.map(function (k) {
+            var kNet = Number(k.net_kar_tl || 0);
+            return '<tr><td><code>' + esc(k.kupon_no) + '</code></td><td>' + esc(k.tarih_str || "-") + '</td><td>' + kuponSecimOzeti(k.secimler) + '</td><td>@' + Number(k.toplam_oran || 1).toFixed(2) + '</td><td>' + fmtTl(k.yatirilan_tl) + '</td><td>' + (kNet >= 0 ? "+" : "") + fmtTl(kNet) + '</td><td><strong>' + esc(k.durum || "-") + '</strong></td></tr>';
+          }).join("") : '<tr><td colspan="7" style="color:var(--nx-muted);">Sonuçlanmış kupon kaydı yok.</td></tr>';
+        }
+
+        var badge = document.getElementById("modSayiRozet");
+        if (badge) badge.textContent = (maclar.length + aktifK.length + gecK.length) + " Kayıt";
+      }
+
+      async function veriYukle() {
+        var apiBase = (localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000").replace(/\/+$/, "");
+        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        var tid = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 2200) : null;
+        try {
+          var r = await fetch(apiBase + "/api/iddaa/durum", { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" });
+          if (tid) clearTimeout(tid);
+          if (r && r.ok) {
+            var d = await r.json();
+            if (d && d.ok) { iddaaDurumCiz(d); return; }
+          }
+        } catch (_) {
+          if (tid) clearTimeout(tid);
+        }
+
+        var snapAdaylar = ["./iddaa_snapshot.json", "../iddaa_snapshot.json", "../../iddaa_snapshot.json"];
+        for (var i = 0; i < snapAdaylar.length; i++) {
+          try {
+            var sr = await fetch(snapAdaylar[i], { cache: "no-store" });
+            if (sr && sr.ok) {
+              var sd = await sr.json();
+              if (sd) {
+                sd.kaynak = "snapshot";
+                iddaaDurumCiz(sd);
+                return;
+              }
+            }
+          } catch (_) {}
+        }
+        var rozet = document.getElementById("idVeriKaynakRozet");
+        if (rozet) rozet.textContent = "Veri Kaynağı Bekleniyor";
+      }
+
+      function cizTablo() {
+        var liste = okuListe();
+        var ara = String((document.getElementById("modAra") || {}).value || "").toLowerCase();
+        var suz = liste.filter(function (x) {
+          return !ara || (String(x.kod || "") + " " + String(x.baslik || "") + " " + String(x.detay || "")).toLowerCase().indexOf(ara) !== -1;
+        });
+        var body = document.getElementById("modTabloBody");
+        if (!body) return;
+        if (!suz.length) {
+          body.innerHTML = '<tr><td colspan="5" style="color:var(--nx-muted);">Kullanıcı kaydı yok; yukarıdaki canlı maçlardan veya formdan ekleyebilirsiniz.</td></tr>';
+          return;
+        }
+        body.innerHTML = suz.slice((aktifSayfa - 1) * SAYFA, aktifSayfa * SAYFA).map(function (r) {
+          return '<tr><td><strong>' + esc(r.kod) + '</strong></td><td>' + esc(r.baslik) + '</td><td>' + esc(r.detay) + '</td><td>' + esc(r.durum) + '</td><td><button type="button" class="nx-a5-btn mod-kupon-ekle" data-id="' + esc(r.id) + '" style="padding:2px 7px;font-size:11px;">+ Kupon</button> <button type="button" class="nx-a5-btn mod-sil" data-id="' + esc(r.id) + '" style="padding:2px 7px;font-size:11px;">Sil</button></td></tr>';
+        }).join("");
+        body.querySelectorAll(".mod-kupon-ekle").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var r = okuListe().find(function (x) { return String(x.id) === String(b.getAttribute("data-id")); });
+            if (r) sepeteEkle({ id: "USR-" + r.id, mac: r.kod, market: r.baslik, oran: 1.85 });
+          });
+        });
+        body.querySelectorAll(".mod-sil").forEach(function (b) {
+          b.addEventListener("click", function () {
+            yazListe(okuListe().filter(function (x) { return String(x.id) !== String(b.getAttribute("data-id")); }));
+            cizTablo();
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var visEl = document.getElementById("nxOsArgonVisHost");
+        if (visEl && typeof window.nxArgonGorsellestiriciBagla === "function") {
+          window.nxArgonGorsellestiriciBagla({ container: visEl, mode: "waveform", ignoreStoredMode: true, height: 40, showControls: false, showStatus: false, autoBindRouter: true });
+        }
+
+        document.getElementById("idSekmeCubuk").addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest("[data-id-tab]") : null;
+          if (!btn) return;
+          var t = btn.getAttribute("data-id-tab");
+          document.querySelectorAll("[data-id-tab]").forEach(function (x) {
+            var ok = x.getAttribute("data-id-tab") === t;
+            x.classList.toggle("is-active", ok);
+            x.setAttribute("aria-selected", ok ? "true" : "false");
+          });
+          var map = { maclar: "idPaneMaclar", aktif: "idPaneAktif", gecmis: "idPaneGecmis" };
+          for (var k in map) {
+            var p = document.getElementById(map[k]);
+            if (p) p.classList.toggle("is-active", k === t);
+          }
+        });
+
+        document.getElementById("btnIdYenile").addEventListener("click", veriYukle);
+        document.getElementById("modAra").addEventListener("input", cizTablo);
+        document.getElementById("inpMisli").addEventListener("input", cizSepet);
+        document.getElementById("inpWaTel").addEventListener("input", cizSepet);
+        document.getElementById("btnKuponTemizle").addEventListener("click", function () {
+          sepet = [];
+          yazSepet(sepet);
+          cizSepet();
+          document.getElementById("waDurumTxt").textContent = "Kupon sepeti temizlendi.";
+        });
+        document.getElementById("modKayitForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var arr = okuListe();
+          var durEl = document.querySelector("#inpDurum .nx-gs-opt.is-selected");
+          arr.unshift({
+            id: Date.now(),
+            kod: document.getElementById("inpKod").value.trim(),
+            baslik: document.getElementById("inpBaslik").value.trim(),
+            detay: document.getElementById("inpDetay").value.trim(),
+            durum: durEl ? durEl.getAttribute("data-value") : "Aktif"
+          });
+          yazListe(arr);
+          document.getElementById("inpKod").value = "";
+          document.getElementById("inpBaslik").value = "";
+          document.getElementById("inpDetay").value = "";
+          cizTablo();
+        });
+        document.getElementById("btnLokalWa").addEventListener("click", async function () {
+          var dTxt = document.getElementById("waDurumTxt");
+          if (!sepet.length) { dTxt.textContent = "Önce + Kupon ile en az 1 seçim ekleyin."; return; }
+          var base = (localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000").replace(/\/$/, "");
+          var misli = Math.max(10, Number(document.getElementById("inpMisli").value || 50));
+          var tel = String(document.getElementById("inpWaTel").value || "").trim();
+          dTxt.textContent = "Lokal köprüye gönderiliyor (" + base + ")...";
+          try {
+            var r = await fetch(base + "/api/iddaa/ozel-kupon-olustur-ve-wa", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify({
+                secimler: sepet.map(function (s) { return { mac: s.mac, brans: "Futbol", mbs: 1, market: s.market, oran: Number(s.oran || 1.75), kalibre_p: 0.56 }; }),
+                misli_tl: misli,
+                hedef_tel: tel,
+                wa_gonder: true
+              })
+            });
+            var j = await r.json();
+            dTxt.textContent = r.ok ? ("Kupon OK: " + (j.kupon_no || "-") + " • PNG & WhatsApp iletildi.") : ("Sunucu yanıtı: " + (j.hata || r.status));
+          } catch (_) {
+            dTxt.textContent = "Lokal sunucu (:5000) ulaşılamadı; wa.me ile paylaşabilirsiniz.";
+          }
+        });
+
+        cizTablo();
+        cizSepet();
+        veriYukle();
+      });
+    })();
+  </script>
+</body>
+</html>

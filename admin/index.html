@@ -9,7 +9,7 @@
   <title>Yönetim Konsolu (Admin) · NexTR / Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v67">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261235">
   <style>
     .nx-a5-wrap{padding:8px 14px 14px;}
     .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
@@ -100,6 +100,10 @@
             <button type="button" class="nx-opt-ico-btn" role="tab" data-tab="sunucu" aria-selected="false">
               <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="0.8"/><circle cx="7" cy="17" r="0.8"/></svg></span>
               <span>Sunucu Kontrol</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" role="tab" data-tab="bildirim" aria-selected="false">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1.2-4.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 11h8"/><path d="M8 14h5"/></svg></span>
+              <span>WA Bildirim &amp; Lisans</span>
             </button>
           </div>
         </div>
@@ -284,6 +288,74 @@
             <pre id="sunucuKomutPre" style="margin:0;padding:8px 10px;border:1px solid var(--nx-border);border-radius:8px;background:var(--nx-surface-alt);font-size:11.5px;overflow-x:auto;white-space:pre-wrap;"></pre>
           </div>
         </div>
+
+        <!-- SEKME 6: MODÜL BAZLI TOPLU WHATSAPP BİLDİRİM & LİSANS YÖNETİMİ -->
+        <div id="paneBildirim" class="nx-adm-pane">
+          <div class="nx-adm-kpis" id="waBildirimKpiHost"></div>
+          <div class="nx-adm-grid-2">
+            <div class="nx-ac-ctrl-kutu">
+              <div class="nx-ac-ctrl-ust">
+                <span>Lisanslı WhatsApp Alıcısı Ekle / Güncelle</span>
+                <span class="nx-adm-pill" id="waApiDurumPill">Hazır</span>
+              </div>
+              <form id="frmWaAliciEkle" style="display:flex;flex-direction:column;gap:8px;">
+                <input type="text" id="waAdSoyad" class="nx-a5-input" placeholder="Ad Soyad" required>
+                <input type="text" id="waTelefon" class="nx-a5-input" placeholder="Telefon (+905xxxxxxxxx)" required>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;" id="waModullerChkGrp">
+                  <label><input type="checkbox" name="waMod" value="iddaa" checked> İddaa Otonom Radar</label>
+                  <label><input type="checkbox" name="waMod" value="mt5"> MT5 / ZZ200</label>
+                  <label><input type="checkbox" name="waMod" value="kripto"> Kripto 100ms</label>
+                  <label><input type="checkbox" name="waMod" value="tjk"> TJK SİB</label>
+                  <label><input type="checkbox" name="waMod" value="sudeloji"> Sudeloji Klinik</label>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <input type="date" id="waBitisTarih" class="nx-a5-input" style="max-width:170px;" title="Lisans Bitiş Tarihi">
+                  <label style="font-size:12px;"><input type="checkbox" id="waAktifChk" checked> Aktif</label>
+                  <button type="submit" class="nx-a5-btn nx-a5-btn-primary">+ Alıcı Kaydet</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="nx-ac-ctrl-kutu">
+              <div class="nx-ac-ctrl-ust">
+                <span>Toplu WhatsApp Bildirim Gönder (2–4 sn Spam Korumalı)</span>
+                <span class="nx-adm-pill">[NexTR.tr] Başlıklı</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <select id="waGonderModul" class="nx-a5-input">
+                  <option value="iddaa">İddaa Otonom Radar</option>
+                  <option value="mt5">MT5 / ZZ200</option>
+                  <option value="kripto">Kripto 100ms</option>
+                  <option value="tjk">TJK SİB</option>
+                  <option value="sudeloji">Sudeloji Klinik</option>
+                </select>
+                <input type="text" id="waManuelTeller" class="nx-a5-input" placeholder="Ek manuel telefonlar (virgülle +905...)">
+                <textarea id="waGonderMesaj" class="nx-a5-input" rows="3" placeholder="Seçili modülün aktif lisanslı alıcılarına gönderilecek mesaj..."></textarea>
+                <button type="button" id="btnWaTopluGonder" class="nx-a5-btn nx-a5-btn-primary">Seçili Modül Alıcılarına WhatsApp Gönder</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="nx-adm-toolbar">
+            <label for="waFiltreModul" style="font-size:12px;font-weight:600;">Modül Filtresi:</label>
+            <select id="waFiltreModul" class="nx-a5-input" style="max-width:210px;">
+              <option value="">Tüm Modüller</option>
+              <option value="iddaa">İddaa Otonom Radar</option>
+              <option value="mt5">MT5 / ZZ200</option>
+              <option value="kripto">Kripto 100ms</option>
+              <option value="tjk">TJK SİB</option>
+              <option value="sudeloji">Sudeloji Klinik</option>
+            </select>
+            <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnWaYenile">Listeyi Yenile</button>
+          </div>
+          <div class="nx-adm-table-wrap" id="waAliciTabloHost" style="margin-bottom:10px;">
+            <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Lisans listesi yükleniyor...</div>
+          </div>
+          <div class="nx-ac-ctrl-ust" style="margin-bottom:4px;"><span>Son Toplu WhatsApp Gönderim Logları</span></div>
+          <div class="nx-adm-table-wrap" id="waLogTabloHost">
+            <div style="padding:12px;font-size:12px;color:var(--nx-muted);">Gönderim logu yok.</div>
+          </div>
+        </div>
       </div>
 
       <div class="nx-a5-result" id="admSonuc">Yönetim konsolu hazır.</div>
@@ -345,7 +417,7 @@
           btns[i].classList.toggle("is-active", a);
           btns[i].setAttribute("aria-selected", a ? "true" : "false");
         }
-        var map = { dizin: "paneDizin", uyeler: "paneUyeler", loglar: "paneLoglar", sistem: "paneSistem", sunucu: "paneSunucu" };
+        var map = { dizin: "paneDizin", uyeler: "paneUyeler", loglar: "paneLoglar", sistem: "paneSistem", sunucu: "paneSunucu", bildirim: "paneBildirim" };
         for (var k in map) {
           var p = document.getElementById(map[k]);
           if (p) p.classList.toggle("is-active", k === tab);
@@ -362,6 +434,7 @@
         else if (t === "loglar") loglariYukle();
         else if (t === "sistem") sistemDurumuYukle();
         else if (t === "sunucu") sunucuDurumuYukle();
+        else if (t === "bildirim") waBildirimYukle();
       });
 
       function diziniCiz(kat) {
@@ -647,6 +720,170 @@
         }
       }
 
+      var WA_LS_KEY = "nx_adm_wa_lisans_v1";
+      function waAnaApiTaban() {
+        var raw = localStorage.getItem("nx_lokal_sunucu_url") || "";
+        if (raw) return String(raw).replace(/\/+$/, "");
+        if (window.location && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") && window.location.port === "5000") {
+          return window.location.origin;
+        }
+        return "http://127.0.0.1:5000";
+      }
+      function waLsOku() {
+        try {
+          var d = JSON.parse(localStorage.getItem(WA_LS_KEY) || "null");
+          if (d && Array.isArray(d.alicilar)) return d;
+        } catch (_) {}
+        return { alicilar: [], loglar: [] };
+      }
+      function waLsYaz(d) {
+        try { localStorage.setItem(WA_LS_KEY, JSON.stringify(d || { alicilar: [], loglar: [] })); } catch (_) {}
+      }
+      function waTablolariCiz(alicilar, loglar) {
+        var kpi = document.getElementById("waBildirimKpiHost");
+        var aktifSay = (alicilar || []).filter(function (a) { return a.aktif !== false; }).length;
+        if (kpi) {
+          kpi.innerHTML =
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Toplam Lisanslı Alıcı</span><span class="nx-adm-kpi-val">' + esc((alicilar || []).length) + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Aktif Alıcı</span><span class="nx-adm-kpi-val">' + esc(aktifSay) + '</span></div>' +
+            '<div class="nx-adm-kpi"><span class="nx-adm-kpi-lbl">Son Gönderim Logu</span><span class="nx-adm-kpi-val">' + esc((loglar || []).length) + '</span></div>';
+        }
+        var host = document.getElementById("waAliciTabloHost");
+        if (host) {
+          if (!alicilar || !alicilar.length) {
+            host.innerHTML = '<div style="padding:12px;font-size:12px;color:var(--nx-muted);">Seçili filtre için lisanslı alıcı kaydı yok.</div>';
+          } else {
+            var h = '<table class="nx-adm-table"><thead><tr><th>Ad Soyad</th><th>Telefon</th><th>Modüller</th><th>Bitiş</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>';
+            alicilar.forEach(function (a) {
+              h += '<tr><td>' + esc(a.ad_soyad) + '</td><td><code>' + esc(a.telefon) + '</code></td><td>' + esc((a.moduller || []).join(", ")) + '</td><td>' + esc(a.bitis_tarihi || "Süresiz") + '</td><td><span class="nx-adm-pill ' + (a.aktif !== false ? 'ok' : 'warn') + '">' + (a.aktif !== false ? 'Aktif' : 'Pasif') + '</span></td><td><div style="display:flex;gap:4px;"><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-toggle-btn" data-id="' + esc(a.id) + '" data-aktif="' + (a.aktif !== false ? '1' : '0') + '">' + (a.aktif !== false ? 'Pasifleştir' : 'Aktifleştir') + '</button><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-del-btn" data-id="' + esc(a.id) + '">Sil</button></div></td></tr>';
+            });
+            host.innerHTML = h + '</tbody></table>';
+          }
+        }
+        var lHost = document.getElementById("waLogTabloHost");
+        if (lHost) {
+          if (!loglar || !loglar.length) {
+            lHost.innerHTML = '<div style="padding:12px;font-size:12px;color:var(--nx-muted);">Henüz gönderim logu kaydedilmedi.</div>';
+          } else {
+            var lh = '<table class="nx-adm-table"><thead><tr><th>Zaman</th><th>Modül</th><th>Alıcı</th><th>Durum</th><th>Detay</th></tr></thead><tbody>';
+            loglar.slice(0, 40).forEach(function (lg) {
+              lh += '<tr><td>' + esc(lg.zaman) + '</td><td>' + esc(lg.modul_ad || lg.modul) + '</td><td>' + esc((lg.ad_soyad || '') + ' ' + (lg.telefon || '')) + '</td><td><span class="nx-adm-pill ' + (lg.durum === 'ILETILDI' ? 'ok' : 'warn') + '">' + esc(lg.durum) + '</span></td><td>' + esc(lg.detay || lg.ozet || '-') + '</td></tr>';
+            });
+            lHost.innerHTML = lh + '</tbody></table>';
+          }
+        }
+      }
+      async function waBildirimYukle() {
+        var modF = (document.getElementById("waFiltreModul") || {}).value || "";
+        var pill = document.getElementById("waApiDurumPill");
+        try {
+          var r = await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi" + (modF ? ("?modul=" + encodeURIComponent(modF)) : ""), { credentials: "include" });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          var d = await r.json();
+          if (pill) { pill.textContent = "Canlı API (:5000)"; pill.className = "nx-adm-pill ok"; }
+          waLsYaz({ alicilar: d.alicilar || [], loglar: d.loglar || [] });
+          waTablolariCiz(d.alicilar || [], d.loglar || []);
+        } catch (_) {
+          if (pill) { pill.textContent = "Yerel Görünüm (:5000 kapalı)"; pill.className = "nx-adm-pill warn"; }
+          var loc = waLsOku();
+          var al = modF ? loc.alicilar.filter(function (a) { return (a.moduller || []).indexOf(modF) !== -1; }) : loc.alicilar;
+          waTablolariCiz(al, loc.loglar || []);
+        }
+      }
+      document.getElementById("frmWaAliciEkle").addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        var modlar = Array.from(document.querySelectorAll('#waModullerChkGrp input[name="waMod"]:checked')).map(function (c) { return c.value; });
+        var payload = {
+          ad_soyad: String(document.getElementById("waAdSoyad").value || "").trim(),
+          telefon: String(document.getElementById("waTelefon").value || "").trim(),
+          moduller: modlar,
+          bitis_tarihi: String(document.getElementById("waBitisTarih").value || "").trim(),
+          aktif: Boolean(document.getElementById("waAktifChk").checked)
+        };
+        try {
+          var r = await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          var d = await r.json();
+          if (!r.ok || !d.ok) throw new Error(d.hata || ("HTTP " + r.status));
+          goster("Lisanslı WhatsApp alıcısı kaydedildi: " + payload.ad_soyad);
+          document.getElementById("waAdSoyad").value = "";
+          document.getElementById("waTelefon").value = "";
+          await waBildirimYukle();
+        } catch (err) {
+          var loc = waLsOku();
+          loc.alicilar.unshift({
+            id: "LOC-" + Date.now(),
+            ad_soyad: payload.ad_soyad,
+            telefon: payload.telefon,
+            moduller: payload.moduller,
+            bitis_tarihi: payload.bitis_tarihi,
+            aktif: payload.aktif
+          });
+          waLsYaz(loc);
+          waTablolariCiz(loc.alicilar, loc.loglar);
+          goster("Yerel listeye eklendi (canlı sunucu yanıtı: " + (err && err.message ? err.message : "erişilemedi") + ").");
+        }
+      });
+      document.getElementById("waAliciTabloHost").addEventListener("click", async function (ev) {
+        var delBtn = ev.target && ev.target.closest ? ev.target.closest(".wa-del-btn") : null;
+        var togBtn = ev.target && ev.target.closest ? ev.target.closest(".wa-toggle-btn") : null;
+        if (delBtn) {
+          var idDel = delBtn.getAttribute("data-id");
+          try {
+            await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi/" + encodeURIComponent(idDel), { method: "DELETE", credentials: "include" });
+          } catch (_) {
+            var loc = waLsOku();
+            loc.alicilar = loc.alicilar.filter(function (a) { return String(a.id) !== String(idDel); });
+            waLsYaz(loc);
+          }
+          await waBildirimYukle();
+        } else if (togBtn) {
+          var idTog = togBtn.getAttribute("data-id");
+          var yeniAktif = togBtn.getAttribute("data-aktif") !== "1";
+          var loc2 = waLsOku();
+          var found = loc2.alicilar.find(function (a) { return String(a.id) === String(idTog); });
+          if (found) {
+            found.aktif = yeniAktif;
+            try {
+              await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi", {
+                method: "POST",
+                credentials: "include",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(found)
+              });
+            } catch (_) { waLsYaz(loc2); }
+            await waBildirimYukle();
+          }
+        }
+      });
+      document.getElementById("waFiltreModul").addEventListener("change", waBildirimYukle);
+      document.getElementById("btnWaYenile").addEventListener("click", waBildirimYukle);
+      document.getElementById("btnWaTopluGonder").addEventListener("click", async function () {
+        var modK = document.getElementById("waGonderModul").value;
+        var msg = String(document.getElementById("waGonderMesaj").value || "").trim();
+        var man = String(document.getElementById("waManuelTeller").value || "").trim();
+        if (!msg) { goster("Lütfen gönderilecek mesajı yazın."); return; }
+        goster("WhatsApp bildirimleri gönderiliyor...");
+        try {
+          var r = await fetch(waAnaApiTaban() + "/api/admin/bildirim-gonder", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ modul: modK, mesaj: msg, manuel_telefonlar: man, lisansli_dahil: true })
+          });
+          var d = await r.json();
+          if (!r.ok) throw new Error(d.hata || ("HTTP " + r.status));
+          goster("Toplu WhatsApp tamamlandı: " + (d.basarili || 0) + "/" + (d.toplam || 0) + " başarılı.");
+          await waBildirimYukle();
+        } catch (err) {
+          goster("Toplu gönderim yapılamadı (:5000 Admin API): " + (err && err.message ? err.message : "Ağ hatası"));
+        }
+      });
+
       document.getElementById("btnSunucuYenile").addEventListener("click", sunucuDurumuYukle);
       var otoBtn = document.getElementById("btnSunucuOtoYenile");
       if (otoBtn) {
@@ -707,12 +944,13 @@
           var spAdm = new URLSearchParams(window.location.search || "");
           tabReq = String(spAdm.get("tab") || window.location.hash.replace(/^#/, "") || "").trim().toLowerCase();
         } catch (_) {}
-        if (tabReq && { uyeler: 1, loglar: 1, sistem: 1, sunucu: 1 }[tabReq]) {
+        if (tabReq && { uyeler: 1, loglar: 1, sistem: 1, sunucu: 1, bildirim: 1 }[tabReq]) {
           sekmeAc(tabReq);
           if (tabReq === "uyeler") uyeleriYukle();
           else if (tabReq === "loglar") loglariYukle();
           else if (tabReq === "sistem") sistemDurumuYukle();
           else if (tabReq === "sunucu") sunucuDurumuYukle();
+          else if (tabReq === "bildirim") waBildirimYukle();
         } else {
           diziniYukle();
         }

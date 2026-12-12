@@ -375,11 +375,26 @@
       if (!utterance) return utterance;
       var anahtar = String(id || "speech_fallback");
       var mevcutOnStart = utterance.onstart;
+      var mevcutOnBoundary = utterance.onboundary;
       var mevcutOnEnd = utterance.onend;
       var mevcutOnErr = utterance.onerror;
       utterance.onstart = function (ev) {
-        bildir("speech_start", { id: anahtar });
+        bildir("speech_start", {
+          id: anahtar,
+          text: String(utterance.text || ""),
+          rate: Number(utterance.rate || 1.0)
+        });
         if (typeof mevcutOnStart === "function") mevcutOnStart.call(this, ev);
+      };
+      utterance.onboundary = function (ev) {
+        bildir("speech_boundary", {
+          id: anahtar,
+          charIndex: Number(ev && ev.charIndex) || 0,
+          charLength: Number(ev && ev.charLength) || 4,
+          text: String(utterance.text || ""),
+          rate: Number(utterance.rate || 1.0)
+        });
+        if (typeof mevcutOnBoundary === "function") mevcutOnBoundary.call(this, ev);
       };
       utterance.onend = function (ev) {
         bildir("speech_end", { id: anahtar });
@@ -390,6 +405,18 @@
         if (typeof mevcutOnErr === "function") mevcutOnErr.call(this, ev);
       };
       return utterance;
+    }
+
+    function notifySpeechState(aktifMi, metin, hiz) {
+      if (aktifMi) {
+        bildir("speech_start", {
+          id: "external_speech",
+          text: String(metin || ""),
+          rate: Number(hiz || 1.0)
+        });
+      } else {
+        bildir("speech_end", { id: "external_speech" });
+      }
     }
 
     function notifyActive(id, aktifMi) {
@@ -469,6 +496,7 @@
       playKognitifPayload: playKognitifPayload,
       stopBase64Audio: stopBase64Audio,
       bindSpeechSynthesis: bindSpeechSynthesis,
+      notifySpeechState: notifySpeechState,
       notifyActive: notifyActive,
       resumeAll: resumeAll,
       getActiveSource: getActiveSource,
@@ -765,7 +793,11 @@
       ".nx-vis-btn.is-mic-on{color:#b45309;background:rgba(180,83,9,.12);}",
       ".nx-vis-btn-preset{display:none;}",
       ".nx-vis-kokpit[data-mode='butterchurn'] .nx-vis-btn-preset{display:inline-flex;}",
-      ".nx-vis-kokpit.is-compact .nx-vis-sahne{min-height:44px;height:84px;}"
+      ".nx-vis-kokpit.is-compact .nx-vis-sahne{min-height:44px;height:84px;}",
+      ".nx-vis-kokpit.is-slim{margin:0 auto;padding:0;gap:0;}",
+      ".nx-vis-kokpit.is-slim .nx-vis-sahne{min-height:28px;height:var(--nx-vis-h,40px);}",
+      ".nx-vis-kokpit.is-slim .nx-vis-canvas{min-height:28px;}",
+      ".nx-vis-kokpit.is-slim .nx-vis-durum-iz,.nx-vis-kokpit.is-slim .nx-vis-bar{display:none!important;}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -793,9 +825,16 @@
     }
     this.mode = baslangicModu;
     this.visible = ayarlar.visible !== false;
-    this.height = Number(ayarlar.height) > 40 ? Number(ayarlar.height) : (ayarlar.compact ? 88 : 132);
+    this.height = Number(ayarlar.height) >= 24 ? Number(ayarlar.height) : (ayarlar.compact ? 40 : 110);
     this.showControls = ayarlar.showControls !== false;
+    this.showStatus = ayarlar.showStatus !== false;
     this.autoBindRouter = ayarlar.autoBindRouter !== false;
+    this.speechFallbackActive = false;
+    this.speechStartMs = 0;
+    this.speechText = "";
+    this.speechRate = 1.0;
+    this.speechWordPulse = 0;
+    this.speechCharIdx = 0;
 
     this.analyser = null;
     this.audioCtx = null;
@@ -887,7 +926,7 @@
   NexTRAudioVisualizer.prototype._domKur = function () {
     if (typeof document === "undefined") return;
     var kok = document.createElement("div");
-    kok.className = "nx-vis-kokpit" + (this.visible ? "" : " is-hidden");
+    kok.className = "nx-vis-kokpit" + (this.visible ? "" : " is-hidden") + ((!this.showControls && !this.showStatus || this.height <= 56) ? " is-slim" : "");
     kok.setAttribute("data-mode", this.mode);
     kok.setAttribute("data-no-swipe", "1");
     kok.style.setProperty("--nx-vis-h", this.height + "px");
@@ -909,7 +948,11 @@
     sahne.appendChild(canvasGl);
     sahne.appendChild(canvas2d);
     kok.appendChild(sahne);
-    kok.appendChild(durumIz);
+    if (this.showStatus) {
+      kok.appendChild(durumIz);
+    } else {
+      durumIz.hidden = true;
+    }
 
     this.rootEl = kok;
     this.sahneEl = sahne;
@@ -1037,9 +1080,25 @@
           self.notifyEnd();
         }
       } else if (olay === "speech_start") {
-        if (self.durumEl) self.durumEl.textContent = "Tarayıcı Sesi Aktif";
+        self.speechFallbackActive = true;
+        self.speechStartMs = performance.now();
+        self.speechText = String((kayit && kayit.text) || "Sudeloji Argon Ses");
+        self.speechRate = Number((kayit && kayit.rate) || 1.0);
+        self.speechWordPulse = 0.85;
+        self.speechCharIdx = 0;
+        if (self.durumEl && self.showStatus) self.durumEl.textContent = "Tarayıcı Sesi Aktif";
+        self.notifyStart();
+      } else if (olay === "speech_boundary") {
+        self.speechFallbackActive = true;
+        var clen = Math.min(10, Math.max(1, Number((kayit && kayit.charLength) || 4)));
+        self.speechWordPulse = clamp(0.55 + clen * 0.04, 0.55, 0.96);
+        self.speechCharIdx = Number((kayit && kayit.charIndex) || 0);
+        if (!self.isRunning) self.notifyStart();
       } else if (olay === "speech_end") {
-        if (!self.externalActive && self.durumEl) self.durumEl.textContent = "Argon Ses Beklemede";
+        self.speechFallbackActive = false;
+        self.speechWordPulse = 0;
+        if (!self.externalActive && self.durumEl && self.showStatus) self.durumEl.textContent = "Argon Ses Beklemede";
+        self.notifyEnd();
       }
     });
   };
@@ -1048,7 +1107,7 @@
     if (!this.canvas || !this.sahneEl) return;
     var rect = this.sahneEl.getBoundingClientRect();
     var w = Math.max(160, Math.round(rect.width || this.sahneEl.clientWidth || 320));
-    var h = Math.max(60, Math.round(rect.height || this.sahneEl.clientHeight || this.height));
+    var h = Math.max(28, Math.round(rect.height || this.sahneEl.clientHeight || this.height));
     var dpr = clamp(global.devicePixelRatio || 1, 1, 2.5);
 
     this.cssWidth = w;
@@ -1288,7 +1347,91 @@
     var dt = clamp(Number(dtSec) || 0.0167, 0.008, 0.08);
     var atk = 1 - Math.exp(-dt * 28.0);
     var dec = 1 - Math.exp(-dt * 7.2);
-    if (!this.analyser || !this.freqData || !this.floatTimeData) {
+
+    var hasLiveWebAudio = false;
+    var rawLow = 0, rawMid = 0, rawHigh = 0, rms = 0, vocalWeighted = 0;
+
+    if (this.analyser && this.freqData && this.floatTimeData) {
+      this.analyser.getByteFrequencyData(this.freqData);
+      if (typeof this.analyser.getFloatTimeDomainData === "function") {
+        this.analyser.getFloatTimeDomainData(this.floatTimeData);
+      } else if (this.timeData) {
+        this.analyser.getByteTimeDomainData(this.timeData);
+        for (var fi = 0; fi < this.timeData.length; fi++) {
+          this.floatTimeData[fi] = (this.timeData[fi] - 128) / 128;
+        }
+      }
+
+      var ctx = this.audioCtx || this.analyser.context;
+      var sr = (ctx && ctx.sampleRate) ? ctx.sampleRate : 48000;
+      var fftSize = this.analyser.fftSize || 512;
+      var hzPerBin = sr / fftSize;
+
+      // İnsan sesi aralığı (85 Hz - 3500 Hz) frekans ağırlıklandırması
+      var iLow1 = Math.max(1, Math.floor(85 / hzPerBin));
+      var iLow2 = Math.max(iLow1 + 1, Math.floor(300 / hzPerBin));
+      var iMid2 = Math.max(iLow2 + 1, Math.floor(2200 / hzPerBin));
+      var iHigh2 = Math.min(this.freqData.length - 1, Math.max(iMid2 + 1, Math.floor(3500 / hzPerBin)));
+
+      var lowSum = 0, lowCnt = 0;
+      var midSum = 0, midCnt = 0;
+      var highSum = 0, highCnt = 0;
+
+      for (var i = iLow1; i <= iHigh2; i++) {
+        var val = this.freqData[i] / 255;
+        if (i <= iLow2) {
+          lowSum += val;
+          lowCnt++;
+        } else if (i <= iMid2) {
+          midSum += val;
+          midCnt++;
+        } else {
+          highSum += val;
+          highCnt++;
+        }
+      }
+
+      rawLow = lowCnt > 0 ? lowSum / lowCnt : 0;
+      rawMid = midCnt > 0 ? midSum / midCnt : 0;
+      rawHigh = highCnt > 0 ? highSum / highCnt : 0;
+
+      var sumSq = 0;
+      for (var t = 0; t < this.floatTimeData.length; t++) {
+        var fSample = this.floatTimeData[t];
+        sumSq += fSample * fSample;
+      }
+      rms = Math.sqrt(sumSq / this.floatTimeData.length);
+      vocalWeighted = clamp(rawLow * 0.25 + rawMid * 1.35 * 0.55 + rawHigh * 0.20 + rms * 0.55, 0, 1);
+      hasLiveWebAudio = vocalWeighted > 0.008;
+    }
+
+    // Mobil tarayıcı speechSynthesis hattı Web Audio PCM sağlamadığında deterministik utterance zarfı
+    if (!hasLiveWebAudio && this.speechFallbackActive) {
+      var elapsed = Math.max(0, (performance.now() - (this.speechStartMs || performance.now())) * 0.001) * (this.speechRate || 1.0);
+      var txt = this.speechText || "Sudeloji Argon";
+      var estCharIdx = this.speechCharIdx > 0 ? this.speechCharIdx : Math.floor(elapsed * 13);
+      var chCode = txt.length ? txt.charCodeAt(estCharIdx % txt.length) : 83;
+      var isSpace = chCode === 32 || chCode === 44 || chCode === 46;
+      var cadence = isSpace ? 0.22 : (0.52 + 0.42 * Math.abs(Math.sin(elapsed * 6.8 + (chCode % 11) * 0.37)));
+      this.speechWordPulse = Math.max(cadence, lerp(this.speechWordPulse || cadence, cadence, 1 - Math.exp(-dt * 4.5)));
+      var env = clamp(this.speechWordPulse, 0.12, 0.96);
+
+      if (!this.floatTimeData || this.floatTimeData.length < 256) {
+        this.floatTimeData = new Float32Array(256);
+      }
+      for (var sIdx = 0; sIdx < this.floatTimeData.length; sIdx++) {
+        var p = (sIdx / this.floatTimeData.length) * Math.PI * 2;
+        var f1 = Math.sin(p * 3.0 + elapsed * 14.0);
+        var f2 = 0.52 * Math.sin(p * 7.0 - elapsed * 21.0 + (chCode % 7));
+        var f3 = 0.28 * Math.sin(p * 12.0 + elapsed * 31.0);
+        this.floatTimeData[sIdx] = (f1 + f2 + f3) * 0.44 * env;
+      }
+      rawLow = env * 0.72;
+      rawMid = env * 0.92;
+      rawHigh = env * 0.48;
+      rms = env * 0.65;
+      vocalWeighted = env;
+    } else if (!hasLiveWebAudio && (!this.analyser || !this.freqData || !this.floatTimeData)) {
       v.rawEnergy = 0;
       v.low = lerp(v.low, 0, dec);
       v.mid = lerp(v.mid, 0, dec);
@@ -1298,62 +1441,7 @@
       return;
     }
 
-    this.analyser.getByteFrequencyData(this.freqData);
-    if (typeof this.analyser.getFloatTimeDomainData === "function") {
-      this.analyser.getFloatTimeDomainData(this.floatTimeData);
-    } else if (this.timeData) {
-      this.analyser.getByteTimeDomainData(this.timeData);
-      for (var fi = 0; fi < this.timeData.length; fi++) {
-        this.floatTimeData[fi] = (this.timeData[fi] - 128) / 128;
-      }
-    }
-
-    var ctx = this.audioCtx || this.analyser.context;
-    var sr = (ctx && ctx.sampleRate) ? ctx.sampleRate : 48000;
-    var fftSize = this.analyser.fftSize || 512;
-    var hzPerBin = sr / fftSize;
-
-    // İnsan sesi aralığı (85 Hz - 3500 Hz) frekans ağırlıklandırması
-    var iLow1 = Math.max(1, Math.floor(85 / hzPerBin));
-    var iLow2 = Math.max(iLow1 + 1, Math.floor(300 / hzPerBin));
-    var iMid2 = Math.max(iLow2 + 1, Math.floor(2200 / hzPerBin));
-    var iHigh2 = Math.min(this.freqData.length - 1, Math.max(iMid2 + 1, Math.floor(3500 / hzPerBin)));
-
-    var lowSum = 0, lowCnt = 0;
-    var midSum = 0, midCnt = 0;
-    var highSum = 0, highCnt = 0;
-
-    for (var i = iLow1; i <= iHigh2; i++) {
-      var val = this.freqData[i] / 255;
-      if (i <= iLow2) {
-        lowSum += val;
-        lowCnt++;
-      } else if (i <= iMid2) {
-        midSum += val;
-        midCnt++;
-      } else {
-        highSum += val;
-        highCnt++;
-      }
-    }
-
-    var rawLow = lowCnt > 0 ? lowSum / lowCnt : 0;
-    var rawMid = midCnt > 0 ? midSum / midCnt : 0;
-    var rawHigh = highCnt > 0 ? highSum / highCnt : 0;
-
-    // Float Zaman Domeni RMS hesabı
-    var sumSq = 0;
-    for (var t = 0; t < this.floatTimeData.length; t++) {
-      var fSample = this.floatTimeData[t];
-      sumSq += fSample * fSample;
-    }
-    var rms = Math.sqrt(sumSq / this.floatTimeData.length);
-
-    // Ağırlıklı vokal enerji (konuşma orta bandı 1.35x vurgulu)
-    var vocalWeighted = clamp(rawLow * 0.25 + rawMid * 1.35 * 0.55 + rawHigh * 0.20 + rms * 0.55, 0, 1);
     v.rawEnergy = vocalWeighted;
-
-    // Asimetrik saldırı/sönümleme (kare hızından bağımsız dt tabanlı akıcı geçiş)
     v.smoothEnergy = lerp(v.smoothEnergy, vocalWeighted, vocalWeighted > v.smoothEnergy ? atk : dec);
     v.low = lerp(v.low, rawLow, rawLow > v.low ? atk : dec);
     v.mid = lerp(v.mid, rawMid, rawMid > v.mid ? atk : dec);

@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Toplu Bildirim &amp; AI Sekreter · nextr.tr</title>
   <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261212v73">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261236">
   <link rel="stylesheet" href="../static/css/nx_glass_select.css?v=20261212v48">
   <style>
     .nx-a5-wrap{padding:10px 16px 20px;}
@@ -28,8 +28,8 @@
   <script src="../config.js"></script>
   <script src="../static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../static/js/nx_ses_gorsellestirici.js?v=20261212v73"></script>
-  <script src="../static/js/nx_ust_bar.js?v=20261212v66" defer></script>
+  <script src="../static/js/nx_ses_gorsellestirici.js?v=20261236"></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261236" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -346,8 +346,11 @@
         if (visEl && typeof window.nxArgonGorsellestiriciBagla === "function") {
           window.nxArgonGorsellestiriciBagla({
             container: visEl,
-            mode: "orb",
-            height: 110,
+            mode: "waveform",
+            ignoreStoredMode: true,
+            height: 40,
+            showControls: false,
+            showStatus: false,
             autoBindRouter: true
           });
         }
