@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+  <title>Canlı Sesli Sekreter · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261212v51">
+  <style>
+    .nx-a5-wrap{padding:10px 14px 16px;}
+    .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
+    .nx-ss-kart{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+    .nx-ss-durum-satir{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 10px;border:1px solid var(--nx-border);border-radius:10px;background:var(--nx-surface-alt);font-size:12px;}
+    .nx-ss-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;border:1px solid var(--nx-border);background:var(--nx-surface);font-size:11.5px;color:var(--nx-text-2);}
+    .nx-ss-pill.ok{border-color:var(--nx-ok);color:var(--nx-ok);}
+    .nx-ss-pill.warn{border-color:var(--nx-warn);color:var(--nx-warn);}
+    .nx-ss-log{min-height:220px;max-height:360px;overflow-y:auto;border:1px solid var(--nx-border);border-radius:10px;background:var(--nx-surface);padding:10px;display:flex;flex-direction:column;gap:8px;}
+    .nx-ss-msg{padding:8px 10px;border-radius:8px;border:1px solid var(--nx-border);font-size:13px;line-height:1.45;max-width:88%;}
+    .nx-ss-msg.ai{align-self:flex-start;background:var(--nx-surface-alt);}
+    .nx-ss-msg.user{align-self:flex-end;background:var(--nx-surface);border-color:var(--nx-accent);}
+    .nx-ss-msg-kim{display:block;font-size:11px;color:var(--nx-muted);margin-bottom:2px;}
+    .nx-ss-ses-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;border:1px solid var(--nx-border);border-radius:10px;background:var(--nx-surface-alt);flex-wrap:wrap;}
+    .nx-ss-mik-btn{appearance:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--nx-border-strong);background:var(--nx-surface);color:var(--nx-text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s ease,transform .15s ease;}
+    .nx-ss-mik-btn:hover{border-color:var(--nx-accent);transform:translateY(-1px);}
+    .nx-ss-mik-btn.is-rec{border-color:var(--nx-danger,#dc2626);color:var(--nx-danger,#dc2626);}
+    .nx-ss-mik-btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+    .nx-ss-yaz-form{display:flex;gap:8px;align-items:center;}
+    .nx-ss-yaz-form .nx-a5-input{flex:1 1 auto;}
+    .nx-ss-kilit{padding:18px 14px;text-align:center;border:1px solid var(--nx-border);border-radius:10px;background:var(--nx-surface-alt);}
+    .nx-ss-kilit h2{margin:0 0 6px;font-size:15px;font-weight:600;}
+    .nx-ss-kilit p{margin:0;font-size:12.5px;color:var(--nx-muted);}
+  </style>
+  <script src="../config.js"></script>
+  <script src="../static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="../static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261212v51" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand" id="ssKurumAd">Canlı Sesli Sekreter</span>
+          <span class="nx-a5-subtitle" id="ssSekreterAlt">Web üzerinden anlık ses-ses danışma hattı</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="../index.html?ana=1" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec nx-ss-kart" aria-labelledby="ss-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="ss-h1" style="margin:0;font-size:16px;">Canlı Ses-Ses Görüşme</h1>
+        <span class="nx-ss-pill" id="ssDurumPill">Oturum doğrulanıyor...</span>
+      </div>
+
+      <div id="ssHataKutu" class="nx-ss-kilit" hidden>
+        <h2>Bağlantı Geçersiz veya Süresi Dolmuş</h2>
+        <p id="ssHataAcik">Lütfen WhatsApp üzerinden gönderilen güncel bağlantıyı tekrar açın.</p>
+      </div>
+
+      <div id="ssAnaAlan" hidden>
+        <div class="nx-ss-durum-satir">
+          <span id="ssBilgiOzet">Sekreter bağlantısı hazır.</span>
+          <span class="nx-ss-pill" id="ssTurPill">Kalan Tur: —</span>
+        </div>
+
+        <div class="nx-ss-log" id="ssLog" aria-live="polite"></div>
+
+        <div class="nx-ss-ses-bar">
+          <button type="button" class="nx-ss-mik-btn" id="ssMikBtn" title="Konuşmayı Başlat / Gönder" aria-label="Konuşmayı Başlat veya Gönder">
+            <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
+          </button>
+          <div style="font-size:12.5px;color:var(--nx-text-2);min-width:180px;">
+            <strong id="ssMikBaslik">Mikrofon Hazır</strong>
+            <div id="ssMikAlt" style="font-size:11.5px;color:var(--nx-muted);">Basıp konuşun, bitince tekrar basıp gönderin</div>
+          </div>
+          <audio id="ssAudioPlayer" controls style="height:32px;max-width:210px;" hidden></audio>
+        </div>
+
+        <form id="ssMetinForm" class="nx-ss-yaz-form">
+          <input type="text" id="ssMetinInput" class="nx-a5-input" placeholder="İsterseniz buradan yazılı mesaj da gönderebilirsiniz..." autocomplete="off">
+          <button type="submit" class="nx-a5-btn nx-a5-btn-primary" id="ssMetinGonderBtn">Gönder</button>
+        </form>
+      </div>
+
+      <div class="nx-a5-footer">
+        <span>NexTR · WhatsApp Arama &amp; Canlı Ses-Ses Köprüsü</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var params = new URLSearchParams(window.location.search || "");
+      var TOKEN = String(params.get("token") || "").trim();
+      var KAYIT_AKTIF = false;
+      var SES_CTX = null;
+      var MIK_STREAM = null;
+      var SES_PROC = null;
+      var PCM_PARCALAR = [];
+      var GORUSME_MESGUL = false;
+      var SEKRETER_AD = "Sekreter";
+
+      function apiTaban() {
+        try {
+          var apiP = String(params.get("api") || "").trim();
+          if (apiP) {
+            var u = new URL(apiP);
+            var h = u.hostname.toLowerCase();
+            if ((u.protocol === "https:" && (h === "nextr.tr" || h.endsWith(".nextr.tr"))) ||
+                (u.protocol === "http:" && (h === "127.0.0.1" || h === "localhost"))) {
+              return u.origin;
+            }
+          }
+          var loc = window.location || {};
+          var lh = String(loc.hostname || "").toLowerCase();
+          var lp = String(loc.port || "");
+          if ((lh === "127.0.0.1" || lh === "localhost") && lp === "5000") {
+            return "";
+          }
+        } catch (_) {}
+        return "https://api.nextr.tr";
+      }
+
+      function tamUrl(yol) {
+        return apiTaban() + yol;
+      }
+
+      function mesajEkle(kim, metin, userMi) {
+        var log = document.getElementById("ssLog");
+        if (!log || !metin) return;
+        var kutu = document.createElement("div");
+        kutu.className = "nx-ss-msg " + (userMi ? "user" : "ai");
+        var lbl = document.createElement("span");
+        lbl.className = "nx-ss-msg-kim";
+        lbl.textContent = kim;
+        var body = document.createElement("div");
+        body.textContent = metin;
+        kutu.appendChild(lbl);
+        kutu.appendChild(body);
+        log.appendChild(kutu);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function sesOynat(b64, mime, fallbackText) {
+        var player = document.getElementById("ssAudioPlayer");
+        if (b64 && player) {
+          player.hidden = false;
+          player.src = "data:" + (mime || "audio/mpeg") + ";base64," + b64;
+          player.play().catch(function () {});
+          return;
+        }
+        if (fallbackText && "speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(fallbackText);
+            u.lang = "tr-TR";
+            window.speechSynthesis.speak(u);
+          } catch (_) {}
+        }
+      }
+
+      function downsamplePcm16(chunks, inRate, outRate) {
+        var total = 0;
+        for (var i = 0; i < chunks.length; i++) total += chunks[i].length;
+        var merged = new Float32Array(total);
+        var off = 0;
+        for (var j = 0; j < chunks.length; j++) {
+          merged.set(chunks[j], off);
+          off += chunks[j].length;
+        }
+        var ratio = inRate / outRate;
+        var newLen = Math.max(1, Math.round(merged.length / ratio));
+        var pcm = new Int16Array(newLen);
+        for (var k = 0; k < newLen; k++) {
+          var pos = Math.min(merged.length - 1, Math.floor(k * ratio));
+          var s = Math.max(-1, Math.min(1, merged[pos]));
+          pcm[k] = s < 0 ? s * 0x8000 : s * 0x7fff;
+        }
+        return pcm;
+      }
+
+      function wavBase64Uret(pcm16, rate) {
+        var dataLen = pcm16.length * 2;
+        var buf = new ArrayBuffer(44 + dataLen);
+        var v = new DataView(buf);
+        function ws(o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); }
+        ws(0, "RIFF"); v.setUint32(4, 36 + dataLen, true); ws(8, "WAVE"); ws(12, "fmt ");
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
+        v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+        ws(36, "data"); v.setUint32(40, dataLen, true);
+        for (var i = 0; i < pcm16.length; i++) v.setInt16(44 + i * 2, pcm16[i], true);
+        var bytes = new Uint8Array(buf);
+        var bin = "";
+        for (var c = 0; c < bytes.length; c += 0x8000) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(c, c + 0x8000));
+        }
+        return window.btoa(bin);
+      }
+
+      async function turGonder(payload) {
+        if (GORUSME_MESGUL) return;
+        GORUSME_MESGUL = true;
+        var baslik = document.getElementById("ssMikBaslik");
+        var alt = document.getElementById("ssMikAlt");
+        baslik.textContent = "Yanıt hazırlanıyor...";
+        alt.textContent = "Lütfen bekleyin";
+        try {
+          var r = await fetch(tamUrl("/api/wa/canli-ses/konus"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.assign({ token: TOKEN }, payload)),
+          });
+          var d = await r.json().catch(function () { return {}; });
+          if (!r.ok || !d.ok) {
+            mesajEkle("Sistem", d.hata || ("İstek tamamlanamadı (" + r.status + ")"), false);
+            return;
+          }
+          if (!payload.metin && d.kullanici_metin) {
+            mesajEkle("Siz", d.kullanici_metin, true);
+          }
+          if (d.metin) {
+            mesajEkle(SEKRETER_AD, d.metin, false);
+          }
+          if (d.kalan_tur != null) {
+            document.getElementById("ssTurPill").textContent = "Kalan Tur: " + d.kalan_tur;
+          }
+          sesOynat(d.audio_b64 || "", d.mime_type || "audio/mpeg", d.metin || "");
+        } catch (err) {
+          mesajEkle("Sistem", "Sunucu bağlantısı sağlanamadı.", false);
+        } finally {
+          GORUSME_MESGUL = false;
+          baslik.textContent = "Mikrofon Hazır";
+          alt.textContent = "Basıp konuşun, bitince tekrar basıp gönderin";
+        }
+      }
+
+      function kaydiDurdurVeGonder() {
+        KAYIT_AKTIF = false;
+        var btn = document.getElementById("ssMikBtn");
+        btn.classList.remove("is-rec");
+        var sampleRate = (SES_CTX && SES_CTX.sampleRate) || 44100;
+        if (SES_PROC) { try { SES_PROC.disconnect(); } catch (_) {} SES_PROC = null; }
+        if (MIK_STREAM) {
+          try { MIK_STREAM.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
+          MIK_STREAM = null;
+        }
+        var chunks = PCM_PARCALAR.slice();
+        PCM_PARCALAR = [];
+        if (SES_CTX) { try { SES_CTX.close(); } catch (_) {} SES_CTX = null; }
+        if (!chunks.length) return;
+        var pcm16 = downsamplePcm16(chunks, sampleRate, 16000);
+        var b64 = wavBase64Uret(pcm16, 16000);
+        turGonder({ audio_b64: b64, format: "wav" });
+      }
+
+      async function kaydiBaslat() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          mesajEkle("Sistem", "Bu tarayıcıda mikrofon erişimi desteklenmiyor; aşağıdaki yazılı alanı kullanabilirsiniz.", false);
+          return;
+        }
+        try {
+          MIK_STREAM = await navigator.mediaDevices.getUserMedia({ audio: true });
+          var AC = window.AudioContext || window.webkitAudioContext;
+          SES_CTX = new AC();
+          var src = SES_CTX.createMediaStreamSource(MIK_STREAM);
+          SES_PROC = SES_CTX.createScriptProcessor(4096, 1, 1);
+          PCM_PARCALAR = [];
+          SES_PROC.onaudioprocess = function (ev) {
+            if (!KAYIT_AKTIF) return;
+            var ch = ev.inputBuffer.getChannelData(0);
+            PCM_PARCALAR.push(new Float32Array(ch));
+          };
+          src.connect(SES_PROC);
+          SES_PROC.connect(SES_CTX.destination);
+          KAYIT_AKTIF = true;
+          document.getElementById("ssMikBtn").classList.add("is-rec");
+          document.getElementById("ssMikBaslik").textContent = "Dinleniyor...";
+          document.getElementById("ssMikAlt").textContent = "Konuşmanız bitince tekrar mikrofona basın";
+        } catch (err) {
+          mesajEkle("Sistem", "Mikrofon izni alınamadı; yazılı mesaj gönderebilirsiniz.", false);
+        }
+      }
+
+      document.getElementById("ssMikBtn").addEventListener("click", function () {
+        if (GORUSME_MESGUL) return;
+        if (KAYIT_AKTIF) kaydiDurdurVeGonder();
+        else kaydiBaslat();
+      });
+
+      document.getElementById("ssMetinForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var inp = document.getElementById("ssMetinInput");
+        var txt = String(inp.value || "").trim();
+        if (!txt || GORUSME_MESGUL) return;
+        inp.value = "";
+        mesajEkle("Siz", txt, true);
+        turGonder({ metin: txt });
+      });
+
+      async function baslat() {
+        var pill = document.getElementById("ssDurumPill");
+        var hataKutu = document.getElementById("ssHataKutu");
+        var anaAlan = document.getElementById("ssAnaAlan");
+        if (!TOKEN) {
+          pill.textContent = "Token Eksik";
+          pill.className = "nx-ss-pill warn";
+          hataKutu.hidden = false;
+          anaAlan.hidden = true;
+          return;
+        }
+        try {
+          var r = await fetch(tamUrl("/api/wa/canli-ses/bilgi/" + encodeURIComponent(TOKEN)));
+          var d = await r.json().catch(function () { return {}; });
+          if (!r.ok || !d.ok) {
+            pill.textContent = "Oturum Geçersiz";
+            pill.className = "nx-ss-pill warn";
+            document.getElementById("ssHataAcik").textContent = d.hata || "Görüşme bağlantısı bulunamadı.";
+            hataKutu.hidden = false;
+            anaAlan.hidden = true;
+            return;
+          }
+          SEKRETER_AD = d.sekreter_adi || "Sekreter";
+          document.getElementById("ssKurumAd").textContent = (d.kurum_adi || "NexTR") + " · Canlı Sekreter";
+          document.getElementById("ssSekreterAlt").textContent = "Sekreter: " + SEKRETER_AD + " (" + (d.tenant_id || "") + ")";
+          document.getElementById("ssBilgiOzet").textContent = (d.musteri_adi || "Ziyaretçi") + " için canlı sesli hat açık";
+          document.getElementById("ssTurPill").textContent = "Kalan Tur: " + (d.kalan_tur != null ? d.kalan_tur : 40);
+          pill.textContent = "Hat Aktif";
+          pill.className = "nx-ss-pill ok";
+          hataKutu.hidden = true;
+          anaAlan.hidden = false;
+          if (d.karsilama_mesaji) {
+            mesajEkle(SEKRETER_AD, d.karsilama_mesaji, false);
+          }
+        } catch (err) {
+          pill.textContent = "Bağlantı Hatası";
+          pill.className = "nx-ss-pill warn";
+          document.getElementById("ssHataAcik").textContent = "Sunucuya erişilemedi; lütfen daha sonra tekrar deneyin.";
+          hataKutu.hidden = false;
+          anaAlan.hidden = true;
+        }
+      }
+
+      baslat();
+    });
+  </script>
+</body>
+</html>
