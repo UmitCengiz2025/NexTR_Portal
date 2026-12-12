@@ -515,7 +515,7 @@
               '</div>' +
               '<div class="nx-sck-aciklama" data-sck-aciklama="1"></div>' +
               '<div class="nx-sck-altbar">' +
-                '<span data-sck-ipucu="1">Sola: İleri · Sağa: Geri · Yukarı: Dallara · Aşağı: Köke · Tıkla: Aç</span>' +
+                '<span data-sck-ipucu="1">← İleri · → Geri · ↑ Alt · ↓ Üst · Tıkla: Aç</span>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -531,8 +531,7 @@
         var kokSayfaMi = /^\/(?:index\.html)?$/i.test(String((global.location && global.location.pathname) || "/"));
 
         function ipucuMetni(gyroVar) {
-          var taban = "Sola: İleri · Sağa: Geri · Yukarı: Dallara · Aşağı: Köke · Tıkla: Aç";
-          return gyroVar ? (taban + " · Jiroskop") : taban;
+          return "← İleri · → Geri · ↑ Alt · ↓ Üst · Tıkla: Aç";
         }
         if (ipucuEl) ipucuEl.textContent = ipucuMetni(false);
 
