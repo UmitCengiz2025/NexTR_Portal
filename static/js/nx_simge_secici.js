@@ -83,8 +83,13 @@
 
   function htmlKacis(metin) {
     return String(metin == null ? "" : metin).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
     });
+  }
+
+  function kartMetinBicimle(metin) {
+    var guvenli = htmlKacis(metin);
+    return guvenli.replace(/\b(\d+\s*(?:adet|Adet|cihaz|Cihaz))\b/g, '<strong class="nx-sck-sayi">$1</strong>');
   }
 
   var holoGradSayac = 0;
@@ -516,10 +521,10 @@
             kodEl.textContent = String(oge.kisa || oge.id || "").slice(0, 5).toUpperCase();
           }
           icoEl.innerHTML = svgHoloLogoCerceve(oge.svg, oge.viewBox);
-          baslikEl.textContent = oge.baslik || oge.kisa || "";
-          altEl.textContent = oge.alt || "";
+          baslikEl.innerHTML = kartMetinBicimle(oge.baslik || oge.kisa || "");
+          altEl.innerHTML = kartMetinBicimle(oge.alt || "");
           altEl.style.display = oge.alt ? "" : "none";
-          acikEl.textContent = oge.aciklama || "";
+          acikEl.innerHTML = kartMetinBicimle(oge.aciklama || "");
           acikEl.style.display = oge.aciklama ? "" : "none";
           desenUygula();
         };

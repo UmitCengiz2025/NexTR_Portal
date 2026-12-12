@@ -2032,16 +2032,16 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
 }
 
 .nx-sck-baslik {
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.22;
   color: #0f1713;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .nx-sck-alt {
-  font-size: 13.5px;
-  font-weight: 500;
+  font-size: 15.5px;
+  font-weight: 600;
   color: #24302a;
   opacity: 1;
   margin-top: 3px;
@@ -2050,15 +2050,20 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
 
 .nx-sck-aciklama {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
-  line-height: 1.38;
+  line-height: 1.35;
   color: #16201c;
   opacity: 1;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.nx-sck-sayi {
+  font-weight: 800;
+  color: #050a08;
 }
 
 .nx-sck-altbar {
@@ -2068,7 +2073,7 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
   gap: 8px;
   padding-top: 6px;
   border-top: 1px solid rgba(24, 32, 28, 0.16);
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: #2c3832;
   opacity: 1;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
@@ -2090,7 +2095,7 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
     padding-bottom: 16px;
   }
   .nx-secili-cihaz-wrap {
-    max-width: 340px;
+    max-width: 360px;
   }
   .nx-secili-cihaz-kart {
     padding: 15px 15px 11px;
@@ -2101,13 +2106,13 @@ html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
     height: 112px;
   }
   .nx-sck-baslik {
-    font-size: 17.5px;
+    font-size: 20.5px;
   }
   .nx-sck-alt {
-    font-size: 12.5px;
+    font-size: 14.5px;
   }
   .nx-sck-aciklama {
-    font-size: 13px;
+    font-size: 15.5px;
   }
   .nx-sck-holo-pul {
     top: 10px;
