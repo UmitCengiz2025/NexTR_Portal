@@ -32,6 +32,10 @@
     .nx-reh-durum{font-size:12px;min-height:18px;word-break:break-word;}
     .nx-reh-durum.is-ok{color:#047857;font-weight:600;}
     .nx-reh-durum.is-err{color:#b91c1c;font-weight:600;}
+    .nx-reh-ret-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(185,28,28,.12);color:#b91c1c;border:1px solid rgba(185,28,28,.35);margin-left:4px;white-space:nowrap;}
+    html[data-theme="dark"] .nx-reh-ret-badge{background:rgba(248,113,113,.16);color:#fca5a5;border-color:rgba(248,113,113,.4);}
+    .nx-reh-ret-btn{border-color:rgba(185,28,28,.45)!important;color:#b91c1c!important;}
+    html[data-theme="dark"] .nx-reh-ret-btn{border-color:rgba(248,113,113,.45)!important;color:#fca5a5!important;}
     @media (max-width:400px){
       .nx-a5-wrap{padding:6px 8px 16px;}
       .nx-a5-sec{padding:9px 8px;}
@@ -155,6 +159,7 @@
             <option value="">Tüm Durumlar</option>
             <option value="aktif">Aktif</option>
             <option value="pasif">Pasif</option>
+            <option value="ret">RET Engelli</option>
           </select>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -379,8 +384,10 @@
           var modlar = Array.isArray(r.moduller) ? r.moduller : [];
           if (state.filtreGrup && modlar.indexOf(state.filtreGrup) === -1) return false;
           var ak = r.aktif !== false;
-          if (state.filtreDurum === "aktif" && !ak) return false;
+          var retMi = Number(r.ret_kara_liste || 0) === 1 || (r.riza_onayli !== undefined && Number(r.riza_onayli) === 0);
+          if (state.filtreDurum === "aktif" && (!ak || retMi)) return false;
           if (state.filtreDurum === "pasif" && ak) return false;
+          if (state.filtreDurum === "ret" && !retMi) return false;
           if (q) {
             var hay = trNorm((r.ad_soyad || "") + " " + (r.telefon || "") + " " + (r.kurum || "") + " " + (r.eposta || "") + " " + modlar.join(" "));
             if (hay.indexOf(q) === -1) return false;
@@ -411,16 +418,23 @@
               return '<span class="nx-reh-pill">' + esc(GRUP_AD[m] || m) + '</span>';
             }).join("") || '<span style="color:var(--nx-muted);">Grupsuz</span>';
             var sec = Boolean(state.seciliIdler[id]);
+            var retMi = Number(r.ret_kara_liste || 0) === 1 || (r.riza_onayli !== undefined && Number(r.riza_onayli) === 0);
+            var retTitle = r.ret_zamani ? ("RET Zamanı: " + r.ret_zamani + (r.ret_kaynak ? " · " + r.ret_kaynak : "")) : "Kullanıcı RET kara listesinde";
+            var retBadgeHtml = retMi ? '<span class="nx-reh-ret-badge" title="' + esc(retTitle) + '">RET Engelli</span>' : '';
+            var retKaldirBtn = retMi
+              ? ' <button type="button" class="nx-a5-btn nx-reh-ret-btn reh-ret-kaldir-btn" data-id="' + esc(id) + '" style="padding:2px 7px;font-size:10.5px;">RET Kaldır</button>'
+              : '';
             return '<tr>' +
               '<td><input type="checkbox" class="reh-row-chk" data-id="' + esc(id) + '"' + (sec ? ' checked' : '') + ' aria-label="Kişiyi seç"></td>' +
-              '<td><strong>' + esc(r.ad_soyad || "-") + '</strong></td>' +
+              '<td><strong>' + esc(r.ad_soyad || "-") + '</strong>' + retBadgeHtml + '</td>' +
               '<td>' + esc(r.telefon || "-") + '</td>' +
               '<td>' + esc(r.kurum || "-") + (r.eposta ? '<div style="font-size:10.5px;color:var(--nx-muted);">' + esc(r.eposta) + '</div>' : '') + '</td>' +
               '<td>' + modHtml + '</td>' +
-              '<td><button type="button" class="nx-a5-btn reh-toggle-btn" data-id="' + esc(id) + '" style="padding:2px 7px;font-size:10.5px;">' + (r.aktif !== false ? "✓ Aktif" : "Pasif") + '</button>' + (r.bitis_tarihi ? '<div style="font-size:10px;color:var(--nx-muted);">' + esc(r.bitis_tarihi) + '</div>' : '') + '</td>' +
+              '<td><button type="button" class="nx-a5-btn reh-toggle-btn" data-id="' + esc(id) + '" style="padding:2px 7px;font-size:10.5px;">' + (r.aktif !== false ? "✓ Aktif" : "Pasif") + '</button>' + (retMi ? '<div style="font-size:10px;color:#b91c1c;font-weight:600;">Gönderim Engelli</div>' : '') + (r.bitis_tarihi ? '<div style="font-size:10px;color:var(--nx-muted);">' + esc(r.bitis_tarihi) + '</div>' : '') + '</td>' +
               '<td style="white-space:nowrap;">' +
                 '<button type="button" class="nx-a5-btn reh-edit-btn" data-id="' + esc(id) + '" style="padding:2px 7px;font-size:10.5px;">Düzenle</button> ' +
                 '<button type="button" class="nx-a5-btn reh-del-btn" data-id="' + esc(id) + '" style="padding:2px 7px;font-size:10.5px;">Sil</button>' +
+                retKaldirBtn +
               '</td>' +
             '</tr>';
           }).join("");
@@ -798,6 +812,41 @@
           var editBtn = t.closest ? t.closest(".reh-edit-btn") : null;
           var delBtn = t.closest ? t.closest(".reh-del-btn") : null;
           var togBtn = t.closest ? t.closest(".reh-toggle-btn") : null;
+          var retKaldirBtn = t.closest ? t.closest(".reh-ret-kaldir-btn") : null;
+          if (retKaldirBtn) {
+            var rkid = retKaldirBtn.getAttribute("data-id");
+            var rkRow = state.kayitlar.find(function (x) { return String(x.id) === rkid; });
+            var adTel = rkRow ? ((rkRow.ad_soyad || "") + " (" + (rkRow.telefon || "-") + ")") : rkid;
+            if (!window.confirm(adTel + " için RET kara listesini kaldırmak istediğinize emin misiniz?\n\nBu işlem yalnızca kullanıcının açık yeniden bildirim talebi üzerine yapılmalıdır.")) return;
+            try {
+              var rr = await fetch(apiBase() + "/api/rehber/ret-kaldir", {
+                method: "POST",
+                credentials: "include",
+                headers: hdrs({ "Content-Type": "application/json" }),
+                body: JSON.stringify({ id: rkid, telefon: rkRow ? rkRow.telefon : "", onay: true })
+              });
+              var rd = await rr.json().catch(function () { return {}; });
+              if (rr.ok && rd.ok) {
+                await sunucudanYukle();
+                durumYaz("RET kara listesi kaldırıldı: " + adTel, false);
+                return;
+              }
+            } catch (_) {}
+            var lArr = localOku();
+            lArr.forEach(function (x) {
+              if (String(x.id) === rkid) {
+                x.ret_kara_liste = 0;
+                x.riza_onayli = 1;
+                x.ret_zamani = "";
+                x.ret_kaynak = "";
+              }
+            });
+            localYaz(lArr);
+            state.kayitlar = lArr;
+            tabloCiz();
+            durumYaz("RET kara listesi yerel bellekte kaldırıldı: " + adTel, false);
+            return;
+          }
           if (editBtn) {
             var eid = editBtn.getAttribute("data-id");
             var row = state.kayitlar.find(function (x) { return String(x.id) === eid; });
