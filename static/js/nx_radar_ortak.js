@@ -112,15 +112,40 @@
 
     var ALICI_KEY = "nx_radar_wa_alicilar_" + modul;
     var MANUEL_KEY = "nx_mod_" + modul + "_manuel_v2";
-    try {
-      var savedAl = JSON.parse(localStorage.getItem(ALICI_KEY) || "[]");
-      if (Array.isArray(savedAl)) state.alicilar = savedAl;
-    } catch (_) {}
+    function merkeziRehberLocalYukle() {
+      var list = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i) || "";
+          if (k.indexOf("nx_rehber_v1_") === 0 && k.indexOf("_mig") === -1) {
+            var arr = JSON.parse(localStorage.getItem(k) || "[]");
+            if (Array.isArray(arr)) {
+              arr.forEach(function (r) {
+                var mods = Array.isArray(r.moduller) ? r.moduller : [];
+                if (!mods.length || mods.indexOf(modul) !== -1) list.push(r);
+              });
+            }
+          }
+        }
+      } catch (_) {}
+      if (!list.length) {
+        try {
+          var savedAl = JSON.parse(localStorage.getItem(ALICI_KEY) || "[]");
+          if (Array.isArray(savedAl)) list = savedAl;
+        } catch (_) {}
+      }
+      return list;
+    }
+    state.alicilar = merkeziRehberLocalYukle();
     try {
       var savedMn = JSON.parse(localStorage.getItem(MANUEL_KEY) || "[]");
       if (Array.isArray(savedMn)) state.manuelKayitlar = savedMn;
     } catch (_) {}
 
+    function rehberSayfaYolu() {
+      var path = String((window.location && window.location.pathname) || "");
+      return (path.indexOf("/modul/") !== -1) ? "../../rehber/index.html" : "../rehber/index.html";
+    }
     function aliciKaydetLocal() {
       try { localStorage.setItem(ALICI_KEY, JSON.stringify(state.alicilar)); } catch (_) {}
     }
@@ -661,7 +686,12 @@
     }
 
     function sunucudanAlicilariYukle() {
-      fetch(state.apiBase + "/api/admin/bildirim-listesi?modul=" + encodeURIComponent(modul), { credentials: "include" })
+      var hdrs = {};
+      try {
+        var hes = localStorage.getItem("nx_cihaz_hes_v1") || localStorage.getItem("sud_hes_v1") || "";
+        if (hes) hdrs["X-Device-HES"] = hes;
+      } catch (_) {}
+      fetch(state.apiBase + "/api/rehber?modul=" + encodeURIComponent(modul), { credentials: "include", headers: hdrs })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (d) {
           if (d && Array.isArray(d.alicilar)) {
@@ -670,7 +700,9 @@
             waCiz();
           }
         })
-        .catch(function () {});
+        .catch(function () {
+          state.alicilar = merkeziRehberLocalYukle();
+        });
     }
 
     function waCiz() {
@@ -696,17 +728,16 @@
       var pgAl = sayfala(alSuz, state.aliciSayfa, state.aliciBoyut);
       state.aliciSayfa = pgAl.sayfa;
 
-      var alRows = pgAl.parca.length ? pgAl.parca.map(function (a, i) {
-        var idStr = String(a.id || ("loc-" + i));
+      var alRows = pgAl.parca.length ? pgAl.parca.map(function (a) {
         var aktif = a.aktif !== false;
         return '<tr class="' + (aktif ? "nx-row-kazandi" : "nx-row-iade") + '">' +
           '<td><strong>' + esc(a.ad_soyad || "Üye") + '</strong></td>' +
           '<td>' + esc(a.telefon || "-") + '</td>' +
+          '<td>' + esc(a.kurum || "-") + '</td>' +
           '<td>' + esc(a.bitis_tarihi || "Süresiz") + '</td>' +
-          '<td><button type="button" class="nx-a5-btn" data-al-toggle="' + esc(idStr) + '">' + (aktif ? "✓ Aktif" : "Pasif") + '</button></td>' +
-          '<td><button type="button" class="nx-a5-btn" data-al-sil="' + esc(idStr) + '">Sil</button></td>' +
+          '<td>' + (aktif ? "✓ Aktif" : "Pasif") + '</td>' +
           '</tr>';
-      }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Kayıtlı alıcı yok. Yukarıdaki formu veya CSV Yükle butonunu kullanın.</td></tr>';
+      }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Bu grupta kayıtlı alıcı yok. Kişi eklemek veya toplu CSV/Excel yüklemek için Merkezi Rehberi açın.</td></tr>';
 
       var manRows = state.manuelKayitlar.length ? state.manuelKayitlar.map(function (r) {
         return '<tr><td><strong>' + esc(r.kod) + '</strong></td><td>' + esc(r.baslik) + '</td><td>' + esc(r.detay) + '</td><td>' + esc(r.durum) + '</td><td><button type="button" class="nx-a5-btn" data-mn-sil="' + esc(String(r.id)) + '">Sil</button></td></tr>';
@@ -720,12 +751,12 @@
         '    <div style="display:flex;gap:6px;flex-wrap:wrap;">',
         '      <button type="button" class="nx-a5-btn" id="nxWaJsonIndir">JSON İndir</button>',
         '      <button type="button" class="nx-a5-btn" id="nxWaCsvIndir">CSV İndir</button>',
-        '      <label class="nx-a5-btn" style="cursor:pointer;">CSV Alıcı Yükle<input type="file" id="nxWaCsvYukle" accept=".csv,.txt" style="display:none;"></label>',
+        '      <a class="nx-a5-btn nx-a5-btn-primary" href="' + esc(rehberSayfaYolu()) + '">Merkezi Rehberi Yönet</a>',
         '      <button type="button" class="nx-a5-btn" id="nxWaSepetTemizle">Sepeti Temizle (' + state.sepet.length + ')</button>',
         '    </div>',
         '  </div>',
         '  <div style="display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:8px;">',
-        '    <input type="text" id="nxWaManuelTelListe" class="nx-a5-input" value="' + esc(manuelTelStr) + '" placeholder="Sıralı alıcı numaraları (; ile ayırın, ör: 05413863819;054233xxxxx)">',
+        '    <input type="text" id="nxWaManuelTelListe" class="nx-a5-input" value="' + esc(manuelTelStr) + '" placeholder="Ek tek seferlik numaralar (; ile ayırın, ör: 05413863819;054233xxxxx)">',
         '    <textarea id="nxWaMesajMetni" class="nx-a5-input" rows="4">' + esc(mevcutMesaj) + '</textarea>',
         '  </div>',
         '  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">',
@@ -745,18 +776,15 @@
         '</form>',
         '<div class="nx-rad-tbl-wrap" style="margin-bottom:12px;"><table class="nx-rad-tbl"><thead><tr><th>Kod</th><th>Başlık</th><th>Detay</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>' + manRows + '</tbody></table></div>',
 
-        '<!-- ALT PANEL: LISANSLI ALICI LISTESI (AKTIF / PASIF / MANUEL EKLE) -->',
+        '<!-- ALT PANEL: MERKEZI REHBER GRUP OZETI -->',
         '<div style="border:1px solid var(--nx-border);border-radius:8px;padding:10px 12px;">',
         '  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">',
-        '    <strong style="font-size:13px;">' + esc(modul.toUpperCase()) + ' WhatsApp Bildirim &amp; Lisanslı Alıcı Listesi</strong>',
-        '    <button type="button" class="nx-a5-btn" id="nxAlSunucuSync">Sunucu Listesini Çek (:5000)</button>',
+        '    <strong style="font-size:13px;">' + esc(modul.toUpperCase()) + ' Grubu — Merkezi Rehber Alıcıları</strong>',
+        '    <div style="display:flex;gap:6px;flex-wrap:wrap;">',
+        '      <button type="button" class="nx-a5-btn" id="nxAlSunucuSync">Rehberi Yenile (:5000)</button>',
+        '      <a class="nx-a5-btn nx-a5-btn-primary" href="' + esc(rehberSayfaYolu()) + '">Kişi Ekle / Grup Ata</a>',
+        '    </div>',
         '  </div>',
-        '  <form id="nxAlEkleForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-bottom:8px;">',
-        '    <input type="text" id="nxAlAd" class="nx-a5-input" placeholder="Ad Soyad" required>',
-        '    <input type="text" id="nxAlTel" class="nx-a5-input" placeholder="WhatsApp Tel (05xx)" required>',
-        '    <input type="date" id="nxAlBitis" class="nx-a5-input" title="Lisans Bitiş Tarihi">',
-        '    <button type="submit" class="nx-a5-btn nx-a5-btn-primary">+ Alıcı Ekle (Aktif)</button>',
-        '  </form>',
         '  <div class="nx-rad-toolbar">',
         '    <div class="nx-rad-chips">',
         '      <input type="search" id="nxAlAra" class="nx-a5-input" value="' + esc(state.aliciAra) + '" placeholder="Alıcı ad, tel ara..." style="width:165px;padding:4px 8px;">',
@@ -770,7 +798,7 @@
         '      <button type="button" class="nx-rad-sort' + (state.aliciSira === "bitis_asc" ? " is-active" : "") + '" data-al-s="bitis_asc">Bitiş ↑</button>',
         '    </div>',
         '  </div>',
-        '  <div class="nx-rad-tbl-wrap"><table class="nx-rad-tbl"><thead><tr><th>Ad Soyad</th><th>Telefon</th><th>Lisans Bitiş</th><th>Durum</th><th>Sil</th></tr></thead><tbody>' + alRows + '</tbody></table></div>',
+        '  <div class="nx-rad-tbl-wrap"><table class="nx-rad-tbl"><thead><tr><th>Ad Soyad</th><th>Telefon</th><th>Kurum</th><th>Lisans Bitiş</th><th>Durum</th></tr></thead><tbody>' + alRows + '</tbody></table></div>',
         sayfalamaBarHtml("alici", pgAl),
         '</div>'
       ].join("\n");
@@ -797,30 +825,6 @@
         });
         indirDosya("nextr_" + modul + "_radar.csv", "\uFEFF" + sat.join("\n"), "text/csv;charset=utf-8");
       });
-      document.getElementById("nxWaCsvYukle").addEventListener("change", function (ev) {
-        var f = ev.target.files && ev.target.files[0];
-        if (!f) return;
-        var rd = new FileReader();
-        rd.onload = function () {
-          String(rd.result || "").split(/\r?\n/).forEach(function (ln) {
-            var p = ln.split(/[;,\t]+/);
-            if (p.length >= 2) {
-              var t = telNorm(p[1]);
-              if (t && !state.alicilar.some(function (a) { return telNorm(a.telefon) === t; })) {
-                state.alicilar.unshift({ id: "loc-" + Date.now() + "-" + Math.random().toString(16).slice(2, 6), ad_soyad: p[0].trim() || "CSV Üye", telefon: t, moduller: [modul], aktif: true, bitis_tarihi: (p[2] || "").trim() });
-              }
-            } else if (p.length === 1) {
-              var t1 = telNorm(p[0]);
-              if (t1 && !state.alicilar.some(function (a) { return telNorm(a.telefon) === t1; })) {
-                state.alicilar.unshift({ id: "loc-" + Date.now(), ad_soyad: "CSV Üye", telefon: t1, moduller: [modul], aktif: true, bitis_tarihi: "" });
-              }
-            }
-          });
-          aliciKaydetLocal();
-          waCiz();
-        };
-        rd.readAsText(f, "utf-8");
-      });
 
       function tumHedefNumaralar() {
         var list = [];
@@ -842,7 +846,7 @@
         var targets = tumHedefNumaralar();
         var hostK = document.getElementById("nxWaKuyrukHost");
         if (!targets.length) {
-          hostK.innerHTML = '<div style="font-size:12px;color:#b91c1c;">En az bir aktif alıcı veya `;` ile ayrılmış numara girin.</div>';
+          hostK.innerHTML = '<div style="font-size:12px;color:#b91c1c;">Merkezi Rehberde bu grup için aktif alıcı yok veya ek numara girilmedi.</div>';
           return;
         }
         hostK.innerHTML = '<div style="font-size:11.5px;margin-bottom:5px;color:var(--nx-muted);">WhatsApp tek linkte birden çok kişiye otomatik gönderime izin vermediği için <strong>' + targets.length + '</strong> numara sıralı tek-tık kuyruğa alındı:</div>' +
@@ -858,19 +862,24 @@
         var manuelList = String(document.getElementById("nxWaManuelTelListe").value || "").split(/[;,\n]+/).map(telNorm).filter(Boolean);
         var stEl = document.getElementById("nxWaDurumMsg");
         stEl.textContent = "Gönderiliyor...";
-        fetch(state.apiBase + "/api/admin/bildirim-gonder", {
+        var hdrsG = { "Content-Type": "application/json" };
+        try {
+          var hes = localStorage.getItem("nx_cihaz_hes_v1") || localStorage.getItem("sud_hes_v1") || "";
+          if (hes) hdrsG["X-Device-HES"] = hes;
+        } catch (_) {}
+        fetch(state.apiBase + "/api/rehber/toplu-gonder", {
           method: "POST",
           credentials: "include",
-          headers: { "Content-Type": "application/json" },
+          headers: hdrsG,
           body: JSON.stringify({ modul: modul, mesaj: txt, manuel_telefonlar: manuelList, lisansli_dahil: true, gecikme_aktif: true })
         })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (res) {
             if (res.ok && res.j && res.j.ok) {
-              stEl.textContent = "Tamamlandı: " + (res.j.gonderilen || 0) + " kişiye tek tek @Nextr.tr adıyla gönderildi.";
+              stEl.textContent = "Tamamlandı: " + (res.j.basarili || 0) + " / " + (res.j.toplam || 0) + " kişiye tek tek @Nextr.tr adıyla gönderildi.";
               stEl.style.color = "#047857";
             } else {
-              stEl.textContent = (res.j && res.j.hata) || "Sunucu hatası veya Admin oturumu gerekli; 'wa.me Sıralı Kuyruk' butonunu kullanabilirsiniz.";
+              stEl.textContent = (res.j && res.j.hata) || "Sunucu hatası veya oturum gerekli; 'wa.me Sıralı Kuyruk' butonunu kullanabilirsiniz.";
               stEl.style.color = "#b91c1c";
             }
           })
@@ -896,23 +905,6 @@
         b.addEventListener("click", function () { state.aliciSira = b.getAttribute("data-al-s"); state.aliciSayfa = 1; waCiz(); });
       });
       sayfalamaBagla(pane, "alici", waCiz);
-      document.getElementById("nxAlEkleForm").addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var ad = document.getElementById("nxAlAd").value.trim();
-        var tel = telNorm(document.getElementById("nxAlTel").value.trim());
-        var bit = document.getElementById("nxAlBitis").value.trim();
-        if (!ad || !tel) return;
-        var row = { id: "loc-" + Date.now(), ad_soyad: ad, telefon: tel, moduller: [modul], bitis_tarihi: bit, aktif: true };
-        state.alicilar.unshift(row);
-        aliciKaydetLocal();
-        fetch(state.apiBase + "/api/admin/bildirim-listesi", {
-          method: "POST",
-          credentials: "include",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ad_soyad: ad, telefon: tel, moduller: [modul], bitis_tarihi: bit, aktif: true })
-        }).then(sunucudanAlicilariYukle).catch(function () {});
-        waCiz();
-      });
 
       document.getElementById("nxMnForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -930,36 +922,6 @@
           var id = btn.getAttribute("data-mn-sil");
           state.manuelKayitlar = state.manuelKayitlar.filter(function (x) { return String(x.id) !== String(id); });
           manuelKaydetLocal();
-          waCiz();
-        });
-      });
-
-      pane.querySelectorAll("[data-al-toggle]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var id = btn.getAttribute("data-al-toggle");
-          var target = state.alicilar.find(function (x, idx) { return String(x.id || ("loc-" + idx)) === id; });
-          if (target) {
-            target.aktif = !(target.aktif !== false);
-            aliciKaydetLocal();
-            fetch(state.apiBase + "/api/admin/bildirim-listesi", {
-              method: "POST",
-              credentials: "include",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ id: target.id, ad_soyad: target.ad_soyad, telefon: target.telefon, moduller: target.moduller || [modul], bitis_tarihi: target.bitis_tarihi || "", aktif: target.aktif })
-            }).catch(function () {});
-            waCiz();
-          }
-        });
-      });
-
-      pane.querySelectorAll("[data-al-sil]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var id = btn.getAttribute("data-al-sil");
-          state.alicilar = state.alicilar.filter(function (x, idx) { return String(x.id || ("loc-" + idx)) !== id; });
-          aliciKaydetLocal();
-          if (id.indexOf("loc-") !== 0) {
-            fetch(state.apiBase + "/api/admin/bildirim-listesi/" + encodeURIComponent(id), { method: "DELETE", credentials: "include" }).catch(function () {});
-          }
           waCiz();
         });
       });

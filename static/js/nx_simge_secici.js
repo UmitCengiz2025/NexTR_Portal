@@ -743,8 +743,10 @@
           aciBaslat();
         }
 
+        var NO_SWIPE_KART = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe], .nx-vit-drag, .nx-vit-grp-drag, .nx-vit-star, [draggable="true"], #nxOsArgonVisHost, #nxTopArgonWaveHost';
         function onFareBasla(e) {
           if (!e || e.button !== 0) return;
+          if (e.target && e.target.closest && e.target.closest(NO_SWIPE_KART)) return;
           fareBasili = true;
           suruklendi = false;
           kaydirmaDx = 0;
@@ -796,6 +798,7 @@
         function onDokunBasla(e) {
           var t = (e.touches && e.touches[0]) ? e.touches[0] : e;
           if (!t) return;
+          if (e.target && e.target.closest && e.target.closest(NO_SWIPE_KART)) return;
           suruklendi = false;
           kaydirmaDx = 0;
           kaydirmaDy = 0;

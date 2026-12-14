@@ -66,28 +66,29 @@
       </div>
 
       <div class="nx-tb-grid">
-        <!-- 1. ALICI LISTESI VE CSV -->
+        <!-- 1. MERKEZI REHBER ALICI SECIMI -->
         <div class="nx-tb-kart">
           <div class="nx-tb-baslik">
-            <span>1. Alıcı Listesi &amp; CSV İçe Aktar</span>
+            <span>1. Merkezi Rehber &amp; Grup Seçimi</span>
             <span class="nx-a5-badge" id="tbSeciliRozet">0 / 0 Seçili</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <label class="nx-a5-btn" style="cursor:pointer;">
-              CSV / TXT Yükle
-              <input type="file" id="tbCsvDosya" accept=".csv,.txt" style="display:none;">
-            </label>
-            <button type="button" id="tbCsvDisaBtn" class="nx-a5-btn">CSV Dışa Aktar</button>
+            <select id="tbGrupSec" class="nx-a5-input" style="flex:1 1 150px;padding:5px 7px;font-size:12px;" aria-label="Mesaj Grubu Seç">
+              <option value="">Tüm Rehber Grupları</option>
+              <option value="iddaa">İddaa Otonom Radar</option>
+              <option value="mt5">MT5 / ZZ200</option>
+              <option value="kripto">Kripto 100ms</option>
+              <option value="tjk">TJK SİB</option>
+              <option value="sudeloji">Sudeloji Klinik</option>
+              <option value="genel">Genel Duyuru</option>
+            </select>
+            <a class="nx-a5-btn nx-a5-btn-primary" href="../rehber/index.html">Merkezi Rehberde Yönet</a>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" id="tbTumuSecBtn" class="nx-a5-btn">Tümünü Seç</button>
             <button type="button" id="tbSecimTemizleBtn" class="nx-a5-btn">Seçimi Temizle</button>
-            <button type="button" id="tbSeciliSilBtn" class="nx-a5-btn">Seçilileri Sil</button>
+            <button type="button" id="tbRehberYenileBtn" class="nx-a5-btn">Rehberi Yenile</button>
           </div>
-          <form id="tbAliciForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;">
-            <input type="text" id="tbAd" class="nx-a5-input" placeholder="Ad Soyad" required>
-            <input type="text" id="tbTel" class="nx-a5-input" placeholder="WhatsApp Tel (05xx)">
-            <input type="email" id="tbEposta" class="nx-a5-input" placeholder="E-posta adresi" style="grid-column:1 / -1;">
-            <button type="submit" class="nx-a5-btn nx-a5-btn-primary" style="grid-column:1 / -1;">+ Alıcı Ekle &amp; Aktif Et</button>
-          </form>
           <div class="nx-tb-toolbar">
             <input type="search" id="tbAliciAra" class="nx-a5-input" placeholder="Bul (ad, tel, e-posta...)" style="flex:1 1 130px;padding:4px 7px;font-size:11.5px;">
             <select id="tbAliciFiltre" class="nx-a5-input" style="width:auto;flex:0 1 auto;padding:4px 6px;font-size:11.5px;" aria-label="Alıcı Filtre">
@@ -104,7 +105,7 @@
           <div class="nx-a5-table-wrap" style="max-height:240px;overflow-y:auto;">
             <table class="nx-a5-table">
               <thead>
-                <tr><th>Seç</th><th>Ad Soyad</th><th>Telefon</th><th>E-Posta</th><th>Sil</th></tr>
+                <tr><th>Seç</th><th>Ad Soyad</th><th>Telefon</th><th>E-Posta</th><th>Gruplar</th></tr>
               </thead>
               <tbody id="tbAliciBody"></tbody>
             </table>
@@ -211,22 +212,53 @@
         return "http://127.0.0.1:5000";
       }
 
+      var _tbSunucuAlicilar = null;
+      var _tbSecimMap = {};
+
       function aliciOku() {
-        try {
-          var raw = localStorage.getItem(STORE_ALICI);
-          if (raw) {
-            var arr = JSON.parse(raw);
-            if (Array.isArray(arr)) return arr;
+        var ham = [];
+        if (Array.isArray(_tbSunucuAlicilar)) {
+          ham = _tbSunucuAlicilar;
+        } else {
+          try {
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i) || "";
+              if (k.indexOf("nx_rehber_v1_") === 0 && k.indexOf("_mig") === -1) {
+                var arr = JSON.parse(localStorage.getItem(k) || "[]");
+                if (Array.isArray(arr) && arr.length) { ham = ham.concat(arr); }
+              }
+            }
+          } catch (_) {}
+          if (!ham.length) {
+            try {
+              var legacy = JSON.parse(localStorage.getItem(STORE_ALICI) || "[]");
+              if (Array.isArray(legacy)) ham = legacy;
+            } catch (_) {}
           }
-        } catch (_) {}
-        return [];
+        }
+        return ham.map(function (r, idx) {
+          var key = String(r.id || r.telefon || r.tel || r.eposta || idx);
+          var sec = (_tbSecimMap.hasOwnProperty(key)) ? _tbSecimMap[key] : (r.secili !== undefined ? r.secili !== false : r.aktif !== false);
+          return {
+            _key: key,
+            id: r.id || key,
+            ad: r.ad_soyad || r.ad || "-",
+            tel: r.telefon || r.tel || "",
+            eposta: r.eposta || "",
+            moduller: Array.isArray(r.moduller) ? r.moduller : ["genel"],
+            secili: Boolean(sec)
+          };
+        });
       }
 
       function aliciYaz(arr) {
-        try { localStorage.setItem(STORE_ALICI, JSON.stringify(arr || [])); } catch (_) {}
+        (arr || []).forEach(function (r) {
+          if (r && r._key) _tbSecimMap[r._key] = Boolean(r.secili);
+        });
+        try { localStorage.setItem(STORE_ALICI, JSON.stringify((arr || []).map(function (r) { return { ad: r.ad, tel: r.tel, eposta: r.eposta, secili: r.secili }; }))); } catch (_) {}
       }
 
-      var alState = { ara: "", filtre: "tumu", sira: "ad_asc", sayfa: 1, boyut: 20 };
+      var alState = { ara: "", filtre: "tumu", grup: "", sira: "ad_asc", sayfa: 1, boyut: 20 };
       var gecState = { ara: "", filtre: "tumu", sira: "yeni", sayfa: 1, boyut: 20, kayitlar: [] };
 
       function hdrsGetir(ek) {
@@ -291,10 +323,11 @@
         var suz = liste.filter(function (item) {
           var r = item.r || {};
           var sec = r.secili !== false;
+          if (alState.grup && (r.moduller || []).indexOf(alState.grup) === -1) return false;
           if (alState.filtre === "secili" && !sec) return false;
           if (alState.filtre === "pasif" && sec) return false;
           if (q) {
-            var hay = ((r.ad || "") + " " + (r.tel || "") + " " + (r.eposta || "")).toLocaleLowerCase("tr-TR");
+            var hay = ((r.ad || "") + " " + (r.tel || "") + " " + (r.eposta || "") + " " + (r.moduller || []).join(" ")).toLocaleLowerCase("tr-TR");
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
@@ -308,16 +341,16 @@
         alState.sayfa = pg.sayfa;
         alState._pg = pg;
         if (!pg.parca.length) {
-          body.innerHTML = '<tr><td colspan="5" style="color:var(--nx-muted);">Kayıt bulunamadı; CSV/TXT yükleyin veya formdan ekleyin.</td></tr>';
+          body.innerHTML = '<tr><td colspan="5" style="color:var(--nx-muted);">Kayıt bulunamadı; <a href="../rehber/index.html" style="text-decoration:underline;">Merkezi Rehber</a> üzerinden kişi veya CSV/Excel ekleyin.</td></tr>';
         } else {
           body.innerHTML = pg.parca.map(function (item) {
-            var r = item.r, idx = item.idx;
+            var r = item.r;
             return '<tr>' +
-              '<td><input type="checkbox" class="tb-chk" data-idx="' + idx + '"' + (r.secili !== false ? ' checked' : '') + ' aria-label="Alıcı seç"></td>' +
+              '<td><input type="checkbox" class="tb-chk" data-key="' + esc(r._key) + '"' + (r.secili !== false ? ' checked' : '') + ' aria-label="Alıcı seç"></td>' +
               '<td>' + esc(r.ad || "-") + '</td>' +
               '<td>' + esc(r.tel || "-") + '</td>' +
               '<td>' + esc(r.eposta || "-") + '</td>' +
-              '<td><button type="button" class="nx-a5-btn tb-sil" data-idx="' + idx + '" style="padding:2px 7px;font-size:11px;">Sil</button></td>' +
+              '<td>' + esc((r.moduller || []).join(", ") || "genel") + '</td>' +
             '</tr>';
           }).join("");
         }
@@ -325,22 +358,8 @@
 
         body.querySelectorAll(".tb-chk").forEach(function (chk) {
           chk.addEventListener("change", function () {
-            var i = Number(chk.getAttribute("data-idx"));
-            var arr = aliciOku();
-            if (arr[i]) {
-              arr[i].secili = Boolean(chk.checked);
-              aliciYaz(arr);
-              alicilariCiz();
-            }
-          });
-        });
-
-        body.querySelectorAll(".tb-sil").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var i = Number(btn.getAttribute("data-idx"));
-            var arr = aliciOku();
-            arr.splice(i, 1);
-            aliciYaz(arr);
+            var key = chk.getAttribute("data-key");
+            _tbSecimMap[key] = Boolean(chk.checked);
             alicilariCiz();
           });
         });
@@ -503,10 +522,26 @@
           if (savedApi) document.getElementById("tbApiUrl").value = savedApi;
         } catch (_) {}
 
+        async function rehberSunucuCek() {
+          try {
+            var rr = await fetch(apiBaseAl() + "/api/rehber", { cache: "no-store", credentials: "include", headers: hdrsGetir() });
+            if (rr.ok) {
+              var rd = await rr.json();
+              if (rd && Array.isArray(rd.alicilar)) {
+                _tbSunucuAlicilar = rd.alicilar;
+                alicilariCiz();
+              }
+            }
+          } catch (_) {}
+        }
+
         alicilariCiz();
         gecmisTabloCiz();
         apiOzetYukle();
+        rehberSunucuCek();
 
+        document.getElementById("tbGrupSec").addEventListener("change", function (e) { alState.grup = e.target.value || ""; alState.sayfa = 1; alicilariCiz(); });
+        document.getElementById("tbRehberYenileBtn").addEventListener("click", rehberSunucuCek);
         document.getElementById("tbAliciAra").addEventListener("input", function (e) { alState.ara = e.target.value || ""; alState.sayfa = 1; alicilariCiz(); });
         document.getElementById("tbAliciFiltre").addEventListener("change", function (e) { alState.filtre = e.target.value || "tumu"; alState.sayfa = 1; alicilariCiz(); });
         document.getElementById("tbAliciSira").addEventListener("change", function (e) { alState.sira = e.target.value || "ad_asc"; alState.sayfa = 1; alicilariCiz(); });
@@ -517,7 +552,9 @@
         document.getElementById("tbBtnWaKuyruk").addEventListener("click", function () {
           var hostK = document.getElementById("tbWaKuyrukHost");
           var mesaj = String(document.getElementById("tbMesaj").value || "").trim();
-          var sec = aliciOku().filter(function (x) { return x && x.secili !== false && telTemizle(x.tel); });
+          var sec = aliciOku().filter(function (x) {
+            return x && x.secili !== false && (!alState.grup || (x.moduller || []).indexOf(alState.grup) !== -1) && telTemizle(x.tel);
+          });
           if (!mesaj || !sec.length) {
             durumYaz("tbGonderSonuc", "Sıralı kuyruk için mesaj yazın ve WhatsApp numaralı en az bir alıcı seçin.", true);
             return;
@@ -531,89 +568,23 @@
 
         document.getElementById("tbApiTestBtn").addEventListener("click", async function () {
           var ok = await apiOzetYukle();
+          await rehberSunucuCek();
           if (ok) durumYaz("tbGonderSonuc", "Canlı sunucu bağlantısı ve oturum doğrulandı.", false);
         });
 
         document.getElementById("tbOzetYenileBtn").addEventListener("click", apiOzetYukle);
 
-        document.getElementById("tbAliciForm").addEventListener("submit", function (e) {
-          e.preventDefault();
-          var ad = String(document.getElementById("tbAd").value || "").trim();
-          var tel = String(document.getElementById("tbTel").value || "").trim();
-          var ep = String(document.getElementById("tbEposta").value || "").trim();
-          if (!ad && !tel && !ep) return;
-          var arr = aliciOku();
-          arr.push({ ad: ad || tel || ep, tel: tel, eposta: ep, secili: true });
-          aliciYaz(arr);
-          document.getElementById("tbAd").value = "";
-          document.getElementById("tbTel").value = "";
-          document.getElementById("tbEposta").value = "";
-          alicilariCiz();
-        });
-
-        document.getElementById("tbCsvDosya").addEventListener("change", function (e) {
-          var f = e.target && e.target.files && e.target.files[0];
-          if (!f) return;
-          var reader = new FileReader();
-          reader.onload = function () {
-            var lines = String(reader.result || "").split(/\r?\n/);
-            var arr = aliciOku();
-            var eklenen = 0;
-            lines.forEach(function (ln, idx) {
-              var s = ln.trim();
-              if (!s) return;
-              var cols = s.split(/[;,|\t]+/).map(function (c) { return c.trim().replace(/^"|"$/g, ""); });
-              var firstLow = (cols[0] || "").toLowerCase();
-              if (idx === 0 && (firstLow === "ad" || firstLow === "isim" || firstLow === "name" || firstLow === "ad soyad")) return;
-              var tel = "", ep = "", ad = "";
-              cols.forEach(function (c) {
-                if (!c) return;
-                if (c.indexOf("@") !== -1) ep = c;
-                else if (/^[+\d\s()-]{7,}$/.test(c)) tel = c;
-                else if (!ad) ad = c;
-              });
-              if (ad || tel || ep) {
-                arr.push({ ad: ad || tel || ep, tel: tel, eposta: ep, secili: true });
-                eklenen++;
-              }
-            });
-            aliciYaz(arr);
-            alicilariCiz();
-            durumYaz("tbGonderSonuc", "CSV içe aktarma tamamlandı: " + eklenen + " alıcı eklendi.", false);
-            e.target.value = "";
-          };
-          reader.readAsText(f, "UTF-8");
-        });
-
-        document.getElementById("tbCsvDisaBtn").addEventListener("click", function () {
-          var rows = [["Ad Soyad", "Telefon", "E-Posta", "Aktif"]];
-          aliciOku().forEach(function (r) {
-            rows.push([r.ad || "", r.tel || "", r.eposta || "", r.secili !== false ? "1" : "0"]);
-          });
-          var csv = rows.map(function (cols) {
-            return cols.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
-          }).join("\n");
-          var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-          var a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = "nextr_alici_listesi.csv";
-          a.click();
-        });
-
         document.getElementById("tbTumuSecBtn").addEventListener("click", function () {
-          var arr = aliciOku().map(function (r) { r.secili = true; return r; });
+          var arr = aliciOku().map(function (r) {
+            if (!alState.grup || (r.moduller || []).indexOf(alState.grup) !== -1) r.secili = true;
+            return r;
+          });
           aliciYaz(arr);
           alicilariCiz();
         });
 
         document.getElementById("tbSecimTemizleBtn").addEventListener("click", function () {
           var arr = aliciOku().map(function (r) { r.secili = false; return r; });
-          aliciYaz(arr);
-          alicilariCiz();
-        });
-
-        document.getElementById("tbSeciliSilBtn").addEventListener("click", function () {
-          var arr = aliciOku().filter(function (r) { return r && r.secili === false; });
           aliciYaz(arr);
           alicilariCiz();
         });

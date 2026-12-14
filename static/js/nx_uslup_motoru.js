@@ -273,7 +273,9 @@
     var H = "A-Za-z0-9ÇĞİÖŞÜçğıöşüÂÎÛâîû_";
     var S_SOL = "(^|[^" + H + "])";
     var S_SAG = "(?=$|[^" + H + "])";
-    s = s.replace(/\(\s*(?:Kullanıcı|Misafir|kullanıcı|misafir)\s*\)/g, "");
+    s = s.replace(/\(\s*(?:Kullanıcı|Misafir|kullanıcı|misafir|Odyolog|Klinik\s+Odyolog|Akademisyen|Öğrenci|Veli|Yönetici|Admin)\s*\)/gi, "");
+    s = s.replace(/Maestro\s+(?:Odyolog|Akademisyen|Öğrenci|Veli|Yönetici)\s+modu\s+etkin\s*[:.]?\s*/gi, "");
+    s = s.replace(/(?:[,.\-·—]\s*|\s+)(?:Odyolog|Klinik\s+Odyolog|Akademisyen|Öğrenci|Veli|Yönetici)\s*(?:modunda)?\s*[.!?]?\s*$/gi, ".");
     var ifadeler = [
       "Gönlü\\s+güzel\\s+hocam",
       "Canım\\s+kardeşim",
@@ -374,7 +376,7 @@
     var tarzParca = (tarzKod !== "kapali" || doz >= 45 || Math.random() > 0.35)
       ? hitapTemizle(tekrarsizSec(tList, "T_" + tarzKod, kademe))
       : "";
-    var rolParca = (o.rolDahil !== false && Math.random() > 0.45)
+    var rolParca = (o.rolDahil === true)
       ? hitapTemizle(tekrarsizSec(rList, "R_" + rolKod))
       : "";
 
@@ -401,7 +403,7 @@
       "Anlatım tarzı: " + tarzAd + " (hiciv/üslup dozu %" + Math.round(cfg.satireDose) + ").",
       "Ses karakter parametrelerin: Sıcaklık %" + Math.round(k.sicaklik) + ", Canlılık %" + Math.round(k.canlilik) + ", Neşe/Cilveli tını %" + Math.round(k.cilve) + ".",
       "Konuşman kısa, net, papağanlık yapmayan, yol gösterici ve doğrudan ses dinlemeye uygun olsun. Kısaltmaları her zaman açık telaffuz et (örneğin dB HL değil desibel işitme eşiği de).",
-      "Her cümlede veya yanıtta tekrarlayan hitap (hocam, sayın, canım, kardeşim, kızanım, uşağum, evlat, dostum, efendim, üstat gibi) kesinlikle kullanma; doğrudan konuya gir.",
+      "Her cümlede veya yanıtta tekrarlayan hitap (hocam, sayın, canım, kardeşim, kızanım, uşağum, evlat, dostum, efendim, üstat gibi) kesinlikle kullanma ve cümle ya da yanıt sonunda aktif rol adını (Odyolog, Akademisyen, Öğrenci, Veli, Kullanıcı, Yönetici vb.) asla tekrar etme; doğrudan konuya gir.",
       cfg.clinicalLock ? "Tıbbi veya finansal kesin ölçüm değerlerini asla çarpıtma; değerleri net koru." : "Serbest anlatım aktif; kullanıcıyla doğal ve esprili akış kurabilirsin.",
       konu ? ("Aktif bağlam alanı: " + konu + ".") : ""
     ];

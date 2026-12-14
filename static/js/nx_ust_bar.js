@@ -1620,7 +1620,9 @@
     var H = "A-Za-z0-9ÇĞİÖŞÜçğıöşüÂÎÛâîû_";
     var S_SOL = "(^|[^" + H + "])";
     var S_SAG = "(?=$|[^" + H + "])";
-    s = s.replace(/\(\s*(?:Kullanıcı|Misafir|kullanıcı|misafir)\s*\)/g, "");
+    s = s.replace(/\(\s*(?:Kullanıcı|Misafir|kullanıcı|misafir|Odyolog|Klinik\s+Odyolog|Akademisyen|Öğrenci|Veli|Yönetici|Admin)\s*\)/gi, "");
+    s = s.replace(/Maestro\s+(?:Odyolog|Akademisyen|Öğrenci|Veli|Yönetici)\s+modu\s+etkin\s*[:.]?\s*/gi, "");
+    s = s.replace(/(?:[,.\-·—]\s*|\s+)(?:Odyolog|Klinik\s+Odyolog|Akademisyen|Öğrenci|Veli|Yönetici)\s*(?:modunda)?\s*[.!?]?\s*$/gi, ".");
     var ifadeler = [
       "Gönlü\\s+güzel\\s+hocam",
       "Canım\\s+kardeşim",
@@ -2375,7 +2377,7 @@
       if (yol.indexOf("/cihaz/ac40") !== -1) {
         return "Pure tone audiometry console is ready. Start at one kilohertz air conduction, present a tone, and mark the threshold once a response is confirmed.";
       }
-      return "Screen ready in " + b.ad + " mode. Choose a module icon to proceed or review the controls below.";
+      return "Screen ready. Choose a module icon to proceed or review the controls below.";
     }
 
     var ozelRehberler = [
@@ -2435,15 +2437,15 @@
     }
     var uslup = uslupOku();
     if (uslup === "kisa") {
-      return baslik + " ekranı hazır (" + b.ad + ").";
+      return baslik + " ekranı hazır.";
     }
     if (uslup === "egitici") {
-      return baslik + " ekranı " + b.ad + " modunda hazır. " + b.ipucu + " Adım adım ilerlemek için ilgili kontrol butonunu seçin.";
+      return baslik + " ekranı hazır. Adım adım ilerlemek için ilgili kontrol butonunu seçin.";
     }
     if (baslik.toLowerCase().indexOf("nextr.tr") !== -1) {
       return "Ana portal hazır. Çalışmak istediğiniz proje simgesini seçerek alt modülleri açabilir, ardından istediğiniz ekrana doğrudan geçebilirsiniz.";
     }
-    return baslik + " ekranı hazır. Maestro " + b.ad + " modu etkin: " + b.ipucu + " İsterseniz ilgili seçeneğe dokunarak sıradaki adımı başlatabilirsiniz.";
+    return baslik + " ekranı hazır. İsterseniz ilgili seçeneğe dokunarak sıradaki adımı başlatabilirsiniz.";
   }
 
   function ekranYorumla(detay, ops) {
@@ -3885,7 +3887,7 @@
 
   function sabitKonusanCizgiKur() {
     var bar = document.querySelector(".nx-a5-bar");
-    if (!bar || !bar.parentNode || document.getElementById("nxKonusanCizgiBar")) return;
+    if (!bar || !bar.parentNode || document.getElementById("nxKonusanCizgiBar") || document.getElementById("nxOsArgonVisHost")) return;
 
     var kc = document.createElement("div");
     kc.id = "nxKonusanCizgiBar";

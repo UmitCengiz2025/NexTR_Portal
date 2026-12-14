@@ -312,30 +312,17 @@
           <div class="nx-adm-grid-2">
             <div class="nx-ac-ctrl-kutu">
               <div class="nx-ac-ctrl-ust">
-                <span>Lisanslı WhatsApp Alıcısı Ekle / Güncelle</span>
+                <span>Merkezi Rehber &amp; Lisanslı Alıcı Yönetimi</span>
                 <span class="nx-adm-pill" id="waApiDurumPill">Hazır</span>
               </div>
-              <form id="frmWaAliciEkle" style="display:flex;flex-direction:column;gap:8px;">
-                <input type="hidden" id="waEditId" value="">
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;">
-                  <input type="text" id="waAdSoyad" class="nx-a5-input" placeholder="Ad Soyad" required>
-                  <input type="text" id="waKurum" class="nx-a5-input" placeholder="Kurum / Birim (ör. NexTR Merkez)">
-                </div>
-                <input type="text" id="waTelefon" class="nx-a5-input" placeholder="Telefon (+905xxxxxxxxx)" required>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;" id="waModullerChkGrp">
-                  <label><input type="checkbox" name="waMod" value="iddaa" checked> İddaa Otonom Radar</label>
-                  <label><input type="checkbox" name="waMod" value="mt5"> MT5 / ZZ200</label>
-                  <label><input type="checkbox" name="waMod" value="kripto"> Kripto 100ms</label>
-                  <label><input type="checkbox" name="waMod" value="tjk"> TJK SİB</label>
-                  <label><input type="checkbox" name="waMod" value="sudeloji"> Sudeloji Klinik</label>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                  <input type="date" id="waBitisTarih" class="nx-a5-input" style="max-width:170px;" title="Lisans Bitiş Tarihi">
-                  <label style="font-size:12px;"><input type="checkbox" id="waAktifChk" checked> Aktif</label>
-                  <button type="submit" id="btnWaKaydet" class="nx-a5-btn nx-a5-btn-primary">+ Alıcı Kaydet</button>
-                  <button type="button" id="btnWaDuzenleIptal" class="nx-a5-btn nx-a5-btn-compact" hidden>İptal</button>
-                </div>
-              </form>
+              <p style="margin:0 0 10px;font-size:12px;line-height:1.5;color:var(--nx-text-2);">
+                Tüm modül alıcıları, +90 telefon doğrulaması, toplu grup atama ve CSV/Excel (.xlsx) aktarımı tek merkezden yönetilir.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <a class="nx-a5-btn nx-a5-btn-primary" href="../rehber/index.html">Merkezi Rehberi Aç (Kişi Ekle / CSV / Grup)</a>
+                <a class="nx-a5-btn" href="../toplu-bildirim/index.html">Toplu Bildirim &amp; AI Sekreter</a>
+                <button type="button" id="btnWaRehberYenile" class="nx-a5-btn">Rehberi Yenile</button>
+              </div>
             </div>
 
             <div class="nx-ac-ctrl-kutu">
@@ -350,6 +337,7 @@
                   <option value="kripto">Kripto 100ms</option>
                   <option value="tjk">TJK SİB</option>
                   <option value="sudeloji">Sudeloji Klinik</option>
+                  <option value="genel">Genel Duyuru</option>
                 </select>
                 <input type="text" id="waManuelTeller" class="nx-a5-input" placeholder="Ek manuel telefonlar (virgülle +905...)">
                 <textarea id="waGonderMesaj" class="nx-a5-input" rows="3" placeholder="Seçili modülün aktif lisanslı alıcılarına gönderilecek mesaj..."></textarea>
@@ -369,6 +357,7 @@
               <option value="kripto">Kripto 100ms</option>
               <option value="tjk">TJK SİB</option>
               <option value="sudeloji">Sudeloji Klinik</option>
+              <option value="genel">Genel Duyuru</option>
             </select>
             <select id="waFiltreDurum" class="nx-a5-input" style="max-width:120px;" title="Durum Filtresi">
               <option value="">Tüm Durumlar</option>
@@ -885,6 +874,13 @@
       }
       function waLsOku() {
         try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i) || "";
+            if (k.indexOf("nx_rehber_v1_") === 0 && k.indexOf("_mig") === -1) {
+              var arr = JSON.parse(localStorage.getItem(k) || "[]");
+              if (Array.isArray(arr) && arr.length) return { alicilar: arr, loglar: [] };
+            }
+          }
           var d = JSON.parse(localStorage.getItem(WA_LS_KEY) || "null");
           if (d && Array.isArray(d.alicilar)) return d;
         } catch (_) {}
@@ -893,19 +889,7 @@
       function waLsYaz(d) {
         try { localStorage.setItem(WA_LS_KEY, JSON.stringify(d || { alicilar: [], loglar: [] })); } catch (_) {}
       }
-      function waFormTemizle() {
-        document.getElementById("waEditId").value = "";
-        document.getElementById("waAdSoyad").value = "";
-        document.getElementById("waKurum").value = "";
-        document.getElementById("waTelefon").value = "";
-        document.getElementById("waBitisTarih").value = "";
-        document.getElementById("waAktifChk").checked = true;
-        document.querySelectorAll('#waModullerChkGrp input[name="waMod"]').forEach(function (cb) {
-          cb.checked = (cb.value === "iddaa");
-        });
-        document.getElementById("btnWaKaydet").textContent = "+ Alıcı Kaydet";
-        document.getElementById("btnWaDuzenleIptal").hidden = true;
-      }
+      function waFormTemizle() {}
 
       function waKurumSecenekleriniGuncelle(alicilar) {
         var sel = document.getElementById("waFiltreKurum");
@@ -967,7 +951,7 @@
           } else {
             var h = '<table class="nx-adm-table"><thead><tr><th>Ad Soyad</th><th>Kurum</th><th>Telefon</th><th>Modüller</th><th>Bitiş</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>';
             dilim.forEach(function (a) {
-              h += '<tr><td>' + esc(a.ad_soyad) + '</td><td>' + esc(a.kurum || "-") + '</td><td><code>' + esc(a.telefon) + '</code></td><td>' + esc((a.moduller || []).join(", ")) + '</td><td>' + esc(a.bitis_tarihi || "Süresiz") + '</td><td><span class="nx-adm-pill ' + (a.aktif !== false ? 'ok' : 'warn') + '">' + (a.aktif !== false ? 'Aktif' : 'Pasif') + '</span></td><td><div style="display:flex;gap:4px;flex-wrap:wrap;"><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-edit-btn" data-id="' + esc(a.id) + '">Düzenle</button><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-toggle-btn" data-id="' + esc(a.id) + '" data-aktif="' + (a.aktif !== false ? '1' : '0') + '">' + (a.aktif !== false ? 'Pasifleştir' : 'Aktifleştir') + '</button><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-del-btn" data-id="' + esc(a.id) + '">Sil</button></div></td></tr>';
+              h += '<tr><td>' + esc(a.ad_soyad) + '</td><td>' + esc(a.kurum || "-") + '</td><td><code>' + esc(a.telefon) + '</code></td><td>' + esc((a.moduller || []).join(", ")) + '</td><td>' + esc(a.bitis_tarihi || "Süresiz") + '</td><td><span class="nx-adm-pill ' + (a.aktif !== false ? 'ok' : 'warn') + '">' + (a.aktif !== false ? 'Aktif' : 'Pasif') + '</span></td><td><div style="display:flex;gap:4px;flex-wrap:wrap;"><a class="nx-a5-btn nx-a5-btn-compact" href="../rehber/index.html">Rehberde Düzenle</a><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-toggle-btn" data-id="' + esc(a.id) + '" data-aktif="' + (a.aktif !== false ? '1' : '0') + '">' + (a.aktif !== false ? 'Pasifleştir' : 'Aktifleştir') + '</button><button type="button" class="nx-a5-btn nx-a5-btn-compact wa-del-btn" data-id="' + esc(a.id) + '">Sil</button></div></td></tr>';
             });
             host.innerHTML = h + '</tbody></table>';
           }
@@ -1005,91 +989,12 @@
           waTablolariCiz(loc.alicilar || [], loc.loglar || []);
         }
       }
-      document.getElementById("btnWaDuzenleIptal").addEventListener("click", waFormTemizle);
-      document.getElementById("frmWaAliciEkle").addEventListener("submit", async function (ev) {
-        ev.preventDefault();
-        var editId = String(document.getElementById("waEditId").value || "").trim();
-        var modlar = Array.from(document.querySelectorAll('#waModullerChkGrp input[name="waMod"]:checked')).map(function (c) { return c.value; });
-        var payload = {
-          ad_soyad: String(document.getElementById("waAdSoyad").value || "").trim(),
-          kurum: String(document.getElementById("waKurum").value || "").trim(),
-          telefon: String(document.getElementById("waTelefon").value || "").trim(),
-          moduller: modlar,
-          bitis_tarihi: String(document.getElementById("waBitisTarih").value || "").trim(),
-          aktif: Boolean(document.getElementById("waAktifChk").checked)
-        };
-        if (editId && editId.indexOf("LOC-") !== 0) payload.id = editId;
-        try {
-          var r = await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi", {
-            method: "POST",
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          var d = await r.json();
-          if (!r.ok || !d.ok) throw new Error(d.hata || ("HTTP " + r.status));
-          goster((editId ? "Lisanslı WhatsApp alıcısı güncellendi: " : "Lisanslı WhatsApp alıcısı kaydedildi: ") + payload.ad_soyad);
-          waFormTemizle();
-          await waBildirimYukle();
-        } catch (err) {
-          var loc = waLsOku();
-          var gunc = false;
-          if (editId) {
-            for (var idx = 0; idx < loc.alicilar.length; idx++) {
-              if (String(loc.alicilar[idx].id) === editId) {
-                loc.alicilar[idx].ad_soyad = payload.ad_soyad;
-                loc.alicilar[idx].kurum = payload.kurum;
-                loc.alicilar[idx].telefon = payload.telefon;
-                loc.alicilar[idx].moduller = payload.moduller;
-                loc.alicilar[idx].bitis_tarihi = payload.bitis_tarihi;
-                loc.alicilar[idx].aktif = payload.aktif;
-                gunc = true;
-                break;
-              }
-            }
-          }
-          if (!gunc) {
-            loc.alicilar.unshift({
-              id: editId || ("LOC-" + Date.now()),
-              ad_soyad: payload.ad_soyad,
-              kurum: payload.kurum,
-              telefon: payload.telefon,
-              moduller: payload.moduller,
-              bitis_tarihi: payload.bitis_tarihi,
-              aktif: payload.aktif
-            });
-          }
-          waLsYaz(loc);
-          waFormTemizle();
-          waTablolariCiz(loc.alicilar, loc.loglar);
-          goster((gunc ? "Yerel listede güncellendi" : "Yerel listeye eklendi") + " (canlı sunucu yanıtı: " + (err && err.message ? err.message : "erişilemedi") + ").");
-        }
-      });
+      var btnRehYen = document.getElementById("btnWaRehberYenile");
+      if (btnRehYen) btnRehYen.addEventListener("click", waBildirimYukle);
       document.getElementById("waAliciTabloHost").addEventListener("click", async function (ev) {
-        var editBtn = ev.target && ev.target.closest ? ev.target.closest(".wa-edit-btn") : null;
         var delBtn = ev.target && ev.target.closest ? ev.target.closest(".wa-del-btn") : null;
         var togBtn = ev.target && ev.target.closest ? ev.target.closest(".wa-toggle-btn") : null;
-        if (editBtn) {
-          var idEd = editBtn.getAttribute("data-id");
-          var hedef = (WA_HAM_ALICILAR || []).find(function (a) { return String(a.id) === String(idEd); });
-          if (hedef) {
-            document.getElementById("waEditId").value = String(hedef.id || "");
-            document.getElementById("waAdSoyad").value = String(hedef.ad_soyad || "");
-            document.getElementById("waKurum").value = String(hedef.kurum || "");
-            document.getElementById("waTelefon").value = String(hedef.telefon || "");
-            document.getElementById("waBitisTarih").value = String(hedef.bitis_tarihi || "").slice(0, 10);
-            document.getElementById("waAktifChk").checked = (hedef.aktif !== false);
-            var hModlar = Array.isArray(hedef.moduller) ? hedef.moduller : [];
-            document.querySelectorAll('#waModullerChkGrp input[name="waMod"]').forEach(function (cb) {
-              cb.checked = (hModlar.indexOf(cb.value) !== -1);
-            });
-            document.getElementById("btnWaKaydet").textContent = "Değişiklikleri Kaydet";
-            document.getElementById("btnWaDuzenleIptal").hidden = false;
-            var frmEl = document.getElementById("frmWaAliciEkle");
-            if (frmEl && frmEl.scrollIntoView) frmEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            goster("Düzenleniyor: " + (hedef.ad_soyad || ""));
-          }
-        } else if (delBtn) {
+        if (delBtn) {
           var idDel = delBtn.getAttribute("data-id");
           try {
             await fetch(waAnaApiTaban() + "/api/admin/bildirim-listesi/" + encodeURIComponent(idDel), { method: "DELETE", credentials: "include" });

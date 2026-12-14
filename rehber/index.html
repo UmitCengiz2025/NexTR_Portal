@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Merkezi Rehber &amp; Mesaj Grupları · nextr.tr</title>
+  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
+  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261247">
+  <style>
+    .nx-a5-wrap{padding:10px 14px 20px;max-width:1280px;margin:0 auto;box-sizing:border-box;}
+    .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
+    .nx-a5-sec{padding:12px 14px;margin-bottom:12px;box-sizing:border-box;}
+    .nx-reh-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px;}
+    @media (min-width:980px){.nx-reh-grid{grid-template-columns:1.1fr 1fr;}}
+    .nx-reh-box{border:1px solid var(--nx-border,#cbd5e1);border-radius:10px;padding:11px 12px;background:var(--nx-surface,#fff);display:flex;flex-direction:column;gap:8px;min-width:0;box-sizing:border-box;}
+    .nx-reh-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;}
+    .nx-reh-form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;}
+    .nx-reh-mod-chk{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11.5px;align-items:center;}
+    .nx-reh-mod-chk label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;}
+    .nx-reh-pill{display:inline-block;padding:2px 6px;border:1px solid var(--nx-border,#cbd5e1);border-radius:999px;font-size:10.5px;margin:1px 2px 1px 0;background:var(--nx-surface-alt,#f8fafc);white-space:nowrap;}
+    .nx-reh-bulk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border:1px dashed var(--nx-border-strong,#94a3b8);border-radius:8px;background:var(--nx-surface-alt,#f8fafc);margin-bottom:8px;}
+    .nx-reh-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px;}
+    .nx-reh-tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--nx-border,#cbd5e1);border-radius:8px;}
+    .nx-a5-table{width:100%;border-collapse:collapse;font-size:11.5px;}
+    .nx-a5-table th,.nx-a5-table td{padding:6px 7px;border-bottom:1px solid var(--nx-border,#e2e8f0);text-align:left;vertical-align:middle;}
+    .nx-a5-table th{background:var(--nx-surface-alt,#f8fafc);font-weight:600;white-space:nowrap;}
+    .nx-reh-pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--nx-muted);padding-top:8px;}
+    .nx-reh-size.is-active{border-color:var(--nx-accent,#1d4ed8);background:var(--nx-accent-soft,rgba(29,78,216,.12));color:var(--nx-accent,#1d4ed8);font-weight:700;}
+    .nx-reh-durum{font-size:12px;min-height:18px;word-break:break-word;}
+    .nx-reh-durum.is-ok{color:#047857;font-weight:600;}
+    .nx-reh-durum.is-err{color:#b91c1c;font-weight:600;}
+    @media (max-width:400px){
+      .nx-a5-wrap{padding:6px 8px 16px;}
+      .nx-a5-sec{padding:9px 8px;}
+      .nx-reh-box{padding:9px 8px;}
+      .nx-reh-form-row{grid-template-columns:1fr;}
+    }
+  </style>
+  <script src="../config.js?v=20261247"></script>
+  <script src="../static/js/nx_tema_tekil.js?v=20261247"></script>
+  <script src="../static/js/nx_ikon_yonetici.js?v=20261247"></script>
+  <script src="../static/js/nx_ses_gorsellestirici.js?v=20261247"></script>
+  <script src="../static/js/nx_ust_bar.js?v=20261247" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
+        <div class="nx-a5-title-group">
+          <h1 id="reh-h1" class="nx-a5-brand" style="margin:0;font-size:17px;">Merkezi Rehber</h1>
+          <span class="nx-a5-subtitle">Kullanıcıya özel izole rehber · Toplu grup · CSV / Excel</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="../index.html" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="reh-h1">
+      <div class="nx-reh-toolbar" style="margin-bottom:10px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="nx-a5-badge" id="rehSahipRozet">Sahip: yerel</span>
+          <span class="nx-a5-badge" id="rehToplamRozet">0 Kişi</span>
+          <span class="nx-a5-badge" id="rehApiRozet">Yerel Önbellek</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <label class="nx-a5-btn nx-a5-btn-primary" style="cursor:pointer;">
+            CSV / Excel (.xlsx) Yükle
+            <input type="file" id="rehDosyaInp" accept=".csv,.txt,.xlsx,.xlsm" style="display:none;">
+          </label>
+          <button type="button" id="rehCsvIndirBtn" class="nx-a5-btn">CSV İndir</button>
+          <button type="button" id="rehXlsxIndirBtn" class="nx-a5-btn">Excel (.xlsx) İndir</button>
+          <button type="button" id="rehSyncBtn" class="nx-a5-btn">Sunucu ile Eşitle</button>
+          <a class="nx-a5-btn" href="../toplu-bildirim/index.html">Toplu Bildirime Git</a>
+        </div>
+      </div>
+
+      <div id="rehDurum" class="nx-reh-durum" role="status" style="margin-bottom:8px;"></div>
+
+      <div class="nx-reh-grid">
+        <form id="rehKisiForm" class="nx-reh-box">
+          <input type="hidden" id="rehEditId" value="">
+          <div class="nx-reh-head">
+            <span id="rehFormBaslik">Kişi Ekle / Güncelle</span>
+            <button type="button" id="rehFormIptalBtn" class="nx-a5-btn" hidden style="padding:2px 8px;font-size:11px;">İptal</button>
+          </div>
+          <div class="nx-reh-form-row">
+            <input type="text" id="rehAdInp" class="nx-a5-input" placeholder="Ad Soyad" required>
+            <input type="text" id="rehTelInp" class="nx-a5-input" placeholder="Telefon (+905xxxxxxxxx)">
+            <input type="text" id="rehKurumInp" class="nx-a5-input" placeholder="Kurum / Klinik / Not">
+            <input type="email" id="rehEpostaInp" class="nx-a5-input" placeholder="E-posta adresi">
+            <input type="date" id="rehBitisInp" class="nx-a5-input" title="Lisans Bitiş Tarihi">
+          </div>
+          <div class="nx-reh-mod-chk" id="rehFormModuller">
+            <strong style="font-size:11.5px;">Mesaj Grupları:</strong>
+            <label><input type="checkbox" value="genel" checked> Genel Duyuru</label>
+            <label><input type="checkbox" value="iddaa"> İddaa Radar</label>
+            <label><input type="checkbox" value="mt5"> MT5 / ZZ200</label>
+            <label><input type="checkbox" value="kripto"> Kripto 100ms</label>
+            <label><input type="checkbox" value="tjk"> TJK SİB</label>
+            <label><input type="checkbox" value="sudeloji"> Sudeloji Klinik</label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;">
+            <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="checkbox" id="rehAktifChk" checked> Aktif Alıcı
+            </label>
+            <button type="submit" id="rehKaydetBtn" class="nx-a5-btn nx-a5-btn-primary">+ Rehbere Kaydet</button>
+          </div>
+        </form>
+
+        <div class="nx-reh-box">
+          <div class="nx-reh-head">
+            <span>Seçili Kişilere Toplu Grup İşlemi</span>
+            <span class="nx-a5-badge" id="rehSeciliSayiRozet">0 Seçili</span>
+          </div>
+          <div class="nx-reh-mod-chk" id="rehTopluModuller">
+            <label><input type="checkbox" value="iddaa"> İddaa Radar</label>
+            <label><input type="checkbox" value="mt5"> MT5 / ZZ200</label>
+            <label><input type="checkbox" value="kripto"> Kripto 100ms</label>
+            <label><input type="checkbox" value="tjk"> TJK SİB</label>
+            <label><input type="checkbox" value="sudeloji"> Sudeloji Klinik</label>
+            <label><input type="checkbox" value="genel"> Genel Duyuru</label>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="rehTopluAtaBtn" class="nx-a5-btn nx-a5-btn-primary">Seçilenlere Toplu Grup Ata</button>
+            <button type="button" id="rehTopluCikarBtn" class="nx-a5-btn">Seçilenlerden Gruptan Çıkar</button>
+            <button type="button" id="rehTopluSilBtn" class="nx-a5-btn">Seçilenleri Sil</button>
+          </div>
+          <div style="font-size:11px;color:var(--nx-muted);line-height:1.45;">
+            Bu rehber tüm NexTR modüllerinin (İddaa, MT5, Kripto, TJK, Sudeloji, Toplu Bildirim ve Admin) tek alıcı kaynağıdır. Mükerrer numaralar otomatik birleştirilir ve +90 formatına dönüştürülür.
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-reh-toolbar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1 1 260px;">
+          <input type="search" id="rehAraInp" class="nx-a5-input" placeholder="Bul (Ad Soyad, Telefon, Kurum, E-Posta...)" style="flex:1 1 180px;max-width:290px;">
+          <select id="rehFiltreGrup" class="nx-a5-input" style="width:auto;" aria-label="Grup Filtrele">
+            <option value="">Tüm Gruplar</option>
+            <option value="iddaa">İddaa Otonom Radar</option>
+            <option value="mt5">MT5 / ZZ200</option>
+            <option value="kripto">Kripto 100ms</option>
+            <option value="tjk">TJK SİB</option>
+            <option value="sudeloji">Sudeloji Klinik</option>
+            <option value="genel">Genel Duyuru</option>
+          </select>
+          <select id="rehFiltreDurum" class="nx-a5-input" style="width:auto;" aria-label="Durum Filtrele">
+            <option value="">Tüm Durumlar</option>
+            <option value="aktif">Aktif</option>
+            <option value="pasif">Pasif</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <select id="rehSiraSel" class="nx-a5-input" style="width:auto;" aria-label="Sırala">
+            <option value="ad_asc">Ad Soyad (A–Z)</option>
+            <option value="ad_desc">Ad Soyad (Z–A)</option>
+            <option value="kurum_asc">Kurum (A–Z)</option>
+            <option value="bitis_asc">Bitiş Tarihi ↑</option>
+            <option value="yeni">Son Güncellenen</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="nx-reh-tbl-wrap">
+        <table class="nx-a5-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="rehTumuChk" aria-label="Sayfadaki tümünü seç"></th>
+              <th>Ad Soyad</th>
+              <th>Telefon (+90)</th>
+              <th>Kurum / E-Posta</th>
+              <th>Mesaj Grupları</th>
+              <th>Durum / Bitiş</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="rehTabloBody"></tbody>
+        </table>
+      </div>
+      <div class="nx-reh-pager" id="rehPagerHost"></div>
+
+      <div class="nx-a5-footer">
+        <span>nextr.tr · Kullanıcı Bazlı İzole Merkezi Rehber</span>
+        <a href="../index.html">Ana Portal</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var GRUP_AD = {
+        iddaa: "İddaa Radar",
+        mt5: "MT5 / ZZ200",
+        kripto: "Kripto 100ms",
+        tjk: "TJK SİB",
+        sudeloji: "Sudeloji Klinik",
+        genel: "Genel Duyuru"
+      };
+      var state = {
+        kayitlar: [],
+        seciliIdler: {},
+        ara: "",
+        filtreGrup: "",
+        filtreDurum: "",
+        sira: "ad_asc",
+        sayfa: 1,
+        boyut: 20,
+        canliApi: false
+      };
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function trNorm(s) {
+        return String(s || "").toLocaleLowerCase("tr-TR").replace(/\u0307/g, "").trim();
+      }
+
+      function telNorm(raw) {
+        var d = String(raw || "").replace(/\D/g, "");
+        if (!d) return "";
+        if (d.indexOf("00") === 0) d = d.slice(2);
+        if (d.length === 10 && d[0] === "5") d = "90" + d;
+        else if (d.length === 11 && d.indexOf("05") === 0) d = "9" + d;
+        if (d.length < 10 || d.length > 15) return "";
+        return "+" + d;
+      }
+
+      function apiBase() {
+        try {
+          var v = (window.NEXTR_CONFIG && window.NEXTR_CONFIG.API_BASE) || localStorage.getItem("nx_toplu_api_base_v1") || "";
+          if (v) return String(v).replace(/\/+$/, "");
+        } catch (_) {}
+        var loc = window.location;
+        if (loc && (loc.hostname === "127.0.0.1" || loc.hostname === "localhost") && loc.port === "5000") return "";
+        return "http://127.0.0.1:5000";
+      }
+
+      function ownerKimlik() {
+        try {
+          var auth = JSON.parse(localStorage.getItem("nx_auth_session_v1") || localStorage.getItem("nx_uye_v1") || "null");
+          if (auth && (auth.kullanici_adi || auth.hes_kodu || auth.ad)) {
+            return String(auth.kullanici_adi || auth.hes_kodu || auth.ad).trim().toLowerCase().replace(/[^a-z0-9_.\-@]/g, "") || "yerel";
+          }
+          var hes = localStorage.getItem("nx_cihaz_hes_v1") || localStorage.getItem("sud_hes_v1") || "";
+          if (hes) return String(hes).trim().toLowerCase().replace(/[^a-z0-9_.\-@]/g, "");
+        } catch (_) {}
+        return "yerel";
+      }
+
+      function storeKey() {
+        return "nx_rehber_v1_" + ownerKimlik();
+      }
+
+      function hdrs(ek) {
+        var h = Object.assign({}, ek || {});
+        try {
+          var hes = localStorage.getItem("nx_cihaz_hes_v1") || localStorage.getItem("sud_hes_v1") || "";
+          if (hes) h["X-Device-HES"] = hes;
+        } catch (_) {}
+        return h;
+      }
+
+      function durumYaz(msg, hata) {
+        var el = document.getElementById("rehDurum");
+        if (!el) return;
+        el.textContent = msg || "";
+        el.className = "nx-reh-durum " + (hata ? "is-err" : "is-ok");
+      }
+
+      function eskiVerileriBirlestir(mevcut) {
+        var out = Array.isArray(mevcut) ? mevcut.slice() : [];
+        var seenTel = {};
+        out.forEach(function (r) { var t = telNorm(r.telefon); if (t) seenTel[t] = r; });
+
+        function ekleVeyaBirlestir(ad, tel, ep, kurum, modlar, bitis, aktif) {
+          var t = telNorm(tel);
+          if (!t && !ep) return;
+          var gr = (Array.isArray(modlar) && modlar.length) ? modlar.slice() : ["genel"];
+          if (t && seenTel[t]) {
+            gr.forEach(function (m) { if (seenTel[t].moduller.indexOf(m) === -1) seenTel[t].moduller.push(m); });
+            if (!seenTel[t].eposta && ep) seenTel[t].eposta = ep;
+            if (!seenTel[t].kurum && kurum) seenTel[t].kurum = kurum;
+            return;
+          }
+          var row = {
+            id: "RH-" + Math.random().toString(16).slice(2, 10).toUpperCase(),
+            owner_id: ownerKimlik(),
+            ad_soyad: String(ad || t || ep || "Üye").trim(),
+            telefon: t,
+            eposta: String(ep || "").trim(),
+            kurum: String(kurum || "").trim(),
+            moduller: gr,
+            bitis_tarihi: String(bitis || "").slice(0, 10),
+            aktif: aktif !== false,
+            guncelleme_tarihi: new Date().toISOString().slice(0, 19).replace("T", " ")
+          };
+          out.unshift(row);
+          if (t) seenTel[t] = row;
+        }
+
+        try {
+          var tb = JSON.parse(localStorage.getItem("nx_toplu_alicilar_v1") || "[]");
+          if (Array.isArray(tb)) tb.forEach(function (x) { ekleVeyaBirlestir(x.ad, x.tel, x.eposta, "", ["genel"], "", x.secili !== false); });
+        } catch (_) {}
+        try {
+          var adm = JSON.parse(localStorage.getItem("nx_wa_bildirim_listesi_v1") || "{}");
+          if (adm && Array.isArray(adm.alicilar)) adm.alicilar.forEach(function (x) { ekleVeyaBirlestir(x.ad_soyad, x.telefon, x.eposta, x.kurum, x.moduller, x.bitis_tarihi, x.aktif); });
+        } catch (_) {}
+        ["iddaa", "tjk", "kripto", "mt5"].forEach(function (m) {
+          try {
+            var rad = JSON.parse(localStorage.getItem("nx_rad_" + m + "_alicilar_v1") || "[]");
+            if (Array.isArray(rad)) rad.forEach(function (x) { ekleVeyaBirlestir(x.ad_soyad, x.telefon, x.eposta, x.kurum, x.moduller || [m], x.bitis_tarihi, x.aktif); });
+          } catch (_) {}
+        });
+        return out;
+      }
+
+      function localOku() {
+        var raw = [];
+        try {
+          var s = localStorage.getItem(storeKey());
+          if (s) {
+            var p = JSON.parse(s);
+            if (Array.isArray(p)) raw = p;
+          }
+        } catch (_) {}
+        var mig = localStorage.getItem(storeKey() + "_mig");
+        if (!mig) {
+          raw = eskiVerileriBirlestir(raw);
+          localYaz(raw);
+          try { localStorage.setItem(storeKey() + "_mig", "1"); } catch (_) {}
+        }
+        return raw;
+      }
+
+      function localYaz(arr) {
+        try { localStorage.setItem(storeKey(), JSON.stringify(arr || [])); } catch (_) {}
+        // Toplu Bildirim & Radar cache'lerini senkron tut
+        try {
+          var tb = (arr || []).map(function (a) { return { ad: a.ad_soyad, tel: a.telefon, eposta: a.eposta || "", secili: a.aktif !== false }; });
+          localStorage.setItem("nx_toplu_alicilar_v1", JSON.stringify(tb));
+        } catch (_) {}
+      }
+
+      function seciliModuller(containerId) {
+        return Array.prototype.slice.call(document.querySelectorAll("#" + containerId + " input[type='checkbox']:checked"))
+          .map(function (c) { return c.value; });
+      }
+
+      function sayfala(arr, sayfa, boyut) {
+        var b = [20, 50, 100].indexOf(Number(boyut)) !== -1 ? Number(boyut) : 20;
+        var top = arr.length;
+        var topSyf = Math.max(1, Math.ceil(top / b));
+        var s = Math.max(1, Math.min(topSyf, Number(sayfa) || 1));
+        var bas = (s - 1) * b;
+        var parca = arr.slice(bas, bas + b);
+        return { parca: parca, sayfa: s, boyut: b, toplamSayfa: topSyf, bas: top ? bas + 1 : 0, bit: bas + parca.length, toplam: top };
+      }
+
+      function guncelleSeciliRozet() {
+        var cnt = Object.keys(state.seciliIdler).filter(function (k) { return state.seciliIdler[k]; }).length;
+        var el = document.getElementById("rehSeciliSayiRozet");
+        if (el) el.textContent = cnt + " Seçili";
+      }
+
+      function tabloCiz() {
+        var q = trNorm(state.ara);
+        var suz = state.kayitlar.filter(function (r) {
+          var modlar = Array.isArray(r.moduller) ? r.moduller : [];
+          if (state.filtreGrup && modlar.indexOf(state.filtreGrup) === -1) return false;
+          var ak = r.aktif !== false;
+          if (state.filtreDurum === "aktif" && !ak) return false;
+          if (state.filtreDurum === "pasif" && ak) return false;
+          if (q) {
+            var hay = trNorm((r.ad_soyad || "") + " " + (r.telefon || "") + " " + (r.kurum || "") + " " + (r.eposta || "") + " " + modlar.join(" "));
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        }).slice();
+
+        suz.sort(function (a, b) {
+          if (state.sira === "ad_desc") return String(b.ad_soyad || "").localeCompare(String(a.ad_soyad || ""), "tr");
+          if (state.sira === "kurum_asc") return String(a.kurum || "").localeCompare(String(b.kurum || ""), "tr");
+          if (state.sira === "bitis_asc") return String(a.bitis_tarihi || "9999").localeCompare(String(b.bitis_tarihi || "9999"));
+          if (state.sira === "yeni") return String(b.guncelleme_tarihi || "").localeCompare(String(a.guncelleme_tarihi || ""));
+          return String(a.ad_soyad || "").localeCompare(String(b.ad_soyad || ""), "tr");
+        });
+
+        var pg = sayfala(suz, state.sayfa, state.boyut);
+        state.sayfa = pg.sayfa;
+        document.getElementById("rehToplamRozet").textContent = state.kayitlar.length + " Kişi";
+        document.getElementById("rehSahipRozet").textContent = "Sahip: " + ownerKimlik();
+
+        var tbody = document.getElementById("rehTabloBody");
+        if (!pg.parca.length) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--nx-muted);padding:14px;">Kayıt bulunamadı. Yeni kişi ekleyin veya CSV/Excel yükleyin.</td></tr>';
+        } else {
+          tbody.innerHTML = pg.parca.map(function (r) {
+            var id = String(r.id);
+            var modHtml = (r.moduller || []).map(function (m) {
+              return '<span class="nx-reh-pill">' + esc(GRUP_AD[m] || m) + '</span>';
+            }).join("") || '<span style="color:var(--nx-muted);">Grupsuz</span>';
+            var sec = Boolean(state.seciliIdler[id]);
+            return '<tr>' +
+              '<td><input type="checkbox" class="reh-row-chk" data-id="' + esc(id) + '"' + (sec ? ' checked' : '') + ' aria-label="Kişiyi seç"></td>' +
+              '<td><strong>' + esc(r.ad_soyad || "-") + '</strong></td>' +
+              '<td>' + esc(r.telefon || "-") + '</td>' +
+              '<td>' + esc(r.kurum || "-") + (r.eposta ? '<div style="font-size:10.5px;color:var(--nx-muted);">' + esc(r.eposta) + '</div>' : '') + '</td>' +
+              '<td>' + modHtml + '</td>' +
+              '<td><button type="button" class="nx-a5-btn reh-toggle-btn" data-id="' + esc(id) + '" style="padding:2px 7px;font-size:10.5px;">' + (r.aktif !== false ? "✓ Aktif" : "Pasif") + '</button>' + (r.bitis_tarihi ? '<div style="font-size:10px;color:var(--nx-muted);">' + esc(r.bitis_tarihi) + '</div>' : '') + '</td>' +
+              '<td style="white-space:nowrap;">' +
+                '<button type="button" class="nx-a5-btn reh-edit-btn" data-id="' + esc(id) + '" style="padding:2px 7px;font-size:10.5px;">Düzenle</button> ' +
+                '<button type="button" class="nx-a5-btn reh-del-btn" data-id="' + esc(id) + '" style="padding:2px 7px;font-size:10.5px;">Sil</button>' +
+              '</td>' +
+            '</tr>';
+          }).join("");
+        }
+
+        var pager = document.getElementById("rehPagerHost");
+        var sizeBtns = [20, 50, 100].map(function (sz) {
+          return '<button type="button" class="nx-a5-btn nx-reh-size' + (pg.boyut === sz ? " is-active" : "") + '" data-sz="' + sz + '" style="padding:2px 7px;font-size:11px;">' + sz + '</button>';
+        }).join("");
+        pager.innerHTML =
+          '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;"><span>Satır:</span>' + sizeBtns + '<span>· <strong>' + pg.bas + '–' + pg.bit + '</strong> / ' + pg.toplam + '</span></div>' +
+          '<div style="display:flex;gap:5px;align-items:center;">' +
+            '<button type="button" class="nx-a5-btn" data-p="prev"' + (pg.sayfa <= 1 ? ' disabled' : '') + ' style="padding:2px 8px;font-size:11px;">Önceki</button>' +
+            '<span>Sayfa <strong>' + pg.sayfa + '</strong> / ' + pg.toplamSayfa + '</span>' +
+            '<button type="button" class="nx-a5-btn" data-p="next"' + (pg.sayfa >= pg.toplamSayfa ? ' disabled' : '') + ' style="padding:2px 8px;font-size:11px;">Sonraki</button>' +
+          '</div>';
+
+        pager.querySelectorAll("[data-sz]").forEach(function (b) {
+          b.addEventListener("click", function () { state.boyut = Number(b.getAttribute("data-sz")) || 20; state.sayfa = 1; tabloCiz(); });
+        });
+        pager.querySelectorAll("[data-p]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.sayfa = Math.max(1, state.sayfa + (b.getAttribute("data-p") === "next" ? 1 : -1));
+            tabloCiz();
+          });
+        });
+
+        var tumuChk = document.getElementById("rehTumuChk");
+        if (tumuChk) tumuChk.checked = pg.parca.length > 0 && pg.parca.every(function (r) { return Boolean(state.seciliIdler[String(r.id)]); });
+        guncelleSeciliRozet();
+      }
+
+      async function sunucudanYukle() {
+        var roz = document.getElementById("rehApiRozet");
+        try {
+          var r = await fetch(apiBase() + "/api/rehber", { credentials: "include", headers: hdrs() });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          var d = await r.json();
+          if (d && d.ok && Array.isArray(d.alicilar)) {
+            state.canliApi = true;
+            state.kayitlar = d.alicilar;
+            localYaz(state.kayitlar);
+            if (roz) roz.textContent = "Canlı Sunucu (:5000)";
+            tabloCiz();
+            return true;
+          }
+        } catch (_) {}
+        state.canliApi = false;
+        if (roz) roz.textContent = "Yerel Önbellek";
+        state.kayitlar = localOku();
+        tabloCiz();
+        return false;
+      }
+
+      function formuTemizle() {
+        document.getElementById("rehEditId").value = "";
+        document.getElementById("rehAdInp").value = "";
+        document.getElementById("rehTelInp").value = "";
+        document.getElementById("rehKurumInp").value = "";
+        document.getElementById("rehEpostaInp").value = "";
+        document.getElementById("rehBitisInp").value = "";
+        document.getElementById("rehAktifChk").checked = true;
+        document.querySelectorAll("#rehFormModuller input[type='checkbox']").forEach(function (c) { c.checked = (c.value === "genel"); });
+        document.getElementById("rehFormBaslik").textContent = "Kişi Ekle / Güncelle";
+        document.getElementById("rehKaydetBtn").textContent = "+ Rehbere Kaydet";
+        document.getElementById("rehFormIptalBtn").hidden = true;
+      }
+
+      async function kisiKaydet(payload) {
+        try {
+          var r = await fetch(apiBase() + "/api/rehber", {
+            method: "POST",
+            credentials: "include",
+            headers: hdrs({ "Content-Type": "application/json" }),
+            body: JSON.stringify(payload)
+          });
+          var d = await r.json();
+          if (!r.ok || !d.ok) throw new Error(d.hata || ("HTTP " + r.status));
+          await sunucudanYukle();
+          durumYaz("Rehber kaydı sunucuya kaydedildi: " + payload.ad_soyad, false);
+          return;
+        } catch (_) {}
+
+        var arr = localOku();
+        var tel = telNorm(payload.telefon);
+        var idx = -1;
+        if (payload.id) idx = arr.findIndex(function (x) { return String(x.id) === String(payload.id); });
+        else if (tel) idx = arr.findIndex(function (x) { return telNorm(x.telefon) === tel; });
+        var simdi = new Date().toISOString().slice(0, 19).replace("T", " ");
+        if (idx >= 0) {
+          var e = arr[idx];
+          e.ad_soyad = payload.ad_soyad;
+          e.telefon = tel;
+          e.kurum = payload.kurum || "";
+          e.eposta = payload.eposta || "";
+          e.bitis_tarihi = payload.bitis_tarihi || "";
+          e.aktif = payload.aktif !== false;
+          e.moduller = payload.moduller && payload.moduller.length ? payload.moduller : ["genel"];
+          e.guncelleme_tarihi = simdi;
+        } else {
+          arr.unshift({
+            id: "RH-" + Math.random().toString(16).slice(2, 10).toUpperCase(),
+            owner_id: ownerKimlik(),
+            ad_soyad: payload.ad_soyad,
+            telefon: tel,
+            kurum: payload.kurum || "",
+            eposta: payload.eposta || "",
+            bitis_tarihi: payload.bitis_tarihi || "",
+            aktif: payload.aktif !== false,
+            moduller: payload.moduller && payload.moduller.length ? payload.moduller : ["genel"],
+            guncelleme_tarihi: simdi
+          });
+        }
+        localYaz(arr);
+        state.kayitlar = arr;
+        tabloCiz();
+        durumYaz("Rehber kaydı yerel belleğe kaydedildi: " + payload.ad_soyad, false);
+      }
+
+      async function topluGrupUygula(islem) {
+        var ids = Object.keys(state.seciliIdler).filter(function (k) { return state.seciliIdler[k]; });
+        var mods = seciliModuller("rehTopluModuller");
+        if (!ids.length) { durumYaz("Önce tablodan en az bir kişi seçin.", true); return; }
+        if (!mods.length) { durumYaz("Atanacak veya çıkarılacak en az bir mesaj grubu işaretleyin.", true); return; }
+
+        try {
+          var r = await fetch(apiBase() + "/api/rehber/toplu-grup", {
+            method: "POST",
+            credentials: "include",
+            headers: hdrs({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ kayit_idler: ids, moduller: mods, islem: islem })
+          });
+          var d = await r.json();
+          if (r.ok && d.ok) {
+            await sunucudanYukle();
+            durumYaz(d.guncellenen + " kişi için toplu grup (" + (islem === "ekle" ? "atama" : "çıkarma") + ") uygulandı.", false);
+            return;
+          }
+        } catch (_) {}
+
+        var arr = localOku();
+        var say = 0;
+        arr.forEach(function (row) {
+          if (!state.seciliIdler[String(row.id)]) return;
+          var mevcut = Array.isArray(row.moduller) ? row.moduller.slice() : [];
+          if (islem === "ekle") {
+            mods.forEach(function (m) { if (mevcut.indexOf(m) === -1) mevcut.push(m); });
+          } else {
+            mevcut = mevcut.filter(function (m) { return mods.indexOf(m) === -1; });
+          }
+          row.moduller = mevcut;
+          say++;
+        });
+        localYaz(arr);
+        state.kayitlar = arr;
+        tabloCiz();
+        durumYaz(say + " kişi güncellendi.", false);
+      }
+
+      function csvSatirAyir(ln, delim) {
+        var cols = [];
+        var cur = "";
+        var inQ = false;
+        for (var i = 0; i < ln.length; i++) {
+          var ch = ln[i];
+          if (inQ) {
+            if (ch === '"' && ln[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else cur += ch;
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === delim) { cols.push(cur.trim()); cur = ""; }
+            else cur += ch;
+          }
+        }
+        cols.push(cur.trim());
+        return cols;
+      }
+
+      function csvMetinIceAktarLocal(txt) {
+        var lines = String(txt || "").replace(/^\uFEFF/, "").split(/\r?\n/).filter(function (s) { return s.trim(); });
+        if (!lines.length) return 0;
+        var delim = lines[0].indexOf(";") !== -1 ? ";" : ",";
+        var arr = localOku();
+        var byTel = {};
+        arr.forEach(function (a) { var t = telNorm(a.telefon); if (t) byTel[t] = a; });
+        var eklenen = 0;
+        lines.forEach(function (ln, idx) {
+          var cols = csvSatirAyir(ln, delim);
+          var c0 = trNorm(cols[0] || "");
+          if (idx === 0 && (c0.indexOf("ad") !== -1 || c0.indexOf("isim") !== -1 || c0.indexOf("name") !== -1)) return;
+          var ad = "", tel = "", ep = "", kurum = "";
+          var modlar = [];
+          cols.forEach(function (c) {
+            if (!c) return;
+            if (c.indexOf("@") !== -1 && !ep) ep = c.toLowerCase();
+            else if (telNorm(c) && !tel) tel = telNorm(c);
+            else if (/iddaa|mt5|kripto|tjk|sudeloji|genel/i.test(c)) {
+              c.split(/[,|]+/).forEach(function (m) {
+                var k = trNorm(m).replace(/\s.*/, "");
+                if (GRUP_AD[k] && modlar.indexOf(k) === -1) modlar.push(k);
+              });
+            } else if (!ad) ad = c;
+            else if (!kurum) kurum = c;
+          });
+          if (!tel && !ep) return;
+          if (!modlar.length) modlar = ["genel"];
+          if (tel && byTel[tel]) {
+            modlar.forEach(function (m) { if (byTel[tel].moduller.indexOf(m) === -1) byTel[tel].moduller.push(m); });
+            if (ad) byTel[tel].ad_soyad = ad;
+            if (kurum) byTel[tel].kurum = kurum;
+            if (ep) byTel[tel].eposta = ep;
+            eklenen++;
+          } else {
+            var y = {
+              id: "RH-" + Math.random().toString(16).slice(2, 10).toUpperCase(),
+              owner_id: ownerKimlik(),
+              ad_soyad: ad || tel || ep,
+              telefon: tel,
+              eposta: ep,
+              kurum: kurum,
+              moduller: modlar,
+              bitis_tarihi: "",
+              aktif: true,
+              guncelleme_tarihi: new Date().toISOString().slice(0, 19).replace("T", " ")
+            };
+            arr.unshift(y);
+            if (tel) byTel[tel] = y;
+            eklenen++;
+          }
+        });
+        localYaz(arr);
+        state.kayitlar = arr;
+        tabloCiz();
+        return eklenen;
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        sunucudanYukle();
+
+        document.getElementById("rehSyncBtn").addEventListener("click", sunucudanYukle);
+        document.getElementById("rehFormIptalBtn").addEventListener("click", formuTemizle);
+
+        document.getElementById("rehKisiForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var ad = document.getElementById("rehAdInp").value.trim();
+          var tel = telNorm(document.getElementById("rehTelInp").value.trim());
+          var ep = document.getElementById("rehEpostaInp").value.trim();
+          if (!ad || (!tel && !ep)) {
+            durumYaz("Ad Soyad ile birlikte geçerli bir Telefon (+905...) veya E-Posta girin.", true);
+            return;
+          }
+          var modlar = seciliModuller("rehFormModuller");
+          kisiKaydet({
+            id: document.getElementById("rehEditId").value.trim() || undefined,
+            ad_soyad: ad,
+            telefon: tel,
+            kurum: document.getElementById("rehKurumInp").value.trim(),
+            eposta: ep,
+            bitis_tarihi: document.getElementById("rehBitisInp").value.trim(),
+            aktif: Boolean(document.getElementById("rehAktifChk").checked),
+            moduller: modlar.length ? modlar : ["genel"]
+          });
+          formuTemizle();
+        });
+
+        document.getElementById("rehTopluAtaBtn").addEventListener("click", function () { topluGrupUygula("ekle"); });
+        document.getElementById("rehTopluCikarBtn").addEventListener("click", function () { topluGrupUygula("cikar"); });
+        document.getElementById("rehTopluSilBtn").addEventListener("click", async function () {
+          var ids = Object.keys(state.seciliIdler).filter(function (k) { return state.seciliIdler[k]; });
+          if (!ids.length) { durumYaz("Silinecek kişileri seçin.", true); return; }
+          for (var i = 0; i < ids.length; i++) {
+            try { await fetch(apiBase() + "/api/rehber/" + encodeURIComponent(ids[i]), { method: "DELETE", credentials: "include", headers: hdrs() }); } catch (_) {}
+          }
+          var arr = localOku().filter(function (x) { return !state.seciliIdler[String(x.id)]; });
+          localYaz(arr);
+          state.seciliIdler = {};
+          if (state.canliApi) await sunucudanYukle();
+          else { state.kayitlar = arr; tabloCiz(); }
+          durumYaz(ids.length + " kişi rehberden silindi.", false);
+        });
+
+        document.getElementById("rehDosyaInp").addEventListener("change", async function (ev) {
+          var f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          var ext = (f.name.split(".").pop() || "").toLowerCase();
+          try {
+            var fd = new FormData();
+            fd.append("dosya", f);
+            var r = await fetch(apiBase() + "/api/rehber/ice-aktar", { method: "POST", credentials: "include", headers: hdrs(), body: fd });
+            var d = await r.json();
+            if (r.ok && d.ok) {
+              await sunucudanYukle();
+              durumYaz("İçe aktarıldı: " + (d.eklenen || 0) + " yeni, " + (d.guncellenen || 0) + " güncellendi, " + (d.atlanan || 0) + " atlandı.", false);
+              ev.target.value = "";
+              return;
+            }
+          } catch (_) {}
+
+          if (ext === "xlsx" || ext === "xlsm") {
+            durumYaz("Excel (.xlsx) içe aktarımı için yerel :5000 sunucusunu açık tutun veya Excel'den CSV olarak kaydedip yükleyin.", true);
+            ev.target.value = "";
+            return;
+          }
+          var rd = new FileReader();
+          rd.onload = function () {
+            var n = csvMetinIceAktarLocal(rd.result);
+            durumYaz("CSV yerel rehbere aktarıldı: " + n + " kişi işlendi.", false);
+            ev.target.value = "";
+          };
+          rd.readAsText(f, "utf-8");
+        });
+
+        document.getElementById("rehCsvIndirBtn").addEventListener("click", function () {
+          if (state.canliApi) {
+            window.open(apiBase() + "/api/rehber/disa-aktar?format=csv&modul=" + encodeURIComponent(state.filtreGrup || ""), "_blank");
+            return;
+          }
+          var rows = [["Ad Soyad", "Telefon", "Kurum", "E-Posta", "Gruplar", "Bitiş", "Aktif"]];
+          state.kayitlar.forEach(function (a) {
+            rows.push([a.ad_soyad || "", a.telefon || "", a.kurum || "", a.eposta || "", (a.moduller || []).join(","), a.bitis_tarihi || "", a.aktif !== false ? "1" : "0"]);
+          });
+          var csv = "\uFEFF" + rows.map(function (c) { return c.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(";"); }).join("\n");
+          var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "nextr_rehber.csv";
+          a.click();
+        });
+
+        document.getElementById("rehXlsxIndirBtn").addEventListener("click", function () {
+          if (state.canliApi) {
+            window.open(apiBase() + "/api/rehber/disa-aktar?format=xlsx&modul=" + encodeURIComponent(state.filtreGrup || ""), "_blank");
+            return;
+          }
+          // Sunucu kapalıyken Excel'in doğrudan açtığı SpreadsheetML XML (.xls/.xml) indir
+          var satXml = state.kayitlar.map(function (a) {
+            var vals = [a.ad_soyad || "", a.telefon || "", a.kurum || "", a.eposta || "", (a.moduller || []).join(","), a.bitis_tarihi || "", a.aktif !== false ? "1" : "0"];
+            return "<Row>" + vals.map(function (v) { return '<Cell><Data ss:Type="String">' + esc(v) + '</Data></Cell>'; }).join("") + "</Row>";
+          }).join("");
+          var xml = '<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Rehber"><Table><Row><Cell><Data ss:Type="String">Ad Soyad</Data></Cell><Cell><Data ss:Type="String">Telefon</Data></Cell><Cell><Data ss:Type="String">Kurum</Data></Cell><Cell><Data ss:Type="String">E-Posta</Data></Cell><Cell><Data ss:Type="String">Gruplar</Data></Cell><Cell><Data ss:Type="String">Bitiş Tarihi</Data></Cell><Cell><Data ss:Type="String">Aktif</Data></Cell></Row>' + satXml + '</Table></Worksheet></Workbook>';
+          var blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "nextr_rehber_excel.xls";
+          a.click();
+        });
+
+        document.getElementById("rehAraInp").addEventListener("input", function (e) { state.ara = e.target.value || ""; state.sayfa = 1; tabloCiz(); });
+        document.getElementById("rehFiltreGrup").addEventListener("change", function (e) { state.filtreGrup = e.target.value || ""; state.sayfa = 1; tabloCiz(); });
+        document.getElementById("rehFiltreDurum").addEventListener("change", function (e) { state.filtreDurum = e.target.value || ""; state.sayfa = 1; tabloCiz(); });
+        document.getElementById("rehSiraSel").addEventListener("change", function (e) { state.sira = e.target.value || "ad_asc"; state.sayfa = 1; tabloCiz(); });
+
+        document.getElementById("rehTumuChk").addEventListener("change", function (ev) {
+          var isaret = Boolean(ev.target.checked);
+          document.querySelectorAll(".reh-row-chk").forEach(function (chk) {
+            var id = chk.getAttribute("data-id");
+            chk.checked = isaret;
+            if (isaret) state.seciliIdler[id] = true;
+            else delete state.seciliIdler[id];
+          });
+          guncelleSeciliRozet();
+        });
+
+        document.getElementById("rehTabloBody").addEventListener("click", async function (ev) {
+          var t = ev.target;
+          if (!t) return;
+          if (t.classList && t.classList.contains("reh-row-chk")) {
+            var cid = t.getAttribute("data-id");
+            if (t.checked) state.seciliIdler[cid] = true;
+            else delete state.seciliIdler[cid];
+            guncelleSeciliRozet();
+            return;
+          }
+          var editBtn = t.closest ? t.closest(".reh-edit-btn") : null;
+          var delBtn = t.closest ? t.closest(".reh-del-btn") : null;
+          var togBtn = t.closest ? t.closest(".reh-toggle-btn") : null;
+          if (editBtn) {
+            var eid = editBtn.getAttribute("data-id");
+            var row = state.kayitlar.find(function (x) { return String(x.id) === eid; });
+            if (row) {
+              document.getElementById("rehEditId").value = row.id;
+              document.getElementById("rehAdInp").value = row.ad_soyad || "";
+              document.getElementById("rehTelInp").value = row.telefon || "";
+              document.getElementById("rehKurumInp").value = row.kurum || "";
+              document.getElementById("rehEpostaInp").value = row.eposta || "";
+              document.getElementById("rehBitisInp").value = (row.bitis_tarihi || "").slice(0, 10);
+              document.getElementById("rehAktifChk").checked = row.aktif !== false;
+              var rm = Array.isArray(row.moduller) ? row.moduller : [];
+              document.querySelectorAll("#rehFormModuller input[type='checkbox']").forEach(function (c) { c.checked = rm.indexOf(c.value) !== -1; });
+              document.getElementById("rehFormBaslik").textContent = "Kişiyi Düzenle: " + (row.ad_soyad || "");
+              document.getElementById("rehKaydetBtn").textContent = "Değişiklikleri Kaydet";
+              document.getElementById("rehFormIptalBtn").hidden = false;
+              document.getElementById("rehKisiForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          } else if (delBtn) {
+            var did = delBtn.getAttribute("data-id");
+            try { await fetch(apiBase() + "/api/rehber/" + encodeURIComponent(did), { method: "DELETE", credentials: "include", headers: hdrs() }); } catch (_) {}
+            var arr = localOku().filter(function (x) { return String(x.id) !== did; });
+            localYaz(arr);
+            delete state.seciliIdler[did];
+            if (state.canliApi) await sunucudanYukle();
+            else { state.kayitlar = arr; tabloCiz(); }
+            durumYaz("Kayıt rehberden silindi.", false);
+          } else if (togBtn) {
+            var tid = togBtn.getAttribute("data-id");
+            var trow = state.kayitlar.find(function (x) { return String(x.id) === tid; });
+            if (trow) {
+              trow.aktif = !(trow.aktif !== false);
+              await kisiKaydet(trow);
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
