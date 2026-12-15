@@ -240,14 +240,45 @@
         return "+" + d;
       }
 
+      function apiCandidates() {
+        if (window.NexTRApiRouter && typeof window.NexTRApiRouter.getCandidates === "function") {
+          return window.NexTRApiRouter.getCandidates();
+        }
+        var loc = window.location || {};
+        var isLoc = (loc.hostname === "127.0.0.1" || loc.hostname === "localhost");
+        if (isLoc && loc.port === "5000") return [""];
+        return isLoc ? ["http://127.0.0.1:5000", "https://api.nextr.tr"] : ["https://api.nextr.tr", "http://127.0.0.1:5000"];
+      }
+
+      var _aktifApiBase = "";
       function apiBase() {
-        try {
-          var v = (window.NEXTR_CONFIG && window.NEXTR_CONFIG.API_BASE) || localStorage.getItem("nx_toplu_api_base_v1") || "";
-          if (v) return String(v).replace(/\/+$/, "");
-        } catch (_) {}
-        var loc = window.location;
-        if (loc && (loc.hostname === "127.0.0.1" || loc.hostname === "localhost") && loc.port === "5000") return "";
-        return "http://127.0.0.1:5000";
+        if (_aktifApiBase) return _aktifApiBase;
+        var cands = apiCandidates();
+        return String(cands[0] || "https://api.nextr.tr").replace(/\/+$/, "");
+      }
+
+      async function apiFetch(path, opts) {
+        var cands = _aktifApiBase ? [_aktifApiBase].concat(apiCandidates().filter(function (u) { return u !== _aktifApiBase; })) : apiCandidates();
+        var lastErr = null;
+        for (var i = 0; i < cands.length; i++) {
+          var base = String(cands[i] || "").replace(/\/+$/, "");
+          var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+          var tm = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 3200) : null;
+          try {
+            var o = Object.assign({ credentials: "include" }, opts || {});
+            if (ctrl && !o.signal) o.signal = ctrl.signal;
+            var r = await fetch(base + path, o);
+            if (tm) clearTimeout(tm);
+            if (r && r.ok) {
+              _aktifApiBase = base;
+              return r;
+            }
+          } catch (e) {
+            if (tm) clearTimeout(tm);
+            lastErr = e;
+          }
+        }
+        throw (lastErr || new Error("API_OFFLINE"));
       }
 
       function ownerKimlik() {
@@ -470,14 +501,13 @@
       async function sunucudanYukle() {
         var roz = document.getElementById("rehApiRozet");
         try {
-          var r = await fetch(apiBase() + "/api/rehber", { credentials: "include", headers: hdrs() });
-          if (!r.ok) throw new Error("HTTP " + r.status);
+          var r = await apiFetch("/api/rehber", { headers: hdrs() });
           var d = await r.json();
           if (d && d.ok && Array.isArray(d.alicilar)) {
             state.canliApi = true;
             state.kayitlar = d.alicilar;
             localYaz(state.kayitlar);
-            if (roz) roz.textContent = "Canlı Sunucu (:5000)";
+            if (roz) roz.textContent = _aktifApiBase.indexOf("api.nextr.tr") !== -1 ? "Canlı API (api.nextr.tr)" : "Canlı Sunucu (:5000)";
             tabloCiz();
             return true;
           }

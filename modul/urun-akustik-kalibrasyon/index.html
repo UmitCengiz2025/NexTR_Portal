@@ -39,23 +39,35 @@
         <a class="nx-a5-btn" href="../index.html" style="text-decoration:none;">Tüm Modül Fihristi</a>
       </div>
       <div id="modTelKutusu" class="nx-a5-result" style="font-size:12.5px;line-height:1.5;">
-        Lokal Flask köprüsü (<code>http://127.0.0.1:5000</code>) açık olduğunda canlı modül telemetrisi otomatik yüklenir.
+        Canlı API (<code>api.nextr.tr</code> veya yerel <code>127.0.0.1:5000</code>) aktif olduğunda modül telemetrisi otomatik yüklenir; kapalıyken statik görünüm çalışır.
       </div>
       <div class="nx-a5-footer"><span>nextr.tr · /modul/urun-akustik-kalibrasyon</span><a href="../../index.html">Ana Portal</a></div>
     </section>
   </main>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      var base = (localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000").replace(/\/+$/, "");
-      fetch(base + "/api/modul/urun-akustik-kalibrasyon/telemetri")
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function (d) {
-          document.getElementById("modTelDurum").textContent = "Canlı API Aktif";
-          document.getElementById("modTelKutusu").textContent = JSON.stringify(d, null, 2);
-        })
-        .catch(function () {
-          document.getElementById("modTelDurum").textContent = "Statik Görünüm (:5000 kapalı)";
-        });
+      var isLoc = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+      var cands = (window.NexTRApiRouter && window.NexTRApiRouter.getCandidates)
+        ? window.NexTRApiRouter.getCandidates()
+        : (isLoc ? ["http://127.0.0.1:5000", "https://api.nextr.tr"] : ["https://api.nextr.tr", "http://127.0.0.1:5000"]);
+      var i = 0;
+      function dene() {
+        if (i >= cands.length) {
+          document.getElementById("modTelDurum").textContent = "Statik Görünüm (Çevrimdışı)";
+          return;
+        }
+        var base = String(cands[i++] || "").replace(/\/+$/, "");
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var tm = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 2600) : null;
+        fetch(base + "/api/modul/urun-akustik-kalibrasyon/telemetri", ctrl ? { signal: ctrl.signal, credentials: "include" } : { credentials: "include" })
+          .then(function (r) { if (tm) clearTimeout(tm); return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (d) {
+            document.getElementById("modTelDurum").textContent = base.indexOf("api.nextr.tr") !== -1 ? "Canlı API (api.nextr.tr)" : "Canlı API (:5000)";
+            document.getElementById("modTelKutusu").textContent = JSON.stringify(d, null, 2);
+          })
+          .catch(function () { if (tm) clearTimeout(tm); dene(); });
+      }
+      dene();
     });
   </script>
 </body>

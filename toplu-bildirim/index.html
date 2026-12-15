@@ -202,6 +202,14 @@
         });
       }
 
+      function varsayilanApiBase() {
+        if (window.NexTRApiRouter && typeof window.NexTRApiRouter.getBase === "function") {
+          return window.NexTRApiRouter.getBase();
+        }
+        var h = String((window.location && window.location.hostname) || "").toLowerCase();
+        return (h === "127.0.0.1" || h === "localhost") ? "http://127.0.0.1:5000" : "https://api.nextr.tr";
+      }
+
       function apiBaseAl() {
         var inp = document.getElementById("tbApiUrl");
         var v = String(inp ? inp.value : "").trim().replace(/\/+$/, "");
@@ -209,7 +217,7 @@
           try { localStorage.setItem(STORE_API, v); } catch (_) {}
           return v;
         }
-        return "http://127.0.0.1:5000";
+        return varsayilanApiBase();
       }
 
       var _tbSunucuAlicilar = null;
@@ -518,8 +526,13 @@
 
       document.addEventListener("DOMContentLoaded", function () {
         try {
+          var isLoc = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
           var savedApi = localStorage.getItem(STORE_API);
-          if (savedApi) document.getElementById("tbApiUrl").value = savedApi;
+          if (savedApi && (isLoc || savedApi.indexOf("https://") === 0)) {
+            document.getElementById("tbApiUrl").value = savedApi;
+          } else {
+            document.getElementById("tbApiUrl").value = varsayilanApiBase();
+          }
         } catch (_) {}
 
         async function rehberSunucuCek() {

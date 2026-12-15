@@ -80,6 +80,19 @@
     var host = document.getElementById("nxRadarAppHost");
     if (!host) return;
 
+    function apiAdaylariAl() {
+      if (global.NexTRApiRouter && typeof global.NexTRApiRouter.getCandidates === "function") {
+        return global.NexTRApiRouter.getCandidates();
+      }
+      var h = String((global.location && global.location.hostname) || "").toLowerCase();
+      var isLoc = (h === "127.0.0.1" || h === "localhost" || h === "::1");
+      var saved = "";
+      try { saved = String(localStorage.getItem("nx_lokal_sunucu_url") || "").trim().replace(/\/+$/, ""); } catch (_) {}
+      var list = isLoc ? ["http://127.0.0.1:5000", "https://api.nextr.tr"] : ["https://api.nextr.tr", "http://127.0.0.1:5000"];
+      if (saved && (isLoc || saved.indexOf("https://") === 0) && list.indexOf(saved) === -1) list.unshift(saved);
+      return list;
+    }
+
     var state = {
       data: null,
       tab: "canli",
@@ -106,7 +119,7 @@
       sepet: [],
       alicilar: [],
       manuelKayitlar: [],
-      apiBase: (localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000").replace(/\/+$/, ""),
+      apiBase: String(apiAdaylariAl()[0] || "https://api.nextr.tr").replace(/\/+$/, ""),
       kullanilanUrl: "",
     };
 
@@ -691,18 +704,31 @@
         var hes = localStorage.getItem("nx_cihaz_hes_v1") || localStorage.getItem("sud_hes_v1") || "";
         if (hes) hdrs["X-Device-HES"] = hes;
       } catch (_) {}
-      fetch(state.apiBase + "/api/rehber?modul=" + encodeURIComponent(modul), { credentials: "include", headers: hdrs })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function (d) {
-          if (d && Array.isArray(d.alicilar)) {
-            state.alicilar = d.alicilar;
-            aliciKaydetLocal();
-            waCiz();
-          }
-        })
-        .catch(function () {
+      var cands = apiAdaylariAl();
+      var idx = 0;
+      function deneAl() {
+        if (idx >= cands.length) {
           state.alicilar = merkeziRehberLocalYukle();
-        });
+          return;
+        }
+        var base = String(cands[idx++] || "").replace(/\/+$/, "");
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var tm = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 2800) : null;
+        fetch(base + "/api/rehber?modul=" + encodeURIComponent(modul), ctrl ? { signal: ctrl.signal, credentials: "include", headers: hdrs } : { credentials: "include", headers: hdrs })
+          .then(function (r) { if (tm) clearTimeout(tm); return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (d) {
+            if (d && Array.isArray(d.alicilar)) {
+              state.apiBase = base;
+              state.alicilar = d.alicilar;
+              aliciKaydetLocal();
+              waCiz();
+            } else {
+              deneAl();
+            }
+          })
+          .catch(function () { if (tm) clearTimeout(tm); deneAl(); });
+      }
+      deneAl();
     }
 
     function waCiz() {
@@ -928,19 +954,27 @@
     }
 
     function veriYukle() {
-      var canliUrl = state.apiBase + "/api/" + modul + "/durum";
       var snapAd = modul + "_snapshot.json?t=" + Date.now();
-      var adaylar = [canliUrl, snapAd, "../" + snapAd, "../../" + snapAd];
+      var canliAdaylar = apiAdaylariAl().map(function (b) { return { base: b, url: b + "/api/" + modul + "/durum", api: true }; });
+      var adaylar = canliAdaylar.concat([
+        { base: "", url: snapAd, api: false },
+        { base: "", url: "../" + snapAd, api: false },
+        { base: "", url: "../../" + snapAd, api: false }
+      ]);
       var i = 0;
       function dene() {
         if (i >= adaylar.length) return;
-        var u = adaylar[i++];
+        var item = adaylar[i++];
+        var u = item.url;
         var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 2600) : null;
-        fetch(u, ctrl ? { signal: ctrl.signal, credentials: "include" } : {})
+        var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 2800) : null;
+        var fOpts = item.api ? { credentials: "include" } : {};
+        if (ctrl) fOpts.signal = ctrl.signal;
+        fetch(u, fOpts)
           .then(function (r) { if (timer) clearTimeout(timer); return r.ok ? r.json() : Promise.reject(r.status); })
           .then(function (d) {
             if (d && d.ok) {
+              if (item.api && item.base) state.apiBase = item.base;
               state.data = d;
               state.kullanilanUrl = u;
               kpiCiz();
