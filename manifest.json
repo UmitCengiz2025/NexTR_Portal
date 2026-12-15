@@ -9,7 +9,8 @@
     { "origin": "https://odyoloji.nextr.tr" },
     { "origin": "https://kasa.nextr.tr" }
   ],
-  "display": "standalone",
+  "display": "fullscreen",
+  "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
