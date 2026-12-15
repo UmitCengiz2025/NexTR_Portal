@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "mt5",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-15T19:18:00Z",
+  "guncelleme_utc": "2026-12-15T19:59:20Z",
   "hesap_modu": "DEMO",
   "canli_hesap": false,
   "broker_stealth_kilit": true,
@@ -458,7 +458,7 @@
           "o": 1.07763,
           "h": 1.0779,
           "l": 1.0766,
-          "c": 1.07693,
+          "c": 1.07741,
           "sp": 2.0
         }
       ],
@@ -471,7 +471,11 @@
         "atr14": 0.0,
         "pivotlar": []
       },
-      "atr14": 0.0
+      "atr14": 0.0,
+      "ama400_son": 1.089918,
+      "ama400_uzaklik_atr": 2.325,
+      "atr_esnek_carpan": 4.329,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "GBPUSD": {
       "barlar": [
@@ -872,7 +876,7 @@
           "o": 1.28588,
           "h": 1.28631,
           "l": 1.28445,
-          "c": 1.28503,
+          "c": 1.28524,
           "sp": 2.0
         }
       ],
@@ -885,7 +889,11 @@
         "atr14": 0.0,
         "pivotlar": []
       },
-      "atr14": 0.0
+      "atr14": 0.0,
+      "ama400_son": 1.310226,
+      "ama400_uzaklik_atr": 3.265,
+      "atr_esnek_carpan": 4.213,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "USDJPY": {
       "barlar": [
@@ -1286,7 +1294,7 @@
           "o": 161.685,
           "h": 161.843,
           "l": 161.666,
-          "c": 161.815,
+          "c": 161.764,
           "sp": 2.0
         }
       ],
@@ -1319,7 +1327,11 @@
           }
         ]
       },
-      "atr14": 0.2901507218989054
+      "atr14": 0.2901507218989054,
+      "ama400_son": 158.986648,
+      "ama400_uzaklik_atr": 8.662,
+      "atr_esnek_carpan": 3.904,
+      "aktif_rejim": "EKSTREM_DONUS"
     },
     "USDCHF": {
       "barlar": [
@@ -1720,7 +1732,7 @@
           "o": 0.86666,
           "h": 0.86783,
           "l": 0.86652,
-          "c": 0.86769,
+          "c": 0.8673,
           "sp": 2.0
         }
       ],
@@ -1753,7 +1765,11 @@
           }
         ]
       },
-      "atr14": 0.0027861730256253303
+      "atr14": 0.0027861730256253303,
+      "ama400_son": 0.842303,
+      "ama400_uzaklik_atr": 4.897,
+      "atr_esnek_carpan": 4.151,
+      "aktif_rejim": "EKSTREM_DONUS"
     },
     "USDCAD": {
       "barlar": [
@@ -2154,7 +2170,7 @@
           "o": 1.44046,
           "h": 1.44174,
           "l": 1.44001,
-          "c": 1.44128,
+          "c": 1.44074,
           "sp": 2.0
         }
       ],
@@ -2187,7 +2203,11 @@
           }
         ]
       },
-      "atr14": 0.0031216654188321582
+      "atr14": 0.0031216654188321582,
+      "ama400_son": 1.423415,
+      "ama400_uzaklik_atr": 2.634,
+      "atr_esnek_carpan": 4.521,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "AUDUSD": {
       "barlar": [
@@ -2588,7 +2608,7 @@
           "o": 0.6442,
           "h": 0.64484,
           "l": 0.64375,
-          "c": 0.64421,
+          "c": 0.6444,
           "sp": 2.0
         }
       ],
@@ -2621,7 +2641,11 @@
           }
         ]
       },
-      "atr14": 0.0021597079537176837
+      "atr14": 0.0021597079537176837,
+      "ama400_son": 0.664129,
+      "ama400_uzaklik_atr": 3.077,
+      "atr_esnek_carpan": 4.081,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "NZDUSD": {
       "barlar": [
@@ -3022,7 +3046,7 @@
           "o": 0.53666,
           "h": 0.53688,
           "l": 0.53612,
-          "c": 0.53639,
+          "c": 0.53678,
           "sp": 2.0
         }
       ],
@@ -3055,7 +3079,11 @@
           }
         ]
       },
-      "atr14": 0.0017356049521340092
+      "atr14": 0.0017356049521340092,
+      "ama400_son": 0.545022,
+      "ama400_uzaklik_atr": 1.387,
+      "atr_esnek_carpan": 4.538,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "XAUUSD": {
       "barlar": [
@@ -3456,7 +3484,7 @@
           "o": 3719.56,
           "h": 3726.6,
           "l": 3711.1,
-          "c": 3714.8,
+          "c": 3714.89,
           "sp": 15.0
         }
       ],
@@ -3482,7 +3510,11 @@
           }
         ]
       },
-      "atr14": 39.752167007968346
+      "atr14": 39.752167007968346,
+      "ama400_son": 3746.47242,
+      "ama400_uzaklik_atr": 0.739,
+      "atr_esnek_carpan": 3.824,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "XAGUSD": {
       "barlar": [
@@ -3883,7 +3915,7 @@
           "o": 43.233,
           "h": 43.421,
           "l": 43.009,
-          "c": 43.139,
+          "c": 43.109,
           "sp": 2.0
         }
       ],
@@ -3916,7 +3948,11 @@
           }
         ]
       },
-      "atr14": 0.8789346097428857
+      "atr14": 0.8789346097428857,
+      "ama400_son": 45.354993,
+      "ama400_uzaklik_atr": 0.4,
+      "atr_esnek_carpan": 3.857,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "DE40": {
       "barlar": [
@@ -4317,7 +4353,7 @@
           "o": 25019.4,
           "h": 25101.9,
           "l": 24994.9,
-          "c": 25049.4,
+          "c": 25033.9,
           "sp": 80.0
         }
       ],
@@ -4350,7 +4386,11 @@
           }
         ]
       },
-      "atr14": 170.37336116636726
+      "atr14": 170.37336116636726,
+      "ama400_son": 25668.897328,
+      "ama400_uzaklik_atr": 2.007,
+      "atr_esnek_carpan": 3.8,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "USTEC": {
       "barlar": [
@@ -4751,7 +4791,7 @@
           "o": 25958.6,
           "h": 26122.4,
           "l": 25860.1,
-          "c": 25981.8,
+          "c": 25935.9,
           "sp": 0.0
         }
       ],
@@ -4784,7 +4824,11 @@
           }
         ]
       },
-      "atr14": 298.0636751975621
+      "atr14": 298.0636751975621,
+      "ama400_son": 27544.211928,
+      "ama400_uzaklik_atr": 3.54,
+      "atr_esnek_carpan": 3.625,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "EURJPY": {
       "barlar": [
@@ -5185,7 +5229,7 @@
           "o": 174.237,
           "h": 174.363,
           "l": 174.179,
-          "c": 174.265,
+          "c": 174.288,
           "sp": 2.0
         }
       ],
@@ -5211,7 +5255,11 @@
           }
         ]
       },
-      "atr14": 0.35760314806078825
+      "atr14": 0.35760314806078825,
+      "ama400_son": 174.827466,
+      "ama400_uzaklik_atr": 1.278,
+      "atr_esnek_carpan": 3.754,
+      "aktif_rejim": "TREND_KILIDI"
     },
     "GBPJPY": {
       "barlar": [
@@ -5612,7 +5660,7 @@
           "o": 207.907,
           "h": 208.116,
           "l": 207.798,
-          "c": 207.935,
+          "c": 207.907,
           "sp": 2.0
         }
       ],
@@ -5638,8 +5686,1085 @@
           }
         ]
       },
-      "atr14": 0.44764174306867266
+      "atr14": 0.44764174306867266,
+      "ama400_son": 209.498906,
+      "ama400_uzaklik_atr": 1.638,
+      "atr_esnek_carpan": 3.706,
+      "aktif_rejim": "TREND_KILIDI"
     }
+  },
+  "atr_kalibrasyon_matrisi": {
+    "ok": true,
+    "kaynak": "H4_CACHE_NPZ_4H",
+    "guncelleme_utc": "2026-12-15 19:59:20 UTC",
+    "maks_bar": 3000,
+    "carpanlar": [
+      "3.5x",
+      "4.0x",
+      "5.0x"
+    ],
+    "onerilen_carpan": "3.5x",
+    "ozet": {
+      "3.5x": {
+        "ort_kar_faktoru": 1.08,
+        "ort_max_dd_pct": 11.37,
+        "ort_kar_risk_orani": 0.38
+      },
+      "4.0x": {
+        "ort_kar_faktoru": 1.02,
+        "ort_max_dd_pct": 11.98,
+        "ort_kar_risk_orani": 0.18
+      },
+      "5.0x": {
+        "ort_kar_faktoru": 1.09,
+        "ort_max_dd_pct": 12.3,
+        "ort_kar_risk_orani": 0.39
+      }
+    },
+    "satirlar": {
+      "EURUSD": {
+        "sembol": "EURUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 1.089918,
+        "atr14_son": 0.002344,
+        "ama400_uzaklik_atr": 2.325,
+        "atr_esnek_carpan": 4.329,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.72,
+        "er_son": 0.1661,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.08,
+            "max_dd_pct": 7.55,
+            "kar_risk_orani": 0.36,
+            "islem_sayisi": 61,
+            "kazanma_orani_pct": 42.6,
+            "toplam_r": 2.68
+          },
+          "4.0x": {
+            "kar_faktoru": 0.96,
+            "max_dd_pct": 7.55,
+            "kar_risk_orani": -0.21,
+            "islem_sayisi": 63,
+            "kazanma_orani_pct": 42.9,
+            "toplam_r": -1.56
+          },
+          "5.0x": {
+            "kar_faktoru": 0.95,
+            "max_dd_pct": 9.24,
+            "kar_risk_orani": -0.2,
+            "islem_sayisi": 66,
+            "kazanma_orani_pct": 42.4,
+            "toplam_r": -1.87
+          }
+        }
+      },
+      "GBPUSD": {
+        "sembol": "GBPUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 1.310226,
+        "atr14_son": 0.002743,
+        "ama400_uzaklik_atr": 3.265,
+        "atr_esnek_carpan": 4.213,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.67,
+        "er_son": 0.1006,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.08,
+            "max_dd_pct": 7.8,
+            "kar_risk_orani": 0.37,
+            "islem_sayisi": 64,
+            "kazanma_orani_pct": 40.6,
+            "toplam_r": 2.92
+          },
+          "4.0x": {
+            "kar_faktoru": 1.0,
+            "max_dd_pct": 7.8,
+            "kar_risk_orani": 0.0,
+            "islem_sayisi": 69,
+            "kazanma_orani_pct": 40.6,
+            "toplam_r": 0.02
+          },
+          "5.0x": {
+            "kar_faktoru": 1.05,
+            "max_dd_pct": 6.93,
+            "kar_risk_orani": 0.32,
+            "islem_sayisi": 76,
+            "kazanma_orani_pct": 42.1,
+            "toplam_r": 2.23
+          }
+        }
+      },
+      "USDJPY": {
+        "sembol": "USDJPY",
+        "bar_sayisi": 3000,
+        "ama400_son": 158.986648,
+        "atr14_son": 0.30262,
+        "ama400_uzaklik_atr": 8.662,
+        "atr_esnek_carpan": 3.904,
+        "aktif_rejim": "EKSTREM_DONUS",
+        "trend_kilit_yon": "SERBEST",
+        "mean_reversion_yon": "SELL",
+        "atr_yuzdelik": 0.32,
+        "er_son": 0.1066,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.12,
+            "max_dd_pct": 7.87,
+            "kar_risk_orani": 0.6,
+            "islem_sayisi": 66,
+            "kazanma_orani_pct": 42.4,
+            "toplam_r": 4.73
+          },
+          "4.0x": {
+            "kar_faktoru": 1.04,
+            "max_dd_pct": 8.47,
+            "kar_risk_orani": 0.2,
+            "islem_sayisi": 69,
+            "kazanma_orani_pct": 40.6,
+            "toplam_r": 1.67
+          },
+          "5.0x": {
+            "kar_faktoru": 1.04,
+            "max_dd_pct": 10.05,
+            "kar_risk_orani": 0.18,
+            "islem_sayisi": 77,
+            "kazanma_orani_pct": 40.3,
+            "toplam_r": 1.76
+          }
+        }
+      },
+      "USDCHF": {
+        "sembol": "USDCHF",
+        "bar_sayisi": 3000,
+        "ama400_son": 0.842303,
+        "atr14_son": 0.002389,
+        "ama400_uzaklik_atr": 4.897,
+        "atr_esnek_carpan": 4.151,
+        "aktif_rejim": "EKSTREM_DONUS",
+        "trend_kilit_yon": "SERBEST",
+        "mean_reversion_yon": "SELL",
+        "atr_yuzdelik": 0.59,
+        "er_son": 0.1097,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.89,
+            "max_dd_pct": 12.75,
+            "kar_risk_orani": -0.42,
+            "islem_sayisi": 73,
+            "kazanma_orani_pct": 37.0,
+            "toplam_r": -5.31
+          },
+          "4.0x": {
+            "kar_faktoru": 0.79,
+            "max_dd_pct": 16.84,
+            "kar_risk_orani": -0.67,
+            "islem_sayisi": 79,
+            "kazanma_orani_pct": 34.2,
+            "toplam_r": -11.28
+          },
+          "5.0x": {
+            "kar_faktoru": 0.84,
+            "max_dd_pct": 18.36,
+            "kar_risk_orani": -0.48,
+            "islem_sayisi": 82,
+            "kazanma_orani_pct": 35.4,
+            "toplam_r": -8.84
+          }
+        }
+      },
+      "USDCAD": {
+        "sembol": "USDCAD",
+        "bar_sayisi": 3000,
+        "ama400_son": 1.423415,
+        "atr14_son": 0.003199,
+        "ama400_uzaklik_atr": 2.634,
+        "atr_esnek_carpan": 4.521,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 1.0,
+        "er_son": 0.1114,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.73,
+            "max_dd_pct": 15.78,
+            "kar_risk_orani": -0.85,
+            "islem_sayisi": 73,
+            "kazanma_orani_pct": 32.9,
+            "toplam_r": -13.41
+          },
+          "4.0x": {
+            "kar_faktoru": 0.8,
+            "max_dd_pct": 13.74,
+            "kar_risk_orani": -0.7,
+            "islem_sayisi": 73,
+            "kazanma_orani_pct": 35.6,
+            "toplam_r": -9.56
+          },
+          "5.0x": {
+            "kar_faktoru": 0.84,
+            "max_dd_pct": 14.24,
+            "kar_risk_orani": -0.59,
+            "islem_sayisi": 80,
+            "kazanma_orani_pct": 36.2,
+            "toplam_r": -8.45
+          }
+        }
+      },
+      "AUDUSD": {
+        "sembol": "AUDUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 0.664129,
+        "atr14_son": 0.002112,
+        "ama400_uzaklik_atr": 3.077,
+        "atr_esnek_carpan": 4.081,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.44,
+        "er_son": 0.1697,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.2,
+            "max_dd_pct": 15.91,
+            "kar_risk_orani": 0.44,
+            "islem_sayisi": 61,
+            "kazanma_orani_pct": 44.3,
+            "toplam_r": 7.08
+          },
+          "4.0x": {
+            "kar_faktoru": 1.08,
+            "max_dd_pct": 15.91,
+            "kar_risk_orani": 0.19,
+            "islem_sayisi": 65,
+            "kazanma_orani_pct": 41.5,
+            "toplam_r": 3.0
+          },
+          "5.0x": {
+            "kar_faktoru": 1.36,
+            "max_dd_pct": 15.33,
+            "kar_risk_orani": 0.97,
+            "islem_sayisi": 75,
+            "kazanma_orani_pct": 46.7,
+            "toplam_r": 14.8
+          }
+        }
+      },
+      "NZDUSD": {
+        "sembol": "NZDUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 0.545022,
+        "atr14_son": 0.001977,
+        "ama400_uzaklik_atr": 1.387,
+        "atr_esnek_carpan": 4.538,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 1.0,
+        "er_son": 0.1265,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.46,
+            "max_dd_pct": 6.58,
+            "kar_risk_orani": 2.09,
+            "islem_sayisi": 55,
+            "kazanma_orani_pct": 47.3,
+            "toplam_r": 13.75
+          },
+          "4.0x": {
+            "kar_faktoru": 1.4,
+            "max_dd_pct": 7.84,
+            "kar_risk_orani": 1.77,
+            "islem_sayisi": 63,
+            "kazanma_orani_pct": 46.0,
+            "toplam_r": 13.84
+          },
+          "5.0x": {
+            "kar_faktoru": 1.25,
+            "max_dd_pct": 7.84,
+            "kar_risk_orani": 1.26,
+            "islem_sayisi": 68,
+            "kazanma_orani_pct": 44.1,
+            "toplam_r": 9.84
+          }
+        }
+      },
+      "XAUUSD": {
+        "sembol": "XAUUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 3746.47242,
+        "atr14_son": 39.100809,
+        "ama400_uzaklik_atr": 0.739,
+        "atr_esnek_carpan": 3.824,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.25,
+        "er_son": 0.0904,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.8,
+            "max_dd_pct": 19.37,
+            "kar_risk_orani": -0.46,
+            "islem_sayisi": 67,
+            "kazanma_orani_pct": 35.8,
+            "toplam_r": -8.94
+          },
+          "4.0x": {
+            "kar_faktoru": 0.91,
+            "max_dd_pct": 18.54,
+            "kar_risk_orani": -0.2,
+            "islem_sayisi": 70,
+            "kazanma_orani_pct": 38.6,
+            "toplam_r": -3.75
+          },
+          "5.0x": {
+            "kar_faktoru": 1.0,
+            "max_dd_pct": 16.27,
+            "kar_risk_orani": 0.01,
+            "islem_sayisi": 77,
+            "kazanma_orani_pct": 40.3,
+            "toplam_r": 0.11
+          }
+        }
+      },
+      "XAGUSD": {
+        "sembol": "XAGUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 45.354993,
+        "atr14_son": 0.879125,
+        "ama400_uzaklik_atr": 0.4,
+        "atr_esnek_carpan": 3.857,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.24,
+        "er_son": 0.1289,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.7,
+            "max_dd_pct": 5.89,
+            "kar_risk_orani": 1.82,
+            "islem_sayisi": 31,
+            "kazanma_orani_pct": 51.6,
+            "toplam_r": 10.73
+          },
+          "4.0x": {
+            "kar_faktoru": 1.7,
+            "max_dd_pct": 4.92,
+            "kar_risk_orani": 2.61,
+            "islem_sayisi": 37,
+            "kazanma_orani_pct": 51.4,
+            "toplam_r": 12.86
+          },
+          "5.0x": {
+            "kar_faktoru": 2.03,
+            "max_dd_pct": 5.89,
+            "kar_risk_orani": 3.73,
+            "islem_sayisi": 48,
+            "kazanma_orani_pct": 56.2,
+            "toplam_r": 21.99
+          }
+        }
+      },
+      "DE40": {
+        "sembol": "DE40",
+        "bar_sayisi": 3000,
+        "ama400_son": 25668.897328,
+        "atr14_son": 125.813365,
+        "ama400_uzaklik_atr": 2.007,
+        "atr_esnek_carpan": 3.8,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.33,
+        "er_son": 0.0027,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.14,
+            "max_dd_pct": 5.22,
+            "kar_risk_orani": 1.12,
+            "islem_sayisi": 73,
+            "kazanma_orani_pct": 42.5,
+            "toplam_r": 5.84
+          },
+          "4.0x": {
+            "kar_faktoru": 0.96,
+            "max_dd_pct": 7.35,
+            "kar_risk_orani": -0.26,
+            "islem_sayisi": 79,
+            "kazanma_orani_pct": 39.2,
+            "toplam_r": -1.93
+          },
+          "5.0x": {
+            "kar_faktoru": 0.85,
+            "max_dd_pct": 11.3,
+            "kar_risk_orani": -0.75,
+            "islem_sayisi": 86,
+            "kazanma_orani_pct": 34.9,
+            "toplam_r": -8.52
+          }
+        }
+      },
+      "USTEC": {
+        "sembol": "USTEC",
+        "bar_sayisi": 3000,
+        "ama400_son": 27544.211928,
+        "atr14_son": 251.910944,
+        "ama400_uzaklik_atr": 3.54,
+        "atr_esnek_carpan": 3.625,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.07,
+        "er_son": 0.0564,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.22,
+            "max_dd_pct": 9.67,
+            "kar_risk_orani": 0.83,
+            "islem_sayisi": 66,
+            "kazanma_orani_pct": 47.0,
+            "toplam_r": 8.03
+          },
+          "4.0x": {
+            "kar_faktoru": 1.2,
+            "max_dd_pct": 9.67,
+            "kar_risk_orani": 0.79,
+            "islem_sayisi": 68,
+            "kazanma_orani_pct": 45.6,
+            "toplam_r": 7.64
+          },
+          "5.0x": {
+            "kar_faktoru": 1.27,
+            "max_dd_pct": 9.01,
+            "kar_risk_orani": 1.32,
+            "islem_sayisi": 80,
+            "kazanma_orani_pct": 46.2,
+            "toplam_r": 11.9
+          }
+        }
+      },
+      "EURJPY": {
+        "sembol": "EURJPY",
+        "bar_sayisi": 3000,
+        "ama400_son": 174.827466,
+        "atr14_son": 0.368093,
+        "ama400_uzaklik_atr": 1.278,
+        "atr_esnek_carpan": 3.754,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.24,
+        "er_son": 0.0348,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.76,
+            "max_dd_pct": 16.47,
+            "kar_risk_orani": -0.56,
+            "islem_sayisi": 57,
+            "kazanma_orani_pct": 33.3,
+            "toplam_r": -9.19
+          },
+          "4.0x": {
+            "kar_faktoru": 0.71,
+            "max_dd_pct": 17.59,
+            "kar_risk_orani": -0.7,
+            "islem_sayisi": 60,
+            "kazanma_orani_pct": 31.7,
+            "toplam_r": -12.25
+          },
+          "5.0x": {
+            "kar_faktoru": 0.85,
+            "max_dd_pct": 17.03,
+            "kar_risk_orani": -0.35,
+            "islem_sayisi": 63,
+            "kazanma_orani_pct": 36.5,
+            "toplam_r": -5.96
+          }
+        }
+      },
+      "GBPJPY": {
+        "sembol": "GBPJPY",
+        "bar_sayisi": 3000,
+        "ama400_son": 209.498906,
+        "atr14_son": 0.45483,
+        "ama400_uzaklik_atr": 1.638,
+        "atr_esnek_carpan": 3.706,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.2,
+        "er_son": 0.0239,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.82,
+            "max_dd_pct": 16.95,
+            "kar_risk_orani": -0.39,
+            "islem_sayisi": 57,
+            "kazanma_orani_pct": 35.1,
+            "toplam_r": -6.67
+          },
+          "4.0x": {
+            "kar_faktoru": 0.76,
+            "max_dd_pct": 19.46,
+            "kar_risk_orani": -0.5,
+            "islem_sayisi": 60,
+            "kazanma_orani_pct": 33.3,
+            "toplam_r": -9.73
+          },
+          "5.0x": {
+            "kar_faktoru": 0.85,
+            "max_dd_pct": 18.44,
+            "kar_risk_orani": -0.33,
+            "islem_sayisi": 62,
+            "kazanma_orani_pct": 35.5,
+            "toplam_r": -6.04
+          }
+        }
+      }
+    },
+    "liste": [
+      {
+        "sembol": "EURUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 1.089918,
+        "atr14_son": 0.002344,
+        "ama400_uzaklik_atr": 2.325,
+        "atr_esnek_carpan": 4.329,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.72,
+        "er_son": 0.1661,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.08,
+            "max_dd_pct": 7.55,
+            "kar_risk_orani": 0.36,
+            "islem_sayisi": 61,
+            "kazanma_orani_pct": 42.6,
+            "toplam_r": 2.68
+          },
+          "4.0x": {
+            "kar_faktoru": 0.96,
+            "max_dd_pct": 7.55,
+            "kar_risk_orani": -0.21,
+            "islem_sayisi": 63,
+            "kazanma_orani_pct": 42.9,
+            "toplam_r": -1.56
+          },
+          "5.0x": {
+            "kar_faktoru": 0.95,
+            "max_dd_pct": 9.24,
+            "kar_risk_orani": -0.2,
+            "islem_sayisi": 66,
+            "kazanma_orani_pct": 42.4,
+            "toplam_r": -1.87
+          }
+        }
+      },
+      {
+        "sembol": "GBPUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 1.310226,
+        "atr14_son": 0.002743,
+        "ama400_uzaklik_atr": 3.265,
+        "atr_esnek_carpan": 4.213,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.67,
+        "er_son": 0.1006,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.08,
+            "max_dd_pct": 7.8,
+            "kar_risk_orani": 0.37,
+            "islem_sayisi": 64,
+            "kazanma_orani_pct": 40.6,
+            "toplam_r": 2.92
+          },
+          "4.0x": {
+            "kar_faktoru": 1.0,
+            "max_dd_pct": 7.8,
+            "kar_risk_orani": 0.0,
+            "islem_sayisi": 69,
+            "kazanma_orani_pct": 40.6,
+            "toplam_r": 0.02
+          },
+          "5.0x": {
+            "kar_faktoru": 1.05,
+            "max_dd_pct": 6.93,
+            "kar_risk_orani": 0.32,
+            "islem_sayisi": 76,
+            "kazanma_orani_pct": 42.1,
+            "toplam_r": 2.23
+          }
+        }
+      },
+      {
+        "sembol": "USDJPY",
+        "bar_sayisi": 3000,
+        "ama400_son": 158.986648,
+        "atr14_son": 0.30262,
+        "ama400_uzaklik_atr": 8.662,
+        "atr_esnek_carpan": 3.904,
+        "aktif_rejim": "EKSTREM_DONUS",
+        "trend_kilit_yon": "SERBEST",
+        "mean_reversion_yon": "SELL",
+        "atr_yuzdelik": 0.32,
+        "er_son": 0.1066,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.12,
+            "max_dd_pct": 7.87,
+            "kar_risk_orani": 0.6,
+            "islem_sayisi": 66,
+            "kazanma_orani_pct": 42.4,
+            "toplam_r": 4.73
+          },
+          "4.0x": {
+            "kar_faktoru": 1.04,
+            "max_dd_pct": 8.47,
+            "kar_risk_orani": 0.2,
+            "islem_sayisi": 69,
+            "kazanma_orani_pct": 40.6,
+            "toplam_r": 1.67
+          },
+          "5.0x": {
+            "kar_faktoru": 1.04,
+            "max_dd_pct": 10.05,
+            "kar_risk_orani": 0.18,
+            "islem_sayisi": 77,
+            "kazanma_orani_pct": 40.3,
+            "toplam_r": 1.76
+          }
+        }
+      },
+      {
+        "sembol": "USDCHF",
+        "bar_sayisi": 3000,
+        "ama400_son": 0.842303,
+        "atr14_son": 0.002389,
+        "ama400_uzaklik_atr": 4.897,
+        "atr_esnek_carpan": 4.151,
+        "aktif_rejim": "EKSTREM_DONUS",
+        "trend_kilit_yon": "SERBEST",
+        "mean_reversion_yon": "SELL",
+        "atr_yuzdelik": 0.59,
+        "er_son": 0.1097,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.89,
+            "max_dd_pct": 12.75,
+            "kar_risk_orani": -0.42,
+            "islem_sayisi": 73,
+            "kazanma_orani_pct": 37.0,
+            "toplam_r": -5.31
+          },
+          "4.0x": {
+            "kar_faktoru": 0.79,
+            "max_dd_pct": 16.84,
+            "kar_risk_orani": -0.67,
+            "islem_sayisi": 79,
+            "kazanma_orani_pct": 34.2,
+            "toplam_r": -11.28
+          },
+          "5.0x": {
+            "kar_faktoru": 0.84,
+            "max_dd_pct": 18.36,
+            "kar_risk_orani": -0.48,
+            "islem_sayisi": 82,
+            "kazanma_orani_pct": 35.4,
+            "toplam_r": -8.84
+          }
+        }
+      },
+      {
+        "sembol": "USDCAD",
+        "bar_sayisi": 3000,
+        "ama400_son": 1.423415,
+        "atr14_son": 0.003199,
+        "ama400_uzaklik_atr": 2.634,
+        "atr_esnek_carpan": 4.521,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 1.0,
+        "er_son": 0.1114,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.73,
+            "max_dd_pct": 15.78,
+            "kar_risk_orani": -0.85,
+            "islem_sayisi": 73,
+            "kazanma_orani_pct": 32.9,
+            "toplam_r": -13.41
+          },
+          "4.0x": {
+            "kar_faktoru": 0.8,
+            "max_dd_pct": 13.74,
+            "kar_risk_orani": -0.7,
+            "islem_sayisi": 73,
+            "kazanma_orani_pct": 35.6,
+            "toplam_r": -9.56
+          },
+          "5.0x": {
+            "kar_faktoru": 0.84,
+            "max_dd_pct": 14.24,
+            "kar_risk_orani": -0.59,
+            "islem_sayisi": 80,
+            "kazanma_orani_pct": 36.2,
+            "toplam_r": -8.45
+          }
+        }
+      },
+      {
+        "sembol": "AUDUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 0.664129,
+        "atr14_son": 0.002112,
+        "ama400_uzaklik_atr": 3.077,
+        "atr_esnek_carpan": 4.081,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.44,
+        "er_son": 0.1697,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.2,
+            "max_dd_pct": 15.91,
+            "kar_risk_orani": 0.44,
+            "islem_sayisi": 61,
+            "kazanma_orani_pct": 44.3,
+            "toplam_r": 7.08
+          },
+          "4.0x": {
+            "kar_faktoru": 1.08,
+            "max_dd_pct": 15.91,
+            "kar_risk_orani": 0.19,
+            "islem_sayisi": 65,
+            "kazanma_orani_pct": 41.5,
+            "toplam_r": 3.0
+          },
+          "5.0x": {
+            "kar_faktoru": 1.36,
+            "max_dd_pct": 15.33,
+            "kar_risk_orani": 0.97,
+            "islem_sayisi": 75,
+            "kazanma_orani_pct": 46.7,
+            "toplam_r": 14.8
+          }
+        }
+      },
+      {
+        "sembol": "NZDUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 0.545022,
+        "atr14_son": 0.001977,
+        "ama400_uzaklik_atr": 1.387,
+        "atr_esnek_carpan": 4.538,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 1.0,
+        "er_son": 0.1265,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.46,
+            "max_dd_pct": 6.58,
+            "kar_risk_orani": 2.09,
+            "islem_sayisi": 55,
+            "kazanma_orani_pct": 47.3,
+            "toplam_r": 13.75
+          },
+          "4.0x": {
+            "kar_faktoru": 1.4,
+            "max_dd_pct": 7.84,
+            "kar_risk_orani": 1.77,
+            "islem_sayisi": 63,
+            "kazanma_orani_pct": 46.0,
+            "toplam_r": 13.84
+          },
+          "5.0x": {
+            "kar_faktoru": 1.25,
+            "max_dd_pct": 7.84,
+            "kar_risk_orani": 1.26,
+            "islem_sayisi": 68,
+            "kazanma_orani_pct": 44.1,
+            "toplam_r": 9.84
+          }
+        }
+      },
+      {
+        "sembol": "XAUUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 3746.47242,
+        "atr14_son": 39.100809,
+        "ama400_uzaklik_atr": 0.739,
+        "atr_esnek_carpan": 3.824,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.25,
+        "er_son": 0.0904,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.8,
+            "max_dd_pct": 19.37,
+            "kar_risk_orani": -0.46,
+            "islem_sayisi": 67,
+            "kazanma_orani_pct": 35.8,
+            "toplam_r": -8.94
+          },
+          "4.0x": {
+            "kar_faktoru": 0.91,
+            "max_dd_pct": 18.54,
+            "kar_risk_orani": -0.2,
+            "islem_sayisi": 70,
+            "kazanma_orani_pct": 38.6,
+            "toplam_r": -3.75
+          },
+          "5.0x": {
+            "kar_faktoru": 1.0,
+            "max_dd_pct": 16.27,
+            "kar_risk_orani": 0.01,
+            "islem_sayisi": 77,
+            "kazanma_orani_pct": 40.3,
+            "toplam_r": 0.11
+          }
+        }
+      },
+      {
+        "sembol": "XAGUSD",
+        "bar_sayisi": 3000,
+        "ama400_son": 45.354993,
+        "atr14_son": 0.879125,
+        "ama400_uzaklik_atr": 0.4,
+        "atr_esnek_carpan": 3.857,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.24,
+        "er_son": 0.1289,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.7,
+            "max_dd_pct": 5.89,
+            "kar_risk_orani": 1.82,
+            "islem_sayisi": 31,
+            "kazanma_orani_pct": 51.6,
+            "toplam_r": 10.73
+          },
+          "4.0x": {
+            "kar_faktoru": 1.7,
+            "max_dd_pct": 4.92,
+            "kar_risk_orani": 2.61,
+            "islem_sayisi": 37,
+            "kazanma_orani_pct": 51.4,
+            "toplam_r": 12.86
+          },
+          "5.0x": {
+            "kar_faktoru": 2.03,
+            "max_dd_pct": 5.89,
+            "kar_risk_orani": 3.73,
+            "islem_sayisi": 48,
+            "kazanma_orani_pct": 56.2,
+            "toplam_r": 21.99
+          }
+        }
+      },
+      {
+        "sembol": "DE40",
+        "bar_sayisi": 3000,
+        "ama400_son": 25668.897328,
+        "atr14_son": 125.813365,
+        "ama400_uzaklik_atr": 2.007,
+        "atr_esnek_carpan": 3.8,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.33,
+        "er_son": 0.0027,
+        "en_iyi_carpan": "3.5x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.14,
+            "max_dd_pct": 5.22,
+            "kar_risk_orani": 1.12,
+            "islem_sayisi": 73,
+            "kazanma_orani_pct": 42.5,
+            "toplam_r": 5.84
+          },
+          "4.0x": {
+            "kar_faktoru": 0.96,
+            "max_dd_pct": 7.35,
+            "kar_risk_orani": -0.26,
+            "islem_sayisi": 79,
+            "kazanma_orani_pct": 39.2,
+            "toplam_r": -1.93
+          },
+          "5.0x": {
+            "kar_faktoru": 0.85,
+            "max_dd_pct": 11.3,
+            "kar_risk_orani": -0.75,
+            "islem_sayisi": 86,
+            "kazanma_orani_pct": 34.9,
+            "toplam_r": -8.52
+          }
+        }
+      },
+      {
+        "sembol": "USTEC",
+        "bar_sayisi": 3000,
+        "ama400_son": 27544.211928,
+        "atr14_son": 251.910944,
+        "ama400_uzaklik_atr": 3.54,
+        "atr_esnek_carpan": 3.625,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "SELL",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.07,
+        "er_son": 0.0564,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 1.22,
+            "max_dd_pct": 9.67,
+            "kar_risk_orani": 0.83,
+            "islem_sayisi": 66,
+            "kazanma_orani_pct": 47.0,
+            "toplam_r": 8.03
+          },
+          "4.0x": {
+            "kar_faktoru": 1.2,
+            "max_dd_pct": 9.67,
+            "kar_risk_orani": 0.79,
+            "islem_sayisi": 68,
+            "kazanma_orani_pct": 45.6,
+            "toplam_r": 7.64
+          },
+          "5.0x": {
+            "kar_faktoru": 1.27,
+            "max_dd_pct": 9.01,
+            "kar_risk_orani": 1.32,
+            "islem_sayisi": 80,
+            "kazanma_orani_pct": 46.2,
+            "toplam_r": 11.9
+          }
+        }
+      },
+      {
+        "sembol": "EURJPY",
+        "bar_sayisi": 3000,
+        "ama400_son": 174.827466,
+        "atr14_son": 0.368093,
+        "ama400_uzaklik_atr": 1.278,
+        "atr_esnek_carpan": 3.754,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.24,
+        "er_son": 0.0348,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.76,
+            "max_dd_pct": 16.47,
+            "kar_risk_orani": -0.56,
+            "islem_sayisi": 57,
+            "kazanma_orani_pct": 33.3,
+            "toplam_r": -9.19
+          },
+          "4.0x": {
+            "kar_faktoru": 0.71,
+            "max_dd_pct": 17.59,
+            "kar_risk_orani": -0.7,
+            "islem_sayisi": 60,
+            "kazanma_orani_pct": 31.7,
+            "toplam_r": -12.25
+          },
+          "5.0x": {
+            "kar_faktoru": 0.85,
+            "max_dd_pct": 17.03,
+            "kar_risk_orani": -0.35,
+            "islem_sayisi": 63,
+            "kazanma_orani_pct": 36.5,
+            "toplam_r": -5.96
+          }
+        }
+      },
+      {
+        "sembol": "GBPJPY",
+        "bar_sayisi": 3000,
+        "ama400_son": 209.498906,
+        "atr14_son": 0.45483,
+        "ama400_uzaklik_atr": 1.638,
+        "atr_esnek_carpan": 3.706,
+        "aktif_rejim": "TREND_KILIDI",
+        "trend_kilit_yon": "BUY",
+        "mean_reversion_yon": "",
+        "atr_yuzdelik": 0.2,
+        "er_son": 0.0239,
+        "en_iyi_carpan": "5.0x",
+        "carpanlar": {
+          "3.5x": {
+            "kar_faktoru": 0.82,
+            "max_dd_pct": 16.95,
+            "kar_risk_orani": -0.39,
+            "islem_sayisi": 57,
+            "kazanma_orani_pct": 35.1,
+            "toplam_r": -6.67
+          },
+          "4.0x": {
+            "kar_faktoru": 0.76,
+            "max_dd_pct": 19.46,
+            "kar_risk_orani": -0.5,
+            "islem_sayisi": 60,
+            "kazanma_orani_pct": 33.3,
+            "toplam_r": -9.73
+          },
+          "5.0x": {
+            "kar_faktoru": 0.85,
+            "max_dd_pct": 18.44,
+            "kar_risk_orani": -0.33,
+            "islem_sayisi": 62,
+            "kazanma_orani_pct": 35.5,
+            "toplam_r": -6.04
+          }
+        }
+      }
+    ]
   },
   "canli_maclar": [
     {
@@ -5648,16 +6773,16 @@
       "brans": "MT5 Forex/Emtia",
       "turnuva": "Z: +0.14 • İlerleme: %36 • WFO:0.54x • RVOL:0.41x",
       "canli_mi": true,
-      "saat_dk": "Bid: 1.07692 / Ask: 1.07695",
+      "saat_dk": "Bid: 1.07741 / Ask: 1.07744",
       "mbs": 1,
-      "oran": 0.02,
-      "ms1": 1.07692,
+      "oran": -0.01,
+      "ms1": 1.07741,
       "msx": 3.0,
-      "ms2": 1.07695,
+      "ms2": 1.07744,
       "market": "SELL (TEPE) %36",
       "konsensus_p": 36.0,
       "piyasa_p": 3.0,
-      "ev_pct": 2.0,
+      "ev_pct": -1.0,
       "karar": "SELL",
       "sag_etiket": "HAZIR",
       "durum_metin": "Piyasa Takip Ediliyor",
@@ -5665,24 +6790,29 @@
       "bekle_nedenleri": [
         "Spread: 3.0 puan (Eşik: 50 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "EURUSD şu an beklemede. Spread: 3.0 puan (Eşik: 50 puan — uygun)."
+      "bekle_sesli_ozet": "EURUSD şu an beklemede. Spread: 3.0 puan (Eşik: 50 puan — uygun).",
+      "ama400_son": 1.089918,
+      "ama400_uzaklik_atr": 2.325,
+      "atr_esnek_carpan": 4.329,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "3.5x"
     },
     {
       "mac_kodu": "GBPUSD",
       "mac": "GBPUSD (0.01L • 2.7R)",
       "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: -0.80 • İlerleme: %99 • WFO:0.88x • RVOL:0.50x",
+      "turnuva": "Z: -0.80 • İlerleme: %99 • WFO:0.88x • RVOL:0.57x",
       "canli_mi": true,
-      "saat_dk": "Bid: 1.28503 / Ask: 1.28507",
+      "saat_dk": "Bid: 1.28524 / Ask: 1.28528",
       "mbs": 1,
-      "oran": 0.19,
-      "ms1": 1.28503,
+      "oran": 0.31,
+      "ms1": 1.28524,
       "msx": 4.0,
-      "ms2": 1.28507,
+      "ms2": 1.28528,
       "market": "SELL (TEPE) %99",
       "konsensus_p": 99.0,
       "piyasa_p": 4.0,
-      "ev_pct": 19.0,
+      "ev_pct": 31.0,
       "karar": "SELL",
       "sag_etiket": "HAZIR",
       "durum_metin": "Piyasa Takip Ediliyor",
@@ -5690,74 +6820,29 @@
       "bekle_nedenleri": [
         "Spread: 4.0 puan (Eşik: 55 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "GBPUSD şu an beklemede. Spread: 4.0 puan (Eşik: 55 puan — uygun)."
+      "bekle_sesli_ozet": "GBPUSD şu an beklemede. Spread: 4.0 puan (Eşik: 55 puan — uygun).",
+      "ama400_son": 1.310226,
+      "ama400_uzaklik_atr": 3.265,
+      "atr_esnek_carpan": 4.213,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "3.5x"
     },
     {
       "mac_kodu": "USDJPY",
       "mac": "USDJPY (0.01L • 1.4R)",
       "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: +0.34 • İlerleme: %53 • WFO:0.45x • RVOL:0.71x",
+      "turnuva": "Z: +0.34 • İlerleme: %53 • WFO:0.45x • RVOL:0.62x",
       "canli_mi": true,
-      "saat_dk": "Bid: 161.815 / Ask: 161.82",
+      "saat_dk": "Bid: 161.764 / Ask: 161.768",
       "mbs": 1,
-      "oran": 0.26,
-      "ms1": 161.815,
-      "msx": 5.0,
-      "ms2": 161.82,
+      "oran": 0.23,
+      "ms1": 161.764,
+      "msx": 4.0,
+      "ms2": 161.768,
       "market": "BUY (DİP) %53",
       "konsensus_p": 53.0,
-      "piyasa_p": 5.0,
-      "ev_pct": 26.0,
-      "karar": "BUY",
-      "sag_etiket": "HAZIR",
-      "durum_metin": "Piyasa Takip Ediliyor",
-      "spread_esik_pts": 60.0,
-      "bekle_nedenleri": [
-        "Spread: 5.0 puan (Eşik: 60 puan — uygun)."
-      ],
-      "bekle_sesli_ozet": "USDJPY şu an beklemede. Spread: 5.0 puan (Eşik: 60 puan — uygun)."
-    },
-    {
-      "mac_kodu": "USDCHF",
-      "mac": "USDCHF (0.01L • 1.4R)",
-      "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: +0.80 • İlerleme: %61 • WFO:0.35x • RVOL:0.56x",
-      "canli_mi": true,
-      "saat_dk": "Bid: 0.86772 / Ask: 0.86775",
-      "mbs": 1,
-      "oran": 0.31,
-      "ms1": 0.86772,
-      "msx": 3.0,
-      "ms2": 0.86775,
-      "market": "BUY (DİP) %61",
-      "konsensus_p": 61.0,
-      "piyasa_p": 3.0,
-      "ev_pct": 31.0,
-      "karar": "BUY",
-      "sag_etiket": "HAZIR",
-      "durum_metin": "Piyasa Takip Ediliyor",
-      "spread_esik_pts": 60.0,
-      "bekle_nedenleri": [
-        "Spread: 3.0 puan (Eşik: 60 puan — uygun)."
-      ],
-      "bekle_sesli_ozet": "USDCHF şu an beklemede. Spread: 3.0 puan (Eşik: 60 puan — uygun)."
-    },
-    {
-      "mac_kodu": "USDCAD",
-      "mac": "USDCAD (0.01L • 1.4R)",
-      "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: +0.26 • İlerleme: %41 • WFO:0.42x • RVOL:0.76x",
-      "canli_mi": true,
-      "saat_dk": "Bid: 1.44128 / Ask: 1.44132",
-      "mbs": 1,
-      "oran": 0.15,
-      "ms1": 1.44128,
-      "msx": 4.0,
-      "ms2": 1.44132,
-      "market": "BUY (DİP) %41",
-      "konsensus_p": 41.0,
       "piyasa_p": 4.0,
-      "ev_pct": 15.0,
+      "ev_pct": 23.0,
       "karar": "BUY",
       "sag_etiket": "HAZIR",
       "durum_metin": "Piyasa Takip Ediliyor",
@@ -5765,24 +6850,89 @@
       "bekle_nedenleri": [
         "Spread: 4.0 puan (Eşik: 60 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "USDCAD şu an beklemede. Spread: 4.0 puan (Eşik: 60 puan — uygun)."
+      "bekle_sesli_ozet": "USDJPY şu an beklemede. Spread: 4.0 puan (Eşik: 60 puan — uygun).",
+      "ama400_son": 158.986648,
+      "ama400_uzaklik_atr": 8.662,
+      "atr_esnek_carpan": 3.904,
+      "aktif_rejim": "EKSTREM_DONUS",
+      "en_iyi_carpan": "3.5x"
+    },
+    {
+      "mac_kodu": "USDCHF",
+      "mac": "USDCHF (0.01L • 1.4R)",
+      "brans": "MT5 Forex/Emtia",
+      "turnuva": "Z: +0.80 • İlerleme: %61 • WFO:0.35x • RVOL:0.41x",
+      "canli_mi": true,
+      "saat_dk": "Bid: 0.8673 / Ask: 0.86735",
+      "mbs": 1,
+      "oran": 0.19,
+      "ms1": 0.8673,
+      "msx": 5.0,
+      "ms2": 0.86735,
+      "market": "BUY (DİP) %61",
+      "konsensus_p": 61.0,
+      "piyasa_p": 5.0,
+      "ev_pct": 19.0,
+      "karar": "BUY",
+      "sag_etiket": "HAZIR",
+      "durum_metin": "Piyasa Takip Ediliyor",
+      "spread_esik_pts": 60.0,
+      "bekle_nedenleri": [
+        "Spread: 5.0 puan (Eşik: 60 puan — uygun)."
+      ],
+      "bekle_sesli_ozet": "USDCHF şu an beklemede. Spread: 5.0 puan (Eşik: 60 puan — uygun).",
+      "ama400_son": 0.842303,
+      "ama400_uzaklik_atr": 4.897,
+      "atr_esnek_carpan": 4.151,
+      "aktif_rejim": "EKSTREM_DONUS",
+      "en_iyi_carpan": "3.5x"
+    },
+    {
+      "mac_kodu": "USDCAD",
+      "mac": "USDCAD (0.01L • 1.4R)",
+      "brans": "MT5 Forex/Emtia",
+      "turnuva": "Z: +0.26 • İlerleme: %41 • WFO:0.42x • RVOL:0.73x",
+      "canli_mi": true,
+      "saat_dk": "Bid: 1.44074 / Ask: 1.44076",
+      "mbs": 1,
+      "oran": 0.18,
+      "ms1": 1.44074,
+      "msx": 2.0,
+      "ms2": 1.44076,
+      "market": "BUY (DİP) %41",
+      "konsensus_p": 41.0,
+      "piyasa_p": 2.0,
+      "ev_pct": 18.0,
+      "karar": "BUY",
+      "sag_etiket": "HAZIR",
+      "durum_metin": "Piyasa Takip Ediliyor",
+      "spread_esik_pts": 60.0,
+      "bekle_nedenleri": [
+        "Spread: 2.0 puan (Eşik: 60 puan — uygun)."
+      ],
+      "bekle_sesli_ozet": "USDCAD şu an beklemede. Spread: 2.0 puan (Eşik: 60 puan — uygun).",
+      "ama400_son": 1.423415,
+      "ama400_uzaklik_atr": 2.634,
+      "atr_esnek_carpan": 4.521,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "5.0x"
     },
     {
       "mac_kodu": "AUDUSD",
       "mac": "AUDUSD (0.01L • 1.6R)",
       "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: -1.34 • İlerleme: %99 • WFO:0.79x • RVOL:0.61x",
+      "turnuva": "Z: -1.34 • İlerleme: %99 • WFO:0.79x • RVOL:0.79x",
       "canli_mi": true,
-      "saat_dk": "Bid: 0.64421 / Ask: 0.64425",
+      "saat_dk": "Bid: 0.6444 / Ask: 0.64444",
       "mbs": 1,
-      "oran": 0.06,
-      "ms1": 0.64421,
+      "oran": 0.09,
+      "ms1": 0.6444,
       "msx": 4.0,
-      "ms2": 0.64425,
+      "ms2": 0.64444,
       "market": "SELL (TEPE) %99",
       "konsensus_p": 99.0,
       "piyasa_p": 4.0,
-      "ev_pct": 6.0,
+      "ev_pct": 9.0,
       "karar": "AÇIK",
       "sag_etiket": "AÇIK",
       "durum_metin": "Piyasa Takip Ediliyor",
@@ -5791,49 +6941,59 @@
         "Açık pozisyon aktif (0.10 lot · kâr kilidi ve takip eden koruma devrede).",
         "Spread: 4.0 puan (Eşik: 55 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "AUDUSD şu an beklemede. Açık pozisyon aktif (0.10 lot · kâr kilidi ve takip eden koruma devrede). Spread: 4.0 puan (Eşik: 55 puan — uygun)."
+      "bekle_sesli_ozet": "AUDUSD şu an beklemede. Açık pozisyon aktif (0.10 lot · kâr kilidi ve takip eden koruma devrede). Spread: 4.0 puan (Eşik: 55 puan — uygun).",
+      "ama400_son": 0.664129,
+      "ama400_uzaklik_atr": 3.077,
+      "atr_esnek_carpan": 4.081,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "5.0x"
     },
     {
       "mac_kodu": "NZDUSD",
       "mac": "NZDUSD (0.01L • 1.4R)",
       "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: +0.06 • İlerleme: %33 • WFO:0.67x • RVOL:0.40x",
+      "turnuva": "Z: +0.06 • İlerleme: %33 • WFO:0.67x • RVOL:0.54x",
       "canli_mi": true,
-      "saat_dk": "Bid: 0.53639 / Ask: 0.53644",
+      "saat_dk": "Bid: 0.53678 / Ask: 0.53682",
       "mbs": 1,
-      "oran": 0.06,
-      "ms1": 0.53639,
-      "msx": 5.0,
-      "ms2": 0.53644,
+      "oran": 0.03,
+      "ms1": 0.53678,
+      "msx": 4.0,
+      "ms2": 0.53682,
       "market": "SELL (TEPE) %33",
       "konsensus_p": 33.0,
-      "piyasa_p": 5.0,
-      "ev_pct": 6.0,
+      "piyasa_p": 4.0,
+      "ev_pct": 3.0,
       "karar": "SELL",
       "sag_etiket": "HAZIR",
       "durum_metin": "Piyasa Takip Ediliyor",
       "spread_esik_pts": 60.0,
       "bekle_nedenleri": [
-        "Spread: 5.0 puan (Eşik: 60 puan — uygun)."
+        "Spread: 4.0 puan (Eşik: 60 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "NZDUSD şu an beklemede. Spread: 5.0 puan (Eşik: 60 puan — uygun)."
+      "bekle_sesli_ozet": "NZDUSD şu an beklemede. Spread: 4.0 puan (Eşik: 60 puan — uygun).",
+      "ama400_son": 0.545022,
+      "ama400_uzaklik_atr": 1.387,
+      "atr_esnek_carpan": 4.538,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "3.5x"
     },
     {
       "mac_kodu": "XAUUSD",
       "mac": "XAUUSD (0.01L • 1.4R)",
       "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: +0.63 • İlerleme: %18 • WFO:0.60x • RVOL:0.84x",
+      "turnuva": "Z: +0.63 • İlerleme: %18 • WFO:0.60x • RVOL:0.69x",
       "canli_mi": true,
-      "saat_dk": "Bid: 3714.8 / Ask: 3714.95",
+      "saat_dk": "Bid: 3714.89 / Ask: 3715.04",
       "mbs": 1,
-      "oran": 0.08,
-      "ms1": 3714.8,
+      "oran": 0.1,
+      "ms1": 3714.89,
       "msx": 15.0,
-      "ms2": 3714.95,
+      "ms2": 3715.04,
       "market": "SELL (TEPE) %18",
       "konsensus_p": 18.0,
       "piyasa_p": 15.0,
-      "ev_pct": 8.0,
+      "ev_pct": 10.0,
       "karar": "SELL",
       "sag_etiket": "HAZIR",
       "durum_metin": "Piyasa Takip Ediliyor",
@@ -5841,24 +7001,29 @@
       "bekle_nedenleri": [
         "Spread: 15.0 puan (Eşik: 95 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "XAUUSD şu an beklemede. Spread: 15.0 puan (Eşik: 95 puan — uygun)."
+      "bekle_sesli_ozet": "XAUUSD şu an beklemede. Spread: 15.0 puan (Eşik: 95 puan — uygun).",
+      "ama400_son": 3746.47242,
+      "ama400_uzaklik_atr": 0.739,
+      "atr_esnek_carpan": 3.824,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "5.0x"
     },
     {
       "mac_kodu": "XAGUSD",
       "mac": "XAGUSD (0.01L • 1.4R)",
       "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: +0.09 • İlerleme: %29 • WFO:0.35x • RVOL:0.45x",
+      "turnuva": "Z: +0.09 • İlerleme: %29 • WFO:0.35x • RVOL:0.48x",
       "canli_mi": true,
-      "saat_dk": "Bid: 43.139 / Ask: 43.145",
+      "saat_dk": "Bid: 43.109 / Ask: 43.115",
       "mbs": 1,
-      "oran": 0.04,
-      "ms1": 43.139,
+      "oran": 0.05,
+      "ms1": 43.109,
       "msx": 6.0,
-      "ms2": 43.145,
+      "ms2": 43.115,
       "market": "SELL (TEPE) %29",
       "konsensus_p": 29.0,
       "piyasa_p": 6.0,
-      "ev_pct": 4.0,
+      "ev_pct": 5.0,
       "karar": "SELL",
       "sag_etiket": "HAZIR",
       "durum_metin": "Piyasa Takip Ediliyor",
@@ -5866,7 +7031,12 @@
       "bekle_nedenleri": [
         "Spread: 6.0 puan (Eşik: 95 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "XAGUSD şu an beklemede. Spread: 6.0 puan (Eşik: 95 puan — uygun)."
+      "bekle_sesli_ozet": "XAGUSD şu an beklemede. Spread: 6.0 puan (Eşik: 95 puan — uygun).",
+      "ama400_son": 45.354993,
+      "ama400_uzaklik_atr": 0.4,
+      "atr_esnek_carpan": 3.857,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "5.0x"
     },
     {
       "mac_kodu": "DE40",
@@ -5874,16 +7044,16 @@
       "brans": "MT5 Forex/Emtia",
       "turnuva": "Z: -1.53 • İlerleme: %67 • WFO:0.64x • RVOL:0.76x",
       "canli_mi": true,
-      "saat_dk": "Bid: 25049.4 / Ask: 25050.2",
+      "saat_dk": "Bid: 25033.9 / Ask: 25034.7",
       "mbs": 1,
-      "oran": 0.28,
-      "ms1": 25049.4,
+      "oran": 0.32,
+      "ms1": 25033.9,
       "msx": 80.0,
-      "ms2": 25050.2,
+      "ms2": 25034.7,
       "market": "SELL (TEPE) %67",
       "konsensus_p": 67.0,
       "piyasa_p": 80.0,
-      "ev_pct": 28.0,
+      "ev_pct": 32.0,
       "karar": "SELL",
       "sag_etiket": "HAZIR",
       "durum_metin": "Piyasa Takip Ediliyor",
@@ -5891,7 +7061,12 @@
       "bekle_nedenleri": [
         "Spread: 80.0 puan (Eşik: 450 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "DE40 şu an beklemede. Spread: 80.0 puan (Eşik: 450 puan — uygun)."
+      "bekle_sesli_ozet": "DE40 şu an beklemede. Spread: 80.0 puan (Eşik: 450 puan — uygun).",
+      "ama400_son": 25668.897328,
+      "ama400_uzaklik_atr": 2.007,
+      "atr_esnek_carpan": 3.8,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "3.5x"
     },
     {
       "mac_kodu": "US100",
@@ -5899,16 +7074,16 @@
       "brans": "MT5 Forex/Emtia",
       "turnuva": "Z: -0.84 • İlerleme: %63 • WFO:1.00x • RVOL:0.95x",
       "canli_mi": true,
-      "saat_dk": "Bid: 25981.8 / Ask: 25982.7",
+      "saat_dk": "Bid: 25935.9 / Ask: 25936.8",
       "mbs": 1,
-      "oran": 0.18,
-      "ms1": 25981.8,
+      "oran": 0.2,
+      "ms1": 25935.9,
       "msx": 90.0,
-      "ms2": 25982.7,
+      "ms2": 25936.8,
       "market": "SELL (TEPE) %63",
       "konsensus_p": 63.0,
       "piyasa_p": 90.0,
-      "ev_pct": 18.0,
+      "ev_pct": 20.0,
       "karar": "SELL",
       "sag_etiket": "HAZIR",
       "durum_metin": "Piyasa Takip Ediliyor",
@@ -5916,58 +7091,71 @@
       "bekle_nedenleri": [
         "Spread: 90.0 puan (Eşik: 550 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "US100 şu an beklemede. Spread: 90.0 puan (Eşik: 550 puan — uygun)."
+      "bekle_sesli_ozet": "US100 şu an beklemede. Spread: 90.0 puan (Eşik: 550 puan — uygun).",
+      "ama400_uzaklik_atr": 0.0,
+      "atr_esnek_carpan": 4.0,
+      "aktif_rejim": "TREND_KILIDI"
     },
     {
       "mac_kodu": "EURJPY",
       "mac": "EURJPY (0.01L • 1.4R)",
       "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: +0.53 • İlerleme: %8 • WFO:0.25x • RVOL:0.53x",
+      "turnuva": "Z: +0.53 • İlerleme: %8 • WFO:0.25x • RVOL:0.55x",
       "canli_mi": true,
-      "saat_dk": "Bid: 174.265 / Ask: 174.268",
+      "saat_dk": "Bid: 174.288 / Ask: 174.292",
       "mbs": 1,
-      "oran": -0.14,
-      "ms1": 174.265,
-      "msx": 3.0,
-      "ms2": 174.268,
+      "oran": -0.06,
+      "ms1": 174.288,
+      "msx": 4.0,
+      "ms2": 174.292,
       "market": "SELL (TEPE) %8",
       "konsensus_p": 8.0,
-      "piyasa_p": 3.0,
-      "ev_pct": -14.0,
+      "piyasa_p": 4.0,
+      "ev_pct": -6.0,
       "karar": "BEKLE",
       "sag_etiket": "<%12",
       "durum_metin": "Piyasa Takip Ediliyor",
       "spread_esik_pts": 70.0,
       "bekle_nedenleri": [
-        "Spread: 3.0 puan (Eşik: 70 puan — uygun).",
+        "Spread: 4.0 puan (Eşik: 70 puan — uygun).",
         "ZigZag 4H dalga başlangıcı: ilerleme %8.0 (<%12 eşiği altında teyit bekleniyor)."
       ],
-      "bekle_sesli_ozet": "EURJPY şu an beklemede. Spread: 3.0 puan (Eşik: 70 puan — uygun). ZigZag 4H dalga başlangıcı: ilerleme %8.0 (<%12 eşiği altında teyit bekleniyor)."
+      "bekle_sesli_ozet": "EURJPY şu an beklemede. Spread: 4.0 puan (Eşik: 70 puan — uygun). ZigZag 4H dalga başlangıcı: ilerleme %8.0 (<%12 eşiği altında teyit bekleniyor).",
+      "ama400_son": 174.827466,
+      "ama400_uzaklik_atr": 1.278,
+      "atr_esnek_carpan": 3.754,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "5.0x"
     },
     {
       "mac_kodu": "GBPJPY",
       "mac": "GBPJPY (0.01L • 1.4R)",
       "brans": "MT5 Forex/Emtia",
-      "turnuva": "Z: -0.97 • İlerleme: %51 • WFO:0.41x • RVOL:0.74x",
+      "turnuva": "Z: -0.97 • İlerleme: %51 • WFO:0.41x • RVOL:0.47x",
       "canli_mi": true,
-      "saat_dk": "Bid: 207.935 / Ask: 207.945",
+      "saat_dk": "Bid: 207.907 / Ask: 207.919",
       "mbs": 1,
-      "oran": 0.05,
-      "ms1": 207.935,
-      "msx": 10.0,
-      "ms2": 207.945,
+      "oran": -0.02,
+      "ms1": 207.907,
+      "msx": 12.0,
+      "ms2": 207.919,
       "market": "SELL (TEPE) %51",
       "konsensus_p": 51.0,
-      "piyasa_p": 10.0,
-      "ev_pct": 5.0,
+      "piyasa_p": 12.0,
+      "ev_pct": -2.0,
       "karar": "SELL",
       "sag_etiket": "HAZIR",
       "durum_metin": "Piyasa Takip Ediliyor",
       "spread_esik_pts": 80.0,
       "bekle_nedenleri": [
-        "Spread: 10.0 puan (Eşik: 80 puan — uygun)."
+        "Spread: 12.0 puan (Eşik: 80 puan — uygun)."
       ],
-      "bekle_sesli_ozet": "GBPJPY şu an beklemede. Spread: 10.0 puan (Eşik: 80 puan — uygun)."
+      "bekle_sesli_ozet": "GBPJPY şu an beklemede. Spread: 12.0 puan (Eşik: 80 puan — uygun).",
+      "ama400_son": 209.498906,
+      "ama400_uzaklik_atr": 1.638,
+      "atr_esnek_carpan": 3.706,
+      "aktif_rejim": "TREND_KILIDI",
+      "en_iyi_carpan": "5.0x"
     }
   ],
   "aktif_kuponlar": [
@@ -5977,11 +7165,11 @@
       "yon": "SELL",
       "lot": 0.1,
       "acilis": 0.64571,
-      "anlik": 0.64424,
+      "anlik": 0.64444,
       "hayalet_sl": 0.0,
       "hayalet_tp": 0.0,
       "magic": 204000,
-      "net_kar": 14.7
+      "net_kar": 12.7
     }
   ],
   "kupon_gecmisi": [
@@ -7330,12 +8518,12 @@
   "kasa_ozeti": {
     "hesap_sahibi": "NexTR.tr",
     "bakiye_tl": 3029.83,
-    "net_kar_tl": 14.7,
+    "net_kar_tl": 12.7,
     "beklenen_kazanc_tl": 0.0,
     "beklenen_getiri_tl": 0.0,
     "sonuclanan_kazanc_tl": 485.11,
     "sonuclanan_kayip_tl": -330.34,
-    "sonuclanan_net_tl": 14.7,
+    "sonuclanan_net_tl": 12.7,
     "birim": "$",
     "acik_kupon_sayisi": 1,
     "sonuclanan_sayisi": 149,

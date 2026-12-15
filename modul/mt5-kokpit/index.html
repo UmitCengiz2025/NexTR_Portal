@@ -199,6 +199,9 @@
         <div class="mk-strip-items" style="margin-top:8px;font-size:11.5px;">
           <span><span class="mk-meta">ATR14:</span> <span id="mk-zz-atr" class="mk-val">—</span></span>
           <span><span class="mk-meta">Ekstrem Yön:</span> <span id="mk-zz-yon" class="mk-val">—</span></span>
+          <span><span class="mk-meta">AMA400 / ATR:</span> <span id="mk-zz-ama-uzaklik" class="mk-val">—</span></span>
+          <span><span class="mk-meta">Dinamik Çarpan:</span> <span id="mk-zz-carpan" class="mk-val">—</span></span>
+          <span><span class="mk-meta">Aktif Rejim:</span> <span id="mk-zz-rejim" class="mk-val">—</span></span>
           <span><span class="mk-meta">Hayalet SL:</span> <span id="mk-zz-sl" class="mk-val">—</span></span>
           <span><span class="mk-meta">Hayalet TP:</span> <span id="mk-zz-tp" class="mk-val">—</span></span>
           <span><span class="mk-meta">Broker SL/TP:</span> <span class="mk-val">0.0 (Gizli)</span></span>
@@ -243,6 +246,7 @@
         <div class="mk-tabs">
           <button type="button" class="mk-btn is-active" data-mk-tab="acik">Açık Pozisyonlar</button>
           <button type="button" class="mk-btn" data-mk-tab="matris">13 Parite 4H Matris</button>
+          <button type="button" class="mk-btn" data-mk-tab="kalib">ATR Kalibrasyon (3.5×/4.0×/5.0×)</button>
           <button type="button" class="mk-btn" data-mk-tab="gecmis">Sonuçlanan İşlemler</button>
         </div>
         <div class="mk-filter-bar">
@@ -281,9 +285,21 @@
         <div class="mk-tbl-wrap">
           <table class="mk-tbl">
             <thead>
-              <tr><th>Sembol</th><th>Branş / Rejim</th><th>Yön / Faz</th><th>Spread (pt)</th><th>Eşik (pt)</th><th>Konsensüs</th><th>EV %</th><th>Karar</th></tr>
+              <tr><th>Sembol</th><th>Branş / Rejim</th><th>Yön / Faz</th><th>AMA400 / ATR</th><th>Dinamik Çarpan</th><th>Aktif Rejim</th><th>Spread (pt)</th><th>Eşik (pt)</th><th>Konsensüs</th><th>EV %</th><th>Karar</th></tr>
             </thead>
             <tbody id="mk-tbody-matris"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mk-panel" id="mk-panel-kalib">
+        <div class="mk-meta" id="mk-kalib-ozet" style="font-size:11.5px;margin-bottom:6px;">13 parite 4H ATR çarpan kalibrasyon matrisi yükleniyor...</div>
+        <div class="mk-tbl-wrap">
+          <table class="mk-tbl">
+            <thead>
+              <tr><th>Sembol</th><th>Uzaklık / ATR</th><th>Dinamik Çarpan</th><th>Aktif Rejim</th><th>3.5× (PF / DD / KR)</th><th>4.0× (PF / DD / KR)</th><th>5.0× (PF / DD / KR)</th><th>Önerilen</th></tr>
+            </thead>
+            <tbody id="mk-tbody-kalib"></tbody>
           </table>
         </div>
       </div>
@@ -391,6 +407,15 @@
       if (qs("mk-zz-yon")) qs("mk-zz-yon").textContent = (zz.yon || "BEKLE") + (zz.ekstrem_donus ? " (EKSTREM)" : "");
       if (qs("mk-zz-durum")) qs("mk-zz-durum").textContent = barlar.length ? (barlar.length + " H4 Bar · " + (zz.neden || "OK")) : "Bar Verisi Yok";
 
+      var kalSat = (snap && snap.atr_kalibrasyon_matrisi && snap.atr_kalibrasyon_matrisi.satirlar && snap.atr_kalibrasyon_matrisi.satirlar[sem]) || {};
+      var amaSon = Number((veri && veri.ama400_son) || kalSat.ama400_son || 0);
+      var uzakAtr = (veri && veri.ama400_uzaklik_atr != null) ? veri.ama400_uzaklik_atr : kalSat.ama400_uzaklik_atr;
+      var esnekC = (veri && veri.atr_esnek_carpan != null) ? veri.atr_esnek_carpan : kalSat.atr_esnek_carpan;
+      var aktRej = (veri && veri.aktif_rejim) || kalSat.aktif_rejim || "TREND_KILIDI";
+      if (qs("mk-zz-ama-uzaklik")) qs("mk-zz-ama-uzaklik").textContent = uzakAtr != null ? (num(uzakAtr, 2) + "× ATR") : "—";
+      if (qs("mk-zz-carpan")) qs("mk-zz-carpan").textContent = esnekC != null ? (num(esnekC, 2) + "×") : "—";
+      if (qs("mk-zz-rejim")) qs("mk-zz-rejim").textContent = aktRej === "EKSTREM_DONUS" ? "EKSTREM_DÖNÜŞ" : "TREND_KİLİDİ";
+
       // Açık pozisyon varsa sembole ait hayalet SL/TP göster
       var pozlar = (snap && Array.isArray(snap.aktif_kuponlar)) ? snap.aktif_kuponlar : [];
       var secPoz = pozlar.find(function (p) { return String(p.sembol || p.symbol || "").toUpperCase() === sem; });
@@ -413,6 +438,7 @@
       }
       if (secPoz && Number(secPoz.hayalet_sl) > 0) { minP = Math.min(minP, Number(secPoz.hayalet_sl)); maxP = Math.max(maxP, Number(secPoz.hayalet_sl)); }
       if (secPoz && Number(secPoz.hayalet_tp) > 0) { minP = Math.min(minP, Number(secPoz.hayalet_tp)); maxP = Math.max(maxP, Number(secPoz.hayalet_tp)); }
+      if (amaSon > 0 && amaSon > minP * 0.5 && amaSon < maxP * 2.0) { minP = Math.min(minP, amaSon); maxP = Math.max(maxP, amaSon); }
       var span = Math.max(maxP - minP, 1e-5);
       minP -= span * 0.08; maxP += span * 0.08; span = maxP - minP;
 
@@ -442,6 +468,14 @@
         ctx.beginPath(); ctx.moveTo(xx, yOf(b.h)); ctx.lineTo(xx, yOf(b.l)); ctx.stroke();
         var y1 = yOf(b.o), y2 = yOf(b.c);
         ctx.fillRect(xx - bw / 2, Math.min(y1, y2), bw, Math.max(1.5, Math.abs(y2 - y1)));
+      }
+
+      // AMA400 Referans Çizgisi
+      if (amaSon > 0 && amaSon >= minP && amaSon <= maxP) {
+        var yAma = yOf(amaSon);
+        ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = dark ? "#cbd5e1" : "#475569"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, yAma); ctx.lineTo(padL + gw, yAma); ctx.stroke();
+        ctx.restore();
       }
 
       // 4H ZigZag Pivotları
@@ -488,6 +522,7 @@
       var liste = [];
       if (aktifTab === "acik") liste = Array.isArray(snap.aktif_kuponlar) ? snap.aktif_kuponlar.slice() : [];
       else if (aktifTab === "matris") liste = Array.isArray(snap.canli_maclar) ? snap.canli_maclar.slice() : [];
+      else if (aktifTab === "kalib") liste = (snap.atr_kalibrasyon_matrisi && Array.isArray(snap.atr_kalibrasyon_matrisi.liste)) ? snap.atr_kalibrasyon_matrisi.liste.slice() : [];
       else liste = Array.isArray(snap.kupon_gecmisi) ? snap.kupon_gecmisi.slice() : [];
 
       liste = liste.filter(function (x) {
@@ -533,6 +568,7 @@
 
       var tbAcik = qs("mk-tbody-acik");
       var tbMatris = qs("mk-tbody-matris");
+      var tbKalib = qs("mk-tbody-kalib");
       var tbGecmis = qs("mk-tbody-gecmis");
 
       if (aktifTab === "acik" && tbAcik) {
@@ -552,11 +588,39 @@
 
       if (aktifTab === "matris" && tbMatris) {
         tbMatris.innerHTML = dilim.length ? dilim.map(function (m) {
+          var rejTxt = m.aktif_rejim === "EKSTREM_DONUS" ? "EKSTREM_DÖNÜŞ" : "TREND_KİLİDİ";
+          var rejStil = m.aktif_rejim === "EKSTREM_DONUS" ? "color:#15803d;font-weight:600;" : "";
           return "<tr><td><strong>" + esc(m.mac_kodu || m.mac || "-") + "</strong></td><td>" + esc(m.turnuva || "-") +
-            "</td><td>" + esc(m.market || "-") + "</td><td>" + esc(m.piyasa_p != null ? m.piyasa_p : "-") +
+            "</td><td>" + esc(m.market || "-") + "</td><td>" + (m.ama400_uzaklik_atr != null ? num(m.ama400_uzaklik_atr, 2) + "×" : "—") +
+            "</td><td>" + (m.atr_esnek_carpan != null ? num(m.atr_esnek_carpan, 2) + "×" : "4.00×") +
+            "</td><td style=\"" + rejStil + "\">" + esc(rejTxt) +
+            "</td><td>" + esc(m.piyasa_p != null ? m.piyasa_p : "-") +
             "</td><td>" + esc(m.spread_esik_pts != null ? m.spread_esik_pts : "-") + "</td><td>%" + esc(m.konsensus_p != null ? m.konsensus_p : "0") +
             "</td><td>" + esc(m.ev_pct != null ? m.ev_pct : "0") + "%</td><td><strong>" + esc(m.karar || "BEKLE") + "</strong></td></tr>";
-        }).join("") : '<tr><td colspan="8" style="color:var(--mk-muted);">Parite matrisi verisi yok.</td></tr>';
+        }).join("") : '<tr><td colspan="11" style="color:var(--mk-muted);">Parite matrisi verisi yok.</td></tr>';
+      }
+
+      if (aktifTab === "kalib" && tbKalib) {
+        var akm = (snap && snap.atr_kalibrasyon_matrisi) || {};
+        var oz = akm.ozet || {};
+        if (qs("mk-kalib-ozet")) {
+          qs("mk-kalib-ozet").textContent = "Önerilen Çarpan: " + (akm.onerilen_carpan || "4.0x")
+            + (oz["3.5x"] ? (" · 3.5× Ort PF:" + num(oz["3.5x"].ort_kar_faktoru, 2) + " DD:%" + num(oz["3.5x"].ort_max_dd_pct, 1)) : "")
+            + (oz["4.0x"] ? (" · 4.0× Ort PF:" + num(oz["4.0x"].ort_kar_faktoru, 2) + " DD:%" + num(oz["4.0x"].ort_max_dd_pct, 1)) : "")
+            + (oz["5.0x"] ? (" · 5.0× Ort PF:" + num(oz["5.0x"].ort_kar_faktoru, 2) + " DD:%" + num(oz["5.0x"].ort_max_dd_pct, 1)) : "");
+        }
+        function kHuc(cs, key) {
+          var v = cs && cs[key];
+          return v ? (num(v.kar_faktoru, 2) + " / %" + num(v.max_dd_pct, 1) + " / " + num(v.kar_risk_orani, 2)) : "—";
+        }
+        tbKalib.innerHTML = dilim.length ? dilim.map(function (k) {
+          var rj = k.aktif_rejim === "EKSTREM_DONUS" ? "EKSTREM_DÖNÜŞ" : "TREND_KİLİDİ";
+          var rjStil = k.aktif_rejim === "EKSTREM_DONUS" ? "color:#15803d;font-weight:600;" : "";
+          return "<tr><td><strong>" + esc(k.sembol || "-") + "</strong></td><td>" + num(k.ama400_uzaklik_atr, 2) +
+            "× ATR</td><td>" + num(k.atr_esnek_carpan, 2) + "×</td><td style=\"" + rjStil + "\">" + esc(rj) +
+            "</td><td>" + kHuc(k.carpanlar, "3.5x") + "</td><td>" + kHuc(k.carpanlar, "4.0x") +
+            "</td><td>" + kHuc(k.carpanlar, "5.0x") + "</td><td><strong>" + esc(k.en_iyi_carpan || "4.0x") + "</strong></td></tr>";
+        }).join("") : '<tr><td colspan="8" style="color:var(--mk-muted);">ATR kalibrasyon verisi yok.</td></tr>';
       }
 
       if (aktifTab === "gecmis" && tbGecmis) {
@@ -613,6 +677,20 @@
           .then(function (d) {
             if (d && d.ok) {
               canliApiAktif = true;
+              if ((!d.atr_kalibrasyon_matrisi || !d.atr_kalibrasyon_matrisi.ok) && snap && snap.atr_kalibrasyon_matrisi) {
+                d.atr_kalibrasyon_matrisi = snap.atr_kalibrasyon_matrisi;
+              }
+              var kSat = (d.atr_kalibrasyon_matrisi && d.atr_kalibrasyon_matrisi.satirlar) || {};
+              if (Array.isArray(d.canli_maclar)) {
+                d.canli_maclar.forEach(function (m) {
+                  var ki = kSat[String(m.mac_kodu || "").toUpperCase()];
+                  if (ki) {
+                    if (m.ama400_uzaklik_atr == null) m.ama400_uzaklik_atr = ki.ama400_uzaklik_atr;
+                    if (m.atr_esnek_carpan == null) m.atr_esnek_carpan = ki.atr_esnek_carpan;
+                    if (!m.aktif_rejim) m.aktif_rejim = ki.aktif_rejim;
+                  }
+                });
+              }
               snap = d;
               ustBilgileriGuncelle();
               grafikCiz();
