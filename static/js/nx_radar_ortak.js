@@ -1,7 +1,165 @@
 (function (global) {
   "use strict";
 
-  var YASAL_UYARI = "YASAL UYARI: Yatırım veya bahis tavsiyesi değildir; istatistiksel analiz ve sanal takip kaydıdır. Tüm yasal ve finansal sorumluluk kullanıcıya aittir.";
+  var NEXTR_SVG_LOGO = '<svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9"/><polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5"/><path d="M12 20V12l8 8V12" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+  function bransVeMacTemizle(rawMac, rawBrans) {
+    var mAd = String(rawMac || "-").trim();
+    var bulunanBrans = "";
+    var match;
+    while ((match = mAd.match(/^\[\s*([^\]]+)\s*\]\s*/))) {
+      var etiket = String(match[1] || "").trim();
+      var etLow = etiket.toLowerCase();
+      if (etLow.indexOf("tenis") !== -1) bulunanBrans = "Tenis";
+      else if (etLow.indexOf("basket") !== -1) bulunanBrans = "Basketbol";
+      else if (etLow.indexOf("voley") !== -1) bulunanBrans = "Voleybol";
+      else if (etLow.indexOf("hent") !== -1) bulunanBrans = "Hentbol";
+      else if (etLow.indexOf("buz") !== -1 || etLow.indexOf("hokey") !== -1) bulunanBrans = "Buz Hokeyi";
+      else if (!bulunanBrans && etiket) bulunanBrans = etiket;
+      mAd = mAd.slice(match[0].length).trim();
+    }
+    var rb = String(rawBrans || "").trim();
+    if (!bulunanBrans) bulunanBrans = rb || "Futbol";
+    else if (rb && rb.toLowerCase() !== "futbol") bulunanBrans = rb;
+    return { mac: mAd || "-", brans: bulunanBrans };
+  }
+
+  function dinamikKuponBasligi(k, defModul) {
+    if (k && k.kupon_baslik) return String(k.kupon_baslik);
+    var mU = String(defModul || "iddaa").toUpperCase();
+    if (mU === "TJK") {
+      var hip = (k && (k.hipodrom || (Array.isArray(k.ayaklar) && k.ayaklar[0] && k.ayaklar[0].hipodrom))) || "TJK";
+      return "TJK · " + String(hip).trim() + " Kuponu";
+    }
+    if (mU !== "IDDAA") return mU + " · İşlem Fişi";
+    var sec = (k && Array.isArray(k.secimler)) ? k.secimler : [];
+    var bransSet = [];
+    sec.forEach(function (s) {
+      var temiz = bransVeMacTemizle(s.mac || s.mac_adi, s.brans);
+      if (temiz.brans && bransSet.indexOf(temiz.brans) === -1) bransSet.push(temiz.brans);
+    });
+    if (!bransSet.length) return "İddaa · Spor Kuponu";
+    if (bransSet.length === 1) return "İddaa · " + bransSet[0] + " Kuponu";
+    return "İddaa · Çoklu Spor Kuponu (" + bransSet.join(" + ") + ")";
+  }
+
+  var MT5_AUTO_TTS_KEY = "nx_mt5_auto_tts_v1";
+
+  function portalArgonKonus(metin, apiBase) {
+    var t = String(metin || "").trim();
+    if (!t) return;
+    try {
+      global.dispatchEvent(new CustomEvent("nx:argon-tts-start", { detail: { text: t, kaynak: "mt5_bekle_portal" } }));
+    } catch (_) {}
+    if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.seslendir === "function") {
+      try {
+        global.NexTRKonusanCizgi.seslendir(t, { mode: "argon_mt5" });
+        return;
+      } catch (_) {}
+    }
+    var base = String(apiBase || "").replace(/\/+$/, "");
+    var sendUrl = base ? (base + "/api/kognitif/sentez") : "/api/kognitif/sentez";
+    fetch(sendUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ metin: t, dil: "tr-TR", aksan: "istanbul" }),
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.audio_base64) {
+          var aud = new Audio("data:audio/mpeg;base64," + d.audio_base64);
+          if (global.NexTRAudioVisualizer && typeof global.NexTRAudioVisualizer.connectAudioElement === "function") {
+            try { global.NexTRAudioVisualizer.connectAudioElement(aud); } catch (_) {}
+          }
+          aud.play().catch(function () {});
+          return;
+        }
+        throw new Error("tts_fb");
+      })
+      .catch(function () {
+        try {
+          if (global.speechSynthesis) {
+            global.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(t);
+            u.lang = "tr-TR";
+            global.speechSynthesis.speak(u);
+          }
+        } catch (_) {}
+      });
+  }
+
+  function portalMt5PopoverAc(el, kayit, apiBase) {
+    if (!el || !kayit) return;
+    if (!document.getElementById("nxPortalMt5PopStyle")) {
+      var st = document.createElement("style");
+      st.id = "nxPortalMt5PopStyle";
+      st.textContent =
+        ".nx-bekle-rozet{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px solid var(--nx-border,#cbd5e1);border-radius:999px;font-size:10.5px;font-weight:600;cursor:pointer;background:var(--nx-surface-alt,#f8fafc);color:var(--nx-text,#0f172a);}" +
+        ".nx-bekle-rozet:hover,.nx-bekle-rozet:focus{border-color:var(--nx-accent,#0284c7);outline:none;}" +
+        "#nxMt5BeklePopover{position:fixed;z-index:10080;width:300px;max-width:calc(100vw - 20px);padding:10px 11px;border:1px solid var(--nx-border,#cbd5e1);border-radius:8px;background:var(--nx-surface,#ffffff);color:var(--nx-text,#0f172a);box-shadow:0 8px 24px rgba(15,23,42,.14);font-size:12px;line-height:1.4;display:none;box-sizing:border-box;}" +
+        "html[data-theme='dark'] #nxMt5BeklePopover{background:#111827;color:#f1f5f9;border-color:#334155;}" +
+        "#nxMt5BeklePopover ul{margin:6px 0 8px;padding-left:16px;}" +
+        "#nxMt5BeklePopover li{margin-bottom:3px;}" +
+        ".nx-bp-ust{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--nx-border,#cbd5e1);padding-bottom:5px;}" +
+        ".nx-bp-alt{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--nx-border,#cbd5e1);padding-top:6px;}";
+      document.head.appendChild(st);
+    }
+    var pop = document.getElementById("nxMt5BeklePopover");
+    if (!pop) {
+      pop = document.createElement("div");
+      pop.id = "nxMt5BeklePopover";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", "MT5 Bekleme Nedeni");
+      document.body.appendChild(pop);
+    }
+    var nedenler = (Array.isArray(kayit.bekle_nedenleri) && kayit.bekle_nedenleri.length)
+      ? kayit.bekle_nedenleri.slice()
+      : [];
+    if (!nedenler.length) {
+      if (kayit.durum_metin) nedenler.push("Motor durumu: " + kayit.durum_metin);
+      if (kayit.msx != null) nedenler.push("Spread: " + kayit.msx + " puan (Eşik: " + (kayit.spread_esik_pts || 70) + " puan)");
+      if (kayit.market) nedenler.push("Faz / Dalga: " + kayit.market);
+      if (kayit.turnuva && kayit.turnuva !== "-") nedenler.push("Rejim: " + kayit.turnuva);
+    }
+    if (!nedenler.length) nedenler.push("Yeni H4 bar kapanışı ve kırılım teyidi bekleniyor.");
+    var sym = String(kayit.mac_kodu || kayit.mac || "Parite").split(" ")[0];
+    var sesMetni = kayit.bekle_sesli_ozet || (sym + " şu an beklemede. " + nedenler.slice(0, 2).join(" "));
+    var autoTts = false;
+    try { autoTts = localStorage.getItem(MT5_AUTO_TTS_KEY) === "1"; } catch (_) {}
+
+    pop.innerHTML =
+      '<div class="nx-bp-ust">' +
+      '<strong>' + esc(sym) + ' · ' + esc(kayit.karar || "BEKLE") + '</strong>' +
+      '<button type="button" id="nxBpKapatBtn" class="nx-a5-btn" style="padding:1px 7px;min-height:22px;">×</button>' +
+      '</div>' +
+      '<ul>' + nedenler.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join("") + '</ul>' +
+      '<div class="nx-bp-alt">' +
+      '<button type="button" id="nxBpSesBtn" class="nx-a5-btn" style="padding:3px 8px;min-height:24px;" title="Argon Sesli Yorum">' +
+      '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px;"><polygon points="11 5.5 6.5 9 3 9 3 15 6.5 15 11 18.5 11 5.5"/><path d="M15.5 8.5a4.5 4.5 0 0 1 0 7"/></svg>Argon Yorum</button>' +
+      '<label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;cursor:pointer;"><input type="checkbox" id="nxBpOtoTts"' + (autoTts ? " checked" : "") + '> Otomatik</label>' +
+      '</div>';
+
+    pop.style.display = "block";
+    var r = el.getBoundingClientRect();
+    var pw = pop.offsetWidth || 300;
+    var ph = pop.offsetHeight || 150;
+    pop.style.left = Math.max(10, Math.min(window.innerWidth - pw - 10, r.left)) + "px";
+    pop.style.top = ((r.bottom + ph + 10 < window.innerHeight) ? (r.bottom + 6) : Math.max(10, r.top - ph - 6)) + "px";
+
+    var kBtn = document.getElementById("nxBpKapatBtn");
+    if (kBtn) kBtn.onclick = function () { pop.style.display = "none"; };
+    var sBtn = document.getElementById("nxBpSesBtn");
+    if (sBtn) sBtn.onclick = function () { portalArgonKonus(sesMetni, apiBase); };
+    var oChk = document.getElementById("nxBpOtoTts");
+    if (oChk) oChk.onchange = function () {
+      try { localStorage.setItem(MT5_AUTO_TTS_KEY, oChk.checked ? "1" : "0"); } catch (_) {}
+    };
+    pop.onmouseenter = function () { if (pop._t) clearTimeout(pop._t); };
+    pop.onmouseleave = function () { pop._t = setTimeout(function () { pop.style.display = "none"; }, 240); };
+
+    if (autoTts) portalArgonKonus(sesMetni, apiBase);
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -262,11 +420,11 @@
       var sagDeger = (drm === "ACIK" || drm === "TEVZI_BEKLIYOR")
         ? ("+" + fmtPara(bekVal, birim))
         : ((netVal >= 0 ? "+" : "") + fmtPara(netVal, birim));
+      var fisBaslik = dinamikKuponBasligi(k, modul);
       return '<div class="nx-html-fis">' +
-        '<img class="nx-html-fis-wm" src="' + esc(logoYoluBul()) + '" alt="" aria-hidden="true">' +
         '<div class="nx-html-fis-icerik">' +
         '<div class="nx-html-fis-hdr">' +
-        '<div><strong>' + esc(modul.toUpperCase()) + " • " + esc(kuponNo) + '</strong><div style="font-size:11px;color:var(--nx-muted);">' + esc(k.tarih_str || "-") + "</div></div>" +
+        '<div style="display:flex;align-items:center;gap:8px;">' + NEXTR_SVG_LOGO + '<div><strong>' + esc(fisBaslik) + '</strong><div style="font-size:11px;color:var(--nx-muted);">' + esc(kuponNo) + ' · ' + esc(k.tarih_str || "-") + "</div></div></div>" +
         durumRozeti(drm) +
         "</div>" +
         '<div class="nx-html-fis-secimler">' + kuponSecimMetniHtml(k) + "</div>" +
@@ -275,8 +433,6 @@
         '<div><div style="font-size:10px;color:var(--nx-muted);">MİSLİ / TUTAR</div><strong>' + esc(fmtPara(yatVal, birim)) + "</strong></div>" +
         '<div><div style="font-size:10px;color:var(--nx-muted);">' + esc(sagBaslik) + "</div><strong>" + esc(sagDeger) + "</strong></div>" +
         "</div>" +
-        '<div class="nx-html-fis-sahip">Hesap Sahibi: NexTR.tr · Beklenen: ' + esc((oz.beklenenKazanc >= 0 ? "+" : "") + fmtPara(oz.beklenenKazanc, birim)) + " · Sonuçlanan K/Z: " + esc((oz.sonuclananNet >= 0 ? "+" : "") + fmtPara(oz.sonuclananNet, birim)) + "</div>" +
-        '<div class="nx-html-fis-yasal">' + esc(YASAL_UYARI) + "</div>" +
         "</div></div>";
     }
 
@@ -353,9 +509,8 @@
       var net = oz.sonuclananNet;
       var kpiEl = document.getElementById("nxRadKpis");
       var kpiSinif = net > 0 ? "color:#047857" : (net < 0 ? "color:#b91c1c" : "");
-      var sahip = String(kz.hesap_sahibi || "NexTR.tr");
       kpiEl.innerHTML = [
-        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Toplam Beklenen Kazanç</div><div class="nx-rad-kpi-val">' + (oz.beklenenKazanc >= 0 ? "+" : "") + esc(fmtPara(oz.beklenenKazanc, birim)) + '</div><div style="font-size:10.5px;color:var(--nx-muted);margin-top:2px;">Hesap Sahibi: <strong>' + esc(sahip) + "</strong></div></div>",
+        '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Toplam Beklenen Kazanç</div><div class="nx-rad-kpi-val">' + (oz.beklenenKazanc >= 0 ? "+" : "") + esc(fmtPara(oz.beklenenKazanc, birim)) + '</div></div>',
         '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Sonuçlanan Kazanç / Kayıp</div><div class="nx-rad-kpi-val" style="' + kpiSinif + '">' + (net >= 0 ? "+" : "") + esc(fmtPara(net, birim)) + '</div><div style="font-size:10.5px;color:var(--nx-muted);margin-top:2px;">Kazanç: +' + esc(fmtPara(oz.sonuclananKazanc, birim)) + " · Kayıp: " + esc(fmtPara(oz.sonuclananKayip, birim)) + "</div></div>",
         '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Açık Kupon / İşlem</div><div class="nx-rad-kpi-val">' + esc(String(kz.acik_kupon_sayisi || (d.aktif_kuponlar || []).length || 0)) + "</div></div>",
         '<div class="nx-rad-kpi"><div class="nx-rad-kpi-lbl">Sonuç (K / T / İ)</div><div class="nx-rad-kpi-val">' + esc(String(kz.kazanan_sayisi || 0) + " / " + String(kz.kaybeden_sayisi || 0) + " / " + String(kz.iade_sayisi || 0)) + "</div></div>"
@@ -432,8 +587,11 @@
         var evCls = evVal > 0 ? "nx-pill nx-pill-ok" : (evVal < 0 ? "nx-pill nx-pill-bad" : "nx-pill");
         var dkCls = m.canli_mi ? "nx-row-canli" : "";
         var mbsEt = (modul === "iddaa") ? ' <span class="nx-pill">MBS ' + esc(String(m.mbs || 1)) + '</span>' : '';
+        var kararHtml = (modul === "mt5")
+          ? '<span class="nx-bekle-rozet" tabindex="0" role="button" data-portal-bekle-idx="' + esc(secKey) + '">' + esc(m.karar || "BEKLE") + '</span>'
+          : '<span class="nx-pill">' + esc(m.karar || "-") + '</span>';
         var aiSatir = '<div><strong>' + esc(m.market || "-") + '</strong>' + (num(m.oran, 0) > 0 && modul === "iddaa" ? ' <span style="font-weight:700;">@' + fmtOran(m.oran) + '</span>' : '') + '</div>' +
-          '<div style="font-size:10.5px;margin-top:2px;">AI: <strong>' + fmtPct(m.konsensus_p) + '</strong> · <span class="' + evCls + '">EV ' + (evVal >= 0 ? "+" : "") + evVal.toFixed(1) + '%</span> · <span class="nx-pill">' + esc(m.karar || "-") + '</span></div>';
+          '<div style="font-size:10.5px;margin-top:2px;">AI: <strong>' + fmtPct(m.konsensus_p) + '</strong> · <span class="' + evCls + '">EV ' + (evVal >= 0 ? "+" : "") + evVal.toFixed(1) + '%</span> · ' + kararHtml + '</div>';
 
         return '<tr class="' + dkCls + '">' +
           '<td><strong>' + esc(m.mac || "-") + '</strong><div style="font-size:10.5px;color:var(--nx-muted);">Kod: ' + esc(secKey) + mbsEt + '</div></td>' +
@@ -488,6 +646,17 @@
         b.addEventListener("click", function () { state.bransFiltre = b.getAttribute("data-brans"); state.canliSayfa = 1; canliCiz(); });
       });
       sayfalamaBagla(pane, "canli", canliCiz);
+      pane.querySelectorAll("[data-portal-bekle-idx]").forEach(function (rozEl) {
+        var idxKey = rozEl.getAttribute("data-portal-bekle-idx");
+        var kayit = tum.find(function (m, i) { return String(m.mac_kodu || i) === idxKey; });
+        if (!kayit) return;
+        rozEl.addEventListener("mouseenter", function () { portalMt5PopoverAc(rozEl, kayit, state.apiBase); });
+        rozEl.addEventListener("click", function (ev) { ev.stopPropagation(); portalMt5PopoverAc(rozEl, kayit, state.apiBase); });
+        rozEl.addEventListener("mouseleave", function () {
+          var pop = document.getElementById("nxMt5BeklePopover");
+          if (pop) pop._t = setTimeout(function () { pop.style.display = "none"; }, 260);
+        });
+      });
       pane.querySelectorAll("[data-sepet-ekle]").forEach(function (b) {
         b.addEventListener("click", function () {
           var k = b.getAttribute("data-sepet-ekle");
@@ -507,9 +676,8 @@
       if (Array.isArray(k.secimler) && k.secimler.length) {
         return k.secimler.map(function (s) {
           var mp = fmtPct(s.kalibre_p || s.konsensus_p);
-          var mAd = String(s.mac || s.mac_adi || "-").trim();
-          var brPref = mAd.indexOf("[") === 0 ? "" : ("[" + esc(s.brans || "Futbol") + "] ");
-          return "<div>" + brPref + "<strong>" + esc(mAd) + "</strong> (" + esc(s.market || "-") + " @" + esc(fmtOran(s.oran)) + " · Olasılık " + esc(mp) + ") " + durumRozeti(s.durum || "ACIK") + "</div>";
+          var temiz = bransVeMacTemizle(s.mac || s.mac_adi, s.brans);
+          return "<div>[" + esc(temiz.brans) + "] <strong>" + esc(temiz.mac) + "</strong> (" + esc(s.market || "-") + " @" + esc(fmtOran(s.oran)) + " · Olasılık " + esc(mp) + ") " + durumRozeti(s.durum || "ACIK") + "</div>";
         }).join("");
       }
       if (Array.isArray(k.ayaklar) && k.ayaklar.length) {
