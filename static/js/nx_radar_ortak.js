@@ -337,7 +337,6 @@
       '<div id="nxPaneAktif" class="nx-rad-pane"></div>',
       '<div id="nxPaneGecmis" class="nx-rad-pane"></div>',
       '<div id="nxPaneWa" class="nx-rad-pane"></div>',
-      '<div class="nx-rad-legal">' + esc(YASAL_UYARI) + '</div>',
       '<div id="nxRadModalBg" class="nx-rad-modal-bg" role="dialog" aria-modal="true" aria-label="Kupon Fiş Önizleme">',
       '  <div class="nx-rad-modal-card">',
       '    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">',
@@ -758,10 +757,9 @@
           var kno = b.getAttribute("data-wa-yukle");
           var kp = tumList.find(function (x) { return String(x.kupon_no || x.islem_no || x.ticket || "") === kno; });
           if (kp) {
-            state.aktifWaMetin = "@Nextr.tr (Hesap Sahibi: NexTR.tr) • " + modul.toUpperCase() + " Kuponu (" + kno + ")\n" +
+            state.aktifWaMetin = "@Nextr.tr • " + dinamikKuponBasligi(kp, modul) + " (" + kno + ")\n" +
               "Oran/Komb: " + (kp.toplam_oran ? "@" + fmtOran(kp.toplam_oran) : (kp.kombinasyon_sayisi || "-")) +
-              " | Misli: " + fmtPara(kp.yatirilan_tl || kp.yatirim_usdt || 0, birim) + "\n" +
-              YASAL_UYARI;
+              " | Misli: " + fmtPara(kp.yatirilan_tl || kp.yatirim_usdt || 0, birim);
             sekmeSec("wa");
             waCiz();
           }
@@ -862,7 +860,6 @@
       });
       if (!state.sepet.length) lines.push("(Canlı Radar tablosundan '+ Sepet' ile seçim ekleyin veya altta manuel yazın)");
       else lines.push("Birleşik Oran: @" + topOran.toFixed(2) + " • Kodlu Takip: https://nextr.tr/" + modul + "/");
-      lines.push(YASAL_UYARI);
       return lines.join("\n");
     }
 
