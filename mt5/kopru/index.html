@@ -61,7 +61,7 @@
           <tr><td><strong>ACILIS_DOGRULANIYOR...</strong></td><td><code>ACIL..</code></td><td>Onaylı AMA sinyali + Kalkan OK + pozisyon yok</td><td>MT5 <code>positions_get()</code> içinde görünene dek (maks 3 retry)</td></tr>
           <tr><td><strong>MUTABIK_ACIK</strong></td><td><code>MTBK+ / MTBK-</code></td><td>Açık pozisyon (Bot + Manuel 0) sinyal ile uyumlu</td><td>+10 USD Kâr Kilidi, 1.5×ATR Trailing SL &amp; 3.5×ATR TP</td></tr>
           <tr><td><strong>KAPANIS_TEYIT_BEKLIYOR</strong></td><td><code>KAPA..</code></td><td>Ters AMA, ardışık 2 düz bar veya Hayalet SL/TP</td><td>Pozisyon MT5 listesinden silinene dek kapatma teyidi</td></tr>
-          <tr><td><strong>SPREAD_ENGEL / SWAP_ENGEL</strong></td><td><code>SPR! / SWP!</code></td><td>Spread &gt; %12 ATR veya Swap &gt; %8 1R / Çar 3x</td><td>Yeni giriş ve piramit eklemesi engellenir</td></tr>
+          <tr><td><strong>SPREAD_2_5X_KORUMA</strong></td><td><code>SPR2.5!</code></td><td>Current_Spread &gt; 2.5 × Avg_Spread</td><td>Erken stealth stop dondurulur, piramit ekleme bekletilir</td></tr>
         </tbody>
       </table>
 

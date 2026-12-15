@@ -47,9 +47,9 @@
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
         <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Magic Takibi</div><div style="font-weight:600;font-size:13px;">204000 + Manuel (0)</div></div>
-        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Dead-Man &amp; Acil</div><div style="font-weight:600;font-size:13px;">30 sn · Çift Tık Kapat</div></div>
-        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Kaldıraç / Min Lot</div><div style="font-weight:600;font-size:13px;">1:10 · 0.10 Lot · 0.50x Piramit</div></div>
-        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Hayalet SL / TP</div><div style="font-weight:600;font-size:13px;">2.0× / 1.5× Trail / 3.5× TP</div></div>
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Broker Gizliliği</div><div style="font-weight:600;font-size:13px;">SL=0.0 · TP=0.0 Stealth</div></div>
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Kaldıraç / Min Lot</div><div style="font-weight:600;font-size:13px;">1:10 · 0.01+ Lot · Kademeli Piramit</div></div>
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Likidite &amp; Spread Kalkanı</div><div style="font-weight:600;font-size:13px;">4H Kapanış + ATR Buffer · Sp ≤ 2.5×</div></div>
       </div>
 
       <form id="pozForm" class="nx-a5-actions" style="margin-bottom:8px;">
@@ -86,9 +86,9 @@
     (function () {
       var KEY = "nx_mt5_pozisyon_takip_v2";
       var VARSAYILAN = [
-        { id: 1, kod: "XAUUSD", baslik: "AMA(50) · 0.10L+", detay: "Başlangıç Hayalet SL: 2.0×ATR · +10 USD Kilit", durum: "İzleme" },
-        { id: 2, kod: "EURUSD", baslik: "AMA(400) · 0.10L+", detay: "Spread ≤ %12 ATR · Swap ≤ %8 1R", durum: "İzleme" },
-        { id: 3, kod: "MANUEL (0)", baslik: "Ortak Koruma Aktif", detay: "Mod 3 Hayalet Trailing + Dead-Man 30sn + Acil Kapat", durum: "Aktif" }
+        { id: 1, kod: "XAUUSD", baslik: "AMA(50) · 0.01L+", detay: "Hayalet SL: 2.0×ATR (Broker 0.0) · +1.0×ATR Kâr Kilidi", durum: "İzleme" },
+        { id: 2, kod: "EURUSD", baslik: "AMA(400) · 0.01L+", detay: "4H Kapanış + ATR Buffer · Spread ≤ 2.5×", durum: "İzleme" },
+        { id: 3, kod: "MANUEL (0)", baslik: "Ortak Koruma Aktif", detay: "Stealth ATR Trailing + Tek Tık POSITION_CLOSE", durum: "Aktif" }
       ];
       var SAYFA = 20, aktifSayfa = 1;
       function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
