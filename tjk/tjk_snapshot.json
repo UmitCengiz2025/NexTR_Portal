@@ -2,11 +2,11 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-15T15:28:07Z",
+  "guncelleme_utc": "2026-12-15T16:12:57Z",
   "canli_maclar": [
     {
       "mac_kodu": "Antalya-A1-K2",
-      "mac": "1. Ayak • #4 MAGIC SURPRISE (Benter:%27.0 | AGF:%23), #3 AURORA NOVA (Benter:%26.0 | AGF:%23), #12 YÜKSEL BAŞKAN (Benter:%21.4 | AGF:%20)",
+      "mac": "1. Ayak • #12 YÜKSEL BAŞKAN (Benter:%28.4 | AGF:%26), #4 MAGIC SURPRISE (Benter:%24.7 | AGF:%21), #3 AURORA NOVA (Benter:%22.4 | AGF:%20)",
       "brans": "Antalya",
       "turnuva": "1400m Kum",
       "canli_mi": true,
@@ -14,29 +14,29 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 27.0,
-      "piyasa_p": 23.0,
-      "ev_pct": 4.0,
+      "konsensus_p": 28.4,
+      "piyasa_p": 26.0,
+      "ev_pct": 2.4,
       "karar": "İKİLİ / GEÇİŞ"
     },
     {
       "mac_kodu": "Antalya-A2-K3",
-      "mac": "2. Ayak • #3 CARITA LINDA (Benter:%26.9 | AGF:%26), #8 KANERA (Benter:%17.4 | AGF:%17), #2 BELLA FIGLIA (Benter:%13.5 | AGF:%16), #1 WELL SUPPORTED (Benter:%11.3 | AGF:%14)",
+      "mac": "2. Ayak • #3 CARITA LINDA (Benter:%26.1 | AGF:%24), #8 KANERA (Benter:%18.4 | AGF:%17)",
       "brans": "Antalya",
       "turnuva": "1400m Kum",
       "canli_mi": true,
       "saat_dk": "K3 • 19:30",
       "mbs": 1,
       "oran": 105.0,
-      "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 26.9,
-      "piyasa_p": 26.0,
-      "ev_pct": 0.9,
-      "karar": "GENİŞ KAPSAMA (%85+)"
+      "market": "İKİLİ / GEÇİŞ",
+      "konsensus_p": 26.1,
+      "piyasa_p": 24.0,
+      "ev_pct": 2.1,
+      "karar": "İKİLİ / GEÇİŞ"
     },
     {
       "mac_kodu": "Antalya-A3-K4",
-      "mac": "3. Ayak • #4 BALKIZIM (Benter:%24.9 | AGF:%23), #1 STARŞAH (Benter:%23.6 | AGF:%23), #8 PARSIBEY (Benter:%17.2 | AGF:%16)",
+      "mac": "3. Ayak • #1 STARŞAH (Benter:%22.4 | AGF:%22), #4 BALKIZIM (Benter:%21.1 | AGF:%20), #8 PARSIBEY (Benter:%18.3 | AGF:%17)",
       "brans": "Antalya",
       "turnuva": "1400m Kum",
       "canli_mi": true,
@@ -44,14 +44,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 24.9,
-      "piyasa_p": 23.0,
-      "ev_pct": 1.9,
+      "konsensus_p": 22.4,
+      "piyasa_p": 22.0,
+      "ev_pct": 0.4,
       "karar": "İKİLİ / GEÇİŞ"
     },
     {
       "mac_kodu": "Antalya-A4-K5",
-      "mac": "4. Ayak • #7 KRALKARINCA (Benter:%36.6 | AGF:%38)",
+      "mac": "4. Ayak • #7 KRALKARINCA (Benter:%35.8 | AGF:%39)",
       "brans": "Antalya",
       "turnuva": "2100m Sentetik",
       "canli_mi": true,
@@ -59,40 +59,40 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 36.6,
-      "piyasa_p": 38.0,
-      "ev_pct": -1.4,
+      "konsensus_p": 35.8,
+      "piyasa_p": 39.0,
+      "ev_pct": -3.2,
       "karar": "BANKO (TEK)"
     },
     {
       "mac_kodu": "Antalya-A5-K6",
-      "mac": "5. Ayak • #2 SİHİRLİ JOVANKA (Benter:%39.7 | AGF:%34), #6 DORUKLAR BEYİ (Benter:%20.1 | AGF:%24)",
+      "mac": "5. Ayak • #2 SİHİRLİ JOVANKA (Benter:%34.0 | AGF:%29), #6 DORUKLAR BEYİ (Benter:%25.8 | AGF:%31), #5 SÜPER ELOŞ (Benter:%15.0 | AGF:%13), #1 KING MAHİR (Benter:%13.1 | AGF:%11)",
       "brans": "Antalya",
       "turnuva": "1400m Kum",
       "canli_mi": true,
       "saat_dk": "K6 • 21:00",
       "mbs": 1,
       "oran": 105.0,
-      "market": "ÇİFTE BANKO (KİLİT)",
-      "konsensus_p": 39.7,
-      "piyasa_p": 34.0,
-      "ev_pct": 5.7,
-      "karar": "ÇİFTE BANKO (KİLİT)"
+      "market": "GENİŞ KAPSAMA (%85+)",
+      "konsensus_p": 25.8,
+      "piyasa_p": 31.0,
+      "ev_pct": -5.2,
+      "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
       "mac_kodu": "Antalya-A6-K7",
-      "mac": "6. Ayak • #8 SILVEN (Benter:%35.6 | AGF:%33), #5 MAEGELLE (Benter:%22.2 | AGF:%17)",
+      "mac": "6. Ayak • #8 SILVEN (Benter:%34.5 | AGF:%31), #5 MAEGELLE (Benter:%20.2 | AGF:%15)",
       "brans": "Antalya",
       "turnuva": "2100m Sentetik",
       "canli_mi": true,
       "saat_dk": "K7 • 21:30",
       "mbs": 1,
       "oran": 105.0,
-      "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 35.6,
-      "piyasa_p": 33.0,
-      "ev_pct": 2.6,
-      "karar": "İKİLİ / GEÇİŞ"
+      "market": "ÇİFTE BANKO (KİLİT)",
+      "konsensus_p": 34.5,
+      "piyasa_p": 31.0,
+      "ev_pct": 3.5,
+      "karar": "ÇİFTE BANKO (KİLİT)"
     }
   ],
   "aktif_kuponlar": [
@@ -230,41 +230,6 @@
         }
       ],
       "kupon_baslik": "TJK · Antalya CIFTE"
-    },
-    {
-      "kupon_no": "TJK-TEK-1215-ANTA-K1",
-      "olusturma_ts": 1797314913.0712347,
-      "tarih_iso": "2026-12-15",
-      "tarih_str": "15.12.2026 09:08:33",
-      "hipodrom": "Antalya",
-      "kupon_modu": "TEK_GANYAN",
-      "kombinasyon_sayisi": 1,
-      "yatirilan_tl": 5.0,
-      "kupon_tutma_pct": 44.47,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": 0.0,
-      "ort_brier_benter": null,
-      "cozum_zamani": "",
-      "oyun_turu": "TEK_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 1,
-          "saat": "18:30",
-          "ayak_tipi": "BANKO_TEK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#3 CİHANA BEDEL (Benter:%44.5 | AGF:%33)"
-          ],
-          "benter_p": 0.4447,
-          "durum": "ACIK",
-          "kazanan_at": ""
-        }
-      ],
-      "kupon_baslik": "TJK · Antalya TEK_GANYAN"
     },
     {
       "kupon_no": "TJK-4LU-1215-ANTAL",
@@ -531,6 +496,41 @@
         }
       ],
       "kupon_baslik": "TJK · Adana TEK_GANYAN"
+    },
+    {
+      "kupon_no": "TJK-TEK-1215-ANTA-K1",
+      "olusturma_ts": 1797314913.0712347,
+      "tarih_iso": "2026-12-15",
+      "tarih_str": "15.12.2026 09:08:33",
+      "hipodrom": "Antalya",
+      "kupon_modu": "TEK_GANYAN",
+      "kombinasyon_sayisi": 1,
+      "yatirilan_tl": 5.0,
+      "kupon_tutma_pct": 44.47,
+      "tutulan_ayak_sayisi": 1,
+      "cozulen_ayak_sayisi": 1,
+      "durum": "KAZANDI",
+      "ikramiye_tl": 7.75,
+      "net_kar_tl": 2.75,
+      "ort_brier_benter": 0.3084,
+      "cozum_zamani": "15.12.2026 18:52",
+      "oyun_turu": "TEK_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 1,
+          "saat": "18:30",
+          "ayak_tipi": "BANKO_TEK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#3 CİHANA BEDEL (Benter:%44.5 | AGF:%33)"
+          ],
+          "benter_p": 0.4447,
+          "durum": "KAZANDI",
+          "kazanan_at": "#3 CİHANA BEDEL (Gny:1.55)"
+        }
+      ],
+      "kupon_baslik": "TJK · Antalya TEK_GANYAN"
     },
     {
       "kupon_no": "TJK-CFT-1215-ADAN-K5",
@@ -1217,16 +1217,16 @@
   ],
   "kasa_ozeti": {
     "hesap_sahibi": "NexTR.tr",
-    "bakiye_tl": 8134.55,
-    "net_kar_tl": -1775.45,
-    "beklenen_kazanc_tl": 90.0,
-    "beklenen_getiri_tl": 90.0,
-    "sonuclanan_kazanc_tl": 4.5,
+    "bakiye_tl": 8142.3,
+    "net_kar_tl": -1772.7,
+    "beklenen_kazanc_tl": 85.0,
+    "beklenen_getiri_tl": 85.0,
+    "sonuclanan_kazanc_tl": 7.25,
     "sonuclanan_kayip_tl": -240.0,
-    "sonuclanan_net_tl": -1775.45,
-    "acik_kupon_sayisi": 6,
-    "sonuclanan_sayisi": 14,
-    "kazanan_sayisi": 13,
+    "sonuclanan_net_tl": -1772.7,
+    "acik_kupon_sayisi": 5,
+    "sonuclanan_sayisi": 15,
+    "kazanan_sayisi": 14,
     "kaybeden_sayisi": 86,
     "iade_sayisi": 0
   }
