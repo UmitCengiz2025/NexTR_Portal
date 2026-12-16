@@ -6,9 +6,9 @@
   <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>AMA H4 Backtest &amp; WFO · MT5 Konsol · nextr.tr</title>
+  <title>Son 5 Yıl (2021–2026) Dinamik H4 Backtest &amp; WFO · MT5 Konsol · nextr.tr</title>
   <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261250">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261251">
   <style>
     .nx-a5-wrap{padding:10px 16px 18px;gap:10px;}
     .nx-a5-bar{margin-bottom:2px;padding:6px 0 8px;flex-wrap:wrap;gap:8px;}
@@ -18,13 +18,27 @@
     .mk-subnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0 8px;border-bottom:1px solid var(--nx-border,#d1d5db);}
     .mk-subnav-link{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;border:1px solid var(--nx-border,#d1d5db);background:var(--nx-surface-alt,#f8fafc);color:var(--nx-text,#111111);font-size:12px;font-weight:600;text-decoration:none;}
     .mk-subnav-link.is-active{border-color:var(--nx-accent,#1d4ed8);color:var(--nx-accent,#1d4ed8);background:var(--nx-accent-soft,rgba(29,78,216,0.08));}
+    .bt-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px;}
+    .bt-stat-box{border:1px solid var(--nx-border,#d1d5db);border-radius:6px;background:var(--nx-surface-alt,#f8fafc);padding:8px 10px;min-width:0;display:flex;flex-direction:column;gap:3px;}
+    .bt-stat-lbl{font-size:11px;color:var(--nx-muted,#4b5563);font-weight:600;}
+    .bt-stat-val{font-size:13px;font-weight:600;color:var(--nx-text,#111111);word-break:break-word;}
+    .bt-stat-sub{font-size:11px;color:var(--nx-muted,#4b5563);}
+    .bt-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+    .bt-tab-btn.is-active{border-color:var(--nx-accent,#1d4ed8);color:var(--nx-accent,#1d4ed8);background:var(--nx-accent-soft,rgba(29,78,216,0.08));}
+    .bt-pos{color:var(--nx-ok,#15803d);font-weight:600;}
+    .bt-neg{color:var(--nx-bad,#b91c1c);font-weight:600;}
+    .bt-badge-ok{border-color:var(--nx-ok,#15803d);color:var(--nx-ok,#15803d);}
+    .bt-badge-run{border-color:var(--nx-accent,#1d4ed8);color:var(--nx-accent,#1d4ed8);}
+    .bt-badge-warn{border-color:var(--nx-warn,#b45309);color:var(--nx-warn,#b45309);}
     .mk-watermark{position:fixed;right:14px;bottom:14px;width:42px;height:42px;opacity:0.08;pointer-events:none;z-index:0;}
+    @media(max-width:860px){.bt-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:520px){.bt-status-grid{grid-template-columns:minmax(0,1fr);}}
   </style>
-  <script src="../../config.js?v=20261250"></script>
-  <script src="../../static/js/nx_tema_tekil.js?v=20261250"></script>
-  <script src="../../static/js/nx_ikon_yonetici.js?v=20261250"></script>
-  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261250"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261250" defer></script>
+  <script src="../../config.js?v=20261251"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261251"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261251"></script>
+  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261251"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261251" defer></script>
 </head>
 <body>
   <img class="nx-a5-watermark mk-watermark" src="../../static/img/logo_aa.png" alt="">
@@ -33,8 +47,8 @@
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">AMA H4 Backtest &amp; WFO</span>
-          <span class="nx-a5-subtitle">Pisagor v33.13 · 2000–2026 H4 Geçmiş Veri · Hayalet ATR TP/SL</span>
+          <span class="nx-a5-brand">Son 5 Yıl (2021–2026) Dinamik H4 Backtest &amp; WFO</span>
+          <span class="nx-a5-subtitle">Pisagor v33.13 · 34 Varlık · Dinamik Rejim (%7–78) · EV&gt;0 · %5 Spread / %10 Swap</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -73,33 +87,292 @@
     </nav>
 
     <section class="nx-a5-sec" aria-labelledby="bt-h1">
-      <div class="nx-a5-sec-head">
+      <div class="nx-a5-sec-head" style="flex-wrap:wrap;gap:8px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <svg class="nx-a5-dev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><path d="M3 20h18"/></svg>
-          <h1 id="bt-h1">2000–2026 Kazanan Rejim &amp; Hayalet TP/SL Özeti</h1>
+          <h1 id="bt-h1">Son 5 Yıl (2021–2026) Dinamik H4 Backtest &amp; WFO</h1>
         </div>
-        <a class="nx-a5-btn nx-a5-btn-primary" href="../../modul/ama-backtest/index.html">Tam 60 Kombinasyon Tablosu</a>
+        <div class="nx-a5-actions" style="margin:0;">
+          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnBtYenile">Yeniden Hesapla</button>
+          <a class="nx-a5-btn" href="../../modul/ama-backtest/index.html">AMA Konsolu</a>
+        </div>
+      </div>
+
+      <div class="bt-status-grid" aria-label="Arka Plan Backtest Durumu">
+        <div class="bt-stat-box">
+          <div class="bt-stat-lbl">Motor Durumu</div>
+          <div class="bt-stat-val"><span id="btMotorDurum" class="nx-a5-badge">Yükleniyor...</span></div>
+          <div class="bt-stat-sub" id="btKaynakMod">Kaynak kontrol ediliyor</div>
+        </div>
+        <div class="bt-stat-box">
+          <div class="bt-stat-lbl">İlerleme &amp; Varlıklar</div>
+          <div class="bt-stat-val" id="btIlerleme">%0 · 0 / 34 Varlık</div>
+          <div class="bt-stat-sub" id="btAktifSembol">Beklemede</div>
+        </div>
+        <div class="bt-stat-box">
+          <div class="bt-stat-lbl">Test Penceresi &amp; Kurallar</div>
+          <div class="bt-stat-val" id="btPencere">2021-01-01 → Güncel</div>
+          <div class="bt-stat-sub" id="btFiltreOzet">v33.13 · EV&gt;0 · Sp≤%5 · Sw≤%10</div>
+        </div>
+        <div class="bt-stat-box">
+          <div class="bt-stat-lbl">Son Güncelleme</div>
+          <div class="bt-stat-val" id="btSonZaman">—</div>
+          <div class="bt-stat-sub" id="btSureBilgi">H4 mum kapanışında otomatik</div>
+        </div>
+      </div>
+
+      <div class="bt-tabs" role="tablist">
+        <button type="button" class="nx-a5-btn bt-tab-btn is-active" data-bt-tab="grup">Portföy &amp; Rejim Özeti</button>
+        <button type="button" class="nx-a5-btn bt-tab-btn" data-bt-tab="varlik">34 Varlık Detay (<span id="btVarlikSayac">0</span>)</button>
+        <button type="button" class="nx-a5-btn bt-tab-btn" data-bt-tab="wfo">Yıllık WFO (2022–2026 OOS)</button>
+      </div>
+
+      <div class="nx-a5-actions" style="margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+        <input type="search" id="btAra" class="nx-a5-input" placeholder="Varlık / rejim / yıl ara..." style="width:185px;padding:6px 8px;">
+        <select id="btFiltre" class="nx-a5-input" style="width:auto;padding:6px 8px;">
+          <option value="tumu">Tüm Gruplar / Durumlar</option>
+          <option value="Forex">Forex (28)</option>
+          <option value="Maden">Maden (2)</option>
+          <option value="Endeks">Endeks (4)</option>
+          <option value="POZITIF">Pozitif (Net Kâr &gt; 0)</option>
+        </select>
+        <select id="btSirala" class="nx-a5-input" style="width:auto;padding:6px 8px;">
+          <option value="kar_azalan" selected>Net Kâr (Azalan)</option>
+          <option value="pf_azalan">PF (Azalan)</option>
+          <option value="sembol">Sembol / Ad (A-Z)</option>
+        </select>
+        <select id="btSayfaBoy" class="nx-a5-input" style="width:auto;padding:6px 8px;">
+          <option value="20">20 / sayfa</option>
+          <option value="50" selected>50 / sayfa</option>
+          <option value="100">100 / sayfa</option>
+        </select>
       </div>
 
       <div style="width:100%;overflow-x:auto;">
         <table class="nx-a5-table">
-          <thead>
-            <tr><th>Portföy / Rejim</th><th>AMA Parametre</th><th>Yönetim Modu</th><th>Kazanma %</th><th>PF</th><th>Max DD %</th><th>Bitiş Varlık</th><th>Net Getiri</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Emtia &amp; Endeks (4 Varlık)</strong></td><td>AMA(50, 2, 30) · ≥12°</td><td>Mod 1: Piramit 0.50x + Hayalet TP/SL</td><td>%59.83</td><td>1.18</td><td>%43.19</td><td><strong>19.674,61 USD</strong></td><td><strong>+%555.82</strong></td></tr>
-            <tr><td><strong>Emtia &amp; Endeks (4 Varlık)</strong></td><td>AMA(50, 2, 30) · ≥12°</td><td>Mod 3: +10 USD Kilit + ATR Trailing</td><td>%68.70</td><td>1.18</td><td>%44.60</td><td><strong>18.213,10 USD</strong></td><td><strong>+%507.10</strong></td></tr>
-            <tr><td><strong>34 Varlık Havuzu (28 FX + Maden + Endeks)</strong></td><td>AMA(400, 2, 30) · ≥12°</td><td>Mod 3: %50 Hasat + ATR Trailing</td><td>%64.12</td><td>1.17</td><td>%39.09</td><td><strong>5.238,78 USD</strong></td><td><strong>+%74.63</strong></td></tr>
-            <tr><td><strong>Walk-Forward OOS (2005–2026)</strong></td><td>Yıllık &lt;Y Eğitim</td><td>Trend 3'lü Alt Küme (Sıfır Look-Ahead)</td><td>%53.40</td><td>1.24</td><td>%28.10</td><td><strong>8.912,40 USD</strong></td><td><strong>+%197.08</strong></td></tr>
+          <thead id="btThead"></thead>
+          <tbody id="btTbody">
+            <tr><td colspan="8" style="color:var(--nx-muted);">5 yıllık dinamik H4 verileri yükleniyor...</td></tr>
           </tbody>
         </table>
       </div>
+      <div id="btSayfa" class="nx-a5-actions" style="justify-content:space-between;margin-top:8px;margin-bottom:0;"></div>
     </section>
 
     <footer class="nx-a5-footer">
       <span><strong>Hesap Sahibi: NexTR.tr</strong> · YASAL UYARI: Yatırım veya bahis tavsiyesi değildir; istatistiksel analiz ve sanal takip kaydıdır. Tüm yasal ve finansal sorumluluk kullanıcıya aittir.</span>
-      <span>4H Mum Kapanış Teyidi &amp; Hayalet SL/TP (Broker 0.0)</span>
+      <span>Son 5 Yıl (2021–2026) · 4H Mum Kapanışı + Hayalet SL/TP (Broker 0.0)</span>
     </footer>
   </main>
+
+  <script>
+  (function () {
+    "use strict";
+    var durumPaket = null;
+    var aktifTab = "grup";
+    var aktifSayfa = 1;
+    var pollTimer = null;
+    var canliBagli = false;
+
+    function qs(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function num(v, d) {
+      var n = Number(v);
+      return isFinite(n) ? n.toFixed(d == null ? 2 : d) : "—";
+    }
+    function usd(v) {
+      var n = Number(v);
+      if (!isFinite(n)) return "—";
+      return (n >= 0 ? "+" : "-") + "$" + Math.abs(n).toFixed(2);
+    }
+
+    function ustBilgiCiz() {
+      var d = durumPaket || {};
+      var md = String(d.motor_durumu || "BEKLEMEDE").toUpperCase();
+      var roz = qs("btMotorDurum");
+      if (roz) {
+        roz.textContent = md === "HAZIR" ? "HAZIR" : (md === "CALISIYOR" ? "ÇALIŞIYOR" : md);
+        roz.className = "nx-a5-badge " + (md === "HAZIR" ? "bt-badge-ok" : (md === "CALISIYOR" ? "bt-badge-run" : "bt-badge-warn"));
+      }
+      if (qs("btKaynakMod")) {
+        var kayn = Array.isArray(d.veri_kaynaklari) && d.veri_kaynaklari.length ? d.veri_kaynaklari.join(" · ") : "Yerel önbellek + MT5 H4";
+        qs("btKaynakMod").textContent = (canliBagli ? "Canlı API · " : "Statik Snapshot · ") + kayn;
+      }
+      var il = Number(d.ilerleme_yuzde || 0);
+      var tam = Number(d.tamamlanan_varlik || 0);
+      var top = Number(d.toplam_varlik || 34);
+      if (qs("btIlerleme")) qs("btIlerleme").textContent = "%" + num(il, 1) + " · " + tam + " / " + top + " Varlık";
+      if (qs("btAktifSembol")) {
+        qs("btAktifSembol").textContent = d.aktif_sembol ? ("İşleniyor: " + d.aktif_sembol) : ("Aktif sonuç: " + (Array.isArray(d.varlik_sonuclari) ? d.varlik_sonuclari.length : 0) + " varlık");
+      }
+      if (qs("btPencere")) qs("btPencere").textContent = (d.pencere_baslangic || "2021-01-01") + " → " + (d.pencere_bitis || "Güncel");
+      if (qs("btFiltreOzet") && d.filtre_istatistik && d.filtre_istatistik.sinyal_aday != null) {
+        var f = d.filtre_istatistik;
+        qs("btFiltreOzet").textContent = "Aday: " + f.sinyal_aday + " · Red(Faz/Sp/Sw/EV): " + f.faz_red + "/" + f.spread_red + "/" + f.swap_red + "/" + f.ev_red;
+      }
+      if (qs("btSonZaman")) qs("btSonZaman").textContent = d.son_guncelleme_yerel || d.son_guncelleme_utc || "—";
+      if (qs("btSureBilgi")) qs("btSureBilgi").textContent = d.sure_sn ? ("Süre: " + num(d.sure_sn, 1) + " sn · 4H otomatik") : "4H mum kapanışında otomatik";
+      if (qs("btVarlikSayac")) qs("btVarlikSayac").textContent = String(Array.isArray(d.varlik_sonuclari) ? d.varlik_sonuclari.length : 0);
+    }
+
+    function tabloCiz() {
+      var d = durumPaket || {};
+      var th = qs("btThead");
+      var tb = qs("btTbody");
+      var pg = qs("btSayfa");
+      if (!th || !tb) return;
+
+      var q = (qs("btAra") ? qs("btAra").value : "").trim().toLowerCase();
+      var f = qs("btFiltre") ? qs("btFiltre").value : "tumu";
+      var s = qs("btSirala") ? qs("btSirala").value : "kar_azalan";
+      var sb = parseInt(qs("btSayfaBoy") ? qs("btSayfaBoy").value : "50", 10) || 50;
+
+      var rows = [];
+      if (aktifTab === "grup") {
+        th.innerHTML = "<tr><th>Portföy / Rejim (2021–2026)</th><th>Varlık</th><th>AMA &amp; Çarpan</th><th>Yönetim Modu</th><th>İşlem</th><th>Kazanma %</th><th>PF</th><th>Max DD %</th><th>Net Kâr/Kayıp ($)</th><th>Getiri %</th></tr>";
+        rows = (Array.isArray(d.ozet_gruplar) ? d.ozet_gruplar : []).filter(function (r) {
+          if (f === "POZITIF" && Number(r.net_kar_usd || 0) <= 0) return false;
+          if (!q) return true;
+          return (r.portfoy + " " + r.ama_parametre + " " + r.yonetim_modu).toLowerCase().indexOf(q) !== -1;
+        });
+        if (s === "pf_azalan") rows = rows.slice().sort(function (a, b) { return Number(b.pf || 0) - Number(a.pf || 0); });
+        else if (s === "sembol") rows = rows.slice().sort(function (a, b) { return String(a.portfoy).localeCompare(String(b.portfoy)); });
+        else if (s === "kar_azalan") rows = rows.slice().sort(function (a, b) { return Number(b.net_kar_usd || 0) - Number(a.net_kar_usd || 0); });
+      } else if (aktifTab === "varlik") {
+        th.innerHTML = "<tr><th>Varlık</th><th>Grup</th><th>AMA / Çarpan</th><th>Aktif Rejim</th><th>Bar (5Y)</th><th>İşlem</th><th>Kazanma %</th><th>PF</th><th>Max DD %</th><th>Net Kâr ($)</th></tr>";
+        rows = (Array.isArray(d.varlik_sonuclari) ? d.varlik_sonuclari : []).filter(function (r) {
+          if (f === "Forex" || f === "Maden" || f === "Endeks") { if (r.grup !== f) return false; }
+          else if (f === "POZITIF") { if (Number(r.net_kar_usd || 0) <= 0) return false; }
+          if (!q) return true;
+          return (r.sembol + " " + r.grup + " " + r.son_rejim + " " + r.durum).toLowerCase().indexOf(q) !== -1;
+        });
+        if (s === "pf_azalan") rows = rows.slice().sort(function (a, b) { return Number(b.pf || 0) - Number(a.pf || 0); });
+        else if (s === "sembol") rows = rows.slice().sort(function (a, b) { return String(a.sembol).localeCompare(String(b.sembol)); });
+        else rows = rows.slice().sort(function (a, b) { return Number(b.net_kar_usd || 0) - Number(a.net_kar_usd || 0); });
+      } else {
+        th.innerHTML = "<tr><th>Test Yılı</th><th>Walk-Forward Penceresi (Sıfır Look-Ahead)</th><th>Varlık</th><th>Ort. ATR Çarpanı</th><th>OOS İşlem</th><th>Kazanma %</th><th>OOS Net Kâr ($)</th></tr>";
+        rows = (Array.isArray(d.wfo_yillik) ? d.wfo_yillik : []).filter(function (r) {
+          if (f === "POZITIF" && Number(r.net_kar_usd || 0) <= 0) return false;
+          if (!q) return true;
+          return (String(r.yil) + " " + r.pencere).toLowerCase().indexOf(q) !== -1;
+        });
+        if (s === "kar_azalan") rows = rows.slice().sort(function (a, b) { return Number(b.net_kar_usd || 0) - Number(a.net_kar_usd || 0); });
+        else if (s === "sembol") rows = rows.slice().sort(function (a, b) { return Number(a.yil || 0) - Number(b.yil || 0); });
+      }
+
+      var topS = Math.max(1, Math.ceil(rows.length / sb));
+      if (aktifSayfa > topS) aktifSayfa = topS;
+      var dilim = rows.slice((aktifSayfa - 1) * sb, aktifSayfa * sb);
+
+      if (!dilim.length) {
+        var colCnt = aktifTab === "wfo" ? 7 : 10;
+        tb.innerHTML = '<tr><td colspan="' + colCnt + '" style="color:var(--nx-muted);">Kayıt bulunamadı veya arka plan motoru hesaplamayı sürdürüyor...</td></tr>';
+      } else if (aktifTab === "grup") {
+        tb.innerHTML = dilim.map(function (r) {
+          var kz = Number(r.net_kar_usd || 0);
+          var cls = kz >= 0 ? "bt-pos" : "bt-neg";
+          return "<tr><td><strong>" + esc(r.portfoy) + "</strong></td><td>" + esc(r.varlik_sayisi) + "</td><td>" + esc(r.ama_parametre) +
+            "</td><td>" + esc(r.yonetim_modu) + "</td><td>" + esc(r.islem_sayisi) + "</td><td>%" + num(r.kazanma_yuzde, 1) +
+            "</td><td>" + num(r.pf, 2) + "</td><td>%" + num(r.max_dd_yuzde, 1) + '</td><td class="' + cls + '">' + usd(kz) +
+            '</td><td class="' + cls + '">' + (Number(r.net_getiri_yuzde || 0) >= 0 ? "+" : "") + num(r.net_getiri_yuzde, 2) + "%</td></tr>";
+        }).join("");
+      } else if (aktifTab === "varlik") {
+        tb.innerHTML = dilim.map(function (r) {
+          var kz = Number(r.net_kar_usd || 0);
+          var cls = kz >= 0 ? "bt-pos" : "bt-neg";
+          return "<tr><td><strong>" + esc(r.sembol) + "</strong></td><td>" + esc(r.grup) + "</td><td>AMA(" + esc(r.ama_periyot) + ") · " + num(r.dinamik_carpan, 2) +
+            "×</td><td><span class=\"nx-a5-badge\">" + esc(r.son_rejim) + "</span></td><td>" + esc(r.bar_sayisi_5y) +
+            "</td><td>" + esc(r.islem_sayisi) + "</td><td>%" + num(r.kazanma_yuzde, 1) + "</td><td>" + num(r.pf, 2) +
+            "</td><td>%" + num(r.max_dd_yuzde, 1) + '</td><td class="' + cls + '">' + usd(kz) + "</td></tr>";
+        }).join("");
+      } else {
+        tb.innerHTML = dilim.map(function (r) {
+          var kz = Number(r.net_kar_usd || 0);
+          var cls = kz >= 0 ? "bt-pos" : "bt-neg";
+          return "<tr><td><strong>" + esc(r.yil) + "</strong></td><td>" + esc(r.pencere) + "</td><td>" + esc(r.varlik_sayisi) +
+            "</td><td>" + num(r.ort_carpan, 2) + "×</td><td>" + esc(r.islem_sayisi) + "</td><td>%" + num(r.kazanma_yuzde, 1) +
+            '</td><td class="' + cls + '">' + usd(kz) + "</td></tr>";
+        }).join("");
+      }
+
+      if (pg) {
+        pg.innerHTML = "<span>Toplam " + rows.length + " kayıt · Sayfa " + aktifSayfa + " / " + topS + "</span>" +
+          '<div style="display:flex;gap:6px;"><button type="button" class="nx-a5-btn" id="btPrev"' + (aktifSayfa <= 1 ? " disabled" : "") + ">← Önceki</button>" +
+          '<button type="button" class="nx-a5-btn" id="btNext"' + (aktifSayfa >= topS ? " disabled" : "") + ">Sonraki →</button></div>";
+        if (qs("btPrev")) qs("btPrev").addEventListener("click", function () { if (aktifSayfa > 1) { aktifSayfa--; tabloCiz(); } });
+        if (qs("btNext")) qs("btNext").addEventListener("click", function () { if (aktifSayfa < topS) { aktifSayfa++; tabloCiz(); } });
+      }
+    }
+
+    function paketUygula(d, canliMi) {
+      if (!d || typeof d !== "object") return;
+      if (canliMi) canliBagli = true;
+      durumPaket = d;
+      ustBilgiCiz();
+      tabloCiz();
+      if (String(d.motor_durumu || "").toUpperCase() === "CALISIYOR") {
+        if (!pollTimer) {
+          pollTimer = window.setInterval(canliApiCek, 3000);
+        }
+      } else if (pollTimer) {
+        window.clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    function canliApiCek() {
+      if (!window.NEXTR_CONFIG || !window.NEXTR_CONFIG.PORTAL_CONNECTED || !window.NexTRApiRouter) return;
+      window.NexTRApiRouter.fetchApi("/api/mt5/backtest_durum", { method: "GET", cache: "no-store" }, 3500)
+        .then(function (res) { return res.response.json(); })
+        .then(function (d) { if (d && d.ok) paketUygula(d, true); })
+        .catch(function () {});
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("[data-bt-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          aktifTab = btn.getAttribute("data-bt-tab") || "grup";
+          aktifSayfa = 1;
+          document.querySelectorAll("[data-bt-tab]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          tabloCiz();
+        });
+      });
+
+      ["btAra", "btFiltre", "btSirala", "btSayfaBoy"].forEach(function (id) {
+        var el = qs(id);
+        if (!el) return;
+        el.addEventListener(id === "btAra" ? "input" : "change", function () { aktifSayfa = 1; tabloCiz(); });
+      });
+
+      if (qs("btnBtYenile")) {
+        qs("btnBtYenile").addEventListener("click", function () {
+          if (!window.NEXTR_CONFIG || !window.NEXTR_CONFIG.PORTAL_CONNECTED || !window.NexTRApiRouter) {
+            canliApiCek();
+            return;
+          }
+          if (qs("btAktifSembol")) qs("btAktifSembol").textContent = "Arka plan testi tetikleniyor...";
+          window.NexTRApiRouter.fetchApi("/api/mt5/backtest_tetikle", { method: "POST" }, 4500)
+            .then(function (res) { return res.response.json(); })
+            .then(function (d) {
+              if (d) paketUygula(d, true);
+              if (!pollTimer) pollTimer = window.setInterval(canliApiCek, 2500);
+            })
+            .catch(function () { canliApiCek(); });
+        });
+      }
+
+      fetch("backtest_canli_durum.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && !canliBagli) paketUygula(d, false); })
+        .catch(function () {});
+
+      canliApiCek();
+    });
+  })();
+  </script>
 </body>
 </html>
