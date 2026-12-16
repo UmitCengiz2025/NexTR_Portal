@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3 Bölgeli Monolitik Pasif Akustik Mercek · Etkileşimli 3B Sunum</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png" />
+  <style>
+    :root{--nx-bg:#f8fafc;--nx-surface:#ffffff;--nx-surface-alt:#f1f5f9;--nx-border:#cbd5e1;--nx-text:#0f172a;--nx-muted:#475569;--nx-accent:#0284c7;}
+    html[data-theme="dark"]{--nx-bg:#090d16;--nx-surface:#111827;--nx-surface-alt:#0f172a;--nx-border:#334155;--nx-text:#f1f5f9;--nx-muted:#94a3b8;--nx-accent:#38bdf8;}
+    *{box-sizing:border-box;}
+    body{margin:0;padding:12px;background:var(--nx-bg);color:var(--nx-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;}
+    .nx-sunum-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 10px;max-width:1360px;flex-wrap:wrap;}
+    .nx-sunum-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+    .nx-sunum-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);color:var(--nx-text);font-size:12px;font-weight:500;text-decoration:none;cursor:pointer;}
+    .nx-sunum-btn:hover{border-color:var(--nx-accent);color:var(--nx-accent);}
+    .nx-sunum-host{max-width:1360px;margin:0 auto;}
+    @media (max-width:480px){body{padding:6px;}}
+  </style>
+  <script src="/static/js/core/device_sim_3d.js?v=v118"></script>
+</head>
+<body>
+  <header class="nx-sunum-top">
+    <div class="nx-sunum-links">
+      <a class="nx-sunum-btn" href="/modul/akustik-mercek/index.html">← Akustik Mercek Modülü</a>
+      <a class="nx-sunum-btn" href="/index.html">Ana Sayfa</a>
+    </div>
+    <div class="nx-sunum-links">
+      <button type="button" class="nx-sunum-btn" id="nxSunumThemeBtn">Koyu / Aydınlık Tema</button>
+    </div>
+  </header>
+  <main class="nx-sunum-host" id="monolitikAkustikHost"></main>
+  <script>
+    (function(){
+      var tBtn = document.getElementById("nxSunumThemeBtn");
+      if (tBtn) {
+        tBtn.addEventListener("click", function(){
+          var htmlEl = document.documentElement;
+          htmlEl.setAttribute("data-theme", htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+      function baslat() {
+        var host = document.getElementById("monolitikAkustikHost");
+        if (host && window.SudDeviceSim3D && typeof window.SudDeviceSim3D.mountMonolitikAkustikMercek3B === "function") {
+          window.SudDeviceSim3D.mountMonolitikAkustikMercek3B(host, {
+            explodePct: 0,
+            workMode: "passive",
+            viewMode: "scene3d",
+            showLabels: true
+          });
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", baslat);
+      else baslat();
+    })();
+  </script>
+</body>
+</html>

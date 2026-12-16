@@ -4,41 +4,78 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Pozisyon &amp; Risk İzleme · MT5 · nextr.tr</title>
+  <title>Pozisyon &amp; Risk İzleme · MT5 Konsol · nextr.tr</title>
   <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261243">
-  <link rel="stylesheet" href="../../static/css/nx_glass_select.css?v=20261212v48">
-  <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-table th,.nx-a5-table td{padding:5px 7px;font-size:12px;}</style>
-  <script src="../../config.js?v=20261248"></script>
-  <script src="../../static/js/nx_tema_tekil.js?v=20261248"></script>
-  <script src="../../static/js/nx_glass_select.js?v=20261212v48"></script>
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261250">
+  <style>
+    .nx-a5-wrap{padding:10px 16px 18px;gap:10px;}
+    .nx-a5-bar{margin-bottom:2px;padding:6px 0 8px;flex-wrap:wrap;gap:8px;}
+    .nx-a5-sec{flex:0 0 auto;padding:12px 16px;}
+    .nx-a5-ico,.nx-a5-dev-ico{stroke-width:1.5;}
+    .nx-a5-table th,.nx-a5-table td{padding:5px 7px;font-size:12px;}
+    .mk-subnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0 8px;border-bottom:1px solid var(--nx-border,#d1d5db);}
+    .mk-subnav-link{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;border:1px solid var(--nx-border,#d1d5db);background:var(--nx-surface-alt,#f8fafc);color:var(--nx-text,#111111);font-size:12px;font-weight:600;text-decoration:none;}
+    .mk-subnav-link.is-active{border-color:var(--nx-accent,#1d4ed8);color:var(--nx-accent,#1d4ed8);background:var(--nx-accent-soft,rgba(29,78,216,0.08));}
+    .mk-watermark{position:fixed;right:14px;bottom:14px;width:42px;height:42px;opacity:0.08;pointer-events:none;z-index:0;}
+  </style>
+  <script src="../../config.js?v=20261250"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261250"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261250"></script>
+  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261250"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261250" defer></script>
 </head>
 <body>
+  <img class="nx-a5-watermark mk-watermark" src="../../static/img/logo_aa.png" alt="">
   <main class="nx-a5-wrap">
     <header class="nx-a5-bar">
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
           <span class="nx-a5-brand">Pozisyon &amp; Risk İzleme</span>
-          <span class="nx-a5-subtitle">Bot (Magic 204000) + Manuel (Magic 0) Ortak Koruma &amp; Defter</span>
+          <span class="nx-a5-subtitle">Pisagor v33.13 · Salt Okunur Pozisyon &amp; Hayalet SL/TP Defteri</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
         <a class="nx-a5-nav-link" href="../index.html" data-nx-geri="1">
           <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          <span>MT5 Kokpit</span>
+          <span>MT5 Konsol</span>
         </a>
-        <button type="button" class="nx-a5-btn" onclick="var d=document.documentElement;var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('nx_tema',t);}catch(_){}">Tema</button>
+        <a class="nx-a5-nav-link" href="../../index.html">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
       </nav>
     </header>
+
+    <nav class="mk-subnav" aria-label="MT5 Modülleri">
+      <a class="mk-subnav-link" href="../index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 14l3-4 3 2.5 4-5"/></svg>
+        <span>MT5 Konsol</span>
+      </a>
+      <a class="mk-subnav-link" href="../kopru/index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h3l1.5-4 3 8 1.5-4H17"/></svg>
+        <span>Canlı Köprü</span>
+      </a>
+      <a class="mk-subnav-link" href="../backtest/index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><path d="M3 20h18"/></svg>
+        <span>Backtest &amp; WFO</span>
+      </a>
+      <a class="mk-subnav-link" href="../kalkan/index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>Spread &amp; Swap</span>
+      </a>
+      <a class="mk-subnav-link is-active" href="index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7"/><path d="M10 20v-11"/><path d="M15 20v-9"/><path d="M20 20v-14"/></svg>
+        <span>Pozisyon &amp; Risk</span>
+      </a>
+    </nav>
 
     <section class="nx-a5-sec" aria-labelledby="poz-h1">
       <div class="nx-a5-sec-head">
         <div style="display:flex;align-items:center;gap:10px;">
-          <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24V15"/><path d="M11 24V10"/><path d="M17 24V13"/><path d="M23 24V7"/><path d="M5 13l6-5 6 4 6-6"/></svg>
+          <svg class="nx-a5-dev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7"/><path d="M10 20v-11"/><path d="M15 20v-9"/><path d="M20 20v-14"/><path d="M4 11l6-4 5 3 5-5"/></svg>
           <h1 id="poz-h1">Bot + Manuel Pozisyon Takip &amp; Risk Kalkanı</h1>
         </div>
         <span class="nx-a5-badge" id="pozSayiRozet">0 Kayıt</span>
@@ -47,111 +84,153 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
         <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Magic Takibi</div><div style="font-weight:600;font-size:13px;">204000 + Manuel (0)</div></div>
         <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Broker Gizliliği</div><div style="font-weight:600;font-size:13px;">SL=0.0 · TP=0.0 Stealth</div></div>
-        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Kaldıraç / Min Lot</div><div style="font-weight:600;font-size:13px;">1:10 · 0.01+ Lot · Kademeli Piramit</div></div>
-        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Likidite &amp; Spread Kalkanı</div><div style="font-weight:600;font-size:13px;">4H Kapanış + ATR Buffer · Sp ≤ 2.5×</div></div>
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Kısmi Hasat &amp; Tutma</div><div style="font-weight:600;font-size:13px;">15 dk Min Hold · %50 @ +$150</div></div>
+        <div class="nx-a5-result" style="padding:7px 10px;"><div style="font-size:11px;color:var(--nx-muted);">Spread &amp; Swap Kalkanı</div><div style="font-weight:600;font-size:13px;">Spread ≤ %5 ATR · 10G Swap ≤ %10 TP</div></div>
       </div>
 
-      <form id="pozForm" class="nx-a5-actions" style="margin-bottom:8px;">
-        <input type="text" id="inpKod" class="nx-a5-input" placeholder="Parite (ör. XAUUSD)" style="width:130px;padding:6px 8px;" required>
-        <input type="text" id="inpBaslik" class="nx-a5-input" placeholder="Yön / Lot / Kaynak" style="width:180px;padding:6px 8px;" required>
-        <input type="text" id="inpDetay" class="nx-a5-input" placeholder="Hayalet SL / TP / Not" style="flex:1 1 160px;padding:6px 8px;">
-        <div class="nx-glass-select" id="inpDurum" data-nx-select="1" style="min-width:110px;">
-          <button type="button" class="nx-gs-opt is-selected" data-value="Aktif" data-selected="1">Aktif</button>
-          <button type="button" class="nx-gs-opt" data-value="İzleme">İzleme</button>
-          <button type="button" class="nx-gs-opt" data-value="Kapalı">Kapalı</button>
-        </div>
-        <button type="submit" class="nx-a5-btn nx-a5-btn-primary" style="padding:6px 12px;">+ Ekle</button>
-      </form>
-
-      <div class="nx-a5-actions" style="margin-bottom:8px;">
-        <input type="text" id="pozAra" class="nx-a5-input" placeholder="Kayıtlarda ara..." style="width:180px;padding:6px 8px;">
+      <div class="nx-a5-actions" style="margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+        <input type="search" id="pozAra" class="nx-a5-input" placeholder="Sembol / bilet / durum ara..." style="width:185px;padding:6px 8px;">
+        <select id="pozFiltre" class="nx-a5-input" style="width:auto;padding:6px 8px;">
+          <option value="tumu">Tüm Durumlar</option>
+          <option value="acik">Açık Pozisyon</option>
+          <option value="kural">Risk Kuralı</option>
+        </select>
+        <select id="pozSirala" class="nx-a5-input" style="width:auto;padding:6px 8px;">
+          <option value="varsayilan">Sıra: Varsayılan</option>
+          <option value="sembol">Sembol (A-Z)</option>
+          <option value="kar_azalan">Kâr (Azalan)</option>
+        </select>
+        <select id="pozSayfaBoy" class="nx-a5-input" style="width:auto;padding:6px 8px;">
+          <option value="20" selected>20 / sayfa</option>
+          <option value="50">50 / sayfa</option>
+          <option value="100">100 / sayfa</option>
+        </select>
         <button type="button" class="nx-a5-btn" id="btnPozJson">JSON İndir</button>
         <button type="button" class="nx-a5-btn" id="btnPozCsv">CSV İndir</button>
       </div>
 
-      <table class="nx-a5-table">
-        <thead><tr><th>Sembol</th><th>Pozisyon</th><th>Koruma &amp; Not</th><th>Durum</th><th>İşlem</th></tr></thead>
-        <tbody id="pozBody"></tbody>
-      </table>
-      <div id="pozSayfa" class="nx-a5-actions" style="justify-content:space-between;margin-top:8px;margin-bottom:0;"></div>
-
-      <div class="nx-a5-footer">
-        <span>InpFilterByMagic = false · Manuel pozisyonlar Named Pipe POS= ile Python'a bildirilir</span>
-        <span>nextr.tr · v33.10</span>
+      <div style="width:100%;overflow-x:auto;">
+        <table class="nx-a5-table">
+          <thead><tr><th>Sembol / Bilet</th><th>Yön · Lot · Kaynak</th><th>Hayalet SL / TP &amp; Koruma</th><th>Net K/Z</th><th>Durum</th></tr></thead>
+          <tbody id="pozBody"></tbody>
+        </table>
       </div>
+      <div id="pozSayfa" class="nx-a5-actions" style="justify-content:space-between;margin-top:8px;margin-bottom:0;"></div>
     </section>
+
+    <footer class="nx-a5-footer">
+      <span><strong>Hesap Sahibi: NexTR.tr</strong> · YASAL UYARI: Yatırım veya bahis tavsiyesi değildir; istatistiksel analiz ve sanal takip kaydıdır. Tüm yasal ve finansal sorumluluk kullanıcıya aittir.</span>
+      <span>nextr.tr · Pisagor v33.13</span>
+    </footer>
   </main>
   <script>
     (function () {
-      var KEY = "nx_mt5_pozisyon_takip_v2";
-      var VARSAYILAN = [
-        { id: 1, kod: "XAUUSD", baslik: "AMA(50) · 0.01L+", detay: "Hayalet SL: 2.0×ATR (Broker 0.0) · +1.0×ATR Kâr Kilidi", durum: "İzleme" },
-        { id: 2, kod: "EURUSD", baslik: "AMA(400) · 0.01L+", detay: "4H Kapanış + ATR Buffer · Spread ≤ 2.5×", durum: "İzleme" },
-        { id: 3, kod: "MANUEL (0)", baslik: "Ortak Koruma Aktif", detay: "Stealth ATR Trailing + Tek Tık POSITION_CLOSE", durum: "Aktif" }
-      ];
-      var SAYFA = 20, aktifSayfa = 1;
+      var kayitlar = [];
+      var aktifSayfa = 1;
       function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-      function oku() { try { var r = localStorage.getItem(KEY); if (r) { var a = JSON.parse(r); if (Array.isArray(a)) return a; } } catch (_) {} return JSON.parse(JSON.stringify(VARSAYILAN)); }
-      function yaz(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (_) {} }
+      function varsayilanKurallar() {
+        return [
+          { tur: "kural", kod: "34 VARLIK", baslik: "28 FX + 2 Maden + 4 Endeks", detay: "EV > 0 kırmızı çizgi · Spread ≤ %5 H4 ATR · 10G Swap ≤ %10 TP", kar: 0, durum: "Kural Aktif" },
+          { tur: "kural", kod: "MIN HOLD", baslik: "15 Dk Tutma + 4H Soğuma", detay: "Kısır döngü kilidi · Kısmi Hasat %50 @ +$150 veya 1.25R", kar: 0, durum: "Kural Aktif" },
+          { tur: "kural", kod: "STEALTH 0.0", baslik: "Magic 204000 + Manuel (0)", detay: "Broker SL=0.0 / TP=0.0 · Hayalet ATR Trailing + Kâr Kilidi", kar: 0, durum: "Aktif" }
+        ];
+      }
+      function gorunumVerisi() {
+        return kayitlar.length ? kayitlar : varsayilanKurallar();
+      }
       function ciz() {
         var q = (document.getElementById("pozAra") ? document.getElementById("pozAra").value : "").trim().toLowerCase();
-        var flt = oku().filter(function (x) { return !q || (x.kod + " " + x.baslik + " " + x.detay).toLowerCase().indexOf(q) !== -1; });
-        var topS = Math.max(1, Math.ceil(flt.length / SAYFA));
+        var f = document.getElementById("pozFiltre") ? document.getElementById("pozFiltre").value : "tumu";
+        var s = document.getElementById("pozSirala") ? document.getElementById("pozSirala").value : "varsayilan";
+        var sb = parseInt(document.getElementById("pozSayfaBoy") ? document.getElementById("pozSayfaBoy").value : "20", 10) || 20;
+        var flt = gorunumVerisi().filter(function (x) {
+          if (f !== "tumu" && x.tur !== f) return false;
+          if (!q) return true;
+          return (x.kod + " " + x.baslik + " " + x.detay + " " + x.durum).toLowerCase().indexOf(q) !== -1;
+        });
+        if (s === "sembol") {
+          flt = flt.slice().sort(function (a, b) { return String(a.kod).localeCompare(String(b.kod)); });
+        } else if (s === "kar_azalan") {
+          flt = flt.slice().sort(function (a, b) { return Number(b.kar || 0) - Number(a.kar || 0); });
+        }
+        var topS = Math.max(1, Math.ceil(flt.length / sb));
         if (aktifSayfa > topS) aktifSayfa = topS;
-        var dilim = flt.slice((aktifSayfa - 1) * SAYFA, aktifSayfa * SAYFA);
+        var dilim = flt.slice((aktifSayfa - 1) * sb, aktifSayfa * sb);
         var tb = document.getElementById("pozBody");
         if (tb) {
-          tb.innerHTML = dilim.map(function (r) {
+          tb.innerHTML = dilim.length ? dilim.map(function (r) {
+            var kVal = Number(r.kar || 0);
+            var kTxt = r.tur === "acik" ? ((kVal >= 0 ? "+" : "") + "$" + kVal.toFixed(2)) : "—";
             return "<tr><td><strong>" + esc(r.kod) + "</strong></td><td>" + esc(r.baslik) + "</td><td>" + esc(r.detay) +
-              "</td><td><span class=\"nx-a5-badge\">" + esc(r.durum) + "</span></td><td>" +
-              '<button type="button" class="nx-a5-btn" data-sil="' + esc(r.id) + '" style="padding:2px 7px;font-size:11px;">Sil</button></td></tr>';
-          }).join("");
-          tb.querySelectorAll("[data-sil]").forEach(function (b) {
-            b.addEventListener("click", function () { yaz(oku().filter(function (x) { return String(x.id) !== String(b.getAttribute("data-sil")); })); ciz(); });
-          });
+              "</td><td>" + esc(kTxt) + "</td><td><span class=\"nx-a5-badge\">" + esc(r.durum) + "</span></td></tr>";
+          }).join("") : '<tr><td colspan="5" style="color:var(--nx-muted);">Eşleşen kayıt bulunamadı.</td></tr>';
         }
         var roz = document.getElementById("pozSayiRozet");
         if (roz) roz.textContent = flt.length + " Kayıt";
         var pg = document.getElementById("pozSayfa");
         if (pg) {
-          pg.innerHTML = flt.length > SAYFA
-            ? '<button type="button" class="nx-a5-btn" id="pPrev"' + (aktifSayfa <= 1 ? ' disabled' : '') + '>← Önceki</button><span>Sayfa ' + aktifSayfa + '/' + topS + '</span><button type="button" class="nx-a5-btn" id="pNext"' + (aktifSayfa >= topS ? ' disabled' : '') + '>Sonraki →</button>'
-            : "";
-          var o = document.getElementById("pPrev"), s = document.getElementById("pNext");
-          if (o) o.addEventListener("click", function () { aktifSayfa--; ciz(); });
-          if (s) s.addEventListener("click", function () { aktifSayfa++; ciz(); });
+          pg.innerHTML = '<span>Toplam ' + flt.length + ' kayıt · Sayfa ' + aktifSayfa + '/' + topS + '</span>' +
+            '<div style="display:flex;gap:6px;"><button type="button" class="nx-a5-btn" id="pPrev"' + (aktifSayfa <= 1 ? ' disabled' : '') + '>← Önceki</button>' +
+            '<button type="button" class="nx-a5-btn" id="pNext"' + (aktifSayfa >= topS ? ' disabled' : '') + '>Sonraki →</button></div>';
+          var o = document.getElementById("pPrev"), n = document.getElementById("pNext");
+          if (o) o.addEventListener("click", function () { if (aktifSayfa > 1) { aktifSayfa--; ciz(); } });
+          if (n) n.addEventListener("click", function () { if (aktifSayfa < topS) { aktifSayfa++; ciz(); } });
         }
       }
-      document.addEventListener("DOMContentLoaded", function () {
-        if (window.NxGlassSelect) window.NxGlassSelect.init();
-        var frm = document.getElementById("pozForm");
-        if (frm) frm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var k = document.getElementById("inpKod").value.trim(), b = document.getElementById("inpBaslik").value.trim(), d = document.getElementById("inpDetay").value.trim();
-          var st = document.getElementById("inpDurum") ? document.getElementById("inpDurum").value : "Aktif";
-          if (!k || !b) return;
-          var l = oku(); l.unshift({ id: Date.now(), kod: k, baslik: b, detay: d || "-", durum: st }); yaz(l);
-          document.getElementById("inpKod").value = ""; document.getElementById("inpBaslik").value = ""; document.getElementById("inpDetay").value = "";
-          ciz();
+      function paketUygula(d) {
+        if (!d) return;
+        var liste = Array.isArray(d.aktif_kuponlar) ? d.aktif_kuponlar : (Array.isArray(d.acik_pozisyonlar) ? d.acik_pozisyonlar : []);
+        kayitlar = liste.map(function (p) {
+          var sym = p.sembol || p.symbol || "-";
+          var tck = p.ticket || p.kupon_no || "-";
+          var yon = p.yon || p.type || "-";
+          var lot = p.lot || p.volume || "0.01";
+          var sl = p.hayalet_sl || p.sanal_sl || "—";
+          var tp = p.hayalet_tp || "—";
+          var kr = Number(p.net_kar != null ? p.net_kar : (p.kar != null ? p.kar : (p.profit || 0)));
+          return {
+            tur: "acik",
+            kod: sym + " #" + tck,
+            baslik: yon + " · " + lot + "L · Magic " + (p.magic != null ? p.magic : "-"),
+            detay: "Hayalet SL: " + sl + " / TP: " + tp + " (Broker 0.0)",
+            kar: isFinite(kr) ? kr : 0,
+            durum: "AÇIK"
+          };
         });
-        var ara = document.getElementById("pozAra");
-        if (ara) ara.addEventListener("input", function () { aktifSayfa = 1; ciz(); });
+        ciz();
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        ["pozAra", "pozFiltre", "pozSirala", "pozSayfaBoy"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener(id === "pozAra" ? "input" : "change", function () { aktifSayfa = 1; ciz(); });
+        });
         var jb = document.getElementById("btnPozJson");
         if (jb) jb.addEventListener("click", function () {
           var a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([JSON.stringify(oku(), null, 2)], { type: "application/json" }));
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(gorunumVerisi(), null, 2)], { type: "application/json" }));
           a.download = "mt5_pozisyon_takip.json"; a.click();
         });
         var cb = document.getElementById("btnPozCsv");
         if (cb) cb.addEventListener("click", function () {
-          var rows = ['"Sembol";"Pozisyon";"Koruma";"Durum"'].concat(oku().map(function (r) {
-            return [r.kod, r.baslik, r.detay, r.durum].map(function (x) { return '"' + String(x || "").replace(/"/g, '""') + '"'; }).join(";");
+          var rows = ['"Sembol/Bilet";"Yön/Lot";"Koruma";"Net K/Z";"Durum"'].concat(gorunumVerisi().map(function (r) {
+            return [r.kod, r.baslik, r.detay, r.kar, r.durum].map(function (x) { return '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"'; }).join(";");
           }));
           var a = document.createElement("a");
           a.href = URL.createObjectURL(new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" }));
           a.download = "mt5_pozisyon_takip.csv"; a.click();
         });
         ciz();
+        fetch("../mt5_snapshot.json", { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (d) paketUygula(d); })
+          .catch(function () {});
+        if (window.NEXTR_CONFIG && window.NEXTR_CONFIG.PORTAL_CONNECTED && window.NexTRApiRouter) {
+          window.NexTRApiRouter.fetchApi("/api/mt5/durum", { method: "GET", cache: "no-store" }, 3200)
+            .then(function (res) { return res.response.json(); })
+            .then(function (d) { if (d && d.ok) paketUygula(d); })
+            .catch(function () {});
+        }
       });
     })();
   </script>

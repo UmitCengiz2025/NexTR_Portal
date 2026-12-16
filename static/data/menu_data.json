@@ -10,7 +10,7 @@
           "baslik": "MT5 İşlemleri",
           "moduller": [
             {
-              "ad": "MT5 Canlı Ekran",
+              "ad": "MT5 Konsol",
               "yol": "/modul/mt5-kokpit",
               "ikon": "fa-solid fa-wave-square"
             },
