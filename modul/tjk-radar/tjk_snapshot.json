@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-17T13:57:28Z",
+  "guncelleme_utc": "2026-12-17T14:01:59Z",
   "canli_maclar": [
     {
       "mac_kodu": "İzmir-A1-K4",
@@ -51,7 +51,7 @@
     },
     {
       "mac_kodu": "İzmir-A4-K7",
-      "mac": "4. Ayak • #5 ŞİRO ÇAYI (Benter:%29.9 | AGF:%34), #6 GÖKDİL (Benter:%21.5 | AGF:%16), #8 İHTİMAL (Benter:%17.4 | AGF:%15), #4 AVANOS EFESİ (Benter:%14.6 | AGF:%13)",
+      "mac": "4. Ayak • #5 ŞİRO ÇAYI (Benter:%29.6 | AGF:%34), #6 GÖKDİL (Benter:%22.9 | AGF:%16), #8 İHTİMAL (Benter:%16.6 | AGF:%15), #4 AVANOS EFESİ (Benter:%14.0 | AGF:%13)",
       "brans": "İzmir",
       "turnuva": "1600m Kum",
       "canli_mi": true,
@@ -59,9 +59,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 29.9,
+      "konsensus_p": 29.6,
       "piyasa_p": 34.0,
-      "ev_pct": -4.1,
+      "ev_pct": -4.4,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {

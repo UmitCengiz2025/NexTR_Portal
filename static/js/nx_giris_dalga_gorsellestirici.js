@@ -1,4 +1,4 @@
-/* NexTR Giriş Ekranı — Ses-Reaktif 3B Tel Kafes (Wireframe) Dalga & Bokeh Görselleştiricisi */
+/* NexTR Giriş Ekranı — Ses-Reaktif 3B Topografik Zümrüt Kumaş & Arazi Dalga Görselleştiricisi */
 (function (global) {
   "use strict";
 
@@ -14,48 +14,84 @@
   var konusuyor = false;
   var hariciSeviye = 0.0;
   var vurguAnlik = 0.0;
+  var fftEnerji = 0.0;
   var zaman = 0.0;
   var sonTs = 0.0;
 
-  var yumBass = 0.08;
-  var yumMid = 0.12;
-  var yumTreble = 0.04;
+  var yumBass = 0.05;
+  var yumMid = 0.07;
+  var yumTreble = 0.03;
+  var sesEnerji = 0.0;
+  var bokehGorunurluk = 0.0;
 
   var bokehler = [];
-  var kivilcimlar = [];
 
-  function _sozdeRastgele(seed) {
-    var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
-    return x - Math.floor(x);
+  function _fract(v) {
+    return v - Math.floor(v);
+  }
+
+  /* Deterministik 2B taban hash (rastgelelik içermez) */
+  function _hash2(ix, iz) {
+    return _fract(Math.sin(ix * 127.1 + iz * 311.7) * 43758.5453123);
+  }
+
+  /* Hermite smoothstep ile sürekli 2B gürültü */
+  function _noise2D(x, z) {
+    var ix = Math.floor(x);
+    var iz = Math.floor(z);
+    var fx = x - ix;
+    var fz = z - iz;
+    var ux = fx * fx * (3.0 - 2.0 * fx);
+    var uz = fz * fz * (3.0 - 2.0 * fz);
+
+    var a = _hash2(ix, iz);
+    var b = _hash2(ix + 1, iz);
+    var c = _hash2(ix, iz + 1);
+    var d = _hash2(ix + 1, iz + 1);
+
+    var ab = a + (b - a) * ux;
+    var cd = c + (d - c) * ux;
+    return ab + (cd - ab) * uz;
+  }
+
+  /* 4 oktavlı organik domain-warped 3B kumaş / topografik arazi yüksekliği (-1 .. +1) */
+  function _araziYukseklik(u, zNorm, t, kirisikFrek, sesGenlik) {
+    var wx = _noise2D(u * 1.45 + t * 0.22, zNorm * 1.85 - t * 0.16) - 0.5;
+    var wz = _noise2D(u * 1.45 - t * 0.15 + 17.3, zNorm * 1.85 + t * 0.19 + 9.1) - 0.5;
+
+    var su = u + wx * (0.42 + sesGenlik * 0.24);
+    var sz = zNorm + wz * (0.36 + sesGenlik * 0.20);
+
+    var n1 = _noise2D(su * 1.6 + t * 0.28, sz * 1.6 - t * 0.20) - 0.5;
+    var n2 = _noise2D(su * 3.2 - t * 0.34 + 31.7, sz * 3.2 + t * 0.24 + 12.4) - 0.5;
+    var n3 = _noise2D(su * (6.2 * kirisikFrek) + t * 0.46 + 53.1, sz * (6.2 * kirisikFrek) - t * 0.31 + 27.8) - 0.5;
+    var n4 = _noise2D(su * (11.5 * kirisikFrek) - t * 0.62 + 79.4, sz * (11.5 * kirisikFrek) + t * 0.44 + 41.2) - 0.5;
+
+    var sirtDalga = Math.sin(su * 2.35 + sz * 3.1 - t * 0.55) * 0.16;
+    var toplam = (n1 * 0.52 + n2 * 0.28 + n3 * 0.14 + n4 * 0.06) * 2.0 + sirtDalga;
+
+    /* Yan kenarlara doğru zarif sönümleme */
+    var kenarZarf = Math.max(0.18, 1.0 - Math.pow(Math.min(1.0, Math.abs(u) * 1.62), 2.1) * 0.68);
+    return toplam * kenarZarf;
   }
 
   function _parcacikHavuzuKur() {
     bokehler = [];
-    for (var i = 0; i < 56; i++) {
-      var r1 = _sozdeRastgele(i + 1.1);
-      var r2 = _sozdeRastgele(i + 9.7);
-      var r3 = _sozdeRastgele(i + 23.4);
-      var r4 = _sozdeRastgele(i + 41.2);
+    for (var i = 0; i < 42; i++) {
+      var r1 = _hash2(i * 1.3 + 3.1, 7.7);
+      var r2 = _hash2(i * 2.7 + 11.4, 19.3);
+      var r3 = _hash2(i * 4.1 + 29.8, 37.1);
+      var r4 = _hash2(i * 5.9 + 47.2, 61.9);
+      /* 2px–5px çap => yarıçap 1.0–2.5px arası ince flu ışık tozları */
       bokehler.push({
         nx: r1,
-        ny: 0.16 + r2 * 0.72,
-        yaricap: 1.4 + r3 * 4.8,
-        hizX: (r4 - 0.5) * 0.014,
-        faz: r1 * Math.PI * 2,
-        altinMi: (i % 4 === 0),
-        opak: 0.18 + r3 * 0.45
-      });
-    }
-    kivilcimlar = [];
-    for (var j = 0; j < 28; j++) {
-      var s1 = _sozdeRastgele(j + 101.3);
-      var s2 = _sozdeRastgele(j + 217.9);
-      kivilcimlar.push({
-        nx: s1,
-        ny: 0.35 + s2 * 0.5,
-        hizY: 0.045 + s2 * 0.075,
-        boyut: 1.2 + (j % 3) * 0.9,
-        faz: s1 * 6.28
+        ny: 0.22 + r2 * 0.64,
+        yaricap: 1.0 + r3 * 1.5,
+        hizX: (r4 - 0.5) * 0.012,
+        hizY: 0.008 + r3 * 0.014,
+        faz: r1 * Math.PI * 2.0,
+        tonTipi: i % 5,
+        opak: 0.08 + r3 * 0.14
       });
     }
   }
@@ -76,9 +112,10 @@
   }
 
   function _bantEnerjisiOku(dt) {
-    var hedefBass = 0.08;
-    var hedefMid = 0.11;
-    var hedefTreble = 0.04;
+    var hedefBass = 0.05;
+    var hedefMid = 0.06;
+    var hedefTreble = 0.02;
+    var anlikFft = 0.0;
 
     if (analyser && typeof analyser.getByteFrequencyData === "function") {
       try {
@@ -97,19 +134,22 @@
         var fftB = (bLim > 1) ? (bTop / ((bLim - 1) * 255)) : 0;
         var fftM = (mLim > bLim) ? (mTop / ((mLim - bLim) * 255)) : 0;
         var fftT = (tLim > mLim) ? (tTop / ((tLim - mLim) * 255)) : 0;
-        if (fftB + fftM + fftT > 0.015) {
-          hedefBass = Math.min(1.0, 0.12 + fftB * 1.45);
-          hedefMid = Math.min(1.0, 0.14 + fftM * 1.55);
-          hedefTreble = Math.min(1.0, 0.08 + fftT * 1.75);
+        anlikFft = Math.min(1.0, (fftB + fftM + fftT) * 0.65);
+        if (anlikFft > 0.015) {
+          hedefBass = Math.min(1.0, 0.08 + fftB * 1.45);
+          hedefMid = Math.min(1.0, 0.10 + fftM * 1.55);
+          hedefTreble = Math.min(1.0, 0.06 + fftT * 1.70);
         }
       } catch (_) {}
     }
+    fftEnerji += (anlikFft - fftEnerji) * Math.min(1.0, dt * 10.0);
 
+    var sesAktif = konusuyor || vurguAnlik > 0.04 || hariciSeviye > 0.04 || fftEnerji > 0.04;
     if (konusuyor || vurguAnlik > 0.03 || hariciSeviye > 0.03) {
-      var zarf = 0.34 + 0.24 * Math.sin(zaman * 5.8) + 0.16 * Math.sin(zaman * 11.4 + 0.9);
-      var kBass = Math.max(hariciSeviye, (konusuyor ? 0.36 : 0.0) + zarf * 0.42 + vurguAnlik * 0.46);
-      var kMid = Math.max(hariciSeviye, (konusuyor ? 0.44 : 0.0) + Math.abs(Math.cos(zaman * 8.2)) * 0.34 + vurguAnlik * 0.42);
-      var kTreble = Math.max(hariciSeviye * 0.7, vurguAnlik * 0.92 + (konusuyor ? Math.max(0, Math.sin(zaman * 14.5)) * 0.35 : 0.0));
+      var heceZarf = 0.36 + 0.26 * Math.sin(zaman * 7.4) + 0.18 * Math.sin(zaman * 13.8 + 0.9);
+      var kBass = Math.max(hariciSeviye, (konusuyor ? 0.32 : 0.0) + heceZarf * 0.42 + vurguAnlik * 0.46);
+      var kMid = Math.max(hariciSeviye, (konusuyor ? 0.40 : 0.0) + Math.abs(Math.cos(zaman * 9.6)) * 0.34 + vurguAnlik * 0.44);
+      var kTreble = Math.max(hariciSeviye * 0.65, vurguAnlik * 0.90 + (konusuyor ? Math.max(0.0, Math.sin(zaman * 15.2)) * 0.36 : 0.0));
       hedefBass = Math.max(hedefBass, Math.min(1.0, kBass));
       hedefMid = Math.max(hedefMid, Math.min(1.0, kMid));
       hedefTreble = Math.max(hedefTreble, Math.min(1.0, kTreble));
@@ -118,10 +158,29 @@
     vurguAnlik = Math.max(0.0, vurguAnlik - dt * 2.2);
     hariciSeviye = Math.max(0.0, hariciSeviye - dt * 1.8);
 
-    var hiz = Math.min(1.0, dt * 8.5);
-    yumBass += (hedefBass - yumBass) * hiz;
-    yumMid += (hedefMid - yumMid) * hiz;
-    yumTreble += (hedefTreble - yumTreble) * hiz;
+    var yumusama = Math.min(1.0, dt * 7.8);
+    yumBass += (hedefBass - yumBass) * yumusama;
+    yumMid += (hedefMid - yumMid) * yumusama;
+    yumTreble += (hedefTreble - yumTreble) * yumusama;
+
+    var hedefSes = sesAktif
+      ? Math.min(1.0, Math.max(0.18, yumBass * 0.45 + yumMid * 0.35 + yumTreble * 0.30))
+      : 0.0;
+    sesEnerji += (hedefSes - sesEnerji) * Math.min(1.0, dt * 5.2);
+
+    var hedefBokeh = sesAktif ? 1.0 : 0.0;
+    bokehGorunurluk += (hedefBokeh - bokehGorunurluk) * Math.min(1.0, dt * (sesAktif ? 4.8 : 2.6));
+  }
+
+  function _satirEgrisiCiz(satir, bas, bit) {
+    ctx.beginPath();
+    ctx.moveTo(satir[bas].x, satir[bas].y);
+    for (var i = bas + 1; i < bit; i++) {
+      var xc = (satir[i].x + satir[i + 1].x) * 0.5;
+      var yc = (satir[i].y + satir[i + 1].y) * 0.5;
+      ctx.quadraticCurveTo(satir[i].x, satir[i].y, xc, yc);
+    }
+    ctx.lineTo(satir[bit].x, satir[bit].y);
   }
 
   function _sahneyiCiz(ts) {
@@ -131,156 +190,140 @@
     sonTs = ts;
 
     _bantEnerjisiOku(dt);
-    zaman += dt * (0.85 + yumMid * 2.15);
+    zaman += dt * (0.34 + sesEnerji * 1.15);
 
     var olcu = _boyutEsitle();
     var w = olcu.w;
     var h = olcu.h;
 
-    // 1. Derin koyu stüdyo arka planı + ortadan yayılan hafif yeşil/altın atmosfer
-    var arkaGrad = ctx.createRadialGradient(w * 0.5, h * 0.56, Math.min(w, h) * 0.05, w * 0.5, h * 0.56, Math.max(w, h) * 0.78);
-    arkaGrad.addColorStop(0, "rgba(18, 46, 22, 0.98)");
-    arkaGrad.addColorStop(0.45, "rgba(7, 20, 12, 0.99)");
-    arkaGrad.addColorStop(1, "rgba(2, 5, 4, 1)");
-    ctx.fillStyle = arkaGrad;
+    var mobilMi = w < 640;
+    var cols = mobilMi ? 64 : 96;
+    var rows = 50;
+    var ufukY = h * 0.24;
+    var altY = h * 1.04;
+    var odakT = 0.54;
+
+    // 1. Zümrüt-siyah zemin (#020804)
+    ctx.fillStyle = "#020804";
     ctx.fillRect(0, 0, w, h);
 
-    // 2. Arka plan DOF bokeh küreleri (hızlı 3 katmanlı radyal yumuşak çizim)
-    for (var b = 0; b < bokehler.length; b++) {
-      var bk = bokehler[b];
-      var bx = ((bk.nx + zaman * bk.hizX + 10) % 1) * w;
-      var by = bk.ny * h + Math.sin(zaman * 0.9 + bk.faz) * (8 + yumBass * 16);
-      var br = bk.yaricap * (1.0 + yumBass * 0.45 + (bk.altinMi ? yumTreble * 0.8 : 0));
-      var bAlpha = bk.opak * (0.55 + yumMid * 0.45);
-      var altinAktif = bk.altinMi && (yumTreble > 0.16 || yumBass > 0.35);
-      var rgbHalo = altinAktif ? "255, 200, 0" : "118, 255, 3";
-      var rgbCore = altinAktif ? "255, 228, 80" : "198, 255, 0";
-      ctx.fillStyle = "rgba(" + rgbHalo + ", " + (bAlpha * 0.16).toFixed(3) + ")";
-      ctx.beginPath();
-      ctx.arc(bx, by, br * 2.7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "rgba(" + rgbCore + ", " + Math.min(0.88, bAlpha * 0.55).toFixed(3) + ")";
-      ctx.beginPath();
-      ctx.arc(bx, by, br * 1.15, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    // 2. Üst ufuk çizgisine yumuşak koyu yeşil sis / ışık bulutu (#0a2e12)
+    var sisMerkezY = ufukY + h * 0.08;
+    var sisYaricap = Math.max(w, h) * 0.72;
+    var sisGrad = ctx.createRadialGradient(w * 0.5, sisMerkezY, Math.min(w, h) * 0.04, w * 0.5, sisMerkezY, sisYaricap);
+    sisGrad.addColorStop(0.0, "rgba(10, 46, 18, " + (0.72 + sesEnerji * 0.14).toFixed(3) + ")");
+    sisGrad.addColorStop(0.45, "rgba(6, 26, 11, " + (0.34 + sesEnerji * 0.08).toFixed(3) + ")");
+    sisGrad.addColorStop(1.0, "rgba(2, 8, 4, 0)");
+    ctx.fillStyle = sisGrad;
+    ctx.fillRect(0, 0, w, h);
 
-    // 3. 3B Perspektif Yatay Tel Kafes (Wireframe) Dalga Yüzeyi
-    var mobilMi = w < 640;
-    var cols = mobilMi ? 38 : 58;
-    var rows = mobilMi ? 16 : 24;
-    var ufukY = h * 0.46;
-    var altY = h * 0.96;
-    var odakRow = Math.floor(rows * 0.56);
-    var genlik = (h * 0.048) + yumBass * (h * 0.135);
-    var kirilma = yumTreble * (h * 0.032);
+    // 3. 3B Topografik Kumaş / Arazi Yüzeyi (50 ince perspektif çizgi)
+    var temelGenlik = (h * 0.048) + sesEnerji * (h * 0.072) + yumBass * (h * 0.045);
+    var kirisikFrek = 1.0 + sesEnerji * 0.42 + yumTreble * 0.35;
 
-    var izgaralar = [];
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
     for (var r = 0; r < rows; r++) {
-      var tDerin = r / (rows - 1); // 0 = ufuk (uzak), 1 = ön plan (yakın)
-      var persp = 0.32 + Math.pow(tDerin, 1.35) * 1.18;
-      var yBaz = ufukY + Math.pow(tDerin, 1.12) * (altY - ufukY);
-      var satirNokta = [];
+      var tDerin = r / (rows - 1); // 0 = arka ufuk (sık), 1 = ön alt (geniş)
+      var zPow = Math.pow(tDerin, 1.85);
+      var yBaz = ufukY + zPow * (altY - ufukY);
+      var persp = 0.72 + zPow * 0.58;
+
+      var odakUzak = Math.min(1.0, Math.abs(tDerin - odakT) / 0.54);
+      var netlik = Math.max(0.0, 1.0 - Math.pow(odakUzak, 1.35));
+
+      var satir = [];
       for (var c = 0; c < cols; c++) {
         var u = (c / (cols - 1)) - 0.5;
-        var x = (w * 0.5) + u * w * 1.36 * persp;
-        var faz1 = u * (5.2 + yumMid * 2.8) + zaman * 1.15 - r * 0.34;
-        var faz2 = u * 9.5 - zaman * 0.78 + r * 0.52;
-        var dalgaY = Math.sin(faz1) * genlik * (0.45 + 0.55 * persp)
-          + Math.cos(faz2) * (genlik * 0.38) * (0.4 + yumMid * 0.9);
-        if (kirilma > 1.2) {
-          dalgaY += Math.sin(u * 26.0 + zaman * 4.2 + r * 1.7) * kirilma * (0.35 + tDerin * 0.65);
-        }
-        var enerjiNorm = Math.min(1.0, Math.abs(dalgaY) / Math.max(12.0, h * 0.13));
-        satirNokta.push({ x: x, y: yBaz - dalgaY, e: enerjiNorm });
+        var x = (w * 0.5) + u * w * 1.18 * persp;
+        var hDeger = _araziYukseklik(u, tDerin * 2.4, zaman, kirisikFrek, sesEnerji);
+        var dalgaY = hDeger * temelGenlik * (0.42 + 0.72 * persp);
+        var tepeNorm = Math.max(0.0, Math.min(1.0, (hDeger + 0.25) / 1.1));
+        satir.push({ x: x, y: yBaz - dalgaY, tepe: tepeNorm });
       }
-      izgaralar.push(satirNokta);
-    }
 
-    // Dikey derinlik çizgileri (ince wireframe çapraz ağ)
-    ctx.lineCap = "round";
-    for (var c2 = 0; c2 < cols; c2 += 2) {
-      ctx.beginPath();
-      for (var r2 = 0; r2 < rows; r2++) {
-        var ptV = izgaralar[r2][c2];
-        if (r2 === 0) ctx.moveTo(ptV.x, ptV.y);
-        else ctx.lineTo(ptV.x, ptV.y);
-      }
-      ctx.strokeStyle = "rgba(118, 255, 3, " + (0.045 + yumMid * 0.08).toFixed(3) + ")";
-      ctx.lineWidth = 0.75;
-      ctx.stroke();
-    }
+      // Saç teli inceliği: 0.8px - 1.3px
+      var lineW = 0.8 + netlik * 0.5;
+      var bazAlpha = 0.10 + netlik * (0.64 + sesEnerji * 0.18);
+      var arkaKarisim = 1.0 - Math.min(1.0, tDerin * 1.45);
 
-    // Yatay dalga tel kafes hatları (DOF + altın zirve geçişi)
-    for (var r3 = 0; r3 < rows; r3++) {
-      var satir = izgaralar[r3];
-      var uzaklikOdak = Math.abs(r3 - odakRow) / Math.max(1, rows * 0.6);
-      var netlik = Math.max(0.16, 1.0 - uzaklikOdak * 0.85);
-      var lineW = 0.7 + netlik * (1.25 + yumBass * 1.15);
-      var alfa = 0.14 + netlik * (0.58 + yumMid * 0.25);
-      var altinOran = Math.min(1.0, Math.max(0.0, (yumTreble * 0.85 + yumBass * 0.35) * netlik));
+      var renkKoyu = "rgba(46, 125, 50, " + Math.min(0.88, bazAlpha * (0.78 + arkaKarisim * 0.22)).toFixed(3) + ")";
+      var renkOrta = "rgba(102, 187, 106, " + Math.min(0.92, bazAlpha * (0.62 + netlik * 0.38)).toFixed(3) + ")";
+      var renkTepe = "rgba(174, 213, 129, " + Math.min(0.94, bazAlpha * (0.50 + netlik * 0.50)).toFixed(3) + ")";
 
-      var hGrad = ctx.createLinearGradient(0, satir[0].y, w, satir[satir.length - 1].y);
-      var yesilRenk = "rgba(118, 255, 3, " + Math.min(0.95, alfa).toFixed(3) + ")";
-      var limonRenk = "rgba(198, 255, 0, " + Math.min(0.98, alfa + 0.1).toFixed(3) + ")";
-      var altinRenk = "rgba(255, 214, 0, " + Math.min(0.98, 0.35 + altinOran * 0.62).toFixed(3) + ")";
+      var hGrad = ctx.createLinearGradient(0, yBaz - temelGenlik, w, yBaz + temelGenlik);
+      hGrad.addColorStop(0.0, renkKoyu);
+      hGrad.addColorStop(0.28, netlik > 0.35 ? renkOrta : renkKoyu);
+      hGrad.addColorStop(0.5, netlik > 0.52 ? renkTepe : renkOrta);
+      hGrad.addColorStop(0.72, netlik > 0.35 ? renkOrta : renkKoyu);
+      hGrad.addColorStop(1.0, renkKoyu);
 
-      hGrad.addColorStop(0.0, yesilRenk);
-      hGrad.addColorStop(0.32, altinOran > 0.28 ? altinRenk : limonRenk);
-      hGrad.addColorStop(0.5, altinOran > 0.22 ? "rgba(255, 214, 0, 0.92)" : limonRenk);
-      hGrad.addColorStop(0.68, altinOran > 0.28 ? altinRenk : limonRenk);
-      hGrad.addColorStop(1.0, yesilRenk);
+      _satirEgrisiCiz(satir, 0, satir.length - 1);
 
-      ctx.beginPath();
-      ctx.moveTo(satir[0].x, satir[0].y);
-      for (var c3 = 1; c3 < satir.length - 1; c3++) {
-        var xc = (satir[c3].x + satir[c3 + 1].x) * 0.5;
-        var yc = (satir[c3].y + satir[c3 + 1].y) * 0.5;
-        ctx.quadraticCurveTo(satir[c3].x, satir[c3].y, xc, yc);
-      }
-      var sonPt = satir[satir.length - 1];
-      ctx.lineTo(sonPt.x, sonPt.y);
-
-      if (netlik > 0.68) {
-        ctx.strokeStyle = altinOran > 0.35 ? "rgba(255, 214, 0, 0.18)" : "rgba(118, 255, 3, 0.16)";
-        ctx.lineWidth = lineW * 3.2;
+      // Odak dışı (en ön ve en arka) çizgilerde yumuşak DOF çift-geçiş efekti
+      if (netlik < 0.45) {
+        var dofAlpha = Math.max(0.04, (0.45 - netlik) * 0.18);
+        ctx.strokeStyle = "rgba(46, 125, 50, " + dofAlpha.toFixed(3) + ")";
+        ctx.lineWidth = lineW * 2.6;
         ctx.stroke();
       }
+
       ctx.strokeStyle = hGrad;
       ctx.lineWidth = lineW;
       ctx.stroke();
 
-      // Zirvelerde parlayan düğüm kıvılcımları
-      if (netlik > 0.55) {
-        for (var c4 = 2; c4 < satir.length - 2; c4 += 4) {
-          var np = satir[c4];
-          if (np.e > 0.42 || yumTreble > 0.22) {
-            ctx.fillStyle = (np.e > 0.62 || yumTreble > 0.32) ? "rgba(255, 214, 0, 0.88)" : "rgba(198, 255, 0, 0.72)";
-            ctx.beginPath();
-            ctx.arc(np.x, np.y, 1.3 + np.e * 1.9, 0, Math.PI * 2);
-            ctx.fill();
+      // Yalnızca yüksek tepe kıvrımlarında + konuşma vurgularında ince sıcak sarı-yeşil (#dce775) parlama
+      if (netlik > 0.32 && (sesEnerji > 0.16 || netlik > 0.58)) {
+        var sBas = -1;
+        for (var c2 = 0; c2 < satir.length; c2++) {
+          var tepeAktif = satir[c2].tepe > (sesEnerji > 0.16 ? 0.56 : 0.68);
+          if (tepeAktif && sBas === -1) {
+            sBas = Math.max(0, c2 - 1);
+          } else if ((!tepeAktif || c2 === satir.length - 1) && sBas !== -1) {
+            var sBit = tepeAktif ? c2 : c2;
+            if (sBit - sBas >= 2) {
+              var vurgAlfa = Math.min(0.86, (0.26 + sesEnerji * 0.58) * netlik);
+              _satirEgrisiCiz(satir, sBas, sBit);
+              ctx.strokeStyle = "rgba(220, 231, 117, " + vurgAlfa.toFixed(3) + ")";
+              ctx.lineWidth = 0.85 + Math.min(0.30, sesEnerji * 0.30);
+              ctx.stroke();
+            }
+            sBas = -1;
           }
         }
       }
     }
-    ctx.shadowBlur = 0;
 
-    // 4. Altın sarısı yükselen enerji kıvılcımları (yüksek enerji / tiz anlarında yoğunlaşır)
-    var kivilcimHiz = 1.0 + yumTreble * 3.4 + yumBass * 1.6;
-    for (var m = 0; m < kivilcimlar.length; m++) {
-      var kv = kivilcimlar[m];
-      kv.ny -= dt * kv.hizY * kivilcimHiz;
-      if (kv.ny < 0.06) kv.ny = 0.88;
-      var kx = ((kv.nx + Math.sin(zaman * 0.7 + kv.faz) * 0.025 + 1) % 1) * w;
-      var ky = kv.ny * h;
-      var kAlpha = Math.min(0.95, 0.16 + yumTreble * 0.75 + yumBass * 0.32);
-      ctx.fillStyle = (m % 3 === 0 && yumTreble < 0.25)
-        ? "rgba(198, 255, 0, " + (kAlpha * 0.85).toFixed(3) + ")"
-        : "rgba(255, 214, 0, " + kAlpha.toFixed(3) + ")";
-      ctx.beginPath();
-      ctx.arc(kx, ky, kv.boyut * (0.9 + yumTreble * 0.9), 0, Math.PI * 2);
-      ctx.fill();
+    // 4. Yalnızca konuşma/ses aktifken 2px–5px flu ışık tozları (bokeh)
+    if (bokehGorunurluk > 0.015) {
+      for (var b = 0; b < bokehler.length; b++) {
+        var bk = bokehler[b];
+        var bx = ((bk.nx + zaman * bk.hizX + Math.sin(zaman * 0.6 + bk.faz) * 0.012 + 10.0) % 1.0) * w;
+        var by = ((bk.ny - zaman * bk.hizY + 10.0) % 0.82 + 0.10) * h;
+        var rDust = bk.yaricap * (0.95 + sesEnerji * 0.22);
+        var bAlpha = bk.opak * bokehGorunurluk * (0.55 + sesEnerji * 0.45);
+        var rgb = (bk.tonTipi === 0)
+          ? "220, 231, 117"
+          : (bk.tonTipi < 3 ? "174, 213, 129" : "102, 187, 106");
+
+        var bGrad = ctx.createRadialGradient(bx, by, 0, bx, by, rDust * 1.45);
+        bGrad.addColorStop(0.0, "rgba(" + rgb + ", " + Math.min(0.24, bAlpha).toFixed(3) + ")");
+        bGrad.addColorStop(0.55, "rgba(" + rgb + ", " + (bAlpha * 0.42).toFixed(3) + ")");
+        bGrad.addColorStop(1.0, "rgba(" + rgb + ", 0)");
+        ctx.fillStyle = bGrad;
+        ctx.beginPath();
+        ctx.arc(bx, by, rDust * 1.45, 0, Math.PI * 2.0);
+        ctx.fill();
+      }
     }
+
+    // 5. Ön alt kenarda yumuşak zümrüt-siyah derinlik vinyeti
+    var altVinyet = ctx.createLinearGradient(0, h * 0.80, 0, h);
+    altVinyet.addColorStop(0.0, "rgba(2, 8, 4, 0)");
+    altVinyet.addColorStop(1.0, "rgba(2, 8, 4, 0.78)");
+    ctx.fillStyle = altVinyet;
+    ctx.fillRect(0, h * 0.80, w, h * 0.20);
 
     rafId = global.requestAnimationFrame(_sahneyiCiz);
   }
@@ -363,7 +406,9 @@
       analyserBagli: Boolean(analyser),
       bass: Number(yumBass.toFixed(3)),
       mid: Number(yumMid.toFixed(3)),
-      treble: Number(yumTreble.toFixed(3))
+      treble: Number(yumTreble.toFixed(3)),
+      sesEnerji: Number(sesEnerji.toFixed(3)),
+      cizgiSayisi: 50
     };
   }
 
