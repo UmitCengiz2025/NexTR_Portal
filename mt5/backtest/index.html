@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Son 5 Yıl (2021–2026) Dinamik H4 Backtest &amp; WFO · MT5 Konsol · nextr.tr</title>
   <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261251">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261252">
   <style>
     .nx-a5-wrap{padding:10px 16px 18px;gap:10px;}
     .nx-a5-bar{margin-bottom:2px;padding:6px 0 8px;flex-wrap:wrap;gap:8px;}
@@ -34,11 +34,11 @@
     @media(max-width:860px){.bt-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:520px){.bt-status-grid{grid-template-columns:minmax(0,1fr);}}
   </style>
-  <script src="../../config.js?v=20261251"></script>
-  <script src="../../static/js/nx_tema_tekil.js?v=20261251"></script>
-  <script src="../../static/js/nx_ikon_yonetici.js?v=20261251"></script>
-  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261251"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261251" defer></script>
+  <script src="../../config.js?v=20261252"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261252"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261252"></script>
+  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261252"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261252" defer></script>
 </head>
 <body>
   <img class="nx-a5-watermark mk-watermark" src="../../static/img/logo_aa.png" alt="">
@@ -48,7 +48,7 @@
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
           <span class="nx-a5-brand">Son 5 Yıl (2021–2026) Dinamik H4 Backtest &amp; WFO</span>
-          <span class="nx-a5-subtitle">Pisagor v33.13 · 34 Varlık · Dinamik Rejim (%7–78) · EV&gt;0 · %5 Spread / %10 Swap</span>
+          <span class="nx-a5-subtitle">Pisagor v33.14 · FLAT 1.5/1.8×ATR (%18–45) · Endeks SELL ≥+0.35R · Korelasyon Kilidi</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -112,12 +112,12 @@
         <div class="bt-stat-box">
           <div class="bt-stat-lbl">Test Penceresi &amp; Kurallar</div>
           <div class="bt-stat-val" id="btPencere">2021-01-01 → Güncel</div>
-          <div class="bt-stat-sub" id="btFiltreOzet">v33.13 · EV&gt;0 · Sp≤%5 · Sw≤%10</div>
+          <div class="bt-stat-sub" id="btFiltreOzet">v33.14 · FLAT 1.5/1.8×ATR · Endeks &amp; Kor. Kilidi</div>
         </div>
         <div class="bt-stat-box">
           <div class="bt-stat-lbl">Son Güncelleme</div>
           <div class="bt-stat-val" id="btSonZaman">—</div>
-          <div class="bt-stat-sub" id="btSureBilgi">H4 mum kapanışında otomatik</div>
+          <div class="bt-stat-sub" id="btSureBilgi">Günde 1 kez (00:15) otomatik</div>
         </div>
       </div>
 
@@ -212,10 +212,10 @@
       if (qs("btPencere")) qs("btPencere").textContent = (d.pencere_baslangic || "2021-01-01") + " → " + (d.pencere_bitis || "Güncel");
       if (qs("btFiltreOzet") && d.filtre_istatistik && d.filtre_istatistik.sinyal_aday != null) {
         var f = d.filtre_istatistik;
-        qs("btFiltreOzet").textContent = "Aday: " + f.sinyal_aday + " · Red(Faz/Sp/Sw/EV): " + f.faz_red + "/" + f.spread_red + "/" + f.swap_red + "/" + f.ev_red;
+        qs("btFiltreOzet").textContent = "Aday: " + f.sinyal_aday + " · Red(Faz/Sp/Sw/EV/End/Kor): " + f.faz_red + "/" + f.spread_red + "/" + f.swap_red + "/" + f.ev_red + "/" + (f.endeks_tepe_ev_red || 0) + "/" + (f.korelasyon_red || 0);
       }
       if (qs("btSonZaman")) qs("btSonZaman").textContent = d.son_guncelleme_yerel || d.son_guncelleme_utc || "—";
-      if (qs("btSureBilgi")) qs("btSureBilgi").textContent = d.sure_sn ? ("Süre: " + num(d.sure_sn, 1) + " sn · 4H otomatik") : "4H mum kapanışında otomatik";
+      if (qs("btSureBilgi")) qs("btSureBilgi").textContent = d.sure_sn ? ("Süre: " + num(d.sure_sn, 1) + " sn · Günde 1 kez (00:15)") : "Günde 1 kez (00:15) + manuel";
       if (qs("btVarlikSayac")) qs("btVarlikSayac").textContent = String(Array.isArray(d.varlik_sonuclari) ? d.varlik_sonuclari.length : 0);
     }
 
