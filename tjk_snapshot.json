@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-17T17:32:46Z",
+  "guncelleme_utc": "2026-12-17T17:39:27Z",
   "canli_maclar": [
     {
       "mac_kodu": "Antalya-A1-K2",
@@ -81,7 +81,7 @@
     },
     {
       "mac_kodu": "Antalya-A6-K7",
-      "mac": "6. Ayak • #1 BEKATA (Benter:%23.5 | AGF:%22), #11 AFRİKA SULTANI (Benter:%22.8 | AGF:%20), #2 MALATYA ÇAPKINI (Benter:%22.5 | AGF:%20)",
+      "mac": "6. Ayak • #1 BEKATA (Benter:%23.6 | AGF:%22), #11 AFRİKA SULTANI (Benter:%22.6 | AGF:%20), #2 MALATYA ÇAPKINI (Benter:%22.3 | AGF:%20)",
       "brans": "Antalya",
       "turnuva": "1400m Kum",
       "canli_mi": true,
@@ -89,9 +89,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 23.5,
+      "konsensus_p": 23.6,
       "piyasa_p": 22.0,
-      "ev_pct": 1.5,
+      "ev_pct": 1.6,
       "karar": "İKİLİ / GEÇİŞ"
     }
   ],

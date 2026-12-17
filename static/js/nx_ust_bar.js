@@ -686,18 +686,22 @@ if (teTercihOku()) teAc();
 });
 }
 var sesBtn = btnYap("nxBarSesBtn", "Ses", IKONLAR.ses, "AI Hoparlör (Sesli Okuma Aç/Kapat)", function () { _s("ttsAyarla")(!_s("ttsAcikMi")()); });
-if (_s("ttsAcikMi")()) sesBtn.classList.add("is-active");
+if (_s("ttsAcikMi")()) { sesBtn.classList.add("is-active"); sa(sesBtn, "aria-pressed", "true"); }
 var ackBtn = btnYap("nxBarAciklamaBtn", "Açıklama", IKONLAR.aciklama, "Sayfa / Cihaz Açıklaması", aciklamaAc);
 nav.appendChild(sesBtn);
+var pYol = String(loc.pathname || "").toLowerCase();
 if (tamBar) {
 var adminBtn = btnYap("nxAdminBtn", "Admin", IKONLAR.admin, "Yönetim Konsolu (Admin)", function () { ustPencereyeGit("/admin/index.html"); });
 sa(adminBtn, "data-admin-only", "1"); adminBtn.hidden = true; adminBtn.style.display = "none";
+if (pYol.indexOf("/admin") !== -1) { adminBtn.classList.add("is-active"); sa(adminBtn, "aria-pressed", "true"); }
 var otrBtn = btnYap("nxBarOturumBtn", "Giriş", IKONLAR.giris, "Üye / Hesap Girişi", function () { var d = oturumDurumOku(); if (d && d.authenticated) cikisAc(); else ustPencereyeGit(girisAdresi()); });
 sa(otrBtn, "data-nx-oturum", "1");
+var ayarBtn = btnYap("nxBarAyarBtn", "Ayarlar", IKONLAR.ayarlar, "Ayarlar & Tema", function () { var u = ayarlarAdresi(); if (u === "#secVault" && global.switchScreen) global.switchScreen("vault"); else loc.href = u; });
+if (pYol.indexOf("/ayarlar") !== -1) { ayarBtn.classList.add("is-active"); sa(ayarBtn, "aria-pressed", "true"); }
 [
 btnYap("nxBarMikBtn", "Mik", IKONLAR.mikrofon, "AI Mikrofon (Sesli Komut)", _s("mikrofonTetikle")),
 btnYap("nxBarYardimBtn", "Yardım", IKONLAR.yardim, "Sayfa Yardımı (?)", yardimAc), ackBtn,
-btnYap("nxBarAyarBtn", "Ayarlar", IKONLAR.ayarlar, "Ayarlar & Tema", function () { var u = ayarlarAdresi(); if (u === "#secVault" && global.switchScreen) global.switchScreen("vault"); else loc.href = u; }),
+ayarBtn,
 adminBtn, otrBtn
 ].forEach(function (el) { nav.appendChild(el); });
 } else nav.appendChild(ackBtn);

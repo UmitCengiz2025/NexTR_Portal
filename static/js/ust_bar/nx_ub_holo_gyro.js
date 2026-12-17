@@ -134,8 +134,6 @@
           '<span class="nx-logo-seal-glow" aria-hidden="true"></span>' +
           '<span class="nx-logo-seal-sweep" aria-hidden="true"></span>' +
           '<img id="nxWlcLogoImg" src="/static/img/logo_aa.png?v=20261254" alt="NexTR Logo" onerror="if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\'static/img/logo_aa.png?v=20261254\';}">' +
-          '<span class="nx-welcome-logo-holo" aria-hidden="true"></span>' +
-          '<span class="nx-welcome-logo-parilti" aria-hidden="true"></span>' +
         '</div>' +
         '<h2 class="nx-welcome-baslik" id="nxWlcBaslik">' + htmlKacis(baslik) + '</h2>' +
         '<p class="nx-welcome-alt" id="nxWlcAltYazi"></p>' +
