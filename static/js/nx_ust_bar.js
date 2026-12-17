@@ -3,6 +3,17 @@
 "use strict";
 var doc = document, de = doc.documentElement, loc = global.location || {}, ls = null;
 try { ls = global.localStorage; } catch (_) {}
+function cihazSayfasiMi() {
+  try {
+    var h = String(loc.hostname || "").toLowerCase();
+    var p = String(loc.pathname || "").toLowerCase();
+    if (h === "odyoloji.nextr.tr" || h === "sudeloji.nextr.tr") return true;
+    if (/\/(?:cihaz|sudeloji|odyoloji|vitrin)(?:\/|\.html|$)/.test(p)) return true;
+    if (doc.querySelector && doc.querySelector("[data-chassis-theme], .sud-dev-hero, #sudHubSimgeHost, .sud-oled-chassis, script[src*='sud_physical_device_ref']")) return true;
+  } catch (_) {}
+  return false;
+}
+if (!cihazSayfasiMi() && de) de.setAttribute("data-nx-std-layout", "1");
 var _ilkAnaSorgu = false;
 try { _ilkAnaSorgu = /[?&]ana=1(?:&|$)/.test(String(loc.search || "")); } catch (_) {}
 var ROL_KEY = "nx_maestro_rol", OTO_TE_KEY = "nx_oto_tam_ekran", VITRIN_KEY = "nx_vitrin_modu";
@@ -628,6 +639,7 @@ var il = qs(S_I, nav); if (g && il && il.previousElementSibling !== g) nav.inser
 return { g: g, il: il };
 }
 function kur() {
+if (!cihazSayfasiMi() && de) sa(de, "data-nx-std-layout", "1");
 _domHazir = true; solUstHoloLogoKur();
 var nav = qs(".nx-a5-bar-sag");
 if (!nav || ga(nav, "data-nx-bar-hazir") === "1") return;
@@ -722,6 +734,11 @@ var z = null, tk = function () { if (z) clearTimeout(z); z = setTimeout(otoSigdi
 }
 function otoSigdir() {
 try {
+if (ga(de, "data-nx-std-layout") === "1") {
+  var w0 = qs(".nx-a5-wrap") || doc.body;
+  if (w0) w0.style.zoom = "";
+  return;
+}
 var w = qs(".nx-a5-wrap") || doc.body; if (!w || ga(de, "data-nx-no-autofit") === "1") return;
 w.style.zoom = ""; var ih = global.innerHeight || de.clientHeight || 0; if (ih < 420) return;
 var sh = de.scrollHeight || w.scrollHeight || 0, t = sh - ih;
