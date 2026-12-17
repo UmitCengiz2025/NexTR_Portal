@@ -137,7 +137,6 @@
         '</div>' +
         '<h2 class="nx-welcome-baslik" id="nxWlcBaslik">' + htmlKacis(baslik) + '</h2>' +
         '<p class="nx-welcome-alt" id="nxWlcAltYazi"></p>' +
-        '<button type="button" class="nx-welcome-ses-btn" id="nxWlcSesBtn" aria-pressed="false">🔊 Karşılama Sesini Dinle</button>' +
         '<div class="nx-welcome-grid">' +
           '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="0" id="nxWlcGirisBtn">' +
             '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
@@ -169,7 +168,7 @@
     var dalgaCanvas = document.getElementById("nxGirisDalgaCanvas");
     function dalgaBaslat() {
       if (global.NexTRGirisDalga && dalgaCanvas) {
-        global.NexTRGirisDalga.baslat(dalgaCanvas);
+        global.NexTRGirisDalga.baslat(dalgaCanvas, { mode: "welcome" });
       }
     }
     if (global.NexTRGirisDalga) {
@@ -177,12 +176,12 @@
     } else if (!document.getElementById("nxGirisDalgaScript")) {
       var dgSc = document.createElement("script");
       dgSc.id = "nxGirisDalgaScript";
-      dgSc.src = "/static/js/nx_giris_dalga_gorsellestirici.js?v=20261254";
+      dgSc.src = "/static/js/nx_giris_dalga_gorsellestirici.js?v=20261255";
       dgSc.onerror = function () {
         if (!dgSc.dataset.fb) {
           dgSc.dataset.fb = "1";
           var fbSc = document.createElement("script");
-          fbSc.src = "static/js/nx_giris_dalga_gorsellestirici.js?v=20261254";
+          fbSc.src = "static/js/nx_giris_dalga_gorsellestirici.js?v=20261255";
           fbSc.onload = dalgaBaslat;
           (document.head || document.documentElement).appendChild(fbSc);
         }
@@ -190,117 +189,6 @@
       dgSc.onload = dalgaBaslat;
       (document.head || document.documentElement).appendChild(dgSc);
     }
-
-    var sesBtn = document.getElementById("nxWlcSesBtn");
-    var sesBasladi = false;
-    var sesCaliniyor = false;
-    function sesBtnGuncelle(caliyor) {
-      sesCaliniyor = Boolean(caliyor);
-      if (!sesBtn) return;
-      sesBtn.classList.toggle("is-speaking", sesCaliniyor);
-      sesBtn.setAttribute("aria-pressed", sesCaliniyor ? "true" : "false");
-      sesBtn.textContent = sesCaliniyor ? "🔊 Konuşma Sürüyor... (Durdur)" : "🔊 Karşılama Sesini Dinle";
-    }
-    function karsilamaMetniUret() {
-      var dm = oturumDurumOku();
-      if (dm && dm.authenticated) {
-        var adM = String(dm.full_name || dm.member_id || "").trim();
-        return (odyMi ? "Sudeloji Klinik Odyoloji platformuna hoş geldiniz" : "NexTR Dijital Ekosistemine hoş geldiniz") +
-          (adM ? (", " + adM) : "") + ". Devam etmek için panelinizi seçebilirsiniz.";
-      }
-      return odyMi
-        ? "Sudeloji Klinik Odyoloji platformuna hoş geldiniz. Üye girişi yapabilir, yeni kayıt oluşturabilir veya üyeliksiz deneme moduyla cihazları inceleyebilirsiniz."
-        : "NexTR Dijital Ekosistemine hoş geldiniz. Üye girişi yapabilir, yeni üyelik açabilir veya üyeliksiz deneme moduyla devam edebilirsiniz.";
-    }
-    function turkceSesSec(sesListesi) {
-      var tr = (sesListesi || []).filter(function (v) { return String(v.lang || "").toLowerCase().indexOf("tr") === 0; });
-      if (!tr.length) return null;
-      var tercih = ["emel", "yelda", "tolga", "google türkçe", "turkish"];
-      for (var i = 0; i < tercih.length; i++) {
-        for (var j = 0; j < tr.length; j++) {
-          if (String(tr[j].name || "").toLowerCase().indexOf(tercih[i]) !== -1) return tr[j];
-        }
-      }
-      return tr[0];
-    }
-    function karsilamaKonusmasiniBaslat(elleMi) {
-      if (!ov.isConnected) return;
-      var ss = global.speechSynthesis;
-      if (!ss || typeof global.SpeechSynthesisUtterance !== "function") {
-        if (elleMi && global.NexTRGirisDalga) {
-          global.NexTRGirisDalga.konusmaDurumuAyarla(true, 0.72);
-          sesBtnGuncelle(true);
-          global.setTimeout(function () {
-            if (global.NexTRGirisDalga) global.NexTRGirisDalga.konusmaDurumuAyarla(false);
-            sesBtnGuncelle(false);
-          }, 4200);
-        }
-        return;
-      }
-      if (elleMi && sesCaliniyor) {
-        try { ss.cancel(); } catch (_) {}
-        if (global.NexTRGirisDalga) global.NexTRGirisDalga.konusmaDurumuAyarla(false);
-        sesBtnGuncelle(false);
-        return;
-      }
-      try {
-        ss.cancel();
-        var u = new global.SpeechSynthesisUtterance(karsilamaMetniUret());
-        u.lang = "tr-TR";
-        u.rate = 0.98;
-        u.pitch = 1.02;
-        var secSes = turkceSesSec(typeof ss.getVoices === "function" ? ss.getVoices() : []);
-        if (secSes) u.voice = secSes;
-        var fallbackTimer = null;
-        u.onstart = function () {
-          sesBasladi = true;
-          if (fallbackTimer) { global.clearTimeout(fallbackTimer); fallbackTimer = null; }
-          sesBtnGuncelle(true);
-          if (global.NexTRGirisDalga) global.NexTRGirisDalga.konusmaDurumuAyarla(true, 0.78);
-        };
-        u.onboundary = function () {
-          if (global.NexTRGirisDalga) global.NexTRGirisDalga.konusmaVurguTetikle(0.92);
-        };
-        u.onend = function () {
-          if (fallbackTimer) { global.clearTimeout(fallbackTimer); fallbackTimer = null; }
-          sesBtnGuncelle(false);
-          if (global.NexTRGirisDalga) global.NexTRGirisDalga.konusmaDurumuAyarla(false);
-        };
-        u.onerror = function () {
-          if (fallbackTimer) { global.clearTimeout(fallbackTimer); fallbackTimer = null; }
-          sesBtnGuncelle(false);
-          if (global.NexTRGirisDalga) global.NexTRGirisDalga.konusmaDurumuAyarla(false);
-        };
-        ss.speak(u);
-        if (elleMi) {
-          // Tarayıcı TTS sesi sessiz kalırsa kullanıcı etkileşiminde kısa dalga tepkisi yine tetiklenir
-          fallbackTimer = global.setTimeout(function () {
-            if (!sesBasladi && ov.isConnected && global.NexTRGirisDalga) {
-              global.NexTRGirisDalga.konusmaDurumuAyarla(true, 0.72);
-              global.setTimeout(function () {
-                if (!sesBasladi && global.NexTRGirisDalga) global.NexTRGirisDalga.konusmaDurumuAyarla(false);
-              }, 3200);
-            }
-          }, 300);
-        }
-      } catch (_) {}
-    }
-    if (sesBtn) {
-      sesBtn.addEventListener("click", function (ev) {
-        if (ev && ev.stopPropagation) ev.stopPropagation();
-        karsilamaKonusmasiniBaslat(true);
-      });
-    }
-    function ilkDokunusKonus(ev) {
-      if (sesBasladi || !ov.isConnected) return;
-      var t = ev && ev.target;
-      if (t && t.closest && t.closest("#nxWlcMisafirBtn, #nxWlcSesBtn")) return;
-      karsilamaKonusmasiniBaslat(false);
-    }
-    ov.addEventListener("pointerdown", ilkDokunusKonus, { passive: true });
-    var otoSesTimer = global.setTimeout(function () {
-      if (!sesBasladi && ov.isConnected) karsilamaKonusmasiniBaslat(false);
-    }, 350);
 
     var logoKutu = document.getElementById("nxWlcLogoKutu");
     var logoImg = document.getElementById("nxWlcLogoImg");
@@ -478,12 +366,9 @@
 
     function kapatVeKokAc() {
       try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
-      try { global.clearTimeout(otoSesTimer); } catch (_) {}
       try { global.clearInterval(wlcDesenTimer); } catch (_) {}
-      try { if (global.speechSynthesis && typeof global.speechSynthesis.cancel === "function") global.speechSynthesis.cancel(); } catch (_) {}
       try { if (global.NexTRGirisDalga && typeof global.NexTRGirisDalga.durdur === "function") global.NexTRGirisDalga.durdur(); } catch (_) {}
       try { global.removeEventListener("deviceorientation", onWlcGyro); } catch (_) {}
-      try { ov.removeEventListener("pointerdown", ilkDokunusKonus); } catch (_) {}
       try { ov.removeEventListener("pointermove", onWlcPointerMove); } catch (_) {}
       try { ov.removeEventListener("pointerleave", onWlcLeaveAll); } catch (_) {}
       try { ov.removeEventListener("touchmove", onWlcTouchMove); } catch (_) {}
@@ -495,6 +380,9 @@
       }
       ov.hidden = true;
       ov.remove();
+      if (global.NexTRGirisDalga && typeof global.NexTRGirisDalga.sayfaArkaPlaniKur === "function") {
+        try { global.NexTRGirisDalga.sayfaArkaPlaniKur(); } catch (_) {}
+      }
     }
 
     document.getElementById("nxWlcGirisBtn").addEventListener("click", function () {

@@ -1129,14 +1129,28 @@
         basladi = true;
         aiKonusuyor = true;
         bekleyenYorum = "";
+        if (global.NexTRGirisDalga && typeof global.NexTRGirisDalga.konusmaDurumuAyarla === "function") {
+          try { global.NexTRGirisDalga.konusmaDurumuAyarla(true, 0.78); } catch (_) {}
+        }
+      };
+      u.onboundary = function () {
+        if (global.NexTRGirisDalga && typeof global.NexTRGirisDalga.konusmaVurguTetikle === "function") {
+          try { global.NexTRGirisDalga.konusmaVurguTetikle(0.90); } catch (_) {}
+        }
       };
       u.onend = function () {
         aiKonusuyor = false;
         aiKonusmaBitisMs = Date.now();
+        if (global.NexTRGirisDalga && typeof global.NexTRGirisDalga.konusmaDurumuAyarla === "function") {
+          try { global.NexTRGirisDalga.konusmaDurumuAyarla(false); } catch (_) {}
+        }
       };
       u.onerror = function () {
         aiKonusuyor = false;
         aiKonusmaBitisMs = Date.now();
+        if (global.NexTRGirisDalga && typeof global.NexTRGirisDalga.konusmaDurumuAyarla === "function") {
+          try { global.NexTRGirisDalga.konusmaDurumuAyarla(false); } catch (_) {}
+        }
       };
       if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.bindSpeechSynthesis === "function") {
         global.NexTRAudioRouter.bindSpeechSynthesis(u, "ustbar_speech");
@@ -1177,6 +1191,9 @@
         aktifTtsKaynak = src;
         aiKonusuyor = true;
         bekleyenYorum = "";
+        if (global.NexTRGirisDalga && typeof global.NexTRGirisDalga.konusmaDurumuAyarla === "function") {
+          try { global.NexTRGirisDalga.konusmaDurumuAyarla(true, 0.80); } catch (_) {}
+        }
         if (global.NexTRAudioRouter) {
           if (typeof global.NexTRAudioRouter.registerAnalyser === "function") {
             global.NexTRAudioRouter.registerAnalyser("ustbar_tts", barTtsAnalyser, barAudioCtx, "tts");
@@ -1192,6 +1209,9 @@
             aktifTtsKaynak = null;
             aiKonusuyor = false;
             aiKonusmaBitisMs = Date.now();
+            if (global.NexTRGirisDalga && typeof global.NexTRGirisDalga.konusmaDurumuAyarla === "function") {
+              try { global.NexTRGirisDalga.konusmaDurumuAyarla(false); } catch (_) {}
+            }
             if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
               global.NexTRAudioRouter.notifyActive("ustbar_tts", false);
             }
@@ -1882,7 +1902,10 @@
     try { global.localStorage.setItem(TTS_ANAHTAR, acik ? "1" : "0"); } catch (_) {}
     cerezYaz(TTS_ANAHTAR, acik ? "1" : "0");
     var btn = document.getElementById("nxBarSesBtn");
-    if (btn) btn.classList.toggle("is-active", acik);
+    if (btn) {
+      btn.classList.remove("is-active", "active");
+      btn.setAttribute("aria-pressed", acik ? "true" : "false");
+    }
     if (!acik) {
       bekleyenYorum = "";
       aktifTtsDurdur();
@@ -1925,7 +1948,10 @@
   function mikrofonKapat() {
     dinliyorMu = false;
     var btn = document.getElementById("nxBarMikBtn");
-    if (btn) btn.classList.remove("is-active");
+    if (btn) {
+      btn.classList.remove("is-active", "active");
+      btn.setAttribute("aria-pressed", "false");
+    }
     if (global.NexTRSesMotoru && typeof global.NexTRSesMotoru.mikrofonKes === "function") {
       global.NexTRSesMotoru.mikrofonKes();
     }
@@ -2050,7 +2076,10 @@
       aktifTanima.interimResults = false;
       aktifTanima.maxAlternatives = 1;
       dinliyorMu = true;
-      if (btn) btn.classList.add("is-active");
+      if (btn) {
+        btn.classList.remove("is-active", "active");
+        btn.setAttribute("aria-pressed", "true");
+      }
       aktifTanima.onresult = function (ev) {
         var metin = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
         mikrofonKapat();

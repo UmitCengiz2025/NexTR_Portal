@@ -5,11 +5,10 @@ var doc = document, de = doc.documentElement, loc = global.location || {}, ls = 
 try { ls = global.localStorage; } catch (_) {}
 function cihazSayfasiMi() {
   try {
-    var h = String(loc.hostname || "").toLowerCase();
     var p = String(loc.pathname || "").toLowerCase();
-    if (h === "odyoloji.nextr.tr" || h === "sudeloji.nextr.tr") return true;
-    if (/\/(?:cihaz|sudeloji|odyoloji|vitrin)(?:\/|\.html|$)/.test(p)) return true;
-    if (doc.querySelector && doc.querySelector("[data-chassis-theme], .sud-dev-hero, #sudHubSimgeHost, .sud-oled-chassis, script[src*='sud_physical_device_ref']")) return true;
+    if (/\/cihaz\/(?!index\.html|kayitlar|gruplar|vitrin)[^/]+/.test(p)) return true;
+    if (doc.body && doc.body.hasAttribute && doc.body.hasAttribute("data-cihaz-slug")) return true;
+    if (doc.querySelector && doc.querySelector("[data-chassis-theme], .sud-oled-chassis, .sud-dev-hero, script[src*='sud_physical_device_ref']")) return true;
   } catch (_) {}
   return false;
 }
@@ -80,7 +79,7 @@ if (!_dilEv) { _dilEv = true; on(global, "nx-dil-degisti", function () { oturumG
 }
 function _onSesReady(m) {
 if (m) _fl(_qSes, m);
-var sb = byId("nxBarSesBtn"); if (sb) tc(sb, "is-active", _s("ttsAcikMi")());
+var sb = byId("nxBarSesBtn"); if (sb) { sb.classList.remove("is-active", "active"); sa(sb, "aria-pressed", _s("ttsAcikMi")() ? "true" : "false"); }
 if (_barKuruldu && m && typeof m.boot === "function") try { m.boot(); } catch (_) {}
 }
 function _onHoloReady(m) {
@@ -134,6 +133,24 @@ _harici("__nxRoleGateYukleniyor", "/static/js/role_gate_ui.js?v=20261212v64", fu
 function uslupMotoruGarantile() {
 var um = global.NexTRUslupMotoru; if (um && um.yukle) { um.yukle().catch(function () {}); return; }
 _harici("__nxUslupMotoruYukleniyor", "/static/js/nx_uslup_motoru.js?v=20261212v66", function () { if (global.NexTRUslupMotoru && global.NexTRUslupMotoru.yukle) global.NexTRUslupMotoru.yukle().catch(function () {}); });
+}
+function dalgaArkaPlaniGarantile() {
+try {
+if (cihazSayfasiMi()) return;
+function bagla() {
+var api = global.NexTRGirisDalga; if (!api) return;
+if (!byId("nxKarsilamaOverlay") && typeof api.sayfaArkaPlaniKur === "function") api.sayfaArkaPlaniKur();
+var host = byId("nxDalgaAyarHost");
+if (host && !host.getAttribute("data-nx-dalga-hazir") && typeof api.ayarPaneliBagla === "function") {
+host.setAttribute("data-nx-dalga-hazir", "1");
+api.ayarPaneliBagla(host);
+}
+}
+if (global.NexTRGirisDalga) { bagla(); return; }
+var info = _altModulTabanBul();
+var jsTaban = info.taban.replace(/ust_bar\/?$/i, "");
+_harici("__nxDalgaMotoruYukleniyor", jsTaban + "nx_giris_dalga_gorsellestirici.js?v=20261255", bagla);
+} catch (_) {}
 }
 function rolBilgisi(id) { for (var i = 0; i < ROLLER.length; i++) if (ROLLER[i].id === id) return ROLLER[i]; return ROLLER[0]; }
 function rolOku() { var r = cerezOku(ROL_KEY) || lsOku(ROL_KEY); return r ? rolBilgisi(r).id : "odyolog"; }
@@ -207,7 +224,7 @@ var btn = byId("nxBarTemaBtn"); if (!btn) return;
 var kar = aktifTemaOku() === "dark", en = dilOku() === "en", svg = qs("svg", btn), lbl = qs("span", btn);
 if (svg) svg.innerHTML = kar ? IKONLAR.gunes : IKONLAR.ay;
 if (lbl) lbl.textContent = kar ? (en ? "Light" : "Aydınlık") : (en ? "Dark" : "Karanlık");
-btn.title = kar ? "Aydınlık Temaya Geç" : "Karanlık Temaya Geç"; tc(btn, "is-active", kar);
+btn.title = kar ? "Aydınlık Temaya Geç" : "Karanlık Temaya Geç"; btn.classList.remove("is-active", "active");
 }
 function ayarlarAdresi() {
 if (global.NX_AYARLAR_URL) return global.NX_AYARLAR_URL;
@@ -244,7 +261,6 @@ function cekmeceAc(mod, btnId, basHtml, bodyHtml, kapatTxt, ekSag) {
 var d = cekmeceSagla(); if (!d) return null;
 if (!d.hidden && ga(d, "data-mod") === mod) { cekmeceKapat(); return null; }
 cekmeceKapat(); sa(d, "data-mod", mod); d.hidden = false;
-var b = btnId ? byId(btnId) : null; if (b) b.classList.add("is-active");
 d.innerHTML = '<div class="nx-tool-drawer-head">' + basHtml + (ekSag ? '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + ekSag : '') +
 '<button type="button" class="nx-a5-btn" id="nxDrawerCloseBtn" style="height:26px;font-size:11.5px;">' + htmlKacis(kapatTxt || "Kapat") + '</button>' + (ekSag ? '</div>' : '') + '</div>' + bodyHtml;
 on(byId("nxDrawerCloseBtn"), "click", cekmeceKapat); return d;
@@ -312,7 +328,7 @@ return { baslik: bas, alt: alt, detay: det, adimlar: [
 }
 function aciklamaAc() {
 var cp = byId("paneAciklama"), cb = byId("nxBarAciklamaBtn");
-if (cp && global.switchPane) { cekmeceKapat(); var ak = !cp.hidden && cp.classList.contains("is-active"); global.switchPane(ak ? "kontrol" : "aciklama"); if (cb) tc(cb, "is-active", !ak); return; }
+if (cp && global.switchPane) { cekmeceKapat(); var ak = !cp.hidden && cp.classList.contains("is-active"); global.switchPane(ak ? "kontrol" : "aciklama"); if (cb) cb.classList.remove("is-active", "active"); return; }
 var info = sayfaAciklamaHazirla();
 cekmeceAc("aciklama", "nxBarAciklamaBtn", '<strong>Sayfa Açıklaması — ' + htmlKacis(info.baslik) + '</strong>',
 '<div style="font-size:12.5px;line-height:1.52;display:grid;gap:6px;">' + (info.alt ? '<div style="color:var(--nx-muted);">' + htmlKacis(info.alt) + '</div>' : '') +
@@ -325,8 +341,7 @@ try { var r = lsOku("nx_auth_me_cache"); if (r) { var p = JSON.parse(r); if (p &
 return { authenticated: false, role: "misafir", full_name: "" };
 }
 function girisAdresi() {
-if (odyolojiHostMu() || byId("sudHubSimgeHost")) return "/uyelik/index.html";
-var h = hostAdi(); return (h === "nextr.tr" || h.slice(-9) === ".nextr.tr") ? "https://odyoloji.nextr.tr/uyelik/index.html" : "/uye-roller/index.html";
+return "/uyelik/index.html";
 }
 function uyeSekmeAdresi(s) { var b = girisAdresi(); return b + (b.indexOf("?") !== -1 ? "&" : "?") + "tab=" + encodeURIComponent(s || "giris"); }
 function kullaniciSayfasiAktifMi() {
@@ -338,13 +353,12 @@ var d = oturumDurumOku(), g = Boolean(d && d.authenticated);
 var ad = g ? String(d.full_name || d.member_id || "Kullanıcı").trim() : "Misafir Kullanıcı";
 var rk = String((d && d.role) || "").toLowerCase();
 var rs = g ? (ROL_ETIKETLERI[rk] || (rk && rk !== "misafir" ? rk : "Üye")) : "Oturum Kapalı";
-var ledHtml = '<span class="nx-usr-led" style="display:inline-block;vertical-align:middle;margin-right:6px;"></span>';
 var durumCls = g ? "is-online" : "is-guest";
 var hesapHref = girisAdresi();
-var profilHref = odyolojiHostMu() ? "/ayarlar/profil/index.html" : "/ayarlar/profil/index.html";
+var profilHref = "/ayarlar/profil/index.html";
 var cikisButonHtml = g ? '<button type="button" class="nx-a5-btn" id="nxUsrCikisBtn">Güvenli Çıkış</button>' : '';
 var drawer = cekmeceAc("kullanici", "nxBarKullaniciBlok",
-'<strong class="' + durumCls + '">' + ledHtml + htmlKacis(ad) + ' · ' + htmlKacis(rs) + '</strong>',
+'<strong class="' + durumCls + '">' + htmlKacis(ad) + ' · ' + htmlKacis(rs) + '</strong>',
 '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;">' +
 '<span>' + (g ? ('Aktif oturum çevrimiçi (<strong>' + htmlKacis(rs) + '</strong>). Hesap ayarlarınıza veya çıkış işlemine buradan ulaşabilirsiniz.') : 'Şu an misafir/deneme modundasınız. Kişisel cihaz ve veriler için giriş yapabilirsiniz.') + '</span>' +
 '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
@@ -353,10 +367,10 @@ var drawer = cekmeceAc("kullanici", "nxBarKullaniciBlok",
 cikisButonHtml + '</div></div>', "Kapat");
 if (!drawer) {
 var usrBtn = byId("nxBarKullaniciBlok");
-if (usrBtn && kullaniciSayfasiAktifMi()) { usrBtn.classList.add("is-active", "active"); sa(usrBtn, "aria-pressed", "true"); }
+if (usrBtn) { usrBtn.classList.remove("is-active", "active"); sa(usrBtn, "aria-pressed", "false"); }
 return;
 }
-var ub = byId("nxBarKullaniciBlok"); if (ub) { ub.classList.add("is-active", "active"); sa(ub, "aria-pressed", "true"); }
+var ub = byId("nxBarKullaniciBlok"); if (ub) { ub.classList.remove("is-active", "active"); sa(ub, "aria-pressed", "false"); }
 var cb = byId("nxUsrCikisBtn"); if (cb) on(cb, "click", function () { cikisAc(); });
 }
 function oturumGuncelle(dObj) {
@@ -366,7 +380,7 @@ var svg = qs("svg", btn), sp = qs("span", btn);
 if (svg) svg.innerHTML = g ? IKONLAR.cikis : IKONLAR.giris;
 if (sp) sp.textContent = _trCevir(g ? "Çıkış" : "Giriş");
 btn.title = g ? "Güvenli Oturum Çıkışı" : "Üye / Hesap Girişi"; sa(btn, "aria-label", btn.title);
-sa(btn, "data-oturum-acik", g ? "1" : "0"); tc(btn, "is-active", g);
+sa(btn, "data-oturum-acik", g ? "1" : "0"); btn.classList.remove("is-active", "active");
 if (btn.parentNode && btn.parentNode.lastElementChild !== btn) btn.parentNode.appendChild(btn);
 }
 var bar = qs(".nx-a5-bar"); if (!bar) return;
@@ -374,7 +388,7 @@ var sag = qs(".nx-a5-bar-sag", bar), usr = byId("nxBarKullaniciBlok");
 if (usr && usr.tagName !== "BUTTON") { usr.remove(); usr = null; }
 if (!usr) {
 usr = mk("button", "nxBarKullaniciBlok", "nx-a5-bar-kullanici"); usr.type = "button";
-usr.innerHTML = '<span class="nx-usr-led" aria-hidden="true"></span><span class="nx-usr-meta"><span class="nx-a5-usr-ad"></span><span class="nx-a5-usr-rol"></span></span>';
+usr.innerHTML = '<span class="nx-usr-meta"><span class="nx-a5-usr-ad"></span><span class="nx-a5-usr-rol"></span></span>';
 on(usr, "click", function (ev) { fnEv(ev); tic(); kullaniciPanelAc(); });
 if (sag) bar.insertBefore(usr, sag); else bar.appendChild(usr);
 } else if (sag && usr.nextElementSibling !== sag) bar.insertBefore(usr, sag);
@@ -386,17 +400,15 @@ if (adEl) adEl.textContent = ad;
 if (rolEl) rolEl.textContent = rs;
 sa(usr, "data-oturum-acik", g ? "1" : "0");
 tc(usr, "is-online", g); tc(usr, "is-guest", !g);
-var panelAcik = false;
-try { var dr = byId("nxBarDrawer"); panelAcik = Boolean(dr && !dr.hidden && ga(dr, "data-mod") === "kullanici"); } catch (_) {}
-var aktifKal = kullaniciSayfasiAktifMi() || panelAcik;
-tc(usr, "is-active", aktifKal); tc(usr, "active", aktifKal);
-sa(usr, "aria-pressed", aktifKal ? "true" : "false");
+usr.classList.remove("is-active", "active");
+sa(usr, "aria-pressed", "false");
 usr.title = ad + " · " + rs + " (Hesap Paneli)";
 usr.hidden = false; usr.style.display = "";
 }
 function cikisAc() {
+var siteAd = odyolojiHostMu() ? "odyoloji.nextr.tr" : "nextr.tr";
 var d = cekmeceAc("cikis", "nxBarCikisBtn", '<strong>Güvenli Oturum Çıkışı</strong>',
-'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><span style="font-size:12.5px;">Aktif oturumunuz sonlandırılacak ve <strong>nextr.tr ana sayfası</strong> oturumu kapatılacaktır. Yerel kayıtlı verileriniz korunur.</span><button type="button" class="nx-a5-btn" id="nxOnayCikisBtn">Çıkışı Onayla</button></div>', "İptal");
+'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><span style="font-size:12.5px;">Aktif oturumunuz sonlandırılacak ve <strong>' + siteAd + '</strong> oturumu kapatılacaktır. Yerel kayıtlı verileriniz korunur.</span><button type="button" class="nx-a5-btn" id="nxOnayCikisBtn">Çıkışı Onayla</button></div>', "İptal");
 if (!d) return;
 on(byId("nxOnayCikisBtn"), "click", function () {
 var p = (global.NexTRRoleGate && global.NexTRRoleGate.cikisYap) ? global.NexTRRoleGate.cikisYap() : Promise.resolve(true);
@@ -407,7 +419,7 @@ cekmeceKapat(); oturumGuncelle({ authenticated: false, role: "misafir", full_nam
 });
 }
 function odyolojiHostMu() { var h = hostAdi(); return h === "odyoloji.nextr.tr" || h === "sudeloji.nextr.tr"; }
-function anaPortalAdresi() { var h = hostAdi(); return (h === "nextr.tr" || h.slice(-9) === ".nextr.tr") ? "https://nextr.tr/?ana=1" : "/?ana=1"; }
+function anaPortalAdresi() { return "/?ana=1"; }
 function kokYolSayfasiMi() { var y = String(loc.pathname || "/"); return y === "/" || /^\/index\.html$/i.test(y); }
 function portalKokSayfasiMi() { var h = hostAdi(); return kokYolSayfasiMi() && !odyolojiHostMu() && h !== "kasa.nextr.tr" && h.indexOf("kasa.") !== 0 && !byId("kasaBarAlt"); }
 function anaSayfaMi() { return portalKokSayfasiMi(); }
@@ -415,7 +427,7 @@ function altSayfaMi() { return !anaSayfaMi(); }
 function menuDurumlariniTemizle() { try { for (var i = ls.length - 1; i >= 0; i--) { var k = ls.key(i); if (k && k.indexOf("nx_menu_durum:") === 0) ls.removeItem(k); } } catch (_) {} }
 function tekilAna(ev) {
 fnEv(ev); menuDurumlariniTemizle();
-if (portalKokSayfasiMi() && typeof global.__nxAktifSimgeAna === "function") { global.__nxAktifSimgeAna(); return; }
+if (kokYolSayfasiMi() && typeof global.__nxAktifSimgeAna === "function") { global.__nxAktifSimgeAna(); return; }
 ustPencereyeGit(anaPortalAdresi());
 }
 function navGizle(el, gizle) { if (el) { el.hidden = Boolean(gizle); el.style.display = gizle ? "none" : ""; } }
@@ -423,10 +435,10 @@ function geriGit() {
 if (global.history && global.history.length > 1 && doc.referrer) {
 try {
 var rh = new URL(doc.referrer).hostname.toLowerCase(), ch = hostAdi();
-if (odyolojiHostMu() ? (rh === "odyoloji.nextr.tr" || rh === "sudeloji.nextr.tr") : (rh === ch || rh.indexOf("nextr.tr") !== -1)) { global.history.back(); return; }
+if (rh === ch) { global.history.back(); return; }
 } catch (_) {}
 }
-ustPencereyeGit((odyolojiHostMu() && !kokYolSayfasiMi()) ? "https://odyoloji.nextr.tr/" : anaPortalAdresi());
+ustPencereyeGit(anaPortalAdresi());
 }
 function ayarAltSayfasiMi() {
 var y = String(loc.pathname || "").toLowerCase();
@@ -466,7 +478,7 @@ qsa(".nx-ico-geri-bar, .nx-ico-geri-btn, #btnCihazGeri").forEach(function (el) {
 var isAna = anaSayfaMi(), say = { geri: 0, ana: 0 };
 var kurallar = [
 ["geri", "nxBarGeriBtn", "Geri", null, "data-nx-geri", "data-nx-tekil-geri-bagli", tekilGeri, function (a, b, el) { return a === "geri" || a === "← geri" || b.indexOf("geri") !== -1 || el.id === "nxBarGeriBtn" || el.id === "btnCihazGeri" || el.id === "btnKayitGeri" || ga(el, "data-nx-geri") === "1"; }],
-["ana", "nxBarAnaBtn", "Ana Sayfa", "Ana Sayfa (nextr.tr)", "data-nx-ana", "data-nx-tekil-ana-bagli", tekilAna, function (a, b, el) { return a === "ana sayfa" || a === "ana" || a === "home" || b.indexOf("ana sayfa") !== -1 || el.id === "nxBarAnaBtn" || ga(el, "data-nx-ana") === "1"; }]
+["ana", "nxBarAnaBtn", "Ana Sayfa", odyolojiHostMu() ? "Ana Sayfa (odyoloji.nextr.tr)" : "Ana Sayfa (nextr.tr)", "data-nx-ana", "data-nx-tekil-ana-bagli", tekilAna, function (a, b, el) { return a === "ana sayfa" || a === "ana" || a === "home" || b.indexOf("ana sayfa") !== -1 || el.id === "nxBarAnaBtn" || ga(el, "data-nx-ana") === "1"; }]
 ];
 Array.prototype.slice.call(qsa("a, button", nav)).forEach(function (el) {
 for (var k = 0; k < el.childNodes.length; k++) {
@@ -521,7 +533,7 @@ var b = byId("nxBarTamEkranBtn"); if (!b) return;
 var ak = typeof z === "boolean" ? z : teAktifMi(), svg = qs("svg", b), lbl = qs("span", b);
 if (svg) svg.innerHTML = ak ? IKONLAR.kucult : IKONLAR.tamEkran;
 if (lbl) lbl.textContent = _trCevir(ak ? "Küçült" : "Tam Ekran");
-tc(b, "is-active", ak); b.title = ak ? "Tam Ekrandan Çık" : "Tam Ekran Modunu Aç";
+b.classList.remove("is-active", "active"); sa(b, "aria-pressed", ak ? "true" : "false"); b.title = ak ? "Tam Ekrandan Çık" : "Tam Ekran Modunu Aç";
 }
 function teAc() {
 if (pwaStandaloneMi() || doc.fullscreenElement || doc.webkitFullscreenElement) return;
@@ -591,7 +603,7 @@ return false;
 }
 function favBtnGuncelle() {
 var b = byId("nxBarFavBtn"); if (!b) return;
-var ak = favAktifMi(); tc(b, "is-fav-active", ak); tc(b, "is-active", ak);
+var ak = favAktifMi(); tc(b, "is-fav-active", ak); b.classList.remove("is-active", "active");
 sa(b, "aria-pressed", ak ? "true" : "false"); b.title = ak ? "Favorilerden Çıkar (★)" : "Favorilere Ekle (☆)";
 }
 function favTikla() {
@@ -609,11 +621,7 @@ try { global.dispatchEvent(new CustomEvent("nx-favoriler-degisti", { detail: { l
 tic(); favBtnGuncelle();
 }
 function pwaUrlCevir(hedef) {
-var ham = String(hedef || "").trim();
-if (!ham || ham.charAt(0) === "#" || ham.indexOf("javascript:") === 0 || !(pwaStandaloneMi() || global.__nxTestPwaKabuk === true)) return ham;
-if (hostAdi() !== "nextr.tr" && global.__nxTestPwaKabuk !== true) return ham;
-try { var u = new URL(ham, loc.href), hn = u.hostname.toLowerCase(); if (u.origin !== loc.origin && (hn === "odyoloji.nextr.tr" || hn === "kasa.nextr.tr")) return "/app/index.html?u=" + encodeURIComponent(u.href); } catch (_) {}
-return ham;
+return String(hedef || "").trim();
 }
 function ustPencereyeGit(hedef) {
 var u = String(hedef || "").trim() || anaPortalAdresi();
@@ -650,7 +658,7 @@ if (!_navElVarMi(nav, "geri")) { var gb = btnYap("nxBarGeriBtn", "Geri", IKONLAR
 var sira = _navSiraKoru(nav), tg = sira.g, ti = sira.il; navGizle(tg, false);
 if (!ti) { ti = btnYap("nxBarIleriBtn", "İleri", IKONLAR.ileri, "Bir Sonraki Ekrana İlerle", tekilIleri); sa(ti, "data-nx-ileri", "1"); _sonrakiEkle(nav, tg, ti); }
 navGizle(ti, false);
-if (!_navElVarMi(nav, "ana")) { var ab = btnYap("nxBarAnaBtn", "Ana Sayfa", IKONLAR.ana, "Ana Sayfa (nextr.tr)", tekilAna); sa(ab, "data-nx-ana", "1"); _sonrakiEkle(nav, ti || tg, ab); }
+if (!_navElVarMi(nav, "ana")) { var ab = btnYap("nxBarAnaBtn", "Ana Sayfa", IKONLAR.ana, odyolojiHostMu() ? "Ana Sayfa (odyoloji.nextr.tr)" : "Ana Sayfa (nextr.tr)", tekilAna); sa(ab, "data-nx-ana", "1"); _sonrakiEkle(nav, ti || tg, ab); }
 var ta = qs(S_A, nav);
 if (ta) navGizle(ta, isAna ? !(typeof global.__nxAktifSimgeAna === "function") : false);
 if (!global.__nxSimgeDerinlikDinleyici) {
@@ -686,18 +694,15 @@ if (teTercihOku()) teAc();
 });
 }
 var sesBtn = btnYap("nxBarSesBtn", "Ses", IKONLAR.ses, "AI Hoparlör (Sesli Okuma Aç/Kapat)", function () { _s("ttsAyarla")(!_s("ttsAcikMi")()); });
-if (_s("ttsAcikMi")()) { sesBtn.classList.add("is-active"); sa(sesBtn, "aria-pressed", "true"); }
+sa(sesBtn, "aria-pressed", _s("ttsAcikMi")() ? "true" : "false");
 var ackBtn = btnYap("nxBarAciklamaBtn", "Açıklama", IKONLAR.aciklama, "Sayfa / Cihaz Açıklaması", aciklamaAc);
 nav.appendChild(sesBtn);
-var pYol = String(loc.pathname || "").toLowerCase();
 if (tamBar) {
 var adminBtn = btnYap("nxAdminBtn", "Admin", IKONLAR.admin, "Yönetim Konsolu (Admin)", function () { ustPencereyeGit("/admin/index.html"); });
 sa(adminBtn, "data-admin-only", "1"); adminBtn.hidden = true; adminBtn.style.display = "none";
-if (pYol.indexOf("/admin") !== -1) { adminBtn.classList.add("is-active"); sa(adminBtn, "aria-pressed", "true"); }
 var otrBtn = btnYap("nxBarOturumBtn", "Giriş", IKONLAR.giris, "Üye / Hesap Girişi", function () { var d = oturumDurumOku(); if (d && d.authenticated) cikisAc(); else ustPencereyeGit(girisAdresi()); });
 sa(otrBtn, "data-nx-oturum", "1");
 var ayarBtn = btnYap("nxBarAyarBtn", "Ayarlar", IKONLAR.ayarlar, "Ayarlar & Tema", function () { var u = ayarlarAdresi(); if (u === "#secVault" && global.switchScreen) global.switchScreen("vault"); else loc.href = u; });
-if (pYol.indexOf("/ayarlar") !== -1) { ayarBtn.classList.add("is-active"); sa(ayarBtn, "aria-pressed", "true"); }
 [
 btnYap("nxBarMikBtn", "Mik", IKONLAR.mikrofon, "AI Mikrofon (Sesli Komut)", _s("mikrofonTetikle")),
 btnYap("nxBarYardimBtn", "Yardım", IKONLAR.yardim, "Sayfa Yardımı (?)", yardimAc), ackBtn,
@@ -705,7 +710,7 @@ ayarBtn,
 adminBtn, otrBtn
 ].forEach(function (el) { nav.appendChild(el); });
 } else nav.appendChild(ackBtn);
-_navSiraKoru(nav); oturumGuncelle(); rolKapisiGarantile(); karsilamaEkraniKur(); uslupMotoruGarantile(); vitrinModuUygula();
+_navSiraKoru(nav); oturumGuncelle(); rolKapisiGarantile(); karsilamaEkraniKur(); dalgaArkaPlaniGarantile(); uslupMotoruGarantile(); vitrinModuUygula();
 if (!global.__nxOturumDinleyici) { global.__nxOturumDinleyici = true; on(global, "nx-role-guncellendi", function (ev) { oturumGuncelle(ev && ev.detail); karMetinGuncelle(ev && ev.detail); }); }
 if (!global.__nxGlobalAyarSyncBagli) {
 global.__nxGlobalAyarSyncBagli = true;
