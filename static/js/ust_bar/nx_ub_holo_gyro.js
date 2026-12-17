@@ -423,8 +423,7 @@
   function _anaSayfaBaglaHref() {
     var c = _core();
     if (c && typeof c.anaPortalAdresi === "function") return c.anaPortalAdresi();
-    var h = String((global.location && global.location.hostname) || "").toLowerCase();
-    return (h === "nextr.tr" || h.slice(-9) === ".nextr.tr") ? "https://nextr.tr/?ana=1" : "/?ana=1";
+    return "/?ana=1";
   }
   function solUstHoloLogoKur() {
     try {

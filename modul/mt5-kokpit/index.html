@@ -260,7 +260,7 @@
             <thead>
               <tr>
                 <th title="33 seçilmiş varlık (28 FX + 1 Maden XAUUSD + 4 Endeks)">Varlık</th>
-                <th title="4H yönü ve dalga ilerleme yüzdesi; giriş bandı rejime göre dinamiktir (Ekstrem %7–72, Trend %10–78, Yatay %14–60)">Sinyal &amp; Dalga Fazı</th>
+                <th title="4H yönü ve dalga ilerleme yüzdesi; giriş bandı rejime göre dinamiktir (Ekstrem %7–72, Trend %10–78, Yatay %18–45)">Sinyal &amp; Dalga Fazı</th>
                 <th title="Fiyatın AMA400 ortalamasına ATR cinsinden uzaklığı, dinamik eşik ve aktif rejim">Trend Mesafesi (ATR)</th>
                 <th title="Spread/H4 ATR oranı (maks %5) ve 10G Swap/TP oranı (maks %10)">Maliyet (Spread / 10G Swap)</th>
                 <th title="İstatistiksel beklenen getiri yüzdesi; >%0 mutlak kırmızı çizgidir">Beklenen Getiri (EV %)</th>
@@ -596,8 +596,12 @@
         });
       } else if (sir === "kar_azalan") {
         liste.sort(function (a, b) {
-          var va = Number(a.kar != null ? a.kar : (a.net_kar_tl != null ? a.net_kar_tl : (a.ev_pct || 0)));
-          var vb = Number(b.kar != null ? b.kar : (b.net_kar_tl != null ? b.net_kar_tl : (b.ev_pct || 0)));
+          var va = aktifTab === "matris"
+            ? Number(a.ev_pct != null ? a.ev_pct : -999)
+            : Number(a.kar != null ? a.kar : (a.net_kar_tl != null ? a.net_kar_tl : (a.ev_pct != null ? a.ev_pct : -999)));
+          var vb = aktifTab === "matris"
+            ? Number(b.ev_pct != null ? b.ev_pct : -999)
+            : Number(b.kar != null ? b.kar : (b.net_kar_tl != null ? b.net_kar_tl : (b.ev_pct != null ? b.ev_pct : -999)));
           return vb - va;
         });
       }
