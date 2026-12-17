@@ -6,9 +6,9 @@
   <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Son 5 Yıl (2021–2026) Dinamik H4 Backtest &amp; WFO · MT5 Konsol · nextr.tr</title>
+  <title>2014–2026 (13 Yıl) Dinamik H4 Backtest &amp; WFO · MT5 Konsol · nextr.tr</title>
   <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261252">
+  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=20261253">
   <style>
     .nx-a5-wrap{padding:10px 16px 18px;gap:10px;}
     .nx-a5-bar{margin-bottom:2px;padding:6px 0 8px;flex-wrap:wrap;gap:8px;}
@@ -34,11 +34,11 @@
     @media(max-width:860px){.bt-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:520px){.bt-status-grid{grid-template-columns:minmax(0,1fr);}}
   </style>
-  <script src="../../config.js?v=20261252"></script>
-  <script src="../../static/js/nx_tema_tekil.js?v=20261252"></script>
-  <script src="../../static/js/nx_ikon_yonetici.js?v=20261252"></script>
-  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261252"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=20261252" defer></script>
+  <script src="../../config.js?v=20261253"></script>
+  <script src="../../static/js/nx_tema_tekil.js?v=20261253"></script>
+  <script src="../../static/js/nx_ikon_yonetici.js?v=20261253"></script>
+  <script src="../../static/js/nx_ses_gorsellestirici.js?v=20261253"></script>
+  <script src="../../static/js/nx_ust_bar.js?v=20261253" defer></script>
 </head>
 <body>
   <img class="nx-a5-watermark mk-watermark" src="../../static/img/logo_aa.png" alt="">
@@ -47,8 +47,8 @@
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">Son 5 Yıl (2021–2026) Dinamik H4 Backtest &amp; WFO</span>
-          <span class="nx-a5-subtitle">Pisagor v33.14 · FLAT 1.5/1.8×ATR (%18–45) · Endeks SELL ≥+0.35R · Korelasyon Kilidi</span>
+          <span class="nx-a5-brand">2014–2026 (13 Yıl) Dinamik H4 Backtest &amp; WFO</span>
+          <span class="nx-a5-subtitle">Pisagor v33.15 · 2021+ %70 / 2014–2020 %30 · Kuyruk Riski Kalkanı (%50 Lot)</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -90,7 +90,7 @@
       <div class="nx-a5-sec-head" style="flex-wrap:wrap;gap:8px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <svg class="nx-a5-dev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><path d="M3 20h18"/></svg>
-          <h1 id="bt-h1">Son 5 Yıl (2021–2026) Dinamik H4 Backtest &amp; WFO</h1>
+          <h1 id="bt-h1">2014–2026 (13 Yıl) Dinamik H4 Backtest &amp; WFO</h1>
         </div>
         <div class="nx-a5-actions" style="margin:0;">
           <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnBtYenile">Yeniden Hesapla</button>
@@ -110,9 +110,9 @@
           <div class="bt-stat-sub" id="btAktifSembol">Beklemede</div>
         </div>
         <div class="bt-stat-box">
-          <div class="bt-stat-lbl">Test Penceresi &amp; Kurallar</div>
-          <div class="bt-stat-val" id="btPencere">2021-01-01 → Güncel</div>
-          <div class="bt-stat-sub" id="btFiltreOzet">v33.14 · FLAT 1.5/1.8×ATR · Endeks &amp; Kor. Kilidi</div>
+          <div class="bt-stat-lbl">Test Penceresi &amp; Ağırlık</div>
+          <div class="bt-stat-val" id="btPencere">2014-01-01 → Güncel</div>
+          <div class="bt-stat-sub" id="btFiltreOzet">v33.15 · 2021+ %70 / 2014–2020 %30 · Kuyruk (%50 Lot)</div>
         </div>
         <div class="bt-stat-box">
           <div class="bt-stat-lbl">Son Güncelleme</div>
@@ -124,7 +124,7 @@
       <div class="bt-tabs" role="tablist">
         <button type="button" class="nx-a5-btn bt-tab-btn is-active" data-bt-tab="grup">Portföy &amp; Rejim Özeti</button>
         <button type="button" class="nx-a5-btn bt-tab-btn" data-bt-tab="varlik">34 Varlık Detay (<span id="btVarlikSayac">0</span>)</button>
-        <button type="button" class="nx-a5-btn bt-tab-btn" data-bt-tab="wfo">Yıllık WFO (2022–2026 OOS)</button>
+        <button type="button" class="nx-a5-btn bt-tab-btn" data-bt-tab="wfo">Yıllık WFO (2015–2026 OOS)</button>
       </div>
 
       <div class="nx-a5-actions" style="margin-bottom:8px;flex-wrap:wrap;gap:6px;">
@@ -152,7 +152,7 @@
         <table class="nx-a5-table">
           <thead id="btThead"></thead>
           <tbody id="btTbody">
-            <tr><td colspan="8" style="color:var(--nx-muted);">5 yıllık dinamik H4 verileri yükleniyor...</td></tr>
+            <tr><td colspan="10" style="color:var(--nx-muted);">13 yıllık (2014–2026) dinamik H4 verileri yükleniyor...</td></tr>
           </tbody>
         </table>
       </div>
@@ -161,7 +161,7 @@
 
     <footer class="nx-a5-footer">
       <span><strong>Hesap Sahibi: NexTR.tr</strong> · YASAL UYARI: Yatırım veya bahis tavsiyesi değildir; istatistiksel analiz ve sanal takip kaydıdır. Tüm yasal ve finansal sorumluluk kullanıcıya aittir.</span>
-      <span>Son 5 Yıl (2021–2026) · 4H Mum Kapanışı + Hayalet SL/TP (Broker 0.0)</span>
+      <span>2014–2026 (13 Yıl · %70/%30 WFO) · Kuyruk Riski Kalkanı (%50) + Hayalet SL/TP (Broker 0.0)</span>
     </footer>
   </main>
 
@@ -209,10 +209,10 @@
       if (qs("btAktifSembol")) {
         qs("btAktifSembol").textContent = d.aktif_sembol ? ("İşleniyor: " + d.aktif_sembol) : ("Aktif sonuç: " + (Array.isArray(d.varlik_sonuclari) ? d.varlik_sonuclari.length : 0) + " varlık");
       }
-      if (qs("btPencere")) qs("btPencere").textContent = (d.pencere_baslangic || "2021-01-01") + " → " + (d.pencere_bitis || "Güncel");
+      if (qs("btPencere")) qs("btPencere").textContent = (d.pencere_baslangic || "2014-01-01") + " → " + (d.pencere_bitis || "Güncel");
       if (qs("btFiltreOzet") && d.filtre_istatistik && d.filtre_istatistik.sinyal_aday != null) {
         var f = d.filtre_istatistik;
-        qs("btFiltreOzet").textContent = "Aday: " + f.sinyal_aday + " · Red(Faz/Sp/Sw/EV/End/Kor): " + f.faz_red + "/" + f.spread_red + "/" + f.swap_red + "/" + f.ev_red + "/" + (f.endeks_tepe_ev_red || 0) + "/" + (f.korelasyon_red || 0);
+        qs("btFiltreOzet").textContent = "Aday: " + f.sinyal_aday + " · Kuyruk(%50): " + (f.kuyruk_riski_lot_yarilandi || 0) + " · Red(Faz/Sp/Sw/EV/End/Kor): " + f.faz_red + "/" + f.spread_red + "/" + f.swap_red + "/" + f.ev_red + "/" + (f.endeks_tepe_ev_red || 0) + "/" + (f.korelasyon_red || 0);
       }
       if (qs("btSonZaman")) qs("btSonZaman").textContent = d.son_guncelleme_yerel || d.son_guncelleme_utc || "—";
       if (qs("btSureBilgi")) qs("btSureBilgi").textContent = d.sure_sn ? ("Süre: " + num(d.sure_sn, 1) + " sn · Günde 1 kez (00:15)") : "Günde 1 kez (00:15) + manuel";
@@ -233,7 +233,7 @@
 
       var rows = [];
       if (aktifTab === "grup") {
-        th.innerHTML = "<tr><th>Portföy / Rejim (2021–2026)</th><th>Varlık</th><th>AMA &amp; Çarpan</th><th>Yönetim Modu</th><th>İşlem</th><th>Kazanma %</th><th>PF</th><th>Max DD %</th><th>Net Kâr/Kayıp ($)</th><th>Getiri %</th></tr>";
+        th.innerHTML = "<tr><th>Portföy / Rejim (2014–2026)</th><th>Varlık</th><th>AMA &amp; Çarpan</th><th>Yönetim Modu</th><th>İşlem</th><th>Kazanma %</th><th>PF</th><th>Max DD %</th><th>Net Kâr/Kayıp ($)</th><th>Getiri %</th></tr>";
         rows = (Array.isArray(d.ozet_gruplar) ? d.ozet_gruplar : []).filter(function (r) {
           if (f === "POZITIF" && Number(r.net_kar_usd || 0) <= 0) return false;
           if (!q) return true;
@@ -243,22 +243,23 @@
         else if (s === "sembol") rows = rows.slice().sort(function (a, b) { return String(a.portfoy).localeCompare(String(b.portfoy)); });
         else if (s === "kar_azalan") rows = rows.slice().sort(function (a, b) { return Number(b.net_kar_usd || 0) - Number(a.net_kar_usd || 0); });
       } else if (aktifTab === "varlik") {
-        th.innerHTML = "<tr><th>Varlık</th><th>Grup</th><th>AMA / Çarpan</th><th>Aktif Rejim</th><th>Bar (5Y)</th><th>İşlem</th><th>Kazanma %</th><th>PF</th><th>Max DD %</th><th>Net Kâr ($)</th></tr>";
+        th.innerHTML = "<tr><th>Varlık</th><th>Grup</th><th>AMA / Çarpan</th><th>Aktif Rejim</th><th>Bar (13Y)</th><th>Max ATR Şok</th><th>İşlem</th><th>Kazanma %</th><th>PF</th><th>Max DD %</th><th>Net Kâr ($)</th></tr>";
         rows = (Array.isArray(d.varlik_sonuclari) ? d.varlik_sonuclari : []).filter(function (r) {
           if (f === "Forex" || f === "Maden" || f === "Endeks") { if (r.grup !== f) return false; }
           else if (f === "POZITIF") { if (Number(r.net_kar_usd || 0) <= 0) return false; }
           if (!q) return true;
-          return (r.sembol + " " + r.grup + " " + r.son_rejim + " " + r.durum).toLowerCase().indexOf(q) !== -1;
+          var sokStr = r.tarihsel_max_atr_sok ? (r.tarihsel_max_atr_sok.sok_tarih || "") : "";
+          return (r.sembol + " " + r.grup + " " + r.son_rejim + " " + r.durum + " " + sokStr).toLowerCase().indexOf(q) !== -1;
         });
         if (s === "pf_azalan") rows = rows.slice().sort(function (a, b) { return Number(b.pf || 0) - Number(a.pf || 0); });
         else if (s === "sembol") rows = rows.slice().sort(function (a, b) { return String(a.sembol).localeCompare(String(b.sembol)); });
         else rows = rows.slice().sort(function (a, b) { return Number(b.net_kar_usd || 0) - Number(a.net_kar_usd || 0); });
       } else {
-        th.innerHTML = "<tr><th>Test Yılı</th><th>Walk-Forward Penceresi (Sıfır Look-Ahead)</th><th>Varlık</th><th>Ort. ATR Çarpanı</th><th>OOS İşlem</th><th>Kazanma %</th><th>OOS Net Kâr ($)</th></tr>";
+        th.innerHTML = "<tr><th>Test Yılı</th><th>Walk-Forward Penceresi (Sıfır Look-Ahead)</th><th>Ağırlık Modu</th><th>Varlık</th><th>Ort. ATR Çarpanı</th><th>OOS İşlem</th><th>Kazanma %</th><th>OOS Net Kâr ($)</th></tr>";
         rows = (Array.isArray(d.wfo_yillik) ? d.wfo_yillik : []).filter(function (r) {
           if (f === "POZITIF" && Number(r.net_kar_usd || 0) <= 0) return false;
           if (!q) return true;
-          return (String(r.yil) + " " + r.pencere).toLowerCase().indexOf(q) !== -1;
+          return (String(r.yil) + " " + r.pencere + " " + (r.agirlik_modu || "")).toLowerCase().indexOf(q) !== -1;
         });
         if (s === "kar_azalan") rows = rows.slice().sort(function (a, b) { return Number(b.net_kar_usd || 0) - Number(a.net_kar_usd || 0); });
         else if (s === "sembol") rows = rows.slice().sort(function (a, b) { return Number(a.yil || 0) - Number(b.yil || 0); });
@@ -269,7 +270,7 @@
       var dilim = rows.slice((aktifSayfa - 1) * sb, aktifSayfa * sb);
 
       if (!dilim.length) {
-        var colCnt = aktifTab === "wfo" ? 7 : 10;
+        var colCnt = aktifTab === "wfo" ? 8 : (aktifTab === "varlik" ? 11 : 10);
         tb.innerHTML = '<tr><td colspan="' + colCnt + '" style="color:var(--nx-muted);">Kayıt bulunamadı veya arka plan motoru hesaplamayı sürdürüyor...</td></tr>';
       } else if (aktifTab === "grup") {
         tb.innerHTML = dilim.map(function (r) {
@@ -284,16 +285,19 @@
         tb.innerHTML = dilim.map(function (r) {
           var kz = Number(r.net_kar_usd || 0);
           var cls = kz >= 0 ? "bt-pos" : "bt-neg";
+          var sok = r.tarihsel_max_atr_sok || {};
+          var sokHtml = sok.sok_atr_carpan ? (num(sok.sok_atr_carpan, 2) + "× · " + esc(String(sok.sok_tarih || "").slice(0, 10))) : "—";
+          var barCnt = r.bar_sayisi_13y != null ? r.bar_sayisi_13y : r.bar_sayisi_5y;
           return "<tr><td><strong>" + esc(r.sembol) + "</strong></td><td>" + esc(r.grup) + "</td><td>AMA(" + esc(r.ama_periyot) + ") · " + num(r.dinamik_carpan, 2) +
-            "×</td><td><span class=\"nx-a5-badge\">" + esc(r.son_rejim) + "</span></td><td>" + esc(r.bar_sayisi_5y) +
-            "</td><td>" + esc(r.islem_sayisi) + "</td><td>%" + num(r.kazanma_yuzde, 1) + "</td><td>" + num(r.pf, 2) +
+            "×</td><td><span class=\"nx-a5-badge\">" + esc(r.son_rejim) + "</span></td><td>" + esc(barCnt) +
+            "</td><td>" + sokHtml + "</td><td>" + esc(r.islem_sayisi) + "</td><td>%" + num(r.kazanma_yuzde, 1) + "</td><td>" + num(r.pf, 2) +
             "</td><td>%" + num(r.max_dd_yuzde, 1) + '</td><td class="' + cls + '">' + usd(kz) + "</td></tr>";
         }).join("");
       } else {
         tb.innerHTML = dilim.map(function (r) {
           var kz = Number(r.net_kar_usd || 0);
           var cls = kz >= 0 ? "bt-pos" : "bt-neg";
-          return "<tr><td><strong>" + esc(r.yil) + "</strong></td><td>" + esc(r.pencere) + "</td><td>" + esc(r.varlik_sayisi) +
+          return "<tr><td><strong>" + esc(r.yil) + "</strong></td><td>" + esc(r.pencere) + "</td><td>" + esc(r.agirlik_modu || "—") + "</td><td>" + esc(r.varlik_sayisi) +
             "</td><td>" + num(r.ort_carpan, 2) + "×</td><td>" + esc(r.islem_sayisi) + "</td><td>%" + num(r.kazanma_yuzde, 1) +
             '</td><td class="' + cls + '">' + usd(kz) + "</td></tr>";
         }).join("");
