@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-17T13:27:39Z",
+  "guncelleme_utc": "2026-12-17T13:32:57Z",
   "canli_maclar": [
     {
       "mac_kodu": "İzmir-A1-K4",
@@ -66,7 +66,7 @@
     },
     {
       "mac_kodu": "İzmir-A5-K8",
-      "mac": "5. Ayak • #4 CALEDONIE (Benter:%26.8 | AGF:%23), #5 GRAY EMPRESS (Benter:%26.8 | AGF:%26), #3 BELLA MARE (Benter:%16.2 | AGF:%17)",
+      "mac": "5. Ayak • #4 CALEDONIE (Benter:%28.2 | AGF:%23), #5 GRAY EMPRESS (Benter:%25.6 | AGF:%26), #3 BELLA MARE (Benter:%15.6 | AGF:%17)",
       "brans": "İzmir",
       "turnuva": "1400m Kum",
       "canli_mi": true,
@@ -74,9 +74,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 26.8,
+      "konsensus_p": 25.6,
       "piyasa_p": 26.0,
-      "ev_pct": 0.8,
+      "ev_pct": -0.4,
       "karar": "İKİLİ / GEÇİŞ"
     },
     {

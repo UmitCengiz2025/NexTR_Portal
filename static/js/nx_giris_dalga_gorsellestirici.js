@@ -145,26 +145,23 @@
     ctx.fillStyle = arkaGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // 2. Arka plan DOF bokeh küreleri
+    // 2. Arka plan DOF bokeh küreleri (hızlı 3 katmanlı radyal yumuşak çizim)
     for (var b = 0; b < bokehler.length; b++) {
       var bk = bokehler[b];
       var bx = ((bk.nx + zaman * bk.hizX + 10) % 1) * w;
       var by = bk.ny * h + Math.sin(zaman * 0.9 + bk.faz) * (8 + yumBass * 16);
       var br = bk.yaricap * (1.0 + yumBass * 0.45 + (bk.altinMi ? yumTreble * 0.8 : 0));
       var bAlpha = bk.opak * (0.55 + yumMid * 0.45);
-      var bGrad = ctx.createRadialGradient(bx, by, 0, bx, by, br * 2.8);
-      if (bk.altinMi && (yumTreble > 0.16 || yumBass > 0.35)) {
-        bGrad.addColorStop(0, "rgba(255, 225, 64, " + Math.min(0.85, bAlpha + 0.18).toFixed(3) + ")");
-        bGrad.addColorStop(0.45, "rgba(255, 196, 0, " + (bAlpha * 0.45).toFixed(3) + ")");
-        bGrad.addColorStop(1, "rgba(255, 171, 0, 0)");
-      } else {
-        bGrad.addColorStop(0, "rgba(198, 255, 0, " + bAlpha.toFixed(3) + ")");
-        bGrad.addColorStop(0.5, "rgba(118, 255, 3, " + (bAlpha * 0.36).toFixed(3) + ")");
-        bGrad.addColorStop(1, "rgba(118, 255, 3, 0)");
-      }
-      ctx.fillStyle = bGrad;
+      var altinAktif = bk.altinMi && (yumTreble > 0.16 || yumBass > 0.35);
+      var rgbHalo = altinAktif ? "255, 200, 0" : "118, 255, 3";
+      var rgbCore = altinAktif ? "255, 228, 80" : "198, 255, 0";
+      ctx.fillStyle = "rgba(" + rgbHalo + ", " + (bAlpha * 0.16).toFixed(3) + ")";
       ctx.beginPath();
-      ctx.arc(bx, by, br * 2.8, 0, Math.PI * 2);
+      ctx.arc(bx, by, br * 2.7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(" + rgbCore + ", " + Math.min(0.88, bAlpha * 0.55).toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.arc(bx, by, br * 1.15, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -245,10 +242,9 @@
       ctx.lineTo(sonPt.x, sonPt.y);
 
       if (netlik > 0.68) {
-        ctx.shadowColor = altinOran > 0.35 ? "rgba(255, 214, 0, 0.58)" : "rgba(118, 255, 3, 0.52)";
-        ctx.shadowBlur = 8 + yumBass * 12;
-      } else {
-        ctx.shadowBlur = 0;
+        ctx.strokeStyle = altinOran > 0.35 ? "rgba(255, 214, 0, 0.18)" : "rgba(118, 255, 3, 0.16)";
+        ctx.lineWidth = lineW * 3.2;
+        ctx.stroke();
       }
       ctx.strokeStyle = hGrad;
       ctx.lineWidth = lineW;
@@ -256,7 +252,6 @@
 
       // Zirvelerde parlayan düğüm kıvılcımları
       if (netlik > 0.55) {
-        ctx.shadowBlur = 0;
         for (var c4 = 2; c4 < satir.length - 2; c4 += 4) {
           var np = satir[c4];
           if (np.e > 0.42 || yumTreble > 0.22) {
