@@ -2079,7 +2079,14 @@
     kc.setAttribute("data-no-swipe", "1");
     kc.innerHTML = '<div id="nxTopArgonWaveHost" data-no-swipe="1" style="width:100%;height:34px;"></div>';
 
-    bar.parentNode.insertBefore(kc, bar.nextSibling);
+    var stdSec = (document.documentElement.getAttribute("data-nx-std-layout") === "1")
+      ? document.querySelector(".nx-a5-sec")
+      : null;
+    if (stdSec) {
+      stdSec.insertBefore(kc, stdSec.firstChild);
+    } else {
+      bar.parentNode.insertBefore(kc, bar.nextSibling);
+    }
     kc.addEventListener("click", function () { sohbetAc(); });
     kc.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sohbetAc(); } });
 
