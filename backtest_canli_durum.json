@@ -27,8 +27,8 @@
   },
   "baslangic_teminat_usd": 3000.0,
   "test_lot": 0.01,
-  "son_guncelleme_utc": "2026-12-17T13:55:51Z",
-  "sure_sn": 239.74,
+  "son_guncelleme_utc": "2026-12-17T15:08:28Z",
+  "sure_sn": 151.79,
   "ozet_gruplar": [
     {
       "portfoy": "33 Varlık Havuzu (13Y · v33.16)",
@@ -4803,5 +4803,5 @@
       "max_atr14_tarih": "2026-02-02"
     }
   ],
-  "son_guncelleme_yerel": "2026-12-17 16:55:51"
+  "son_guncelleme_yerel": "2026-12-17 18:08:28"
 }

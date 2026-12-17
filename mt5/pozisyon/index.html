@@ -34,7 +34,7 @@
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
           <span class="nx-a5-brand">Pozisyon &amp; Risk İzleme</span>
-          <span class="nx-a5-subtitle">Pisagor v33.13 · Salt Okunur Pozisyon &amp; Hayalet SL/TP Defteri</span>
+          <span class="nx-a5-subtitle">Pisagor v33.16 · Salt Okunur Pozisyon &amp; Hayalet SL/TP Defteri</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -120,7 +120,7 @@
 
     <footer class="nx-a5-footer">
       <span><strong>Hesap Sahibi: NexTR.tr</strong> · YASAL UYARI: Yatırım veya bahis tavsiyesi değildir; istatistiksel analiz ve sanal takip kaydıdır. Tüm yasal ve finansal sorumluluk kullanıcıya aittir.</span>
-      <span>nextr.tr · Pisagor v33.13</span>
+      <span>nextr.tr · Pisagor v33.16</span>
     </footer>
   </main>
   <script>
@@ -130,7 +130,7 @@
       function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
       function varsayilanKurallar() {
         return [
-          { tur: "kural", kod: "34 VARLIK", baslik: "28 FX + 2 Maden + 4 Endeks", detay: "EV > 0 kırmızı çizgi · Spread ≤ %5 H4 ATR · 10G Swap ≤ %10 TP", kar: 0, durum: "Kural Aktif" },
+          { tur: "kural", kod: "33 VARLIK", baslik: "28 FX + 1 Maden (XAUUSD) + 4 Endeks", detay: "EV > 0 kırmızı çizgi · Spread ≤ %5 H4 ATR · 10G Swap ≤ %10 TP", kar: 0, durum: "Kural Aktif" },
           { tur: "kural", kod: "MIN HOLD", baslik: "15 Dk Tutma + 4H Soğuma", detay: "Kısır döngü kilidi · Kısmi Hasat %50 @ +$150 veya 1.25R", kar: 0, durum: "Kural Aktif" },
           { tur: "kural", kod: "STEALTH 0.0", baslik: "Magic 204000 + Manuel (0)", detay: "Broker SL=0.0 / TP=0.0 · Hayalet ATR Trailing + Kâr Kilidi", kar: 0, durum: "Aktif" }
         ];
