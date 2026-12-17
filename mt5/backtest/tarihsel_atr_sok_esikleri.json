@@ -3,7 +3,7 @@
   "pencere": "2014-01-01..2026-12-17",
   "uyari_oran": 0.75,
   "lot_carpan": 0.5,
-  "guncelleme_utc": "2026-12-17T12:43:45Z",
+  "guncelleme_utc": "2026-12-17T13:52:09Z",
   "varliklar": {
     "EURUSD": {
       "sembol": "EURUSD",
@@ -322,17 +322,6 @@
       "sok_tarih": "2015-07-20 04:00",
       "max_atr14": 180.647619,
       "max_atr14_uyari_esik": 135.485714,
-      "max_atr14_tarih": "2026-02-02"
-    },
-    "XAGUSD": {
-      "sembol": "XAGUSD",
-      "sok_atr_carpan": 19.36,
-      "uyari_esik_carpan": 14.52,
-      "sok_bar_tr": 2.01,
-      "sok_prev_atr14": 0.103813,
-      "sok_tarih": "2017-07-07 00:00",
-      "max_atr14": 8.146908,
-      "max_atr14_uyari_esik": 6.110181,
       "max_atr14_tarih": "2026-02-02"
     },
     "DE40": {

@@ -48,7 +48,7 @@
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
           <span class="nx-a5-brand">2014–2026 (13 Yıl) Dinamik H4 Backtest &amp; WFO</span>
-          <span class="nx-a5-subtitle">Pisagor v33.15 · 2021+ %70 / 2014–2020 %30 · Kuyruk Riski Kalkanı (%50 Lot)</span>
+          <span class="nx-a5-subtitle">Pisagor v33.16 · 33 Varlık · 2021+ %70 / 2014–2020 %30 · Kuyruk Riski Kalkanı (%50 Lot)</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -106,7 +106,7 @@
         </div>
         <div class="bt-stat-box">
           <div class="bt-stat-lbl">İlerleme &amp; Varlıklar</div>
-          <div class="bt-stat-val" id="btIlerleme">%0 · 0 / 34 Varlık</div>
+          <div class="bt-stat-val" id="btIlerleme">%0 · 0 / 33 Varlık</div>
           <div class="bt-stat-sub" id="btAktifSembol">Beklemede</div>
         </div>
         <div class="bt-stat-box">
@@ -123,7 +123,7 @@
 
       <div class="bt-tabs" role="tablist">
         <button type="button" class="nx-a5-btn bt-tab-btn is-active" data-bt-tab="grup">Portföy &amp; Rejim Özeti</button>
-        <button type="button" class="nx-a5-btn bt-tab-btn" data-bt-tab="varlik">34 Varlık Detay (<span id="btVarlikSayac">0</span>)</button>
+        <button type="button" class="nx-a5-btn bt-tab-btn" data-bt-tab="varlik">33 Varlık Detay (<span id="btVarlikSayac">0</span>)</button>
         <button type="button" class="nx-a5-btn bt-tab-btn" data-bt-tab="wfo">Yıllık WFO (2015–2026 OOS)</button>
       </div>
 
@@ -132,7 +132,7 @@
         <select id="btFiltre" class="nx-a5-input" style="width:auto;padding:6px 8px;">
           <option value="tumu">Tüm Gruplar / Durumlar</option>
           <option value="Forex">Forex (28)</option>
-          <option value="Maden">Maden (2)</option>
+          <option value="Maden">Maden (1 · XAUUSD)</option>
           <option value="Endeks">Endeks (4)</option>
           <option value="POZITIF">Pozitif (Net Kâr &gt; 0)</option>
         </select>
@@ -204,7 +204,7 @@
       }
       var il = Number(d.ilerleme_yuzde || 0);
       var tam = Number(d.tamamlanan_varlik || 0);
-      var top = Number(d.toplam_varlik || 34);
+      var top = Number(d.toplam_varlik || 33);
       if (qs("btIlerleme")) qs("btIlerleme").textContent = "%" + num(il, 1) + " · " + tam + " / " + top + " Varlık";
       if (qs("btAktifSembol")) {
         qs("btAktifSembol").textContent = d.aktif_sembol ? ("İşleniyor: " + d.aktif_sembol) : ("Aktif sonuç: " + (Array.isArray(d.varlik_sonuclari) ? d.varlik_sonuclari.length : 0) + " varlık");

@@ -1,22 +1,22 @@
 {
   "ok": true,
-  "surum": "v33.15",
+  "surum": "v33.16",
   "motor_durumu": "HAZIR",
   "ilerleme_yuzde": 100.0,
-  "tamamlanan_varlik": 34,
-  "toplam_varlik": 34,
+  "tamamlanan_varlik": 33,
+  "toplam_varlik": 33,
   "aktif_sembol": "",
   "pencere_baslangic": "2014-01-01",
   "pencere_bitis": "2026-12-17",
   "isinma_baslangic": "2013-06-01",
   "veri_kaynaklari": [
-    "mt5_34varlik_2014_h4_cache.npz (34)"
+    "mt5_34varlik_2014_h4_cache.npz (33)"
   ],
   "kurallar": {
-    "varlik_havuzu": 34,
+    "varlik_havuzu": 33,
     "recency_agirlik": "2021–Günümüz %70 | 2014–2020 Kriz %30",
     "kuyruk_riski_kalkani": "≥%75 Tarihsel Max ATR Şok → Piramit Lot %50 Kırp",
-    "maden_volatilite_filtresi": "XAU/XAG H4 ATR14 ≥ %80×ATR200",
+    "maden_volatilite_filtresi": "XAUUSD H4 ATR14 ≥ %80×ATR200",
     "rejim_esikleri": "Ekstrem %7–72 | Trend %10–78 | FLAT %18–45",
     "flat_tp_sl": "SL 1.5×ATR | TP 1.8×ATR | Kısmi +1.0R",
     "endeks_asimetri": "AMA400 üstü SELL EV ≥ +0.35R",
@@ -27,73 +27,73 @@
   },
   "baslangic_teminat_usd": 3000.0,
   "test_lot": 0.01,
-  "son_guncelleme_utc": "2026-12-17T12:45:37Z",
-  "sure_sn": 121.43,
+  "son_guncelleme_utc": "2026-12-17T13:55:51Z",
+  "sure_sn": 239.74,
   "ozet_gruplar": [
     {
-      "portfoy": "34 Varlık Havuzu (13Y · v33.15)",
-      "varlik_sayisi": 34,
+      "portfoy": "33 Varlık Havuzu (13Y · v33.16)",
+      "varlik_sayisi": 33,
       "ama_parametre": "AMA(50/400) · Kuyruk Kalkanı (%50)",
       "yonetim_modu": "2014–2026 · Kor. Kilidi + FLAT + Hasat",
-      "islem_sayisi": 2620,
-      "kazanma_yuzde": 46.34,
-      "pf": 0.98,
-      "max_dd_yuzde": 34.12,
-      "bitis_varlik_usd": 2781.21,
-      "net_kar_usd": -218.79,
-      "net_getiri_yuzde": -7.29
+      "islem_sayisi": 2561,
+      "kazanma_yuzde": 46.47,
+      "pf": 1.05,
+      "max_dd_yuzde": 11.79,
+      "bitis_varlik_usd": 3407.06,
+      "net_kar_usd": 407.06,
+      "net_getiri_yuzde": 13.57
     },
     {
       "portfoy": "28 Majör & Minör Forex",
       "varlik_sayisi": 28,
       "ama_parametre": "AMA(400, 2, 30) · FLAT %18–45",
       "yonetim_modu": "Ayna Bacak Kilidi + FLAT 1.5/1.8×ATR",
-      "islem_sayisi": 2095,
-      "kazanma_yuzde": 46.54,
-      "pf": 1.03,
+      "islem_sayisi": 2086,
+      "kazanma_yuzde": 46.93,
+      "pf": 1.04,
       "max_dd_yuzde": 4.09,
-      "bitis_varlik_usd": 3197.77,
-      "net_kar_usd": 197.77,
-      "net_getiri_yuzde": 6.59
+      "bitis_varlik_usd": 3248.28,
+      "net_kar_usd": 248.28,
+      "net_getiri_yuzde": 8.28
     },
     {
-      "portfoy": "2 Değerli Maden (XAU/XAG)",
-      "varlik_sayisi": 2,
-      "ama_parametre": "AMA(50, 2, 30) · ≥7.5°",
-      "yonetim_modu": "Mod 3 Hayalet SL/TP · Maden Ayna Kilidi",
-      "islem_sayisi": 224,
-      "kazanma_yuzde": 47.77,
-      "pf": 0.91,
-      "max_dd_yuzde": 34.12,
-      "bitis_varlik_usd": 2616.69,
-      "net_kar_usd": -383.31,
-      "net_getiri_yuzde": -12.78
+      "portfoy": "1 Değerli Maden (XAUUSD)",
+      "varlik_sayisi": 1,
+      "ama_parametre": "AMA(50, 2, 30) · ≥7.5° · Vol≥%80",
+      "yonetim_modu": "Mod 3 Hayalet SL/TP · Altın Volatilite Kalkanı",
+      "islem_sayisi": 156,
+      "kazanma_yuzde": 45.51,
+      "pf": 1.09,
+      "max_dd_yuzde": 11.79,
+      "bitis_varlik_usd": 3192.23,
+      "net_kar_usd": 192.23,
+      "net_getiri_yuzde": 6.41
     },
     {
       "portfoy": "4 Ana Endeks (DE40/USTEC/US500/UK100)",
       "varlik_sayisi": 4,
       "ama_parametre": "AMA(50/400) Asimetri",
       "yonetim_modu": "SELL EV≥+0.35R · Endeks Ayna Kilidi",
-      "islem_sayisi": 301,
-      "kazanma_yuzde": 43.85,
-      "pf": 0.87,
-      "max_dd_yuzde": 0.95,
-      "bitis_varlik_usd": 2966.75,
-      "net_kar_usd": -33.25,
+      "islem_sayisi": 319,
+      "kazanma_yuzde": 43.89,
+      "pf": 0.88,
+      "max_dd_yuzde": 1.26,
+      "bitis_varlik_usd": 2966.55,
+      "net_kar_usd": -33.45,
       "net_getiri_yuzde": -1.11
     },
     {
       "portfoy": "Walk-Forward OOS (2015–2026 · %70/%30)",
-      "varlik_sayisi": 34,
+      "varlik_sayisi": 33,
       "ama_parametre": "2021+ %70 / 2014–2020 %30 (Sıfır Look-Ahead)",
       "yonetim_modu": "OOS Dinamik Çarpan Seçimi (3.5×/4.0×/5.0×)",
-      "islem_sayisi": 2423,
-      "kazanma_yuzde": 45.89,
-      "pf": 1.05,
-      "max_dd_yuzde": 34.12,
-      "bitis_varlik_usd": 3474.35,
-      "net_kar_usd": 474.35,
-      "net_getiri_yuzde": 15.81
+      "islem_sayisi": 2390,
+      "kazanma_yuzde": 45.52,
+      "pf": 0.98,
+      "max_dd_yuzde": 11.79,
+      "bitis_varlik_usd": 2804.46,
+      "net_kar_usd": -195.54,
+      "net_getiri_yuzde": -6.52
     }
   ],
   "varlik_sonuclari": [
@@ -119,24 +119,24 @@
         "max_atr14_uyari_esik": 2.929166,
         "max_atr14_tarih": "2016-06-24"
       },
-      "islem_sayisi": 159,
-      "kazanan": 79,
-      "kazanma_yuzde": 49.69,
-      "pf": 1.28,
-      "brut_kar_usd": 730.05,
-      "brut_zarar_usd": 570.76,
-      "net_kar_usd": 159.29,
+      "islem_sayisi": 160,
+      "kazanan": 83,
+      "kazanma_yuzde": 51.88,
+      "pf": 1.37,
+      "brut_kar_usd": 757.19,
+      "brut_zarar_usd": 552.26,
+      "net_kar_usd": 204.92,
       "max_dd_usd": 85.11,
       "max_dd_yuzde": 2.84,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 7264,
-        "faz_red": 5370,
-        "spread_red": 412,
+        "sinyal_aday": 7294,
+        "faz_red": 5394,
+        "spread_red": 415,
         "swap_red": 0,
-        "ev_red": 96,
+        "ev_red": 83,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 1227,
+        "korelasyon_red": 1242,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 5
       },
@@ -199,10 +199,10 @@
           "yil": 2021,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 4,
-          "kazanan": 1,
-          "net_kar_usd": -3.49,
-          "pf": 0.73
+          "islem_sayisi": 6,
+          "kazanan": 3,
+          "net_kar_usd": 6.08,
+          "pf": 1.47
         },
         "2022": {
           "yil": 2022,
@@ -226,10 +226,10 @@
           "yil": 2024,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 13,
+          "islem_sayisi": 14,
           "kazanan": 7,
-          "net_kar_usd": 56.48,
-          "pf": 2.33
+          "net_kar_usd": 50.91,
+          "pf": 2.06
         },
         "2025": {
           "yil": 2025,
@@ -244,179 +244,18 @@
           "yil": 2026,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 16,
-          "kazanan": 9,
-          "net_kar_usd": 21.76,
-          "pf": 1.5
+          "islem_sayisi": 15,
+          "kazanan": 8,
+          "net_kar_usd": 15.68,
+          "pf": 1.37
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 173,
-        "kazanan": 84,
-        "brut_kar_usd": 829.27,
-        "brut_zarar_usd": 655.86,
-        "net_kar_usd": 173.4
-      }
-    },
-    {
-      "sembol": "GBPUSD",
-      "grup": "Forex",
-      "ama_periyot": 400,
-      "bar_sayisi_5y": 20159,
-      "bar_sayisi_13y": 20159,
-      "ilk_bar": "2014-01-01",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "EKSTREM_DONUS",
-      "dinamik_carpan": 4.23,
-      "ama_atr": 6.83,
-      "tarihsel_max_atr_sok": {
-        "sembol": "GBPUSD",
-        "sok_atr_carpan": 26.18,
-        "uyari_esik_carpan": 19.63,
-        "sok_bar_tr": 0.11462,
-        "sok_prev_atr14": 0.004378,
-        "sok_tarih": "2016-10-07 00:00",
-        "max_atr14": 0.026023,
-        "max_atr14_uyari_esik": 0.019518,
-        "max_atr14_tarih": "2016-06-24"
-      },
-      "islem_sayisi": 88,
-      "kazanan": 44,
-      "kazanma_yuzde": 50.0,
-      "pf": 1.28,
-      "brut_kar_usd": 406.18,
-      "brut_zarar_usd": 318.06,
-      "net_kar_usd": 88.12,
-      "max_dd_usd": 40.3,
-      "max_dd_yuzde": 1.34,
-      "durum": "POZITIF",
-      "filtreler": {
-        "sinyal_aday": 7962,
-        "faz_red": 5662,
-        "spread_red": 39,
-        "swap_red": 0,
-        "ev_red": 105,
-        "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 2068,
-        "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 2
-      },
-      "wfo_yillik": {
-        "2015": {
-          "yil": 2015,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2014 (%100)",
-          "islem_sayisi": 9,
-          "kazanan": 5,
-          "net_kar_usd": 22.55,
-          "pf": 1.58
-        },
-        "2016": {
-          "yil": 2016,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2015 (%100)",
-          "islem_sayisi": 9,
-          "kazanan": 4,
-          "net_kar_usd": -14.99,
-          "pf": 0.75
-        },
-        "2017": {
-          "yil": 2017,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2016 (%100)",
-          "islem_sayisi": 8,
-          "kazanan": 4,
-          "net_kar_usd": -0.74,
-          "pf": 0.98
-        },
-        "2018": {
-          "yil": 2018,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2017 (%100)",
-          "islem_sayisi": 13,
-          "kazanan": 5,
-          "net_kar_usd": -11.5,
-          "pf": 0.82
-        },
-        "2019": {
-          "yil": 2019,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2018 (%100)",
-          "islem_sayisi": 10,
-          "kazanan": 5,
-          "net_kar_usd": 19.33,
-          "pf": 1.56
-        },
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 3,
-          "kazanan": 1,
-          "net_kar_usd": -11.1,
-          "pf": 0.35
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 11,
-          "kazanan": 7,
-          "net_kar_usd": 33.66,
-          "pf": 2.26
-        },
-        "2022": {
-          "yil": 2022,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
-          "kazanan": 1,
-          "net_kar_usd": -18.82,
-          "pf": 0.36
-        },
-        "2023": {
-          "yil": 2023,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 1,
-          "net_kar_usd": -9.51,
-          "pf": 0.37
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 2,
-          "kazanan": 0,
-          "net_kar_usd": -10.41,
-          "pf": 0.0
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 1,
-          "net_kar_usd": -6.7,
-          "pf": 0.47
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 2,
-          "kazanan": 2,
-          "net_kar_usd": 12.33,
-          "pf": 3.0
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 78,
-        "kazanan": 36,
-        "brut_kar_usd": 343.55,
-        "brut_zarar_usd": 339.43,
-        "net_kar_usd": 4.1
+        "islem_sayisi": 175,
+        "kazanan": 85,
+        "brut_kar_usd": 832.37,
+        "brut_zarar_usd": 661.03,
+        "net_kar_usd": 171.32
       }
     },
     {
@@ -441,26 +280,26 @@
         "max_atr14_uyari_esik": 135.485714,
         "max_atr14_tarih": "2026-02-02"
       },
-      "islem_sayisi": 141,
-      "kazanan": 66,
-      "kazanma_yuzde": 46.81,
-      "pf": 1.04,
-      "brut_kar_usd": 2066.96,
-      "brut_zarar_usd": 1982.26,
-      "net_kar_usd": 84.7,
-      "max_dd_usd": 338.67,
-      "max_dd_yuzde": 11.29,
+      "islem_sayisi": 156,
+      "kazanan": 71,
+      "kazanma_yuzde": 45.51,
+      "pf": 1.09,
+      "brut_kar_usd": 2365.42,
+      "brut_zarar_usd": 2173.19,
+      "net_kar_usd": 192.22,
+      "max_dd_usd": 353.78,
+      "max_dd_yuzde": 11.79,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 8974,
-        "faz_red": 5962,
-        "spread_red": 368,
+        "sinyal_aday": 8785,
+        "faz_red": 5875,
+        "spread_red": 367,
         "swap_red": 0,
-        "ev_red": 239,
+        "ev_red": 277,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 1168,
-        "maden_dusuk_vol_red": 1096,
-        "kuyruk_riski_lot_yarilandi": 2
+        "korelasyon_red": 1035,
+        "maden_dusuk_vol_red": 1075,
+        "kuyruk_riski_lot_yarilandi": 4
       },
       "wfo_yillik": {
         "2015": {
@@ -512,72 +351,72 @@
           "yil": 2020,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 4,
-          "kazanan": 2,
-          "net_kar_usd": 0.4,
+          "islem_sayisi": 7,
+          "kazanan": 3,
+          "net_kar_usd": 0.93,
           "pf": 1.01
         },
         "2021": {
           "yil": 2021,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 12,
-          "kazanan": 7,
-          "net_kar_usd": 77.07,
-          "pf": 1.78
+          "islem_sayisi": 16,
+          "kazanan": 10,
+          "net_kar_usd": 132.08,
+          "pf": 2.13
         },
         "2022": {
           "yil": 2022,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 13,
-          "kazanan": 8,
-          "net_kar_usd": 85.03,
-          "pf": 1.83
+          "islem_sayisi": 16,
+          "kazanan": 10,
+          "net_kar_usd": 111.32,
+          "pf": 1.94
         },
         "2023": {
           "yil": 2023,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 16,
-          "kazanan": 9,
-          "net_kar_usd": 79.79,
-          "pf": 1.63
+          "kazanan": 10,
+          "net_kar_usd": 120.35,
+          "pf": 2.18
         },
         "2024": {
           "yil": 2024,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 14,
-          "kazanan": 9,
-          "net_kar_usd": 160.44,
-          "pf": 2.3
+          "islem_sayisi": 20,
+          "kazanan": 11,
+          "net_kar_usd": 77.14,
+          "pf": 1.29
         },
         "2025": {
           "yil": 2025,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 14,
-          "kazanan": 8,
-          "net_kar_usd": 94.75,
-          "pf": 1.39
+          "islem_sayisi": 20,
+          "kazanan": 10,
+          "net_kar_usd": -21.61,
+          "pf": 0.95
         },
         "2026": {
           "yil": 2026,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 11,
+          "islem_sayisi": 13,
           "kazanan": 5,
-          "net_kar_usd": -133.73,
-          "pf": 0.78
+          "net_kar_usd": -362.91,
+          "pf": 0.6
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 141,
-        "kazanan": 69,
-        "brut_kar_usd": 2017.2,
-        "brut_zarar_usd": 1808.27,
-        "net_kar_usd": 208.95
+        "islem_sayisi": 165,
+        "kazanan": 80,
+        "brut_kar_usd": 2399.69,
+        "brut_zarar_usd": 2497.17,
+        "net_kar_usd": -97.5
       }
     },
     {
@@ -602,24 +441,24 @@
         "max_atr14_uyari_esik": 0.02356,
         "max_atr14_tarih": "2020-03-23"
       },
-      "islem_sayisi": 81,
+      "islem_sayisi": 80,
       "kazanan": 44,
-      "kazanma_yuzde": 54.32,
-      "pf": 1.28,
-      "brut_kar_usd": 379.27,
-      "brut_zarar_usd": 295.95,
-      "net_kar_usd": 83.32,
+      "kazanma_yuzde": 55.0,
+      "pf": 1.33,
+      "brut_kar_usd": 383.58,
+      "brut_zarar_usd": 289.27,
+      "net_kar_usd": 94.31,
       "max_dd_usd": 62.87,
       "max_dd_yuzde": 2.1,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 3353,
-        "faz_red": 2469,
-        "spread_red": 89,
+        "sinyal_aday": 3349,
+        "faz_red": 2465,
+        "spread_red": 88,
         "swap_red": 163,
         "ev_red": 20,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 531,
+        "korelasyon_red": 533,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 1
       },
@@ -664,10 +503,10 @@
           "yil": 2024,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
+          "islem_sayisi": 9,
           "kazanan": 5,
-          "net_kar_usd": 18.88,
-          "pf": 1.93
+          "net_kar_usd": 11.85,
+          "pf": 1.43
         },
         "2025": {
           "yil": 2025,
@@ -682,18 +521,18 @@
           "yil": 2026,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 14,
-          "kazanan": 4,
-          "net_kar_usd": -43.99,
-          "pf": 0.44
+          "islem_sayisi": 16,
+          "kazanan": 5,
+          "net_kar_usd": -42.91,
+          "pf": 0.49
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 52,
-        "kazanan": 26,
-        "brut_kar_usd": 247.55,
-        "brut_zarar_usd": 216.55,
-        "net_kar_usd": 30.97
+        "islem_sayisi": 55,
+        "kazanan": 27,
+        "brut_kar_usd": 254.8,
+        "brut_zarar_usd": 229.75,
+        "net_kar_usd": 25.02
       }
     },
     {
@@ -718,24 +557,24 @@
         "max_atr14_uyari_esik": 0.017903,
         "max_atr14_tarih": "2015-01-15"
       },
-      "islem_sayisi": 109,
-      "kazanan": 55,
-      "kazanma_yuzde": 50.46,
-      "pf": 1.25,
-      "brut_kar_usd": 409.45,
-      "brut_zarar_usd": 327.05,
-      "net_kar_usd": 82.4,
-      "max_dd_usd": 45.26,
-      "max_dd_yuzde": 1.51,
+      "islem_sayisi": 117,
+      "kazanan": 58,
+      "kazanma_yuzde": 49.57,
+      "pf": 1.23,
+      "brut_kar_usd": 435.91,
+      "brut_zarar_usd": 353.58,
+      "net_kar_usd": 82.33,
+      "max_dd_usd": 55.22,
+      "max_dd_yuzde": 1.84,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 7523,
-        "faz_red": 5348,
-        "spread_red": 179,
+        "sinyal_aday": 7468,
+        "faz_red": 5333,
+        "spread_red": 185,
         "swap_red": 0,
-        "ev_red": 76,
+        "ev_red": 84,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 1811,
+        "korelasyon_red": 1749,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 0
       },
@@ -789,28 +628,28 @@
           "yil": 2020,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 8,
+          "islem_sayisi": 11,
           "kazanan": 7,
-          "net_kar_usd": 36.56,
-          "pf": 8.81
+          "net_kar_usd": 19.82,
+          "pf": 1.93
         },
         "2021": {
           "yil": 2021,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 12,
+          "islem_sayisi": 14,
           "kazanan": 7,
-          "net_kar_usd": 17.32,
-          "pf": 1.68
+          "net_kar_usd": 7.51,
+          "pf": 1.21
         },
         "2022": {
           "yil": 2022,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
+          "islem_sayisi": 2,
           "kazanan": 1,
-          "net_kar_usd": -5.95,
-          "pf": 0.65
+          "net_kar_usd": 1.56,
+          "pf": 1.17
         },
         "2023": {
           "yil": 2023,
@@ -818,43 +657,275 @@
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 10,
           "kazanan": 6,
-          "net_kar_usd": 28.62,
-          "pf": 2.15
+          "net_kar_usd": 29.07,
+          "pf": 2.19
         },
         "2024": {
           "yil": 2024,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 14,
-          "kazanan": 7,
-          "net_kar_usd": 2.43,
+          "kazanan": 6,
+          "net_kar_usd": -11.06,
+          "pf": 0.76
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 5,
+          "kazanan": 3,
+          "net_kar_usd": 10.65,
+          "pf": 2.09
+        },
+        "2026": {
+          "yil": 2026,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 9,
+          "kazanan": 4,
+          "net_kar_usd": 3.68,
+          "pf": 1.15
+        }
+      },
+      "wfo_ozet": {
+        "islem_sayisi": 119,
+        "kazanan": 60,
+        "brut_kar_usd": 454.42,
+        "brut_zarar_usd": 338.11,
+        "net_kar_usd": 116.32
+      }
+    },
+    {
+      "sembol": "NZDJPY",
+      "grup": "Forex",
+      "ama_periyot": 400,
+      "bar_sayisi_5y": 11488,
+      "bar_sayisi_13y": 11488,
+      "ilk_bar": "2019-08-01",
+      "son_bar": "2026-12-17 12:00",
+      "son_rejim": "EKSTREM_DONUS",
+      "dinamik_carpan": 3.54,
+      "ama_atr": 3.84,
+      "tarihsel_max_atr_sok": {
+        "sembol": "NZDJPY",
+        "sok_atr_carpan": 15.14,
+        "uyari_esik_carpan": 11.36,
+        "sok_bar_tr": 5.871,
+        "sok_prev_atr14": 0.387684,
+        "sok_tarih": "2020-03-09 00:00",
+        "max_atr14": 1.22955,
+        "max_atr14_uyari_esik": 0.922163,
+        "max_atr14_tarih": "2020-03-20"
+      },
+      "islem_sayisi": 49,
+      "kazanan": 29,
+      "kazanma_yuzde": 59.18,
+      "pf": 1.8,
+      "brut_kar_usd": 135.35,
+      "brut_zarar_usd": 74.99,
+      "net_kar_usd": 60.36,
+      "max_dd_usd": 15.1,
+      "max_dd_yuzde": 0.5,
+      "durum": "POZITIF",
+      "filtreler": {
+        "sinyal_aday": 3486,
+        "faz_red": 2566,
+        "spread_red": 175,
+        "swap_red": 0,
+        "ev_red": 21,
+        "endeks_tepe_ev_red": 0,
+        "korelasyon_red": 675,
+        "maden_dusuk_vol_red": 0,
+        "kuyruk_riski_lot_yarilandi": 1
+      },
+      "wfo_yillik": {
+        "2020": {
+          "yil": 2020,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2019 (%100)",
+          "islem_sayisi": 8,
+          "kazanan": 5,
+          "net_kar_usd": 12.59,
+          "pf": 1.88
+        },
+        "2021": {
+          "yil": 2021,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 (%100)",
+          "islem_sayisi": 9,
+          "kazanan": 4,
+          "net_kar_usd": -2.0,
+          "pf": 0.89
+        },
+        "2022": {
+          "yil": 2022,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 10,
+          "kazanan": 5,
+          "net_kar_usd": 5.2,
+          "pf": 1.2
+        },
+        "2023": {
+          "yil": 2023,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 5,
+          "kazanan": 4,
+          "net_kar_usd": 21.68,
+          "pf": 5.93
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 9,
+          "kazanan": 2,
+          "net_kar_usd": -23.0,
+          "pf": 0.24
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 3,
+          "kazanan": 2,
+          "net_kar_usd": 5.47,
+          "pf": 2.59
+        },
+        "2026": {
+          "yil": 2026,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 6,
+          "kazanan": 6,
+          "net_kar_usd": 23.85,
+          "pf": 3.0
+        }
+      },
+      "wfo_ozet": {
+        "islem_sayisi": 50,
+        "kazanan": 28,
+        "brut_kar_usd": 140.74,
+        "brut_zarar_usd": 96.94,
+        "net_kar_usd": 43.79
+      }
+    },
+    {
+      "sembol": "AUDJPY",
+      "grup": "Forex",
+      "ama_periyot": 400,
+      "bar_sayisi_5y": 11168,
+      "bar_sayisi_13y": 11168,
+      "ilk_bar": "2019-10-15",
+      "son_bar": "2026-12-17 12:00",
+      "son_rejim": "EKSTREM_DONUS",
+      "dinamik_carpan": 3.57,
+      "ama_atr": 6.05,
+      "tarihsel_max_atr_sok": {
+        "sembol": "AUDJPY",
+        "sok_atr_carpan": 12.82,
+        "uyari_esik_carpan": 9.62,
+        "sok_bar_tr": 5.639,
+        "sok_prev_atr14": 0.439751,
+        "sok_tarih": "2020-03-09 00:00",
+        "max_atr14": 1.433717,
+        "max_atr14_uyari_esik": 1.075288,
+        "max_atr14_tarih": "2025-04-09"
+      },
+      "islem_sayisi": 46,
+      "kazanan": 25,
+      "kazanma_yuzde": 54.35,
+      "pf": 1.56,
+      "brut_kar_usd": 150.42,
+      "brut_zarar_usd": 96.42,
+      "net_kar_usd": 54.0,
+      "max_dd_usd": 18.17,
+      "max_dd_yuzde": 0.61,
+      "durum": "POZITIF",
+      "filtreler": {
+        "sinyal_aday": 3670,
+        "faz_red": 2758,
+        "spread_red": 127,
+        "swap_red": 256,
+        "ev_red": 6,
+        "endeks_tepe_ev_red": 0,
+        "korelasyon_red": 477,
+        "maden_dusuk_vol_red": 0,
+        "kuyruk_riski_lot_yarilandi": 5
+      },
+      "wfo_yillik": {
+        "2020": {
+          "yil": 2020,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2019 (%100)",
+          "islem_sayisi": 14,
+          "kazanan": 8,
+          "net_kar_usd": 15.58,
+          "pf": 1.72
+        },
+        "2021": {
+          "yil": 2021,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 (%100)",
+          "islem_sayisi": 6,
+          "kazanan": 3,
+          "net_kar_usd": 0.82,
           "pf": 1.07
+        },
+        "2022": {
+          "yil": 2022,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 5,
+          "kazanan": 3,
+          "net_kar_usd": 14.15,
+          "pf": 1.95
+        },
+        "2023": {
+          "yil": 2023,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 2,
+          "kazanan": 1,
+          "net_kar_usd": 2.02,
+          "pf": 1.51
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 5,
+          "kazanan": 2,
+          "net_kar_usd": -0.78,
+          "pf": 0.96
         },
         "2025": {
           "yil": 2025,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 4,
-          "kazanan": 3,
-          "net_kar_usd": 15.64,
-          "pf": 4.27
+          "kazanan": 2,
+          "net_kar_usd": 8.55,
+          "pf": 1.77
         },
         "2026": {
           "yil": 2026,
-          "secilen_carpan": 3.5,
+          "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 4,
-          "net_kar_usd": 7.86,
-          "pf": 1.39
+          "islem_sayisi": 11,
+          "kazanan": 6,
+          "net_kar_usd": 0.23,
+          "pf": 1.01
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 113,
-        "kazanan": 61,
-        "brut_kar_usd": 459.48,
-        "brut_zarar_usd": 301.93,
-        "net_kar_usd": 157.57
+        "islem_sayisi": 47,
+        "kazanan": 25,
+        "brut_kar_usd": 148.16,
+        "brut_zarar_usd": 107.58,
+        "net_kar_usd": 40.57
       }
     },
     {
@@ -880,23 +951,23 @@
         "max_atr14_tarih": "2020-03-20"
       },
       "islem_sayisi": 44,
-      "kazanan": 25,
-      "kazanma_yuzde": 56.82,
-      "pf": 1.5,
-      "brut_kar_usd": 215.88,
-      "brut_zarar_usd": 143.8,
-      "net_kar_usd": 72.08,
-      "max_dd_usd": 32.57,
-      "max_dd_yuzde": 1.09,
+      "kazanan": 23,
+      "kazanma_yuzde": 52.27,
+      "pf": 1.25,
+      "brut_kar_usd": 198.21,
+      "brut_zarar_usd": 159.08,
+      "net_kar_usd": 39.13,
+      "max_dd_usd": 39.25,
+      "max_dd_yuzde": 1.31,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 2532,
-        "faz_red": 1771,
+        "sinyal_aday": 2524,
+        "faz_red": 1768,
         "spread_red": 220,
         "swap_red": 0,
-        "ev_red": 39,
+        "ev_red": 42,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 458,
+        "korelasyon_red": 450,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 0
       },
@@ -941,10 +1012,10 @@
           "yil": 2024,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
-          "kazanan": 3,
-          "net_kar_usd": 9.03,
-          "pf": 1.79
+          "islem_sayisi": 4,
+          "kazanan": 2,
+          "net_kar_usd": 1.71,
+          "pf": 1.15
         },
         "2025": {
           "yil": 2025,
@@ -966,243 +1037,565 @@
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 35,
-        "kazanan": 22,
-        "brut_kar_usd": 183.18,
+        "islem_sayisi": 34,
+        "kazanan": 21,
+        "brut_kar_usd": 175.85,
         "brut_zarar_usd": 98.05,
-        "net_kar_usd": 85.11
+        "net_kar_usd": 77.79
       }
     },
     {
-      "sembol": "AUDJPY",
+      "sembol": "GBPUSD",
       "grup": "Forex",
       "ama_periyot": 400,
-      "bar_sayisi_5y": 11168,
-      "bar_sayisi_13y": 11168,
-      "ilk_bar": "2019-10-15",
+      "bar_sayisi_5y": 20159,
+      "bar_sayisi_13y": 20159,
+      "ilk_bar": "2014-01-01",
       "son_bar": "2026-12-17 12:00",
       "son_rejim": "EKSTREM_DONUS",
-      "dinamik_carpan": 3.57,
-      "ama_atr": 6.05,
+      "dinamik_carpan": 4.23,
+      "ama_atr": 6.83,
       "tarihsel_max_atr_sok": {
-        "sembol": "AUDJPY",
-        "sok_atr_carpan": 12.82,
-        "uyari_esik_carpan": 9.62,
-        "sok_bar_tr": 5.639,
-        "sok_prev_atr14": 0.439751,
-        "sok_tarih": "2020-03-09 00:00",
-        "max_atr14": 1.433717,
-        "max_atr14_uyari_esik": 1.075288,
-        "max_atr14_tarih": "2025-04-09"
+        "sembol": "GBPUSD",
+        "sok_atr_carpan": 26.18,
+        "uyari_esik_carpan": 19.63,
+        "sok_bar_tr": 0.11462,
+        "sok_prev_atr14": 0.004378,
+        "sok_tarih": "2016-10-07 00:00",
+        "max_atr14": 0.026023,
+        "max_atr14_uyari_esik": 0.019518,
+        "max_atr14_tarih": "2016-06-24"
       },
-      "islem_sayisi": 47,
-      "kazanan": 26,
-      "kazanma_yuzde": 55.32,
-      "pf": 1.61,
-      "brut_kar_usd": 155.79,
-      "brut_zarar_usd": 96.57,
-      "net_kar_usd": 59.22,
-      "max_dd_usd": 18.17,
-      "max_dd_yuzde": 0.61,
+      "islem_sayisi": 85,
+      "kazanan": 41,
+      "kazanma_yuzde": 48.24,
+      "pf": 1.11,
+      "brut_kar_usd": 360.11,
+      "brut_zarar_usd": 324.54,
+      "net_kar_usd": 35.57,
+      "max_dd_usd": 105.16,
+      "max_dd_yuzde": 3.51,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 3648,
-        "faz_red": 2748,
-        "spread_red": 122,
-        "swap_red": 253,
-        "ev_red": 5,
+        "sinyal_aday": 7957,
+        "faz_red": 5655,
+        "spread_red": 57,
+        "swap_red": 0,
+        "ev_red": 155,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 473,
+        "korelasyon_red": 2005,
         "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 5
+        "kuyruk_riski_lot_yarilandi": 2
       },
       "wfo_yillik": {
+        "2015": {
+          "yil": 2015,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2014 (%100)",
+          "islem_sayisi": 9,
+          "kazanan": 5,
+          "net_kar_usd": 22.55,
+          "pf": 1.58
+        },
+        "2016": {
+          "yil": 2016,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2015 (%100)",
+          "islem_sayisi": 9,
+          "kazanan": 4,
+          "net_kar_usd": -14.99,
+          "pf": 0.75
+        },
+        "2017": {
+          "yil": 2017,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2016 (%100)",
+          "islem_sayisi": 8,
+          "kazanan": 4,
+          "net_kar_usd": -0.74,
+          "pf": 0.98
+        },
+        "2018": {
+          "yil": 2018,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2017 (%100)",
+          "islem_sayisi": 13,
+          "kazanan": 5,
+          "net_kar_usd": -11.5,
+          "pf": 0.82
+        },
+        "2019": {
+          "yil": 2019,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2018 (%100)",
+          "islem_sayisi": 10,
+          "kazanan": 5,
+          "net_kar_usd": 19.33,
+          "pf": 1.56
+        },
         "2020": {
           "yil": 2020,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 14,
-          "kazanan": 8,
-          "net_kar_usd": 15.58,
-          "pf": 1.72
+          "islem_sayisi": 4,
+          "kazanan": 2,
+          "net_kar_usd": -2.0,
+          "pf": 0.88
         },
         "2021": {
           "yil": 2021,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 8,
-          "kazanan": 4,
-          "net_kar_usd": 2.83,
-          "pf": 1.19
+          "islem_sayisi": 10,
+          "kazanan": 6,
+          "net_kar_usd": 27.22,
+          "pf": 2.02
         },
         "2022": {
           "yil": 2022,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 5,
-          "kazanan": 3,
-          "net_kar_usd": 14.15,
-          "pf": 1.95
+          "kazanan": 1,
+          "net_kar_usd": -18.82,
+          "pf": 0.36
         },
         "2023": {
           "yil": 2023,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 3,
+          "kazanan": 1,
+          "net_kar_usd": -9.51,
+          "pf": 0.37
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 3,
+          "kazanan": 1,
+          "net_kar_usd": -4.32,
+          "pf": 0.52
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 4,
+          "kazanan": 2,
+          "net_kar_usd": 7.39,
+          "pf": 1.59
+        },
+        "2026": {
+          "yil": 2026,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 2,
-          "kazanan": 1,
-          "net_kar_usd": 1.58,
-          "pf": 1.36
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 4,
           "kazanan": 2,
-          "net_kar_usd": 4.29,
-          "pf": 1.31
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 4,
-          "kazanan": 2,
-          "net_kar_usd": 8.55,
-          "pf": 1.77
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 10,
-          "kazanan": 5,
-          "net_kar_usd": -3.65,
-          "pf": 0.85
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 47,
-        "kazanan": 25,
-        "brut_kar_usd": 149.04,
-        "brut_zarar_usd": 105.71,
-        "net_kar_usd": 43.33
-      }
-    },
-    {
-      "sembol": "NZDJPY",
-      "grup": "Forex",
-      "ama_periyot": 400,
-      "bar_sayisi_5y": 11488,
-      "bar_sayisi_13y": 11488,
-      "ilk_bar": "2019-08-01",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "EKSTREM_DONUS",
-      "dinamik_carpan": 3.54,
-      "ama_atr": 3.84,
-      "tarihsel_max_atr_sok": {
-        "sembol": "NZDJPY",
-        "sok_atr_carpan": 15.14,
-        "uyari_esik_carpan": 11.36,
-        "sok_bar_tr": 5.871,
-        "sok_prev_atr14": 0.387684,
-        "sok_tarih": "2020-03-09 00:00",
-        "max_atr14": 1.22955,
-        "max_atr14_uyari_esik": 0.922163,
-        "max_atr14_tarih": "2020-03-20"
-      },
-      "islem_sayisi": 47,
-      "kazanan": 27,
-      "kazanma_yuzde": 57.45,
-      "pf": 1.69,
-      "brut_kar_usd": 126.13,
-      "brut_zarar_usd": 74.69,
-      "net_kar_usd": 51.45,
-      "max_dd_usd": 17.09,
-      "max_dd_yuzde": 0.57,
-      "durum": "POZITIF",
-      "filtreler": {
-        "sinyal_aday": 3527,
-        "faz_red": 2572,
-        "spread_red": 179,
-        "swap_red": 0,
-        "ev_red": 27,
-        "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 702,
-        "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 1
-      },
-      "wfo_yillik": {
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 8,
-          "kazanan": 5,
-          "net_kar_usd": 12.59,
-          "pf": 1.88
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 9,
-          "kazanan": 4,
-          "net_kar_usd": -2.64,
-          "pf": 0.86
-        },
-        "2022": {
-          "yil": 2022,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 10,
-          "kazanan": 5,
-          "net_kar_usd": 4.79,
-          "pf": 1.19
-        },
-        "2023": {
-          "yil": 2023,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
-          "kazanan": 4,
-          "net_kar_usd": 21.68,
-          "pf": 5.93
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 9,
-          "kazanan": 2,
-          "net_kar_usd": -23.0,
-          "pf": 0.24
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 2,
-          "net_kar_usd": 5.47,
-          "pf": 2.59
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 6,
-          "kazanan": 6,
-          "net_kar_usd": 23.85,
+          "net_kar_usd": 12.33,
           "pf": 3.0
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 50,
-        "kazanan": 28,
-        "brut_kar_usd": 139.68,
-        "brut_zarar_usd": 96.94,
-        "net_kar_usd": 42.74
+        "islem_sayisi": 80,
+        "kazanan": 38,
+        "brut_kar_usd": 365.08,
+        "brut_zarar_usd": 338.1,
+        "net_kar_usd": 26.94
+      }
+    },
+    {
+      "sembol": "NZDCHF",
+      "grup": "Forex",
+      "ama_periyot": 400,
+      "bar_sayisi_5y": 11233,
+      "bar_sayisi_13y": 11233,
+      "ilk_bar": "2019-09-30",
+      "son_bar": "2026-12-17 12:00",
+      "son_rejim": "FLAT",
+      "dinamik_carpan": 3.8,
+      "ama_atr": 0.79,
+      "tarihsel_max_atr_sok": {
+        "sembol": "NZDCHF",
+        "sok_atr_carpan": 14.69,
+        "uyari_esik_carpan": 11.01,
+        "sok_bar_tr": 0.04522,
+        "sok_prev_atr14": 0.003079,
+        "sok_tarih": "2020-03-09 00:00",
+        "max_atr14": 0.010552,
+        "max_atr14_uyari_esik": 0.007914,
+        "max_atr14_tarih": "2020-03-20"
+      },
+      "islem_sayisi": 34,
+      "kazanan": 21,
+      "kazanma_yuzde": 61.76,
+      "pf": 1.37,
+      "brut_kar_usd": 114.55,
+      "brut_zarar_usd": 83.43,
+      "net_kar_usd": 31.11,
+      "max_dd_usd": 39.26,
+      "max_dd_yuzde": 1.31,
+      "durum": "POZITIF",
+      "filtreler": {
+        "sinyal_aday": 2724,
+        "faz_red": 1910,
+        "spread_red": 270,
+        "swap_red": 88,
+        "ev_red": 8,
+        "endeks_tepe_ev_red": 0,
+        "korelasyon_red": 414,
+        "maden_dusuk_vol_red": 0,
+        "kuyruk_riski_lot_yarilandi": 3
+      },
+      "wfo_yillik": {
+        "2020": {
+          "yil": 2020,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2019 (%100)",
+          "islem_sayisi": 5,
+          "kazanan": 2,
+          "net_kar_usd": -10.88,
+          "pf": 0.57
+        },
+        "2021": {
+          "yil": 2021,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 (%100)",
+          "islem_sayisi": 10,
+          "kazanan": 5,
+          "net_kar_usd": 6.44,
+          "pf": 1.23
+        },
+        "2022": {
+          "yil": 2022,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 8,
+          "kazanan": 2,
+          "net_kar_usd": -24.39,
+          "pf": 0.38
+        },
+        "2023": {
+          "yil": 2023,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 3,
+          "kazanan": 2,
+          "net_kar_usd": 6.03,
+          "pf": 2.54
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 6,
+          "kazanan": 4,
+          "net_kar_usd": 18.9,
+          "pf": 3.45
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 9,
+          "kazanan": 5,
+          "net_kar_usd": 22.16,
+          "pf": 2.44
+        },
+        "2026": {
+          "yil": 2026,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 3,
+          "kazanan": 3,
+          "net_kar_usd": 11.79,
+          "pf": 3.0
+        }
+      },
+      "wfo_ozet": {
+        "islem_sayisi": 44,
+        "kazanan": 23,
+        "brut_kar_usd": 149.26,
+        "brut_zarar_usd": 119.21,
+        "net_kar_usd": 30.05
+      }
+    },
+    {
+      "sembol": "USDJPY",
+      "grup": "Forex",
+      "ama_periyot": 400,
+      "bar_sayisi_5y": 20160,
+      "bar_sayisi_13y": 20160,
+      "ilk_bar": "2014-01-01",
+      "son_bar": "2026-12-17 12:00",
+      "son_rejim": "EKSTREM_DONUS",
+      "dinamik_carpan": 3.57,
+      "ama_atr": 7.39,
+      "tarihsel_max_atr_sok": {
+        "sembol": "USDJPY",
+        "sok_atr_carpan": 13.61,
+        "uyari_esik_carpan": 10.21,
+        "sok_bar_tr": 4.656,
+        "sok_prev_atr14": 0.34218,
+        "sok_tarih": "2026-07-30 16:00",
+        "max_atr14": 1.588847,
+        "max_atr14_uyari_esik": 1.191635,
+        "max_atr14_tarih": "2024-08-07"
+      },
+      "islem_sayisi": 122,
+      "kazanan": 56,
+      "kazanma_yuzde": 45.9,
+      "pf": 1.09,
+      "brut_kar_usd": 346.73,
+      "brut_zarar_usd": 317.25,
+      "net_kar_usd": 29.48,
+      "max_dd_usd": 41.62,
+      "max_dd_yuzde": 1.39,
+      "durum": "POZITIF",
+      "filtreler": {
+        "sinyal_aday": 7825,
+        "faz_red": 5802,
+        "spread_red": 26,
+        "swap_red": 0,
+        "ev_red": 118,
+        "endeks_tepe_ev_red": 0,
+        "korelasyon_red": 1756,
+        "maden_dusuk_vol_red": 0,
+        "kuyruk_riski_lot_yarilandi": 3
+      },
+      "wfo_yillik": {
+        "2015": {
+          "yil": 2015,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2014 (%100)",
+          "islem_sayisi": 12,
+          "kazanan": 5,
+          "net_kar_usd": 1.95,
+          "pf": 1.07
+        },
+        "2016": {
+          "yil": 2016,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2015 (%100)",
+          "islem_sayisi": 14,
+          "kazanan": 4,
+          "net_kar_usd": -25.86,
+          "pf": 0.55
+        },
+        "2017": {
+          "yil": 2017,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2016 (%100)",
+          "islem_sayisi": 12,
+          "kazanan": 3,
+          "net_kar_usd": -21.82,
+          "pf": 0.44
+        },
+        "2018": {
+          "yil": 2018,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2017 (%100)",
+          "islem_sayisi": 6,
+          "kazanan": 2,
+          "net_kar_usd": -5.82,
+          "pf": 0.53
+        },
+        "2019": {
+          "yil": 2019,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2018 (%100)",
+          "islem_sayisi": 6,
+          "kazanan": 2,
+          "net_kar_usd": -5.02,
+          "pf": 0.51
+        },
+        "2020": {
+          "yil": 2020,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2019 (%100)",
+          "islem_sayisi": 2,
+          "kazanan": 2,
+          "net_kar_usd": 7.04,
+          "pf": 3.0
+        },
+        "2021": {
+          "yil": 2021,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 (%100)",
+          "islem_sayisi": 9,
+          "kazanan": 3,
+          "net_kar_usd": -6.37,
+          "pf": 0.6
+        },
+        "2022": {
+          "yil": 2022,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 18,
+          "kazanan": 10,
+          "net_kar_usd": 21.46,
+          "pf": 1.36
+        },
+        "2023": {
+          "yil": 2023,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 11,
+          "kazanan": 4,
+          "net_kar_usd": -19.33,
+          "pf": 0.57
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 6,
+          "kazanan": 3,
+          "net_kar_usd": -2.37,
+          "pf": 0.85
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 2,
+          "kazanan": 0,
+          "net_kar_usd": -10.86,
+          "pf": 0.0
+        },
+        "2026": {
+          "yil": 2026,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 6,
+          "kazanan": 3,
+          "net_kar_usd": 11.61,
+          "pf": 1.87
+        }
+      },
+      "wfo_ozet": {
+        "islem_sayisi": 104,
+        "kazanan": 41,
+        "brut_kar_usd": 251.44,
+        "brut_zarar_usd": 306.84,
+        "net_kar_usd": -55.39
+      }
+    },
+    {
+      "sembol": "CADCHF",
+      "grup": "Forex",
+      "ama_periyot": 400,
+      "bar_sayisi_5y": 11067,
+      "bar_sayisi_13y": 11067,
+      "ilk_bar": "2019-11-07",
+      "son_bar": "2026-12-17 12:00",
+      "son_rejim": "EKSTREM_DONUS",
+      "dinamik_carpan": 4.02,
+      "ama_atr": 5.31,
+      "tarihsel_max_atr_sok": {
+        "sembol": "CADCHF",
+        "sok_atr_carpan": 8.86,
+        "uyari_esik_carpan": 6.65,
+        "sok_bar_tr": 0.03163,
+        "sok_prev_atr14": 0.003569,
+        "sok_tarih": "2020-03-09 00:00",
+        "max_atr14": 0.007176,
+        "max_atr14_uyari_esik": 0.005382,
+        "max_atr14_tarih": "2020-03-10"
+      },
+      "islem_sayisi": 42,
+      "kazanan": 21,
+      "kazanma_yuzde": 50.0,
+      "pf": 1.26,
+      "brut_kar_usd": 128.43,
+      "brut_zarar_usd": 102.02,
+      "net_kar_usd": 26.41,
+      "max_dd_usd": 20.36,
+      "max_dd_yuzde": 0.68,
+      "durum": "POZITIF",
+      "filtreler": {
+        "sinyal_aday": 2914,
+        "faz_red": 2049,
+        "spread_red": 328,
+        "swap_red": 0,
+        "ev_red": 16,
+        "endeks_tepe_ev_red": 0,
+        "korelasyon_red": 478,
+        "maden_dusuk_vol_red": 0,
+        "kuyruk_riski_lot_yarilandi": 0
+      },
+      "wfo_yillik": {
+        "2020": {
+          "yil": 2020,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2019 (%100)",
+          "islem_sayisi": 3,
+          "kazanan": 2,
+          "net_kar_usd": 8.36,
+          "pf": 2.46
+        },
+        "2021": {
+          "yil": 2021,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 (%100)",
+          "islem_sayisi": 1,
+          "kazanan": 0,
+          "net_kar_usd": -5.89,
+          "pf": 0.0
+        },
+        "2022": {
+          "yil": 2022,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 14,
+          "kazanan": 6,
+          "net_kar_usd": -14.19,
+          "pf": 0.72
+        },
+        "2023": {
+          "yil": 2023,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 7,
+          "kazanan": 6,
+          "net_kar_usd": 24.14,
+          "pf": 6.39
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 3,
+          "kazanan": 1,
+          "net_kar_usd": -2.47,
+          "pf": 0.66
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 4,
+          "kazanan": 3,
+          "net_kar_usd": 7.44,
+          "pf": 2.13
+        },
+        "2026": {
+          "yil": 2026,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 1,
+          "kazanan": 1,
+          "net_kar_usd": 4.39,
+          "pf": 3.0
+        }
+      },
+      "wfo_ozet": {
+        "islem_sayisi": 33,
+        "kazanan": 19,
+        "brut_kar_usd": 102.92,
+        "brut_zarar_usd": 81.14,
+        "net_kar_usd": 21.78
       }
     },
     {
@@ -1227,24 +1620,24 @@
         "max_atr14_uyari_esik": 0.007421,
         "max_atr14_tarih": "2025-04-11"
       },
-      "islem_sayisi": 87,
-      "kazanan": 45,
-      "kazanma_yuzde": 51.72,
-      "pf": 1.16,
-      "brut_kar_usd": 294.68,
-      "brut_zarar_usd": 252.97,
-      "net_kar_usd": 41.72,
-      "max_dd_usd": 54.58,
-      "max_dd_yuzde": 1.82,
+      "islem_sayisi": 88,
+      "kazanan": 44,
+      "kazanma_yuzde": 50.0,
+      "pf": 1.09,
+      "brut_kar_usd": 286.2,
+      "brut_zarar_usd": 263.45,
+      "net_kar_usd": 22.74,
+      "max_dd_usd": 59.79,
+      "max_dd_yuzde": 1.99,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 8293,
-        "faz_red": 5697,
+        "sinyal_aday": 8284,
+        "faz_red": 5684,
         "spread_red": 3,
         "swap_red": 0,
-        "ev_red": 148,
+        "ev_red": 162,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 2358,
+        "korelasyon_red": 2347,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 3
       },
@@ -1307,295 +1700,340 @@
           "yil": 2021,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 10,
+          "islem_sayisi": 7,
           "kazanan": 5,
-          "net_kar_usd": 2.1,
-          "pf": 1.08
+          "net_kar_usd": 19.04,
+          "pf": 2.78
         },
         "2022": {
           "yil": 2022,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 6,
+          "islem_sayisi": 7,
           "kazanan": 2,
-          "net_kar_usd": -8.9,
-          "pf": 0.73
+          "net_kar_usd": -16.81,
+          "pf": 0.59
         },
         "2023": {
           "yil": 2023,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 9,
+          "islem_sayisi": 11,
           "kazanan": 6,
-          "net_kar_usd": 31.36,
-          "pf": 2.86
+          "net_kar_usd": 18.16,
+          "pf": 1.62
         },
         "2024": {
           "yil": 2024,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 7,
-          "kazanan": 4,
-          "net_kar_usd": 13.2,
-          "pf": 2.09
+          "islem_sayisi": 8,
+          "kazanan": 5,
+          "net_kar_usd": 17.82,
+          "pf": 2.47
         },
         "2025": {
           "yil": 2025,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 9,
-          "kazanan": 5,
-          "net_kar_usd": -3.29,
-          "pf": 0.88
+          "kazanan": 3,
+          "net_kar_usd": -20.47,
+          "pf": 0.52
         },
         "2026": {
           "yil": 2026,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 6,
-          "net_kar_usd": 28.32,
-          "pf": 3.65
+          "islem_sayisi": 5,
+          "kazanan": 4,
+          "net_kar_usd": 17.19,
+          "pf": 4.87
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 91,
-        "kazanan": 47,
-        "brut_kar_usd": 328.83,
-        "brut_zarar_usd": 277.42,
-        "net_kar_usd": 51.4
+        "islem_sayisi": 89,
+        "kazanan": 44,
+        "brut_kar_usd": 314.6,
+        "brut_zarar_usd": 291.05,
+        "net_kar_usd": 23.54
       }
     },
     {
-      "sembol": "NZDCHF",
+      "sembol": "AUDCHF",
       "grup": "Forex",
       "ama_periyot": 400,
-      "bar_sayisi_5y": 11233,
-      "bar_sayisi_13y": 11233,
-      "ilk_bar": "2019-09-30",
+      "bar_sayisi_5y": 10893,
+      "bar_sayisi_13y": 10893,
+      "ilk_bar": "2019-12-18",
       "son_bar": "2026-12-17 12:00",
       "son_rejim": "FLAT",
-      "dinamik_carpan": 3.8,
-      "ama_atr": 0.79,
+      "dinamik_carpan": 3.6,
+      "ama_atr": 3.31,
       "tarihsel_max_atr_sok": {
-        "sembol": "NZDCHF",
-        "sok_atr_carpan": 14.69,
-        "uyari_esik_carpan": 11.01,
-        "sok_bar_tr": 0.04522,
-        "sok_prev_atr14": 0.003079,
+        "sembol": "AUDCHF",
+        "sok_atr_carpan": 13.26,
+        "uyari_esik_carpan": 9.94,
+        "sok_bar_tr": 0.04439,
+        "sok_prev_atr14": 0.003348,
         "sok_tarih": "2020-03-09 00:00",
-        "max_atr14": 0.010552,
-        "max_atr14_uyari_esik": 0.007914,
+        "max_atr14": 0.010949,
+        "max_atr14_uyari_esik": 0.008212,
         "max_atr14_tarih": "2020-03-20"
       },
-      "islem_sayisi": 35,
-      "kazanan": 21,
-      "kazanma_yuzde": 60.0,
-      "pf": 1.43,
-      "brut_kar_usd": 120.57,
-      "brut_zarar_usd": 84.19,
-      "net_kar_usd": 36.38,
-      "max_dd_usd": 32.18,
-      "max_dd_yuzde": 1.07,
+      "islem_sayisi": 24,
+      "kazanan": 12,
+      "kazanma_yuzde": 50.0,
+      "pf": 1.32,
+      "brut_kar_usd": 83.28,
+      "brut_zarar_usd": 63.31,
+      "net_kar_usd": 19.96,
+      "max_dd_usd": 20.97,
+      "max_dd_yuzde": 0.7,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 2722,
-        "faz_red": 1911,
-        "spread_red": 271,
-        "swap_red": 88,
-        "ev_red": 6,
+        "sinyal_aday": 3271,
+        "faz_red": 2211,
+        "spread_red": 388,
+        "swap_red": 362,
+        "ev_red": 4,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 411,
+        "korelasyon_red": 282,
         "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 3
+        "kuyruk_riski_lot_yarilandi": 0
       },
       "wfo_yillik": {
         "2020": {
           "yil": 2020,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 5,
-          "kazanan": 2,
-          "net_kar_usd": -10.88,
-          "pf": 0.57
+          "islem_sayisi": 1,
+          "kazanan": 0,
+          "net_kar_usd": -17.25,
+          "pf": 0.0
         },
         "2021": {
           "yil": 2021,
-          "secilen_carpan": 3.5,
+          "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 10,
-          "kazanan": 5,
-          "net_kar_usd": 6.19,
-          "pf": 1.22
+          "islem_sayisi": 4,
+          "kazanan": 0,
+          "net_kar_usd": -26.11,
+          "pf": 0.0
         },
         "2022": {
           "yil": 2022,
-          "secilen_carpan": 3.5,
+          "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 2,
-          "net_kar_usd": -24.39,
-          "pf": 0.38
+          "islem_sayisi": 1,
+          "kazanan": 0,
+          "net_kar_usd": -7.67,
+          "pf": 0.0
         },
         "2023": {
           "yil": 2023,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 2,
-          "net_kar_usd": 5.95,
-          "pf": 2.52
+          "islem_sayisi": 4,
+          "kazanan": 1,
+          "net_kar_usd": -9.92,
+          "pf": 0.4
         },
         "2024": {
           "yil": 2024,
-          "secilen_carpan": 3.5,
+          "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 6,
-          "kazanan": 4,
-          "net_kar_usd": 18.9,
-          "pf": 3.45
+          "islem_sayisi": 3,
+          "kazanan": 2,
+          "net_kar_usd": 0.45,
+          "pf": 1.05
         },
         "2025": {
           "yil": 2025,
-          "secilen_carpan": 3.5,
+          "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 9,
-          "kazanan": 5,
-          "net_kar_usd": 22.16,
-          "pf": 2.44
+          "islem_sayisi": 0,
+          "kazanan": 0,
+          "net_kar_usd": 0.0,
+          "pf": 0.0
         },
         "2026": {
           "yil": 2026,
-          "secilen_carpan": 3.5,
+          "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 4,
-          "kazanan": 3,
-          "net_kar_usd": 7.26,
-          "pf": 2.6
+          "islem_sayisi": 3,
+          "kazanan": 0,
+          "net_kar_usd": -11.19,
+          "pf": 0.0
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 45,
-        "kazanan": 23,
-        "brut_kar_usd": 148.97,
-        "brut_zarar_usd": 123.79,
-        "net_kar_usd": 25.19
+        "islem_sayisi": 16,
+        "kazanan": 3,
+        "brut_kar_usd": 15.72,
+        "brut_zarar_usd": 87.4,
+        "net_kar_usd": -71.69
       }
     },
     {
-      "sembol": "EURNZD",
+      "sembol": "EURCAD",
       "grup": "Forex",
       "ama_periyot": 400,
-      "bar_sayisi_5y": 11458,
-      "bar_sayisi_13y": 11458,
-      "ilk_bar": "2019-08-08",
+      "bar_sayisi_5y": 20160,
+      "bar_sayisi_13y": 20160,
+      "ilk_bar": "2014-01-01",
       "son_bar": "2026-12-17 12:00",
       "son_rejim": "FLAT",
-      "dinamik_carpan": 3.87,
-      "ama_atr": 2.49,
+      "dinamik_carpan": 3.6,
+      "ama_atr": 2.43,
       "tarihsel_max_atr_sok": {
-        "sembol": "EURNZD",
-        "sok_atr_carpan": 15.32,
-        "uyari_esik_carpan": 11.49,
-        "sok_bar_tr": 0.1225,
-        "sok_prev_atr14": 0.007996,
-        "sok_tarih": "2020-03-09 00:00",
-        "max_atr14": 0.032911,
-        "max_atr14_uyari_esik": 0.024683,
-        "max_atr14_tarih": "2020-03-20"
+        "sembol": "EURCAD",
+        "sok_atr_carpan": 14.46,
+        "uyari_esik_carpan": 10.84,
+        "sok_bar_tr": 0.05717,
+        "sok_prev_atr14": 0.003955,
+        "sok_tarih": "2016-12-26 08:00",
+        "max_atr14": 0.015437,
+        "max_atr14_uyari_esik": 0.011577,
+        "max_atr14_tarih": "2020-03-19"
       },
-      "islem_sayisi": 44,
-      "kazanan": 24,
-      "kazanma_yuzde": 54.55,
-      "pf": 1.2,
-      "brut_kar_usd": 169.69,
-      "brut_zarar_usd": 141.61,
-      "net_kar_usd": 28.07,
-      "max_dd_usd": 52.0,
-      "max_dd_yuzde": 1.73,
+      "islem_sayisi": 147,
+      "kazanan": 69,
+      "kazanma_yuzde": 46.94,
+      "pf": 1.04,
+      "brut_kar_usd": 480.92,
+      "brut_zarar_usd": 461.99,
+      "net_kar_usd": 18.93,
+      "max_dd_usd": 56.54,
+      "max_dd_yuzde": 1.88,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 3240,
-        "faz_red": 2270,
-        "spread_red": 274,
-        "swap_red": 127,
-        "ev_red": 2,
+        "sinyal_aday": 5516,
+        "faz_red": 4147,
+        "spread_red": 268,
+        "swap_red": 0,
+        "ev_red": 37,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 523,
+        "korelasyon_red": 917,
         "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 1
+        "kuyruk_riski_lot_yarilandi": 12
       },
       "wfo_yillik": {
+        "2015": {
+          "yil": 2015,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2014 (%100)",
+          "islem_sayisi": 21,
+          "kazanan": 7,
+          "net_kar_usd": -39.45,
+          "pf": 0.64
+        },
+        "2016": {
+          "yil": 2016,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2015 (%100)",
+          "islem_sayisi": 16,
+          "kazanan": 9,
+          "net_kar_usd": 26.15,
+          "pf": 1.46
+        },
+        "2017": {
+          "yil": 2017,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2016 (%100)",
+          "islem_sayisi": 9,
+          "kazanan": 2,
+          "net_kar_usd": -21.65,
+          "pf": 0.44
+        },
+        "2018": {
+          "yil": 2018,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2017 (%100)",
+          "islem_sayisi": 13,
+          "kazanan": 4,
+          "net_kar_usd": -23.32,
+          "pf": 0.55
+        },
+        "2019": {
+          "yil": 2019,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2018 (%100)",
+          "islem_sayisi": 6,
+          "kazanan": 2,
+          "net_kar_usd": -9.48,
+          "pf": 0.36
+        },
         "2020": {
           "yil": 2020,
-          "secilen_carpan": 3.5,
+          "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 7,
-          "kazanan": 2,
-          "net_kar_usd": -15.61,
-          "pf": 0.51
+          "islem_sayisi": 9,
+          "kazanan": 4,
+          "net_kar_usd": -5.07,
+          "pf": 0.82
         },
         "2021": {
           "yil": 2021,
-          "secilen_carpan": 3.5,
+          "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 8,
-          "kazanan": 5,
-          "net_kar_usd": 16.67,
-          "pf": 2.06
+          "islem_sayisi": 4,
+          "kazanan": 2,
+          "net_kar_usd": 4.14,
+          "pf": 1.47
         },
         "2022": {
           "yil": 2022,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 18,
-          "kazanan": 4,
-          "net_kar_usd": -72.95,
-          "pf": 0.31
+          "kazanan": 6,
+          "net_kar_usd": -35.5,
+          "pf": 0.55
         },
         "2023": {
           "yil": 2023,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
-          "kazanan": 2,
-          "net_kar_usd": -4.34,
-          "pf": 0.77
+          "islem_sayisi": 14,
+          "kazanan": 6,
+          "net_kar_usd": 1.46,
+          "pf": 1.04
         },
         "2024": {
           "yil": 2024,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 2,
-          "kazanan": 0,
-          "net_kar_usd": -11.94,
-          "pf": 0.0
+          "islem_sayisi": 9,
+          "kazanan": 4,
+          "net_kar_usd": 8.34,
+          "pf": 1.46
         },
         "2025": {
           "yil": 2025,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 1,
-          "kazanan": 0,
-          "net_kar_usd": -7.56,
-          "pf": 0.0
+          "islem_sayisi": 3,
+          "kazanan": 1,
+          "net_kar_usd": -5.42,
+          "pf": 0.43
         },
         "2026": {
           "yil": 2026,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 3,
-          "net_kar_usd": 15.98,
-          "pf": 3.0
+          "islem_sayisi": 8,
+          "kazanan": 4,
+          "net_kar_usd": -2.02,
+          "pf": 0.9
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 44,
-        "kazanan": 16,
-        "brut_kar_usd": 111.75,
-        "brut_zarar_usd": 191.48,
-        "net_kar_usd": -79.75
+        "islem_sayisi": 130,
+        "kazanan": 51,
+        "brut_kar_usd": 372.95,
+        "brut_zarar_usd": 474.79,
+        "net_kar_usd": -101.82
       }
     },
     {
@@ -1621,23 +2059,23 @@
         "max_atr14_tarih": "2020-03-20"
       },
       "islem_sayisi": 36,
-      "kazanan": 19,
-      "kazanma_yuzde": 52.78,
-      "pf": 1.4,
-      "brut_kar_usd": 79.08,
-      "brut_zarar_usd": 56.46,
-      "net_kar_usd": 22.62,
+      "kazanan": 18,
+      "kazanma_yuzde": 50.0,
+      "pf": 1.24,
+      "brut_kar_usd": 74.76,
+      "brut_zarar_usd": 60.36,
+      "net_kar_usd": 14.4,
       "max_dd_usd": 19.51,
       "max_dd_yuzde": 0.65,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 2823,
-        "faz_red": 2049,
+        "sinyal_aday": 2817,
+        "faz_red": 2051,
         "spread_red": 89,
         "swap_red": 372,
         "ev_red": 7,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 270,
+        "korelasyon_red": 262,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 0
       },
@@ -1648,8 +2086,8 @@
           "agirlik_modu": "2014–2020 (%100)",
           "islem_sayisi": 5,
           "kazanan": 2,
-          "net_kar_usd": -0.09,
-          "pf": 0.99
+          "net_kar_usd": -0.01,
+          "pf": 1.0
         },
         "2022": {
           "yil": 2022,
@@ -1692,17 +2130,17 @@
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 2,
-          "kazanan": 0,
-          "net_kar_usd": -7.22,
-          "pf": 0.0
+          "kazanan": 1,
+          "net_kar_usd": 0.73,
+          "pf": 1.19
         }
       },
       "wfo_ozet": {
         "islem_sayisi": 15,
-        "kazanan": 7,
-        "brut_kar_usd": 31.44,
-        "brut_zarar_usd": 25.91,
-        "net_kar_usd": 5.52
+        "kazanan": 8,
+        "brut_kar_usd": 35.98,
+        "brut_zarar_usd": 22.41,
+        "net_kar_usd": 13.55
       }
     },
     {
@@ -1727,24 +2165,24 @@
         "max_atr14_uyari_esik": 0.005994,
         "max_atr14_tarih": "2020-03-19"
       },
-      "islem_sayisi": 31,
-      "kazanan": 16,
-      "kazanma_yuzde": 51.61,
+      "islem_sayisi": 29,
+      "kazanan": 15,
+      "kazanma_yuzde": 51.72,
       "pf": 1.35,
-      "brut_kar_usd": 49.21,
-      "brut_zarar_usd": 36.32,
-      "net_kar_usd": 12.88,
-      "max_dd_usd": 12.68,
-      "max_dd_yuzde": 0.42,
+      "brut_kar_usd": 45.35,
+      "brut_zarar_usd": 33.67,
+      "net_kar_usd": 11.68,
+      "max_dd_usd": 9.99,
+      "max_dd_yuzde": 0.33,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 4257,
-        "faz_red": 3050,
+        "sinyal_aday": 4246,
+        "faz_red": 3060,
         "spread_red": 678,
         "swap_red": 320,
         "ev_red": 13,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 164,
+        "korelasyon_red": 145,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 0
       },
@@ -1771,10 +2209,10 @@
           "yil": 2022,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 (Yedek %100)",
-          "islem_sayisi": 8,
+          "islem_sayisi": 9,
           "kazanan": 3,
-          "net_kar_usd": -0.54,
-          "pf": 0.96
+          "net_kar_usd": -3.39,
+          "pf": 0.79
         },
         "2023": {
           "yil": 2023,
@@ -1814,83 +2252,83 @@
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 24,
+        "islem_sayisi": 25,
         "kazanan": 12,
         "brut_kar_usd": 36.56,
-        "brut_zarar_usd": 27.94,
-        "net_kar_usd": 8.62
+        "brut_zarar_usd": 30.79,
+        "net_kar_usd": 5.77
       }
     },
     {
-      "sembol": "AUDCHF",
+      "sembol": "EURNZD",
       "grup": "Forex",
       "ama_periyot": 400,
-      "bar_sayisi_5y": 10893,
-      "bar_sayisi_13y": 10893,
-      "ilk_bar": "2019-12-18",
+      "bar_sayisi_5y": 11458,
+      "bar_sayisi_13y": 11458,
+      "ilk_bar": "2019-08-08",
       "son_bar": "2026-12-17 12:00",
       "son_rejim": "FLAT",
-      "dinamik_carpan": 3.6,
-      "ama_atr": 3.31,
+      "dinamik_carpan": 3.87,
+      "ama_atr": 2.49,
       "tarihsel_max_atr_sok": {
-        "sembol": "AUDCHF",
-        "sok_atr_carpan": 13.26,
-        "uyari_esik_carpan": 9.94,
-        "sok_bar_tr": 0.04439,
-        "sok_prev_atr14": 0.003348,
+        "sembol": "EURNZD",
+        "sok_atr_carpan": 15.32,
+        "uyari_esik_carpan": 11.49,
+        "sok_bar_tr": 0.1225,
+        "sok_prev_atr14": 0.007996,
         "sok_tarih": "2020-03-09 00:00",
-        "max_atr14": 0.010949,
-        "max_atr14_uyari_esik": 0.008212,
+        "max_atr14": 0.032911,
+        "max_atr14_uyari_esik": 0.024683,
         "max_atr14_tarih": "2020-03-20"
       },
-      "islem_sayisi": 22,
-      "kazanan": 10,
-      "kazanma_yuzde": 45.45,
-      "pf": 1.2,
-      "brut_kar_usd": 74.93,
-      "brut_zarar_usd": 62.7,
-      "net_kar_usd": 12.24,
-      "max_dd_usd": 24.86,
-      "max_dd_yuzde": 0.83,
+      "islem_sayisi": 38,
+      "kazanan": 19,
+      "kazanma_yuzde": 50.0,
+      "pf": 1.03,
+      "brut_kar_usd": 137.67,
+      "brut_zarar_usd": 133.53,
+      "net_kar_usd": 4.14,
+      "max_dd_usd": 52.5,
+      "max_dd_yuzde": 1.75,
       "durum": "POZITIF",
       "filtreler": {
-        "sinyal_aday": 3282,
-        "faz_red": 2220,
-        "spread_red": 388,
-        "swap_red": 363,
-        "ev_red": 7,
+        "sinyal_aday": 3270,
+        "faz_red": 2278,
+        "spread_red": 274,
+        "swap_red": 127,
+        "ev_red": 2,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 282,
+        "korelasyon_red": 551,
         "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 0
+        "kuyruk_riski_lot_yarilandi": 1
       },
       "wfo_yillik": {
         "2020": {
           "yil": 2020,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 1,
-          "kazanan": 0,
-          "net_kar_usd": -17.25,
-          "pf": 0.0
+          "islem_sayisi": 7,
+          "kazanan": 2,
+          "net_kar_usd": -15.61,
+          "pf": 0.51
         },
         "2021": {
           "yil": 2021,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 4,
-          "kazanan": 0,
-          "net_kar_usd": -26.11,
-          "pf": 0.0
+          "islem_sayisi": 9,
+          "kazanan": 5,
+          "net_kar_usd": 12.38,
+          "pf": 1.62
         },
         "2022": {
           "yil": 2022,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 1,
-          "kazanan": 0,
-          "net_kar_usd": -7.67,
-          "pf": 0.0
+          "islem_sayisi": 18,
+          "kazanan": 4,
+          "net_kar_usd": -72.95,
+          "pf": 0.31
         },
         "2023": {
           "yil": 2023,
@@ -1898,159 +2336,204 @@
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 5,
           "kazanan": 2,
-          "net_kar_usd": -5.29,
-          "pf": 0.68
+          "net_kar_usd": -4.34,
+          "pf": 0.77
         },
         "2024": {
           "yil": 2024,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 2,
-          "net_kar_usd": 0.45,
-          "pf": 1.05
+          "islem_sayisi": 2,
+          "kazanan": 0,
+          "net_kar_usd": -11.94,
+          "pf": 0.0
         },
         "2025": {
           "yil": 2025,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 0,
-          "kazanan": 0,
-          "net_kar_usd": 0.0,
-          "pf": 0.0
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 0,
-          "net_kar_usd": -11.19,
-          "pf": 0.0
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 17,
-        "kazanan": 4,
-        "brut_kar_usd": 20.34,
-        "brut_zarar_usd": 87.4,
-        "net_kar_usd": -67.06
-      }
-    },
-    {
-      "sembol": "CADCHF",
-      "grup": "Forex",
-      "ama_periyot": 400,
-      "bar_sayisi_5y": 11067,
-      "bar_sayisi_13y": 11067,
-      "ilk_bar": "2019-11-07",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "EKSTREM_DONUS",
-      "dinamik_carpan": 4.02,
-      "ama_atr": 5.31,
-      "tarihsel_max_atr_sok": {
-        "sembol": "CADCHF",
-        "sok_atr_carpan": 8.86,
-        "uyari_esik_carpan": 6.65,
-        "sok_bar_tr": 0.03163,
-        "sok_prev_atr14": 0.003569,
-        "sok_tarih": "2020-03-09 00:00",
-        "max_atr14": 0.007176,
-        "max_atr14_uyari_esik": 0.005382,
-        "max_atr14_tarih": "2020-03-10"
-      },
-      "islem_sayisi": 49,
-      "kazanan": 23,
-      "kazanma_yuzde": 46.94,
-      "pf": 1.07,
-      "brut_kar_usd": 136.97,
-      "brut_zarar_usd": 128.3,
-      "net_kar_usd": 8.67,
-      "max_dd_usd": 27.39,
-      "max_dd_yuzde": 0.91,
-      "durum": "POZITIF",
-      "filtreler": {
-        "sinyal_aday": 2873,
-        "faz_red": 2025,
-        "spread_red": 328,
-        "swap_red": 0,
-        "ev_red": 16,
-        "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 454,
-        "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 0
-      },
-      "wfo_yillik": {
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 3,
-          "kazanan": 2,
-          "net_kar_usd": 8.36,
-          "pf": 2.46
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 (%100)",
           "islem_sayisi": 1,
           "kazanan": 0,
-          "net_kar_usd": -5.89,
+          "net_kar_usd": -7.56,
           "pf": 0.0
-        },
-        "2022": {
-          "yil": 2022,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 14,
-          "kazanan": 6,
-          "net_kar_usd": -14.19,
-          "pf": 0.72
-        },
-        "2023": {
-          "yil": 2023,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 6,
-          "kazanan": 5,
-          "net_kar_usd": 19.53,
-          "pf": 5.36
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 4,
-          "kazanan": 2,
-          "net_kar_usd": 0.49,
-          "pf": 1.07
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 4,
-          "kazanan": 3,
-          "net_kar_usd": 7.44,
-          "pf": 2.13
         },
         "2026": {
           "yil": 2026,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 2,
-          "kazanan": 1,
-          "net_kar_usd": 1.37,
-          "pf": 1.46
+          "kazanan": 2,
+          "net_kar_usd": 10.76,
+          "pf": 3.0
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 34,
-        "kazanan": 19,
-        "brut_kar_usd": 101.27,
-        "brut_zarar_usd": 84.15,
-        "net_kar_usd": 17.11
+        "islem_sayisi": 44,
+        "kazanan": 15,
+        "brut_kar_usd": 106.53,
+        "brut_zarar_usd": 195.77,
+        "net_kar_usd": -89.26
+      }
+    },
+    {
+      "sembol": "DE40",
+      "grup": "Endeks",
+      "ama_periyot": 50,
+      "bar_sayisi_5y": 16910,
+      "bar_sayisi_13y": 16910,
+      "ilk_bar": "2014-01-02",
+      "son_bar": "2026-12-17 12:00",
+      "son_rejim": "FLAT",
+      "dinamik_carpan": 4.09,
+      "ama_atr": 2.21,
+      "tarihsel_max_atr_sok": {
+        "sembol": "DE40",
+        "sok_atr_carpan": 30.31,
+        "uyari_esik_carpan": 22.73,
+        "sok_bar_tr": 280.6,
+        "sok_prev_atr14": 9.258194,
+        "sok_tarih": "2024-10-31 00:00",
+        "max_atr14": 560.828277,
+        "max_atr14_uyari_esik": 420.621208,
+        "max_atr14_tarih": "2025-04-09"
+      },
+      "islem_sayisi": 155,
+      "kazanan": 69,
+      "kazanma_yuzde": 44.52,
+      "pf": 1.01,
+      "brut_kar_usd": 169.82,
+      "brut_zarar_usd": 167.89,
+      "net_kar_usd": 1.94,
+      "max_dd_usd": 25.59,
+      "max_dd_yuzde": 0.85,
+      "durum": "POZITIF",
+      "filtreler": {
+        "sinyal_aday": 7245,
+        "faz_red": 5544,
+        "spread_red": 307,
+        "swap_red": 5,
+        "ev_red": 209,
+        "endeks_tepe_ev_red": 92,
+        "korelasyon_red": 933,
+        "maden_dusuk_vol_red": 0,
+        "kuyruk_riski_lot_yarilandi": 9
+      },
+      "wfo_yillik": {
+        "2015": {
+          "yil": 2015,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2014 (%100)",
+          "islem_sayisi": 5,
+          "kazanan": 2,
+          "net_kar_usd": -5.33,
+          "pf": 0.48
+        },
+        "2016": {
+          "yil": 2016,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2015 (%100)",
+          "islem_sayisi": 17,
+          "kazanan": 9,
+          "net_kar_usd": 10.17,
+          "pf": 2.03
+        },
+        "2017": {
+          "yil": 2017,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2016 (%100)",
+          "islem_sayisi": 16,
+          "kazanan": 9,
+          "net_kar_usd": 2.16,
+          "pf": 1.33
+        },
+        "2018": {
+          "yil": 2018,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2017 (%100)",
+          "islem_sayisi": 14,
+          "kazanan": 6,
+          "net_kar_usd": -1.04,
+          "pf": 0.92
+        },
+        "2019": {
+          "yil": 2019,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2018 (%100)",
+          "islem_sayisi": 10,
+          "kazanan": 2,
+          "net_kar_usd": -7.62,
+          "pf": 0.24
+        },
+        "2020": {
+          "yil": 2020,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2019 (%100)",
+          "islem_sayisi": 12,
+          "kazanan": 8,
+          "net_kar_usd": 26.68,
+          "pf": 4.65
+        },
+        "2021": {
+          "yil": 2021,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 (%100)",
+          "islem_sayisi": 8,
+          "kazanan": 4,
+          "net_kar_usd": -1.13,
+          "pf": 0.87
+        },
+        "2022": {
+          "yil": 2022,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 14,
+          "kazanan": 6,
+          "net_kar_usd": -1.55,
+          "pf": 0.91
+        },
+        "2023": {
+          "yil": 2023,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 9,
+          "kazanan": 3,
+          "net_kar_usd": -6.0,
+          "pf": 0.42
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 13,
+          "kazanan": 4,
+          "net_kar_usd": -7.68,
+          "pf": 0.42
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 9,
+          "kazanan": 2,
+          "net_kar_usd": -10.47,
+          "pf": 0.4
+        },
+        "2026": {
+          "yil": 2026,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 15,
+          "kazanan": 5,
+          "net_kar_usd": -5.59,
+          "pf": 0.83
+        }
+      },
+      "wfo_ozet": {
+        "islem_sayisi": 142,
+        "kazanan": 60,
+        "brut_kar_usd": 148.68,
+        "brut_zarar_usd": 156.05,
+        "net_kar_usd": -7.4
       }
     },
     {
@@ -2075,24 +2558,24 @@
         "max_atr14_uyari_esik": 111.623728,
         "max_atr14_tarih": "2025-04-09"
       },
-      "islem_sayisi": 115,
-      "kazanan": 55,
-      "kazanma_yuzde": 47.83,
+      "islem_sayisi": 111,
+      "kazanan": 52,
+      "kazanma_yuzde": 46.85,
       "pf": 1.0,
-      "brut_kar_usd": 28.95,
-      "brut_zarar_usd": 28.95,
-      "net_kar_usd": 0.01,
-      "max_dd_usd": 4.87,
-      "max_dd_yuzde": 0.16,
-      "durum": "POZITIF",
+      "brut_kar_usd": 26.88,
+      "brut_zarar_usd": 27.0,
+      "net_kar_usd": -0.12,
+      "max_dd_usd": 4.27,
+      "max_dd_yuzde": 0.14,
+      "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 7955,
-        "faz_red": 6292,
-        "spread_red": 496,
+        "sinyal_aday": 7998,
+        "faz_red": 6330,
+        "spread_red": 492,
         "swap_red": 0,
-        "ev_red": 121,
-        "endeks_tepe_ev_red": 63,
-        "korelasyon_red": 868,
+        "ev_red": 144,
+        "endeks_tepe_ev_red": 75,
+        "korelasyon_red": 846,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 5
       },
@@ -2155,10 +2638,10 @@
           "yil": 2021,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 10,
+          "islem_sayisi": 9,
           "kazanan": 3,
-          "net_kar_usd": -1.05,
-          "pf": 0.56
+          "net_kar_usd": -0.85,
+          "pf": 0.61
         },
         "2022": {
           "yil": 2022,
@@ -2166,17 +2649,17 @@
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 16,
           "kazanan": 6,
-          "net_kar_usd": -2.6,
-          "pf": 0.59
+          "net_kar_usd": -2.69,
+          "pf": 0.58
         },
         "2023": {
           "yil": 2023,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 12,
+          "islem_sayisi": 13,
           "kazanan": 8,
-          "net_kar_usd": 1.89,
-          "pf": 2.32
+          "net_kar_usd": 1.55,
+          "pf": 1.87
         },
         "2024": {
           "yil": 2024,
@@ -2184,34 +2667,34 @@
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 17,
           "kazanan": 11,
-          "net_kar_usd": 1.81,
-          "pf": 1.61
+          "net_kar_usd": 1.7,
+          "pf": 1.54
         },
         "2025": {
           "yil": 2025,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 9,
-          "kazanan": 4,
-          "net_kar_usd": 0.71,
-          "pf": 1.24
+          "islem_sayisi": 10,
+          "kazanan": 5,
+          "net_kar_usd": 0.95,
+          "pf": 1.27
         },
         "2026": {
           "yil": 2026,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
+          "islem_sayisi": 4,
           "kazanan": 2,
-          "net_kar_usd": 1.81,
-          "pf": 3.71
+          "net_kar_usd": 0.95,
+          "pf": 1.62
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 113,
-        "kazanan": 59,
-        "brut_kar_usd": 32.02,
-        "brut_zarar_usd": 24.97,
-        "net_kar_usd": 7.06
+        "islem_sayisi": 115,
+        "kazanan": 60,
+        "brut_kar_usd": 32.89,
+        "brut_zarar_usd": 26.79,
+        "net_kar_usd": 6.1
       }
     },
     {
@@ -2237,25 +2720,25 @@
         "max_atr14_tarih": "2026-03-06"
       },
       "islem_sayisi": 9,
-      "kazanan": 4,
-      "kazanma_yuzde": 44.44,
-      "pf": 0.94,
-      "brut_kar_usd": 4.2,
-      "brut_zarar_usd": 4.49,
-      "net_kar_usd": -0.29,
-      "max_dd_usd": 3.09,
-      "max_dd_yuzde": 0.1,
+      "kazanan": 3,
+      "kazanma_yuzde": 33.33,
+      "pf": 0.57,
+      "brut_kar_usd": 3.78,
+      "brut_zarar_usd": 6.62,
+      "net_kar_usd": -2.84,
+      "max_dd_usd": 3.45,
+      "max_dd_yuzde": 0.12,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 1513,
-        "faz_red": 1107,
+        "sinyal_aday": 1500,
+        "faz_red": 1104,
         "spread_red": 51,
         "swap_red": 296,
-        "ev_red": 12,
+        "ev_red": 8,
         "endeks_tepe_ev_red": 4,
-        "korelasyon_red": 34,
+        "korelasyon_red": 28,
         "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 4
+        "kuyruk_riski_lot_yarilandi": 3
       },
       "wfo_yillik": {
         "2021": {
@@ -2322,486 +2805,119 @@
       }
     },
     {
-      "sembol": "EURCAD",
+      "sembol": "NZDCAD",
       "grup": "Forex",
       "ama_periyot": 400,
-      "bar_sayisi_5y": 20160,
-      "bar_sayisi_13y": 20160,
-      "ilk_bar": "2014-01-01",
+      "bar_sayisi_5y": 10911,
+      "bar_sayisi_13y": 10911,
+      "ilk_bar": "2019-12-13",
       "son_bar": "2026-12-17 12:00",
-      "son_rejim": "FLAT",
+      "son_rejim": "EKSTREM_DONUS",
       "dinamik_carpan": 3.6,
-      "ama_atr": 2.43,
+      "ama_atr": 3.64,
       "tarihsel_max_atr_sok": {
-        "sembol": "EURCAD",
-        "sok_atr_carpan": 14.46,
-        "uyari_esik_carpan": 10.84,
-        "sok_bar_tr": 0.05717,
-        "sok_prev_atr14": 0.003955,
-        "sok_tarih": "2016-12-26 08:00",
-        "max_atr14": 0.015437,
-        "max_atr14_uyari_esik": 0.011577,
-        "max_atr14_tarih": "2020-03-19"
+        "sembol": "NZDCAD",
+        "sok_atr_carpan": 10.46,
+        "uyari_esik_carpan": 7.85,
+        "sok_bar_tr": 0.03781,
+        "sok_prev_atr14": 0.003613,
+        "sok_tarih": "2020-03-09 00:00",
+        "max_atr14": 0.012814,
+        "max_atr14_uyari_esik": 0.009611,
+        "max_atr14_tarih": "2020-03-20"
       },
-      "islem_sayisi": 141,
-      "kazanan": 65,
-      "kazanma_yuzde": 46.1,
-      "pf": 0.99,
-      "brut_kar_usd": 450.3,
-      "brut_zarar_usd": 452.75,
-      "net_kar_usd": -2.45,
-      "max_dd_usd": 68.77,
-      "max_dd_yuzde": 2.29,
+      "islem_sayisi": 51,
+      "kazanan": 25,
+      "kazanma_yuzde": 49.02,
+      "pf": 0.92,
+      "brut_kar_usd": 93.75,
+      "brut_zarar_usd": 101.83,
+      "net_kar_usd": -8.08,
+      "max_dd_usd": 38.01,
+      "max_dd_yuzde": 1.27,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 5597,
-        "faz_red": 4168,
-        "spread_red": 275,
-        "swap_red": 0,
-        "ev_red": 45,
+        "sinyal_aday": 2991,
+        "faz_red": 2126,
+        "spread_red": 344,
+        "swap_red": 13,
+        "ev_red": 38,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 968,
-        "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 12
-      },
-      "wfo_yillik": {
-        "2015": {
-          "yil": 2015,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2014 (%100)",
-          "islem_sayisi": 21,
-          "kazanan": 7,
-          "net_kar_usd": -39.45,
-          "pf": 0.64
-        },
-        "2016": {
-          "yil": 2016,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2015 (%100)",
-          "islem_sayisi": 16,
-          "kazanan": 9,
-          "net_kar_usd": 26.15,
-          "pf": 1.46
-        },
-        "2017": {
-          "yil": 2017,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2016 (%100)",
-          "islem_sayisi": 9,
-          "kazanan": 2,
-          "net_kar_usd": -21.65,
-          "pf": 0.44
-        },
-        "2018": {
-          "yil": 2018,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2017 (%100)",
-          "islem_sayisi": 13,
-          "kazanan": 4,
-          "net_kar_usd": -23.32,
-          "pf": 0.55
-        },
-        "2019": {
-          "yil": 2019,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2018 (%100)",
-          "islem_sayisi": 6,
-          "kazanan": 2,
-          "net_kar_usd": -9.48,
-          "pf": 0.36
-        },
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 9,
-          "kazanan": 4,
-          "net_kar_usd": -5.07,
-          "pf": 0.82
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 4,
-          "kazanan": 2,
-          "net_kar_usd": 4.19,
-          "pf": 1.48
-        },
-        "2022": {
-          "yil": 2022,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 20,
-          "kazanan": 8,
-          "net_kar_usd": -17.6,
-          "pf": 0.77
-        },
-        "2023": {
-          "yil": 2023,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 15,
-          "kazanan": 7,
-          "net_kar_usd": 6.73,
-          "pf": 1.17
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 9,
-          "kazanan": 4,
-          "net_kar_usd": 8.34,
-          "pf": 1.46
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 1,
-          "net_kar_usd": -5.42,
-          "pf": 0.43
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 4,
-          "net_kar_usd": 0.11,
-          "pf": 1.01
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 133,
-        "kazanan": 54,
-        "brut_kar_usd": 397.92,
-        "brut_zarar_usd": 474.4,
-        "net_kar_usd": -76.47
-      }
-    },
-    {
-      "sembol": "DE40",
-      "grup": "Endeks",
-      "ama_periyot": 50,
-      "bar_sayisi_5y": 16910,
-      "bar_sayisi_13y": 16910,
-      "ilk_bar": "2014-01-02",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "FLAT",
-      "dinamik_carpan": 4.09,
-      "ama_atr": 2.21,
-      "tarihsel_max_atr_sok": {
-        "sembol": "DE40",
-        "sok_atr_carpan": 30.31,
-        "uyari_esik_carpan": 22.73,
-        "sok_bar_tr": 280.6,
-        "sok_prev_atr14": 9.258194,
-        "sok_tarih": "2024-10-31 00:00",
-        "max_atr14": 560.828277,
-        "max_atr14_uyari_esik": 420.621208,
-        "max_atr14_tarih": "2025-04-09"
-      },
-      "islem_sayisi": 142,
-      "kazanan": 61,
-      "kazanma_yuzde": 42.96,
-      "pf": 0.95,
-      "brut_kar_usd": 144.37,
-      "brut_zarar_usd": 151.74,
-      "net_kar_usd": -7.37,
-      "max_dd_usd": 25.6,
-      "max_dd_yuzde": 0.85,
-      "durum": "ZAYIF",
-      "filtreler": {
-        "sinyal_aday": 7395,
-        "faz_red": 5599,
-        "spread_red": 316,
-        "swap_red": 5,
-        "ev_red": 215,
-        "endeks_tepe_ev_red": 85,
-        "korelasyon_red": 1033,
-        "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 7
-      },
-      "wfo_yillik": {
-        "2015": {
-          "yil": 2015,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2014 (%100)",
-          "islem_sayisi": 5,
-          "kazanan": 2,
-          "net_kar_usd": -5.33,
-          "pf": 0.48
-        },
-        "2016": {
-          "yil": 2016,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2015 (%100)",
-          "islem_sayisi": 17,
-          "kazanan": 9,
-          "net_kar_usd": 10.17,
-          "pf": 2.03
-        },
-        "2017": {
-          "yil": 2017,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2016 (%100)",
-          "islem_sayisi": 16,
-          "kazanan": 9,
-          "net_kar_usd": 2.16,
-          "pf": 1.33
-        },
-        "2018": {
-          "yil": 2018,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2017 (%100)",
-          "islem_sayisi": 14,
-          "kazanan": 6,
-          "net_kar_usd": -1.04,
-          "pf": 0.92
-        },
-        "2019": {
-          "yil": 2019,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2018 (%100)",
-          "islem_sayisi": 10,
-          "kazanan": 2,
-          "net_kar_usd": -7.62,
-          "pf": 0.24
-        },
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 12,
-          "kazanan": 8,
-          "net_kar_usd": 26.68,
-          "pf": 4.65
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 7,
-          "kazanan": 4,
-          "net_kar_usd": -0.04,
-          "pf": 0.99
-        },
-        "2022": {
-          "yil": 2022,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 11,
-          "kazanan": 4,
-          "net_kar_usd": -6.44,
-          "pf": 0.59
-        },
-        "2023": {
-          "yil": 2023,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 2,
-          "net_kar_usd": -7.13,
-          "pf": 0.31
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 10,
-          "kazanan": 2,
-          "net_kar_usd": -7.82,
-          "pf": 0.32
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 3,
-          "net_kar_usd": -1.87,
-          "pf": 0.84
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 15,
-          "kazanan": 5,
-          "net_kar_usd": -5.97,
-          "pf": 0.81
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 133,
-        "kazanan": 56,
-        "brut_kar_usd": 140.84,
-        "brut_zarar_usd": 145.06,
-        "net_kar_usd": -4.25
-      }
-    },
-    {
-      "sembol": "EURCHF",
-      "grup": "Forex",
-      "ama_periyot": 400,
-      "bar_sayisi_5y": 20088,
-      "bar_sayisi_13y": 20088,
-      "ilk_bar": "2014-01-01",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "FLAT",
-      "dinamik_carpan": 3.78,
-      "ama_atr": 2.42,
-      "tarihsel_max_atr_sok": {
-        "sembol": "EURCHF",
-        "sok_atr_carpan": 352.63,
-        "uyari_esik_carpan": 264.47,
-        "sok_bar_tr": 0.21074,
-        "sok_prev_atr14": 0.000598,
-        "sok_tarih": "2015-01-19 00:00",
-        "max_atr14": 0.015608,
-        "max_atr14_uyari_esik": 0.011706,
-        "max_atr14_tarih": "2015-01-19"
-      },
-      "islem_sayisi": 113,
-      "kazanan": 48,
-      "kazanma_yuzde": 42.48,
-      "pf": 0.94,
-      "brut_kar_usd": 270.88,
-      "brut_zarar_usd": 289.06,
-      "net_kar_usd": -18.18,
-      "max_dd_usd": 83.56,
-      "max_dd_yuzde": 2.79,
-      "durum": "ZAYIF",
-      "filtreler": {
-        "sinyal_aday": 5202,
-        "faz_red": 3777,
-        "spread_red": 421,
-        "swap_red": 0,
-        "ev_red": 82,
-        "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 809,
+        "korelasyon_red": 419,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 0
       },
       "wfo_yillik": {
-        "2015": {
-          "yil": 2015,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2014 (%100)",
-          "islem_sayisi": 4,
-          "kazanan": 3,
-          "net_kar_usd": 19.27,
-          "pf": 3.83
-        },
-        "2016": {
-          "yil": 2016,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2015 (%100)",
-          "islem_sayisi": 2,
-          "kazanan": 2,
-          "net_kar_usd": 14.11,
-          "pf": 3.0
-        },
-        "2017": {
-          "yil": 2017,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2016 (%100)",
-          "islem_sayisi": 2,
-          "kazanan": 2,
-          "net_kar_usd": 16.21,
-          "pf": 3.0
-        },
-        "2018": {
-          "yil": 2018,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2017 (%100)",
-          "islem_sayisi": 9,
-          "kazanan": 3,
-          "net_kar_usd": -14.71,
-          "pf": 0.63
-        },
-        "2019": {
-          "yil": 2019,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2018 (%100)",
-          "islem_sayisi": 6,
-          "kazanan": 6,
-          "net_kar_usd": 23.02,
-          "pf": 3.0
-        },
         "2020": {
           "yil": 2020,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 7,
-          "kazanan": 1,
-          "net_kar_usd": -20.37,
-          "pf": 0.08
+          "islem_sayisi": 5,
+          "kazanan": 3,
+          "net_kar_usd": 5.06,
+          "pf": 1.63
         },
         "2021": {
           "yil": 2021,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 8,
+          "islem_sayisi": 3,
           "kazanan": 2,
-          "net_kar_usd": -14.63,
-          "pf": 0.4
+          "net_kar_usd": 3.96,
+          "pf": 2.01
         },
         "2022": {
           "yil": 2022,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 10,
-          "kazanan": 2,
-          "net_kar_usd": -38.49,
-          "pf": 0.19
+          "islem_sayisi": 11,
+          "kazanan": 6,
+          "net_kar_usd": 7.68,
+          "pf": 1.34
         },
         "2023": {
           "yil": 2023,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 4,
-          "kazanan": 1,
-          "net_kar_usd": -7.72,
-          "pf": 0.32
+          "islem_sayisi": 8,
+          "kazanan": 2,
+          "net_kar_usd": -16.92,
+          "pf": 0.31
         },
         "2024": {
           "yil": 2024,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 6,
-          "kazanan": 1,
-          "net_kar_usd": -15.03,
-          "pf": 0.35
+          "islem_sayisi": 9,
+          "kazanan": 5,
+          "net_kar_usd": 1.65,
+          "pf": 1.13
         },
         "2025": {
           "yil": 2025,
-          "secilen_carpan": 5.0,
+          "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 0,
-          "kazanan": 0,
-          "net_kar_usd": 0.0,
-          "pf": 0.0
+          "islem_sayisi": 5,
+          "kazanan": 3,
+          "net_kar_usd": 2.6,
+          "pf": 1.35
         },
         "2026": {
           "yil": 2026,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 20,
+          "islem_sayisi": 15,
           "kazanan": 5,
-          "net_kar_usd": -42.91,
-          "pf": 0.33
+          "net_kar_usd": -17.98,
+          "pf": 0.5
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 78,
-        "kazanan": 28,
-        "brut_kar_usd": 158.69,
-        "brut_zarar_usd": 239.93,
-        "net_kar_usd": -81.25
+        "islem_sayisi": 56,
+        "kazanan": 26,
+        "brut_kar_usd": 101.59,
+        "brut_zarar_usd": 115.56,
+        "net_kar_usd": -13.95
       }
     },
     {
@@ -2830,20 +2946,20 @@
       "kazanan": 22,
       "kazanma_yuzde": 37.29,
       "pf": 0.89,
-      "brut_kar_usd": 174.95,
-      "brut_zarar_usd": 197.11,
-      "net_kar_usd": -22.15,
+      "brut_kar_usd": 175.86,
+      "brut_zarar_usd": 198.29,
+      "net_kar_usd": -22.43,
       "max_dd_usd": 70.29,
       "max_dd_yuzde": 2.34,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 7977,
-        "faz_red": 5462,
+        "sinyal_aday": 7930,
+        "faz_red": 5448,
         "spread_red": 114,
         "swap_red": 1055,
-        "ev_red": 143,
+        "ev_red": 133,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 1144,
+        "korelasyon_red": 1121,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 1
       },
@@ -2906,10 +3022,10 @@
           "yil": 2021,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 2,
+          "islem_sayisi": 1,
           "kazanan": 1,
-          "net_kar_usd": 3.3,
-          "pf": 2.0
+          "net_kar_usd": 6.61,
+          "pf": 3.0
         },
         "2022": {
           "yil": 2022,
@@ -2933,9 +3049,9 @@
           "yil": 2024,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 4,
+          "islem_sayisi": 3,
           "kazanan": 0,
-          "net_kar_usd": -19.44,
+          "net_kar_usd": -14.17,
           "pf": 0.0
         },
         "2025": {
@@ -2951,18 +3067,125 @@
           "yil": 2026,
           "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
-          "kazanan": 5,
-          "net_kar_usd": 27.16,
+          "islem_sayisi": 2,
+          "kazanan": 2,
+          "net_kar_usd": 13.5,
           "pf": 3.0
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 50,
-        "kazanan": 24,
-        "brut_kar_usd": 182.42,
-        "brut_zarar_usd": 140.43,
-        "net_kar_usd": 41.98
+        "islem_sayisi": 45,
+        "kazanan": 21,
+        "brut_kar_usd": 168.76,
+        "brut_zarar_usd": 131.85,
+        "net_kar_usd": 36.9
+      }
+    },
+    {
+      "sembol": "CADJPY",
+      "grup": "Forex",
+      "ama_periyot": 400,
+      "bar_sayisi_5y": 10559,
+      "bar_sayisi_13y": 10559,
+      "ilk_bar": "2020-03-09",
+      "son_bar": "2026-12-17 12:00",
+      "son_rejim": "FLAT",
+      "dinamik_carpan": 3.52,
+      "ama_atr": 0.03,
+      "tarihsel_max_atr_sok": {
+        "sembol": "CADJPY",
+        "sok_atr_carpan": 12.6,
+        "uyari_esik_carpan": 9.45,
+        "sok_bar_tr": 2.999,
+        "sok_prev_atr14": 0.238061,
+        "sok_tarih": "2026-07-30 16:00",
+        "max_atr14": 1.245732,
+        "max_atr14_uyari_esik": 0.934299,
+        "max_atr14_tarih": "2024-08-07"
+      },
+      "islem_sayisi": 39,
+      "kazanan": 16,
+      "kazanma_yuzde": 41.03,
+      "pf": 0.78,
+      "brut_kar_usd": 88.71,
+      "brut_zarar_usd": 113.44,
+      "net_kar_usd": -24.74,
+      "max_dd_usd": 39.45,
+      "max_dd_yuzde": 1.32,
+      "durum": "ZAYIF",
+      "filtreler": {
+        "sinyal_aday": 3581,
+        "faz_red": 2623,
+        "spread_red": 108,
+        "swap_red": 0,
+        "ev_red": 88,
+        "endeks_tepe_ev_red": 0,
+        "korelasyon_red": 723,
+        "maden_dusuk_vol_red": 0,
+        "kuyruk_riski_lot_yarilandi": 0
+      },
+      "wfo_yillik": {
+        "2021": {
+          "yil": 2021,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 (%100)",
+          "islem_sayisi": 6,
+          "kazanan": 4,
+          "net_kar_usd": 10.13,
+          "pf": 2.69
+        },
+        "2022": {
+          "yil": 2022,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 5,
+          "kazanan": 2,
+          "net_kar_usd": -6.4,
+          "pf": 0.64
+        },
+        "2023": {
+          "yil": 2023,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 8,
+          "kazanan": 3,
+          "net_kar_usd": -7.74,
+          "pf": 0.68
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 9,
+          "kazanan": 4,
+          "net_kar_usd": -4.82,
+          "pf": 0.82
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 7,
+          "kazanan": 2,
+          "net_kar_usd": -10.03,
+          "pf": 0.57
+        },
+        "2026": {
+          "yil": 2026,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 4,
+          "kazanan": 2,
+          "net_kar_usd": -1.9,
+          "pf": 0.77
+        }
+      },
+      "wfo_ozet": {
+        "islem_sayisi": 39,
+        "kazanan": 17,
+        "brut_kar_usd": 86.38,
+        "brut_zarar_usd": 107.13,
+        "net_kar_usd": -20.76
       }
     },
     {
@@ -2987,24 +3210,24 @@
         "max_atr14_uyari_esik": 0.008392,
         "max_atr14_tarih": "2016-06-24"
       },
-      "islem_sayisi": 169,
-      "kazanan": 77,
-      "kazanma_yuzde": 45.56,
+      "islem_sayisi": 173,
+      "kazanan": 79,
+      "kazanma_yuzde": 45.66,
       "pf": 0.95,
-      "brut_kar_usd": 492.03,
-      "brut_zarar_usd": 515.89,
-      "net_kar_usd": -23.86,
-      "max_dd_usd": 70.37,
-      "max_dd_yuzde": 2.35,
+      "brut_kar_usd": 499.43,
+      "brut_zarar_usd": 525.03,
+      "net_kar_usd": -25.6,
+      "max_dd_usd": 74.96,
+      "max_dd_yuzde": 2.5,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 6128,
-        "faz_red": 4563,
-        "spread_red": 145,
+        "sinyal_aday": 6051,
+        "faz_red": 4535,
+        "spread_red": 142,
         "swap_red": 0,
-        "ev_red": 98,
+        "ev_red": 104,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 1153,
+        "korelasyon_red": 1097,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 9
       },
@@ -3094,36 +3317,197 @@
           "yil": 2024,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 13,
-          "kazanan": 5,
-          "net_kar_usd": -4.2,
-          "pf": 0.85
+          "islem_sayisi": 12,
+          "kazanan": 4,
+          "net_kar_usd": -9.46,
+          "pf": 0.67
         },
         "2025": {
           "yil": 2025,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 9,
+          "islem_sayisi": 8,
           "kazanan": 5,
-          "net_kar_usd": 5.38,
-          "pf": 1.28
+          "net_kar_usd": 10.08,
+          "pf": 1.69
         },
         "2026": {
           "yil": 2026,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 10,
-          "kazanan": 2,
-          "net_kar_usd": -15.21,
-          "pf": 0.35
+          "kazanan": 3,
+          "net_kar_usd": -8.9,
+          "pf": 0.56
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 162,
+        "islem_sayisi": 160,
         "kazanan": 70,
-        "brut_kar_usd": 457.89,
-        "brut_zarar_usd": 514.91,
-        "net_kar_usd": -57.02
+        "brut_kar_usd": 455.67,
+        "brut_zarar_usd": 506.94,
+        "net_kar_usd": -51.27
+      }
+    },
+    {
+      "sembol": "EURCHF",
+      "grup": "Forex",
+      "ama_periyot": 400,
+      "bar_sayisi_5y": 20088,
+      "bar_sayisi_13y": 20088,
+      "ilk_bar": "2014-01-01",
+      "son_bar": "2026-12-17 12:00",
+      "son_rejim": "FLAT",
+      "dinamik_carpan": 3.78,
+      "ama_atr": 2.42,
+      "tarihsel_max_atr_sok": {
+        "sembol": "EURCHF",
+        "sok_atr_carpan": 352.63,
+        "uyari_esik_carpan": 264.47,
+        "sok_bar_tr": 0.21074,
+        "sok_prev_atr14": 0.000598,
+        "sok_tarih": "2015-01-19 00:00",
+        "max_atr14": 0.015608,
+        "max_atr14_uyari_esik": 0.011706,
+        "max_atr14_tarih": "2015-01-19"
+      },
+      "islem_sayisi": 107,
+      "kazanan": 44,
+      "kazanma_yuzde": 41.12,
+      "pf": 0.9,
+      "brut_kar_usd": 255.55,
+      "brut_zarar_usd": 282.57,
+      "net_kar_usd": -27.02,
+      "max_dd_usd": 92.4,
+      "max_dd_yuzde": 3.08,
+      "durum": "ZAYIF",
+      "filtreler": {
+        "sinyal_aday": 5229,
+        "faz_red": 3809,
+        "spread_red": 418,
+        "swap_red": 0,
+        "ev_red": 93,
+        "endeks_tepe_ev_red": 0,
+        "korelasyon_red": 802,
+        "maden_dusuk_vol_red": 0,
+        "kuyruk_riski_lot_yarilandi": 0
+      },
+      "wfo_yillik": {
+        "2015": {
+          "yil": 2015,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2014 (%100)",
+          "islem_sayisi": 4,
+          "kazanan": 3,
+          "net_kar_usd": 19.27,
+          "pf": 3.83
+        },
+        "2016": {
+          "yil": 2016,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2015 (%100)",
+          "islem_sayisi": 2,
+          "kazanan": 2,
+          "net_kar_usd": 14.11,
+          "pf": 3.0
+        },
+        "2017": {
+          "yil": 2017,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2016 (%100)",
+          "islem_sayisi": 2,
+          "kazanan": 2,
+          "net_kar_usd": 16.21,
+          "pf": 3.0
+        },
+        "2018": {
+          "yil": 2018,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2017 (%100)",
+          "islem_sayisi": 9,
+          "kazanan": 3,
+          "net_kar_usd": -14.71,
+          "pf": 0.63
+        },
+        "2019": {
+          "yil": 2019,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2018 (%100)",
+          "islem_sayisi": 6,
+          "kazanan": 6,
+          "net_kar_usd": 23.02,
+          "pf": 3.0
+        },
+        "2020": {
+          "yil": 2020,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2019 (%100)",
+          "islem_sayisi": 7,
+          "kazanan": 1,
+          "net_kar_usd": -20.37,
+          "pf": 0.08
+        },
+        "2021": {
+          "yil": 2021,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 (%100)",
+          "islem_sayisi": 8,
+          "kazanan": 2,
+          "net_kar_usd": -14.63,
+          "pf": 0.4
+        },
+        "2022": {
+          "yil": 2022,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 9,
+          "kazanan": 2,
+          "net_kar_usd": -29.77,
+          "pf": 0.24
+        },
+        "2023": {
+          "yil": 2023,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 4,
+          "kazanan": 1,
+          "net_kar_usd": -7.72,
+          "pf": 0.32
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 5,
+          "kazanan": 0,
+          "net_kar_usd": -23.22,
+          "pf": 0.0
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 0,
+          "kazanan": 0,
+          "net_kar_usd": 0.0,
+          "pf": 0.0
+        },
+        "2026": {
+          "yil": 2026,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 22,
+          "kazanan": 5,
+          "net_kar_usd": -55.03,
+          "pf": 0.28
+        }
+      },
+      "wfo_ozet": {
+        "islem_sayisi": 78,
+        "kazanan": 27,
+        "brut_kar_usd": 150.5,
+        "brut_zarar_usd": 243.33,
+        "net_kar_usd": -92.84
       }
     },
     {
@@ -3148,24 +3532,24 @@
         "max_atr14_uyari_esik": 439.316764,
         "max_atr14_tarih": "2025-04-09"
       },
-      "islem_sayisi": 35,
-      "kazanan": 12,
-      "kazanma_yuzde": 34.29,
-      "pf": 0.58,
-      "brut_kar_usd": 35.82,
-      "brut_zarar_usd": 61.41,
-      "net_kar_usd": -25.59,
-      "max_dd_usd": 28.43,
-      "max_dd_yuzde": 0.95,
+      "islem_sayisi": 44,
+      "kazanan": 16,
+      "kazanma_yuzde": 36.36,
+      "pf": 0.61,
+      "brut_kar_usd": 50.51,
+      "brut_zarar_usd": 82.93,
+      "net_kar_usd": -32.41,
+      "max_dd_usd": 37.76,
+      "max_dd_yuzde": 1.26,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 3285,
-        "faz_red": 2600,
+        "sinyal_aday": 3240,
+        "faz_red": 2565,
         "spread_red": 0,
         "swap_red": 0,
-        "ev_red": 144,
-        "endeks_tepe_ev_red": 45,
-        "korelasyon_red": 461,
+        "ev_red": 123,
+        "endeks_tepe_ev_red": 48,
+        "korelasyon_red": 460,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 3
       },
@@ -3174,286 +3558,161 @@
           "yil": 2023,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2021+ %70 (Yedek %100)",
-          "islem_sayisi": 9,
-          "kazanan": 2,
-          "net_kar_usd": -8.74,
-          "pf": 0.26
+          "islem_sayisi": 10,
+          "kazanan": 3,
+          "net_kar_usd": -6.85,
+          "pf": 0.42
         },
         "2024": {
           "yil": 2024,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2021+ %70 (Yedek %100)",
-          "islem_sayisi": 13,
-          "kazanan": 3,
-          "net_kar_usd": -12.46,
-          "pf": 0.36
+          "islem_sayisi": 15,
+          "kazanan": 4,
+          "net_kar_usd": -11.41,
+          "pf": 0.49
         },
         "2025": {
           "yil": 2025,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2021+ %70 (Yedek %100)",
-          "islem_sayisi": 16,
+          "islem_sayisi": 12,
           "kazanan": 7,
-          "net_kar_usd": -7.22,
-          "pf": 0.71
+          "net_kar_usd": 7.07,
+          "pf": 1.63
         },
         "2026": {
           "yil": 2026,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2021+ %70 (Yedek %100)",
-          "islem_sayisi": 10,
-          "kazanan": 4,
-          "net_kar_usd": -15.68,
+          "islem_sayisi": 13,
+          "kazanan": 5,
+          "net_kar_usd": -20.53,
           "pf": 0.48
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 48,
-        "kazanan": 16,
-        "brut_kar_usd": 42.44,
-        "brut_zarar_usd": 86.54,
-        "net_kar_usd": -44.1
+        "islem_sayisi": 50,
+        "kazanan": 19,
+        "brut_kar_usd": 53.22,
+        "brut_zarar_usd": 84.95,
+        "net_kar_usd": -31.72
       }
     },
     {
-      "sembol": "CADJPY",
+      "sembol": "CHFJPY",
       "grup": "Forex",
       "ama_periyot": 400,
-      "bar_sayisi_5y": 10559,
-      "bar_sayisi_13y": 10559,
-      "ilk_bar": "2020-03-09",
+      "bar_sayisi_5y": 12087,
+      "bar_sayisi_13y": 12087,
+      "ilk_bar": "2019-03-14",
       "son_bar": "2026-12-17 12:00",
-      "son_rejim": "FLAT",
-      "dinamik_carpan": 3.52,
-      "ama_atr": 0.03,
+      "son_rejim": "EKSTREM_DONUS",
+      "dinamik_carpan": 3.8,
+      "ama_atr": 6.69,
       "tarihsel_max_atr_sok": {
-        "sembol": "CADJPY",
-        "sok_atr_carpan": 12.6,
-        "uyari_esik_carpan": 9.45,
-        "sok_bar_tr": 2.999,
-        "sok_prev_atr14": 0.238061,
-        "sok_tarih": "2026-07-30 16:00",
-        "max_atr14": 1.245732,
-        "max_atr14_uyari_esik": 0.934299,
+        "sembol": "CHFJPY",
+        "sok_atr_carpan": 11.8,
+        "uyari_esik_carpan": 8.85,
+        "sok_bar_tr": 7.104,
+        "sok_prev_atr14": 0.601874,
+        "sok_tarih": "2022-09-22 08:00",
+        "max_atr14": 1.330212,
+        "max_atr14_uyari_esik": 0.997659,
         "max_atr14_tarih": "2024-08-07"
       },
-      "islem_sayisi": 43,
-      "kazanan": 18,
-      "kazanma_yuzde": 41.86,
-      "pf": 0.79,
-      "brut_kar_usd": 98.91,
-      "brut_zarar_usd": 124.89,
-      "net_kar_usd": -25.98,
-      "max_dd_usd": 37.81,
-      "max_dd_yuzde": 1.26,
+      "islem_sayisi": 60,
+      "kazanan": 26,
+      "kazanma_yuzde": 43.33,
+      "pf": 0.8,
+      "brut_kar_usd": 138.89,
+      "brut_zarar_usd": 174.28,
+      "net_kar_usd": -35.4,
+      "max_dd_usd": 65.75,
+      "max_dd_yuzde": 2.19,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 3542,
-        "faz_red": 2608,
-        "spread_red": 101,
+        "sinyal_aday": 3989,
+        "faz_red": 2973,
+        "spread_red": 272,
         "swap_red": 0,
-        "ev_red": 74,
+        "ev_red": 40,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 716,
+        "korelasyon_red": 644,
         "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 0
+        "kuyruk_riski_lot_yarilandi": 1
       },
       "wfo_yillik": {
+        "2020": {
+          "yil": 2020,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2019 (%100)",
+          "islem_sayisi": 4,
+          "kazanan": 3,
+          "net_kar_usd": 8.11,
+          "pf": 3.07
+        },
         "2021": {
           "yil": 2021,
-          "secilen_carpan": 4.0,
+          "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 9,
-          "kazanan": 6,
-          "net_kar_usd": 15.59,
-          "pf": 2.97
+          "islem_sayisi": 4,
+          "kazanan": 1,
+          "net_kar_usd": -7.37,
+          "pf": 0.32
         },
         "2022": {
           "yil": 2022,
-          "secilen_carpan": 4.0,
+          "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
-          "kazanan": 2,
-          "net_kar_usd": -6.4,
-          "pf": 0.64
+          "islem_sayisi": 9,
+          "kazanan": 5,
+          "net_kar_usd": 7.72,
+          "pf": 1.29
         },
         "2023": {
           "yil": 2023,
-          "secilen_carpan": 4.0,
+          "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 3,
-          "net_kar_usd": -7.74,
-          "pf": 0.68
+          "islem_sayisi": 13,
+          "kazanan": 7,
+          "net_kar_usd": 14.6,
+          "pf": 1.43
         },
         "2024": {
           "yil": 2024,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 10,
-          "kazanan": 5,
-          "net_kar_usd": 2.01,
-          "pf": 1.07
+          "kazanan": 1,
+          "net_kar_usd": -56.68,
+          "pf": 0.07
         },
         "2025": {
           "yil": 2025,
-          "secilen_carpan": 4.0,
+          "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 8,
           "kazanan": 1,
-          "net_kar_usd": -25.14,
-          "pf": 0.28
+          "net_kar_usd": -46.21,
+          "pf": 0.11
         },
         "2026": {
           "yil": 2026,
           "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
-          "kazanan": 3,
-          "net_kar_usd": 1.73,
-          "pf": 1.21
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 45,
-        "kazanan": 20,
-        "brut_kar_usd": 100.52,
-        "brut_zarar_usd": 120.47,
-        "net_kar_usd": -19.95
-      }
-    },
-    {
-      "sembol": "EURAUD",
-      "grup": "Forex",
-      "ama_periyot": 400,
-      "bar_sayisi_5y": 14844,
-      "bar_sayisi_13y": 14844,
-      "ilk_bar": "2017-06-02",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "EKSTREM_DONUS",
-      "dinamik_carpan": 3.57,
-      "ama_atr": 6.88,
-      "tarihsel_max_atr_sok": {
-        "sembol": "EURAUD",
-        "sok_atr_carpan": 14.53,
-        "uyari_esik_carpan": 10.89,
-        "sok_bar_tr": 0.12033,
-        "sok_prev_atr14": 0.008284,
-        "sok_tarih": "2020-03-09 00:00",
-        "max_atr14": 0.032979,
-        "max_atr14_uyari_esik": 0.024734,
-        "max_atr14_tarih": "2020-03-20"
-      },
-      "islem_sayisi": 53,
-      "kazanan": 24,
-      "kazanma_yuzde": 45.28,
-      "pf": 0.88,
-      "brut_kar_usd": 197.01,
-      "brut_zarar_usd": 223.05,
-      "net_kar_usd": -26.04,
-      "max_dd_usd": 75.74,
-      "max_dd_yuzde": 2.52,
-      "durum": "ZAYIF",
-      "filtreler": {
-        "sinyal_aday": 4319,
-        "faz_red": 3083,
-        "spread_red": 213,
-        "swap_red": 492,
-        "ev_red": 11,
-        "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 467,
-        "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 8
-      },
-      "wfo_yillik": {
-        "2018": {
-          "yil": 2018,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2017 (%100)",
-          "islem_sayisi": 7,
-          "kazanan": 3,
-          "net_kar_usd": 2.58,
-          "pf": 1.15
-        },
-        "2019": {
-          "yil": 2019,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2018 (%100)",
-          "islem_sayisi": 3,
-          "kazanan": 1,
-          "net_kar_usd": -1.19,
-          "pf": 0.87
-        },
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 11,
-          "kazanan": 4,
-          "net_kar_usd": -16.76,
-          "pf": 0.78
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 4,
-          "kazanan": 2,
-          "net_kar_usd": 0.02,
-          "pf": 1.0
-        },
-        "2022": {
-          "yil": 2022,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 5,
-          "net_kar_usd": 33.47,
-          "pf": 2.51
-        },
-        "2023": {
-          "yil": 2023,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 6,
-          "kazanan": 1,
-          "net_kar_usd": -24.18,
-          "pf": 0.28
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 2,
-          "net_kar_usd": 13.0,
-          "pf": 3.71
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 5.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 2,
           "kazanan": 1,
-          "net_kar_usd": -12.33,
-          "pf": 0.4
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 1,
-          "net_kar_usd": -6.49,
-          "pf": 0.42
+          "net_kar_usd": 1.66,
+          "pf": 1.36
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 47,
-        "kazanan": 20,
-        "brut_kar_usd": 190.68,
-        "brut_zarar_usd": 202.54,
-        "net_kar_usd": -11.88
+        "islem_sayisi": 50,
+        "kazanan": 19,
+        "brut_kar_usd": 114.45,
+        "brut_zarar_usd": 192.66,
+        "net_kar_usd": -78.17
       }
     },
     {
@@ -3478,24 +3737,24 @@
         "max_atr14_uyari_esik": 0.009944,
         "max_atr14_tarih": "2020-03-23"
       },
-      "islem_sayisi": 131,
-      "kazanan": 59,
-      "kazanma_yuzde": 45.04,
-      "pf": 0.91,
-      "brut_kar_usd": 292.9,
-      "brut_zarar_usd": 320.26,
-      "net_kar_usd": -27.37,
-      "max_dd_usd": 74.09,
-      "max_dd_yuzde": 2.47,
+      "islem_sayisi": 129,
+      "kazanan": 56,
+      "kazanma_yuzde": 43.41,
+      "pf": 0.84,
+      "brut_kar_usd": 272.03,
+      "brut_zarar_usd": 322.1,
+      "net_kar_usd": -50.07,
+      "max_dd_usd": 78.96,
+      "max_dd_yuzde": 2.63,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 7748,
-        "faz_red": 5696,
-        "spread_red": 163,
+        "sinyal_aday": 7776,
+        "faz_red": 5680,
+        "spread_red": 169,
         "swap_red": 0,
-        "ev_red": 83,
+        "ev_red": 88,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 1675,
+        "korelasyon_red": 1710,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 7
       },
@@ -3549,10 +3808,10 @@
           "yil": 2020,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 14,
-          "kazanan": 9,
-          "net_kar_usd": 32.76,
-          "pf": 2.33
+          "islem_sayisi": 13,
+          "kazanan": 8,
+          "net_kar_usd": 28.08,
+          "pf": 2.14
         },
         "2021": {
           "yil": 2021,
@@ -3567,10 +3826,10 @@
           "yil": 2022,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
+          "islem_sayisi": 6,
           "kazanan": 2,
-          "net_kar_usd": -3.1,
-          "pf": 0.83
+          "net_kar_usd": -8.58,
+          "pf": 0.64
         },
         "2023": {
           "yil": 2023,
@@ -3578,436 +3837,43 @@
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 7,
           "kazanan": 2,
-          "net_kar_usd": -6.6,
-          "pf": 0.68
+          "net_kar_usd": -5.9,
+          "pf": 0.71
         },
         "2024": {
           "yil": 2024,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 11,
-          "kazanan": 7,
-          "net_kar_usd": 17.98,
-          "pf": 2.39
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 9,
-          "kazanan": 3,
-          "net_kar_usd": -13.65,
-          "pf": 0.48
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 9,
-          "kazanan": 7,
-          "net_kar_usd": 18.28,
-          "pf": 3.86
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 109,
-        "kazanan": 52,
-        "brut_kar_usd": 289.93,
-        "brut_zarar_usd": 276.61,
-        "net_kar_usd": 13.31
-      }
-    },
-    {
-      "sembol": "CHFJPY",
-      "grup": "Forex",
-      "ama_periyot": 400,
-      "bar_sayisi_5y": 12087,
-      "bar_sayisi_13y": 12087,
-      "ilk_bar": "2019-03-14",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "EKSTREM_DONUS",
-      "dinamik_carpan": 3.8,
-      "ama_atr": 6.69,
-      "tarihsel_max_atr_sok": {
-        "sembol": "CHFJPY",
-        "sok_atr_carpan": 11.8,
-        "uyari_esik_carpan": 8.85,
-        "sok_bar_tr": 7.104,
-        "sok_prev_atr14": 0.601874,
-        "sok_tarih": "2022-09-22 08:00",
-        "max_atr14": 1.330212,
-        "max_atr14_uyari_esik": 0.997659,
-        "max_atr14_tarih": "2024-08-07"
-      },
-      "islem_sayisi": 61,
-      "kazanan": 26,
-      "kazanma_yuzde": 42.62,
-      "pf": 0.8,
-      "brut_kar_usd": 139.16,
-      "brut_zarar_usd": 173.56,
-      "net_kar_usd": -34.41,
-      "max_dd_usd": 63.59,
-      "max_dd_yuzde": 2.12,
-      "durum": "ZAYIF",
-      "filtreler": {
-        "sinyal_aday": 3986,
-        "faz_red": 2967,
-        "spread_red": 272,
-        "swap_red": 0,
-        "ev_red": 50,
-        "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 636,
-        "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 1
-      },
-      "wfo_yillik": {
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 4,
-          "kazanan": 3,
-          "net_kar_usd": 8.11,
-          "pf": 3.07
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 6,
-          "kazanan": 2,
-          "net_kar_usd": -8.35,
-          "pf": 0.41
-        },
-        "2022": {
-          "yil": 2022,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 9,
-          "kazanan": 5,
-          "net_kar_usd": 7.66,
-          "pf": 1.29
-        },
-        "2023": {
-          "yil": 2023,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 13,
           "kazanan": 7,
-          "net_kar_usd": 14.6,
-          "pf": 1.43
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 10,
-          "kazanan": 1,
-          "net_kar_usd": -56.68,
-          "pf": 0.07
+          "net_kar_usd": 10.4,
+          "pf": 1.51
         },
         "2025": {
           "yil": 2025,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 1,
-          "net_kar_usd": -46.21,
-          "pf": 0.11
+          "islem_sayisi": 7,
+          "kazanan": 3,
+          "net_kar_usd": -4.17,
+          "pf": 0.71
         },
         "2026": {
           "yil": 2026,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 2,
-          "kazanan": 1,
-          "net_kar_usd": 1.66,
-          "pf": 1.36
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 52,
-        "kazanan": 20,
-        "brut_kar_usd": 116.86,
-        "brut_zarar_usd": 196.09,
-        "net_kar_usd": -79.21
-      }
-    },
-    {
-      "sembol": "USDJPY",
-      "grup": "Forex",
-      "ama_periyot": 400,
-      "bar_sayisi_5y": 20160,
-      "bar_sayisi_13y": 20160,
-      "ilk_bar": "2014-01-01",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "EKSTREM_DONUS",
-      "dinamik_carpan": 3.57,
-      "ama_atr": 7.39,
-      "tarihsel_max_atr_sok": {
-        "sembol": "USDJPY",
-        "sok_atr_carpan": 13.61,
-        "uyari_esik_carpan": 10.21,
-        "sok_bar_tr": 4.656,
-        "sok_prev_atr14": 0.34218,
-        "sok_tarih": "2026-07-30 16:00",
-        "max_atr14": 1.588847,
-        "max_atr14_uyari_esik": 1.191635,
-        "max_atr14_tarih": "2024-08-07"
-      },
-      "islem_sayisi": 116,
-      "kazanan": 49,
-      "kazanma_yuzde": 42.24,
-      "pf": 0.89,
-      "brut_kar_usd": 290.77,
-      "brut_zarar_usd": 326.14,
-      "net_kar_usd": -35.37,
-      "max_dd_usd": 76.61,
-      "max_dd_yuzde": 2.55,
-      "durum": "ZAYIF",
-      "filtreler": {
-        "sinyal_aday": 7901,
-        "faz_red": 5817,
-        "spread_red": 26,
-        "swap_red": 0,
-        "ev_red": 155,
-        "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 1786,
-        "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 2
-      },
-      "wfo_yillik": {
-        "2015": {
-          "yil": 2015,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2014 (%100)",
-          "islem_sayisi": 12,
-          "kazanan": 5,
-          "net_kar_usd": 1.95,
-          "pf": 1.07
-        },
-        "2016": {
-          "yil": 2016,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2015 (%100)",
-          "islem_sayisi": 14,
-          "kazanan": 4,
-          "net_kar_usd": -25.86,
-          "pf": 0.55
-        },
-        "2017": {
-          "yil": 2017,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2016 (%100)",
-          "islem_sayisi": 12,
-          "kazanan": 3,
-          "net_kar_usd": -21.82,
-          "pf": 0.44
-        },
-        "2018": {
-          "yil": 2018,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2017 (%100)",
-          "islem_sayisi": 6,
-          "kazanan": 2,
-          "net_kar_usd": -5.82,
-          "pf": 0.53
-        },
-        "2019": {
-          "yil": 2019,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2018 (%100)",
-          "islem_sayisi": 6,
-          "kazanan": 2,
-          "net_kar_usd": -5.02,
-          "pf": 0.51
-        },
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 2,
-          "kazanan": 2,
-          "net_kar_usd": 7.01,
-          "pf": 3.0
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 9,
-          "kazanan": 3,
-          "net_kar_usd": -8.23,
-          "pf": 0.48
-        },
-        "2022": {
-          "yil": 2022,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 18,
+          "islem_sayisi": 13,
           "kazanan": 9,
-          "net_kar_usd": 0.42,
-          "pf": 1.01
-        },
-        "2023": {
-          "yil": 2023,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 10,
-          "kazanan": 4,
-          "net_kar_usd": -13.65,
-          "pf": 0.65
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 4,
-          "kazanan": 3,
-          "net_kar_usd": 9.83,
-          "pf": 4.03
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
-          "kazanan": 1,
-          "net_kar_usd": -3.65,
-          "pf": 0.56
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
-          "kazanan": 2,
-          "net_kar_usd": 7.23,
-          "pf": 1.54
+          "net_kar_usd": 19.9,
+          "pf": 2.68
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 101,
-        "kazanan": 40,
-        "brut_kar_usd": 235.96,
-        "brut_zarar_usd": 293.57,
-        "net_kar_usd": -57.61
-      }
-    },
-    {
-      "sembol": "NZDCAD",
-      "grup": "Forex",
-      "ama_periyot": 400,
-      "bar_sayisi_5y": 10911,
-      "bar_sayisi_13y": 10911,
-      "ilk_bar": "2019-12-13",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "EKSTREM_DONUS",
-      "dinamik_carpan": 3.6,
-      "ama_atr": 3.64,
-      "tarihsel_max_atr_sok": {
-        "sembol": "NZDCAD",
-        "sok_atr_carpan": 10.46,
-        "uyari_esik_carpan": 7.85,
-        "sok_bar_tr": 0.03781,
-        "sok_prev_atr14": 0.003613,
-        "sok_tarih": "2020-03-09 00:00",
-        "max_atr14": 0.012814,
-        "max_atr14_uyari_esik": 0.009611,
-        "max_atr14_tarih": "2020-03-20"
-      },
-      "islem_sayisi": 56,
-      "kazanan": 23,
-      "kazanma_yuzde": 41.07,
-      "pf": 0.69,
-      "brut_kar_usd": 85.43,
-      "brut_zarar_usd": 124.26,
-      "net_kar_usd": -38.83,
-      "max_dd_usd": 62.15,
-      "max_dd_yuzde": 2.07,
-      "durum": "ZAYIF",
-      "filtreler": {
-        "sinyal_aday": 2892,
-        "faz_red": 2089,
-        "spread_red": 338,
-        "swap_red": 13,
-        "ev_red": 41,
-        "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 355,
-        "maden_dusuk_vol_red": 0,
-        "kuyruk_riski_lot_yarilandi": 0
-      },
-      "wfo_yillik": {
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 5,
-          "kazanan": 3,
-          "net_kar_usd": 5.06,
-          "pf": 1.63
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 3,
-          "kazanan": 2,
-          "net_kar_usd": 3.96,
-          "pf": 2.01
-        },
-        "2022": {
-          "yil": 2022,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 10,
-          "kazanan": 6,
-          "net_kar_usd": 13.45,
-          "pf": 1.79
-        },
-        "2023": {
-          "yil": 2023,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 8,
-          "kazanan": 2,
-          "net_kar_usd": -16.92,
-          "pf": 0.31
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 10,
-          "kazanan": 5,
-          "net_kar_usd": -1.19,
-          "pf": 0.92
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 6,
-          "kazanan": 3,
-          "net_kar_usd": -0.25,
-          "pf": 0.98
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 13,
-          "kazanan": 3,
-          "net_kar_usd": -24.05,
-          "pf": 0.34
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 55,
-        "kazanan": 24,
-        "brut_kar_usd": 95.83,
-        "brut_zarar_usd": 115.78,
-        "net_kar_usd": -19.94
+        "islem_sayisi": 113,
+        "kazanan": 53,
+        "brut_kar_usd": 290.03,
+        "brut_zarar_usd": 282.65,
+        "net_kar_usd": 7.37
       }
     },
     {
@@ -4032,24 +3898,24 @@
         "max_atr14_uyari_esik": 1.438159,
         "max_atr14_tarih": "2016-06-24"
       },
-      "islem_sayisi": 127,
-      "kazanan": 55,
-      "kazanma_yuzde": 43.31,
-      "pf": 0.86,
-      "brut_kar_usd": 346.12,
-      "brut_zarar_usd": 401.71,
-      "net_kar_usd": -55.59,
+      "islem_sayisi": 132,
+      "kazanan": 58,
+      "kazanma_yuzde": 43.94,
+      "pf": 0.88,
+      "brut_kar_usd": 363.96,
+      "brut_zarar_usd": 414.87,
+      "net_kar_usd": -50.9,
       "max_dd_usd": 122.76,
       "max_dd_yuzde": 4.09,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 6854,
-        "faz_red": 4924,
+        "sinyal_aday": 6809,
+        "faz_red": 4906,
         "spread_red": 34,
         "swap_red": 0,
-        "ev_red": 217,
+        "ev_red": 218,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 1552,
+        "korelasyon_red": 1519,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 0
       },
@@ -4112,10 +3978,10 @@
           "yil": 2021,
           "secilen_carpan": 3.5,
           "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 14,
-          "kazanan": 7,
-          "net_kar_usd": 5.93,
-          "pf": 1.24
+          "islem_sayisi": 15,
+          "kazanan": 6,
+          "net_kar_usd": -1.73,
+          "pf": 0.94
         },
         "2022": {
           "yil": 2022,
@@ -4150,7 +4016,7 @@
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 7,
           "kazanan": 3,
-          "net_kar_usd": -5.03,
+          "net_kar_usd": -4.95,
           "pf": 0.78
         },
         "2026": {
@@ -4164,11 +4030,145 @@
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 122,
-        "kazanan": 56,
-        "brut_kar_usd": 342.02,
-        "brut_zarar_usd": 345.6,
-        "net_kar_usd": -3.56
+        "islem_sayisi": 123,
+        "kazanan": 55,
+        "brut_kar_usd": 341.1,
+        "brut_zarar_usd": 352.27,
+        "net_kar_usd": -11.14
+      }
+    },
+    {
+      "sembol": "EURAUD",
+      "grup": "Forex",
+      "ama_periyot": 400,
+      "bar_sayisi_5y": 14844,
+      "bar_sayisi_13y": 14844,
+      "ilk_bar": "2017-06-02",
+      "son_bar": "2026-12-17 12:00",
+      "son_rejim": "EKSTREM_DONUS",
+      "dinamik_carpan": 3.57,
+      "ama_atr": 6.88,
+      "tarihsel_max_atr_sok": {
+        "sembol": "EURAUD",
+        "sok_atr_carpan": 14.53,
+        "uyari_esik_carpan": 10.89,
+        "sok_bar_tr": 0.12033,
+        "sok_prev_atr14": 0.008284,
+        "sok_tarih": "2020-03-09 00:00",
+        "max_atr14": 0.032979,
+        "max_atr14_uyari_esik": 0.024734,
+        "max_atr14_tarih": "2020-03-20"
+      },
+      "islem_sayisi": 49,
+      "kazanan": 21,
+      "kazanma_yuzde": 42.86,
+      "pf": 0.76,
+      "brut_kar_usd": 164.33,
+      "brut_zarar_usd": 216.79,
+      "net_kar_usd": -52.46,
+      "max_dd_usd": 101.44,
+      "max_dd_yuzde": 3.38,
+      "durum": "ZAYIF",
+      "filtreler": {
+        "sinyal_aday": 4328,
+        "faz_red": 3084,
+        "spread_red": 213,
+        "swap_red": 492,
+        "ev_red": 12,
+        "endeks_tepe_ev_red": 0,
+        "korelasyon_red": 478,
+        "maden_dusuk_vol_red": 0,
+        "kuyruk_riski_lot_yarilandi": 8
+      },
+      "wfo_yillik": {
+        "2018": {
+          "yil": 2018,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2017 (%100)",
+          "islem_sayisi": 7,
+          "kazanan": 3,
+          "net_kar_usd": 2.58,
+          "pf": 1.15
+        },
+        "2019": {
+          "yil": 2019,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2018 (%100)",
+          "islem_sayisi": 3,
+          "kazanan": 1,
+          "net_kar_usd": -1.19,
+          "pf": 0.87
+        },
+        "2020": {
+          "yil": 2020,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2019 (%100)",
+          "islem_sayisi": 11,
+          "kazanan": 4,
+          "net_kar_usd": -16.76,
+          "pf": 0.78
+        },
+        "2021": {
+          "yil": 2021,
+          "secilen_carpan": 3.5,
+          "agirlik_modu": "2014–2020 (%100)",
+          "islem_sayisi": 3,
+          "kazanan": 2,
+          "net_kar_usd": 4.79,
+          "pf": 1.92
+        },
+        "2022": {
+          "yil": 2022,
+          "secilen_carpan": 4.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 8,
+          "kazanan": 5,
+          "net_kar_usd": 33.47,
+          "pf": 2.51
+        },
+        "2023": {
+          "yil": 2023,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 7,
+          "kazanan": 2,
+          "net_kar_usd": -15.02,
+          "pf": 0.55
+        },
+        "2024": {
+          "yil": 2024,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 3,
+          "kazanan": 2,
+          "net_kar_usd": 13.0,
+          "pf": 3.71
+        },
+        "2025": {
+          "yil": 2025,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 1,
+          "kazanan": 1,
+          "net_kar_usd": 8.13,
+          "pf": 3.0
+        },
+        "2026": {
+          "yil": 2026,
+          "secilen_carpan": 5.0,
+          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
+          "islem_sayisi": 4,
+          "kazanan": 2,
+          "net_kar_usd": -0.43,
+          "pf": 0.96
+        }
+      },
+      "wfo_ozet": {
+        "islem_sayisi": 47,
+        "kazanan": 22,
+        "brut_kar_usd": 205.9,
+        "brut_zarar_usd": 177.31,
+        "net_kar_usd": 28.57
       }
     },
     {
@@ -4193,24 +4193,24 @@
         "max_atr14_uyari_esik": 0.007964,
         "max_atr14_tarih": "2020-03-20"
       },
-      "islem_sayisi": 81,
-      "kazanan": 31,
-      "kazanma_yuzde": 38.27,
-      "pf": 0.72,
-      "brut_kar_usd": 180.68,
-      "brut_zarar_usd": 252.32,
-      "net_kar_usd": -71.64,
+      "islem_sayisi": 86,
+      "kazanan": 35,
+      "kazanma_yuzde": 40.7,
+      "pf": 0.79,
+      "brut_kar_usd": 203.91,
+      "brut_zarar_usd": 256.62,
+      "net_kar_usd": -52.71,
       "max_dd_usd": 78.74,
       "max_dd_yuzde": 2.62,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 7917,
-        "faz_red": 5497,
-        "spread_red": 751,
+        "sinyal_aday": 7837,
+        "faz_red": 5475,
+        "spread_red": 764,
         "swap_red": 55,
-        "ev_red": 115,
+        "ev_red": 104,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 1418,
+        "korelasyon_red": 1353,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 3
       },
@@ -4300,36 +4300,36 @@
           "yil": 2024,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 6,
+          "islem_sayisi": 7,
           "kazanan": 2,
-          "net_kar_usd": -8.07,
-          "pf": 0.48
+          "net_kar_usd": -10.86,
+          "pf": 0.41
         },
         "2025": {
           "yil": 2025,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 3,
+          "islem_sayisi": 2,
           "kazanan": 2,
-          "net_kar_usd": 3.19,
-          "pf": 1.84
+          "net_kar_usd": 6.77,
+          "pf": 3.0
         },
         "2026": {
           "yil": 2026,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 5,
+          "islem_sayisi": 7,
           "kazanan": 2,
-          "net_kar_usd": -0.06,
-          "pf": 0.99
+          "net_kar_usd": -9.42,
+          "pf": 0.52
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 66,
+        "islem_sayisi": 68,
         "kazanan": 29,
-        "brut_kar_usd": 172.37,
-        "brut_zarar_usd": 185.77,
-        "net_kar_usd": -13.4
+        "brut_kar_usd": 172.16,
+        "brut_zarar_usd": 194.11,
+        "net_kar_usd": -21.97
       }
     },
     {
@@ -4354,24 +4354,24 @@
         "max_atr14_uyari_esik": 0.015242,
         "max_atr14_tarih": "2020-03-20"
       },
-      "islem_sayisi": 45,
+      "islem_sayisi": 43,
       "kazanan": 17,
-      "kazanma_yuzde": 37.78,
-      "pf": 0.63,
-      "brut_kar_usd": 134.43,
-      "brut_zarar_usd": 213.64,
-      "net_kar_usd": -79.2,
-      "max_dd_usd": 117.33,
-      "max_dd_yuzde": 3.91,
+      "kazanma_yuzde": 39.53,
+      "pf": 0.68,
+      "brut_kar_usd": 130.92,
+      "brut_zarar_usd": 193.65,
+      "net_kar_usd": -62.73,
+      "max_dd_usd": 94.56,
+      "max_dd_yuzde": 3.15,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 2819,
-        "faz_red": 2054,
-        "spread_red": 303,
+        "sinyal_aday": 2861,
+        "faz_red": 2068,
+        "spread_red": 306,
         "swap_red": 0,
-        "ev_red": 49,
+        "ev_red": 45,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 368,
+        "korelasyon_red": 399,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 0
       },
@@ -4391,8 +4391,8 @@
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
           "islem_sayisi": 12,
           "kazanan": 5,
-          "net_kar_usd": 13.03,
-          "pf": 1.37
+          "net_kar_usd": 14.6,
+          "pf": 1.41
         },
         "2023": {
           "yil": 2023,
@@ -4416,10 +4416,10 @@
           "yil": 2025,
           "secilen_carpan": 4.0,
           "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 6,
-          "kazanan": 3,
-          "net_kar_usd": 9.16,
-          "pf": 1.56
+          "islem_sayisi": 5,
+          "kazanan": 2,
+          "net_kar_usd": 1.06,
+          "pf": 1.07
         },
         "2026": {
           "yil": 2026,
@@ -4432,11 +4432,11 @@
         }
       },
       "wfo_ozet": {
-        "islem_sayisi": 45,
-        "kazanan": 20,
-        "brut_kar_usd": 159.49,
+        "islem_sayisi": 44,
+        "kazanan": 19,
+        "brut_kar_usd": 152.96,
         "brut_zarar_usd": 177.4,
-        "net_kar_usd": -17.91
+        "net_kar_usd": -24.44
       }
     },
     {
@@ -4461,24 +4461,24 @@
         "max_atr14_uyari_esik": 0.024541,
         "max_atr14_tarih": "2020-03-23"
       },
-      "islem_sayisi": 21,
-      "kazanan": 3,
-      "kazanma_yuzde": 14.29,
-      "pf": 0.22,
-      "brut_kar_usd": 27.91,
-      "brut_zarar_usd": 127.52,
-      "net_kar_usd": -99.61,
-      "max_dd_usd": 99.61,
-      "max_dd_yuzde": 3.32,
+      "islem_sayisi": 17,
+      "kazanan": 2,
+      "kazanma_yuzde": 11.76,
+      "pf": 0.17,
+      "brut_kar_usd": 18.49,
+      "brut_zarar_usd": 107.59,
+      "net_kar_usd": -89.1,
+      "max_dd_usd": 89.1,
+      "max_dd_yuzde": 2.97,
       "durum": "ZAYIF",
       "filtreler": {
-        "sinyal_aday": 3427,
-        "faz_red": 2309,
-        "spread_red": 788,
+        "sinyal_aday": 3473,
+        "faz_red": 2327,
+        "spread_red": 804,
         "swap_red": 10,
-        "ev_red": 42,
+        "ev_red": 53,
         "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 257,
+        "korelasyon_red": 262,
         "maden_dusuk_vol_red": 0,
         "kuyruk_riski_lot_yarilandi": 0
       },
@@ -4554,167 +4554,6 @@
         "brut_zarar_usd": 147.1,
         "net_kar_usd": -102.69
       }
-    },
-    {
-      "sembol": "XAGUSD",
-      "grup": "Maden",
-      "ama_periyot": 50,
-      "bar_sayisi_5y": 20003,
-      "bar_sayisi_13y": 20003,
-      "ilk_bar": "2014-01-02",
-      "son_bar": "2026-12-17 12:00",
-      "son_rejim": "FLAT",
-      "dinamik_carpan": 3.57,
-      "ama_atr": 0.64,
-      "tarihsel_max_atr_sok": {
-        "sembol": "XAGUSD",
-        "sok_atr_carpan": 19.36,
-        "uyari_esik_carpan": 14.52,
-        "sok_bar_tr": 2.01,
-        "sok_prev_atr14": 0.103813,
-        "sok_tarih": "2017-07-07 00:00",
-        "max_atr14": 8.146908,
-        "max_atr14_uyari_esik": 6.110181,
-        "max_atr14_tarih": "2026-02-02"
-      },
-      "islem_sayisi": 83,
-      "kazanan": 41,
-      "kazanma_yuzde": 49.4,
-      "pf": 0.81,
-      "brut_kar_usd": 2014.5,
-      "brut_zarar_usd": 2482.51,
-      "net_kar_usd": -468.01,
-      "max_dd_usd": 1023.64,
-      "max_dd_yuzde": 34.12,
-      "durum": "ZAYIF",
-      "filtreler": {
-        "sinyal_aday": 9290,
-        "faz_red": 6009,
-        "spread_red": 1463,
-        "swap_red": 0,
-        "ev_red": 83,
-        "endeks_tepe_ev_red": 0,
-        "korelasyon_red": 635,
-        "maden_dusuk_vol_red": 1017,
-        "kuyruk_riski_lot_yarilandi": 6
-      },
-      "wfo_yillik": {
-        "2015": {
-          "yil": 2015,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2014 (%100)",
-          "islem_sayisi": 0,
-          "kazanan": 0,
-          "net_kar_usd": 0.0,
-          "pf": 0.0
-        },
-        "2016": {
-          "yil": 2016,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2015 (%100)",
-          "islem_sayisi": 0,
-          "kazanan": 0,
-          "net_kar_usd": 0.0,
-          "pf": 0.0
-        },
-        "2017": {
-          "yil": 2017,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2016 (%100)",
-          "islem_sayisi": 0,
-          "kazanan": 0,
-          "net_kar_usd": 0.0,
-          "pf": 0.0
-        },
-        "2018": {
-          "yil": 2018,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2017 (%100)",
-          "islem_sayisi": 0,
-          "kazanan": 0,
-          "net_kar_usd": 0.0,
-          "pf": 0.0
-        },
-        "2019": {
-          "yil": 2019,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2018 (%100)",
-          "islem_sayisi": 0,
-          "kazanan": 0,
-          "net_kar_usd": 0.0,
-          "pf": 0.0
-        },
-        "2020": {
-          "yil": 2020,
-          "secilen_carpan": 3.5,
-          "agirlik_modu": "2014–2019 (%100)",
-          "islem_sayisi": 5,
-          "kazanan": 1,
-          "net_kar_usd": -125.04,
-          "pf": 0.31
-        },
-        "2021": {
-          "yil": 2021,
-          "secilen_carpan": 4.0,
-          "agirlik_modu": "2014–2020 (%100)",
-          "islem_sayisi": 3,
-          "kazanan": 1,
-          "net_kar_usd": -21.5,
-          "pf": 0.65
-        },
-        "2022": {
-          "yil": 2022,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 11,
-          "kazanan": 5,
-          "net_kar_usd": -13.62,
-          "pf": 0.92
-        },
-        "2023": {
-          "yil": 2023,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 10,
-          "kazanan": 4,
-          "net_kar_usd": -17.12,
-          "pf": 0.87
-        },
-        "2024": {
-          "yil": 2024,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 15,
-          "kazanan": 7,
-          "net_kar_usd": -21.04,
-          "pf": 0.92
-        },
-        "2025": {
-          "yil": 2025,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 15,
-          "kazanan": 9,
-          "net_kar_usd": 170.69,
-          "pf": 1.65
-        },
-        "2026": {
-          "yil": 2026,
-          "secilen_carpan": 5.0,
-          "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-          "islem_sayisi": 11,
-          "kazanan": 7,
-          "net_kar_usd": 320.65,
-          "pf": 1.34
-        }
-      },
-      "wfo_ozet": {
-        "islem_sayisi": 70,
-        "kazanan": 34,
-        "brut_kar_usd": 2288.7,
-        "brut_zarar_usd": 1995.67,
-        "net_kar_usd": 293.02
-      }
     }
   ],
   "wfo_yillik": [
@@ -4722,8 +4561,8 @@
       "yil": 2015,
       "pencere": "2014-01-01 → 2015-01-01 (Eğitim) / 2015 (OOS)",
       "agirlik_modu": "2014–2014 (%100)",
-      "varlik_sayisi": 16,
-      "ort_carpan": 3.91,
+      "varlik_sayisi": 15,
+      "ort_carpan": 3.93,
       "islem_sayisi": 160,
       "kazanma_yuzde": 37.5,
       "net_kar_usd": -149.13
@@ -4732,8 +4571,8 @@
       "yil": 2016,
       "pencere": "2014-01-01 → 2016-01-01 (Eğitim) / 2016 (OOS)",
       "agirlik_modu": "2014–2015 (%100)",
-      "varlik_sayisi": 16,
-      "ort_carpan": 4.19,
+      "varlik_sayisi": 15,
+      "ort_carpan": 4.23,
       "islem_sayisi": 150,
       "kazanma_yuzde": 45.33,
       "net_kar_usd": -46.64
@@ -4742,8 +4581,8 @@
       "yil": 2017,
       "pencere": "2014-01-01 → 2017-01-01 (Eğitim) / 2017 (OOS)",
       "agirlik_modu": "2014–2016 (%100)",
-      "varlik_sayisi": 16,
-      "ort_carpan": 4.12,
+      "varlik_sayisi": 15,
+      "ort_carpan": 4.17,
       "islem_sayisi": 144,
       "kazanma_yuzde": 44.44,
       "net_kar_usd": -34.08
@@ -4752,8 +4591,8 @@
       "yil": 2018,
       "pencere": "2014-01-01 → 2018-01-01 (Eğitim) / 2018 (OOS)",
       "agirlik_modu": "2014–2017 (%100)",
-      "varlik_sayisi": 17,
-      "ort_carpan": 4.18,
+      "varlik_sayisi": 16,
+      "ort_carpan": 4.22,
       "islem_sayisi": 178,
       "kazanma_yuzde": 42.7,
       "net_kar_usd": -70.02
@@ -4762,8 +4601,8 @@
       "yil": 2019,
       "pencere": "2014-01-01 → 2019-01-01 (Eğitim) / 2019 (OOS)",
       "agirlik_modu": "2014–2018 (%100)",
-      "varlik_sayisi": 17,
-      "ort_carpan": 4.15,
+      "varlik_sayisi": 16,
+      "ort_carpan": 4.19,
       "islem_sayisi": 154,
       "kazanma_yuzde": 46.75,
       "net_kar_usd": 53.63
@@ -4772,85 +4611,85 @@
       "yil": 2020,
       "pencere": "2014-01-01 → 2020-01-01 (Eğitim) / 2020 (OOS)",
       "agirlik_modu": "2014–2019 (%100)",
-      "varlik_sayisi": 29,
-      "ort_carpan": 3.9,
-      "islem_sayisi": 217,
-      "kazanma_yuzde": 49.31,
-      "net_kar_usd": -144.98
+      "varlik_sayisi": 28,
+      "ort_carpan": 3.91,
+      "islem_sayisi": 218,
+      "kazanma_yuzde": 49.08,
+      "net_kar_usd": -31.7
     },
     {
       "yil": 2021,
       "pencere": "2014-01-01 → 2021-01-01 (Eğitim) / 2021 (OOS)",
       "agirlik_modu": "2014–2020 (%100)",
-      "varlik_sayisi": 33,
+      "varlik_sayisi": 32,
       "ort_carpan": 4.03,
-      "islem_sayisi": 218,
-      "kazanma_yuzde": 47.71,
-      "net_kar_usd": 89.6
+      "islem_sayisi": 212,
+      "kazanma_yuzde": 48.11,
+      "net_kar_usd": 167.9
     },
     {
       "yil": 2022,
       "pencere": "2014-01-01 → 2022-01-01 (Eğitim) / 2022 (OOS)",
       "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-      "varlik_sayisi": 33,
-      "ort_carpan": 4.11,
-      "islem_sayisi": 280,
-      "kazanma_yuzde": 43.21,
-      "net_kar_usd": 9.61
+      "varlik_sayisi": 32,
+      "ort_carpan": 4.08,
+      "islem_sayisi": 275,
+      "kazanma_yuzde": 43.27,
+      "net_kar_usd": 53.72
     },
     {
       "yil": 2023,
       "pencere": "2014-01-01 → 2023-01-01 (Eğitim) / 2023 (OOS)",
       "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-      "varlik_sayisi": 34,
-      "ort_carpan": 4.35,
-      "islem_sayisi": 250,
-      "kazanma_yuzde": 49.2,
-      "net_kar_usd": 175.25
+      "varlik_sayisi": 33,
+      "ort_carpan": 4.33,
+      "islem_sayisi": 246,
+      "kazanma_yuzde": 49.59,
+      "net_kar_usd": 222.27
     },
     {
       "yil": 2024,
       "pencere": "2014-01-01 → 2024-01-01 (Eğitim) / 2024 (OOS)",
       "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-      "varlik_sayisi": 34,
-      "ort_carpan": 4.24,
-      "islem_sayisi": 256,
-      "kazanma_yuzde": 46.48,
-      "net_kar_usd": 185.98
+      "varlik_sayisi": 33,
+      "ort_carpan": 4.21,
+      "islem_sayisi": 255,
+      "kazanma_yuzde": 44.31,
+      "net_kar_usd": 59.33
     },
     {
       "yil": 2025,
       "pencere": "2014-01-01 → 2025-01-01 (Eğitim) / 2025 (OOS)",
       "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-      "varlik_sayisi": 34,
-      "ort_carpan": 4.24,
-      "islem_sayisi": 185,
-      "kazanma_yuzde": 47.03,
-      "net_kar_usd": 228.31
+      "varlik_sayisi": 33,
+      "ort_carpan": 4.21,
+      "islem_sayisi": 167,
+      "kazanma_yuzde": 46.71,
+      "net_kar_usd": -19.94
     },
     {
       "yil": 2026,
       "pencere": "2014-01-01 → 2026-01-01 (Eğitim) / 2026 (OOS)",
       "agirlik_modu": "2014–2020 %30 / 2021+ %70",
-      "varlik_sayisi": 34,
-      "ort_carpan": 4.26,
+      "varlik_sayisi": 33,
+      "ort_carpan": 4.24,
       "islem_sayisi": 231,
-      "kazanma_yuzde": 48.05,
-      "net_kar_usd": 176.73
+      "kazanma_yuzde": 46.32,
+      "net_kar_usd": -401.04
     }
   ],
   "filtre_istatistik": {
-    "sinyal_aday": 178020,
-    "faz_red": 127745,
-    "spread_red": 9909,
-    "swap_red": 3612,
-    "ev_red": 2586,
-    "endeks_tepe_ev_red": 197,
-    "korelasyon_red": 29235,
-    "maden_dusuk_vol_red": 2113,
-    "kuyruk_riski_lot_yarilandi": 91
+    "sinyal_aday": 168238,
+    "faz_red": 121603,
+    "spread_red": 8496,
+    "swap_red": 3614,
+    "ev_red": 2555,
+    "endeks_tepe_ev_red": 219,
+    "korelasyon_red": 28112,
+    "maden_dusuk_vol_red": 1075,
+    "kuyruk_riski_lot_yarilandi": 89
   },
-  "aktif_varlik_sayisi": 34,
+  "aktif_varlik_sayisi": 33,
   "eksik_varliklar": [],
   "tarihsel_max_atr_sok_ozet": [
     {
@@ -4942,17 +4781,6 @@
       "max_atr14_tarih": "2016-06-24"
     },
     {
-      "sembol": "XAGUSD",
-      "sok_atr_carpan": 19.36,
-      "uyari_esik_carpan": 14.52,
-      "sok_bar_tr": 2.01,
-      "sok_prev_atr14": 0.103813,
-      "sok_tarih": "2017-07-07 00:00",
-      "max_atr14": 8.146908,
-      "max_atr14_uyari_esik": 6.110181,
-      "max_atr14_tarih": "2026-02-02"
-    },
-    {
       "sembol": "EURGBP",
       "sok_atr_carpan": 18.38,
       "uyari_esik_carpan": 13.78,
@@ -4962,7 +4790,18 @@
       "max_atr14": 0.011189,
       "max_atr14_uyari_esik": 0.008392,
       "max_atr14_tarih": "2016-06-24"
+    },
+    {
+      "sembol": "XAUUSD",
+      "sok_atr_carpan": 15.45,
+      "uyari_esik_carpan": 11.59,
+      "sok_bar_tr": 63.16,
+      "sok_prev_atr14": 4.08773,
+      "sok_tarih": "2015-07-20 04:00",
+      "max_atr14": 180.647619,
+      "max_atr14_uyari_esik": 135.485714,
+      "max_atr14_tarih": "2026-02-02"
     }
   ],
-  "son_guncelleme_yerel": "2026-12-17 15:45:37"
+  "son_guncelleme_yerel": "2026-12-17 16:55:51"
 }
