@@ -980,7 +980,7 @@
           waLsYaz({ alicilar: d.alicilar || [], loglar: d.loglar || [] });
           waTablolariCiz(d.alicilar || [], d.loglar || []);
         } catch (_) {
-          if (pill) { pill.textContent = "Yerel Görünüm (:5000 kapalı)"; pill.className = "nx-adm-pill warn"; }
+          if (pill) { pill.textContent = "Oturum Doğrulaması Gerekli (:5000)"; pill.className = "nx-adm-pill warn"; }
           var loc = waLsOku();
           waTablolariCiz(loc.alicilar || [], loc.loglar || []);
         }

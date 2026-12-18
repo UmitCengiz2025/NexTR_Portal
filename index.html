@@ -19,6 +19,37 @@
   <script src="static/js/nx_ses_gorsellestirici.js?v=20261255"></script>
   <script src="static/js/nx_giris_dalga_gorsellestirici.js?v=20261255" defer></script>
   <script src="static/js/nx_ust_bar.js?v=20261255" defer></script>
+
+<style id="nx-giris-kart-olcu-esitle">
+/* Giriş kartlarını ana sayfadaki kart (yaklaşık 460x265px) ile birebir eşitle */
+#nx-karsilama-katmani, .nx-karsilama-katmani { padding: 16px !important; }
+#nx-karsilama-katmani > div, .nx-karsilama-kutu, .karsilama-kutu {
+  max-width: 1020px !important;
+  width: min(1020px, 95vw) !important;
+  padding: 28px 26px !important;
+}
+#nx-karsilama-katmani [style*="grid"], #nx-karsilama-katmani [style*="flex"],
+.nx-karsilama-kartlar, .karsilama-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+#nx-karsilama-katmani [data-kart], #nx-karsilama-katmani [onclick],
+.nx-karsilama-kart, .karsilama-kart {
+  width: min(440px, 90vw) !important;
+  min-width: 380px !important;
+  height: 255px !important;
+  min-height: 255px !important;
+  padding: 26px 28px !important;
+  border-radius: 22px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+</style>
 </head>
 <body>
   <main class="nx-a5-wrap">
