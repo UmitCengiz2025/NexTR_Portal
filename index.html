@@ -99,5 +99,35 @@
       }
     });
   </script>
+<script id="nx-giris-kart-olcu-esitle">
+(function(){
+  function esitle(){
+    var ana = document.querySelector('.nx-holo-card, .holo-card, [data-kart-id], .proje-kart');
+    var w = ana ? Math.max(390, Math.round(ana.getBoundingClientRect().width)) : 450;
+    var h = ana ? Math.max(250, Math.round(ana.getBoundingClientRect().height)) : 265;
+    document.querySelectorAll('div, button, a').forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if ((t.indexOf('Devam Et') !== -1 || t.indexOf('Yeni Üye') !== -1) && t.length < 160) {
+        var k = el.closest('[class*="card"], [class*="kart"], [style*="border-radius"]') || el;
+        if (k && k.offsetWidth > 180 && k.offsetWidth < 620) {
+          k.style.setProperty('width', w + 'px', 'important');
+          k.style.setProperty('min-width', Math.min(w, 360) + 'px', 'important');
+          k.style.setProperty('height', h + 'px', 'important');
+          k.style.setProperty('min-height', h + 'px', 'important');
+          k.style.setProperty('padding', '24px 26px', 'important');
+          k.style.setProperty('box-sizing', 'border-box', 'important');
+          var kutu = k.parentElement && k.parentElement.parentElement;
+          if (kutu && kutu.offsetWidth < 1060) {
+            kutu.style.setProperty('max-width', '1040px', 'important');
+            kutu.style.setProperty('width', 'min(1040px, 95vw)', 'important');
+          }
+        }
+      }
+    });
+  }
+  esitle(); setTimeout(esitle, 150); setTimeout(esitle, 600);
+  new MutationObserver(esitle).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
 </body>
 </html>
