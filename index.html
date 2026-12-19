@@ -53,39 +53,15 @@
   <link rel="stylesheet" href="static/css/nx_kart_standart.css">
 
 
-<div id="nx-sud-copied-gate-css" style="display:none"><style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-<style>/* Ana Sayfa Tek Ekran */ .nx-a5-wrap{padding-top:10px;padding-bottom:16px;} .nx-a5-bar{margin-bottom:10px;padding:6px 0 10px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-sec-head{padding-bottom:8px;margin-bottom:6px;} .nx-a5-row{padding:7px 8px;} .nx-a5-footer{padding-top:8px;}</style>
-<style id="nx-giris-kart-olcu-esitle">
-/* Giriş kartlarını ana sayfadaki kart (yaklaşık 460x265px) ile birebir eşitle */
-#nx-karsilama-katmani, .nx-karsilama-katmani { padding: 16px !important; }
-#nx-karsilama-katmani > div, .nx-karsilama-kutu, .karsilama-kutu {
-  max-width: 1020px !important;
-  width: min(1020px, 95vw) !important;
-  padding: 28px 26px !important;
-}
-#nx-karsilama-katmani [style*="grid"], #nx-karsilama-katmani [style*="flex"],
-.nx-karsilama-kartlar, .karsilama-grid {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-  gap: 24px !important;
-  width: 100% !important;
-}
-#nx-karsilama-katmani [data-kart], #nx-karsilama-katmani [onclick],
-.nx-karsilama-kart, .karsilama-kart {
-  width: min(440px, 90vw) !important;
-  min-width: 380px !important;
-  height: 255px !important;
-  min-height: 255px !important;
-  padding: 26px 28px !important;
-  border-radius: 22px !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-}
+
+<style id="nx-tek-standart-override">
+  .gate-orb, .holo-orb, .card-orb, [class*="orb"] {
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 36%, #c084fc 70%, #fbbf24 100%) !important;
+    background-image: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 36%, #c084fc 70%, #fbbf24 100%) !important;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), inset 0 0 0 1.5px rgba(255, 255, 255, 0.7) !important;
+  }
 </style>
-</div>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -175,68 +151,7 @@
 
 
 
-<style id="nx-tek-standart-override">
-  html, body {
-    background: radial-gradient(circle at 50% 18%, #0e2b23 0%, #05110e 52%, #020806 100%) !important;
-    background-color: #05110e !important;
-  }
-</style>
-<script id="nx-kart-olcu-zorla">
-(function(){
-  var OPAK_HOLO = 'linear-gradient(135deg, #38bdf8 0%, #2dd4bf 36%, #c084fc 70%, #fbbf24 100%)';
-  function hizala(){
-    document.querySelectorAll('div, button, a').forEach(function(el){
-      var t = (el.textContent || '').trim();
-      if ((t.startsWith('Devam Et') || t.startsWith('+ Yeni Üye')) && t.length < 90 && el.children.length >= 1) {
-        el.style.setProperty('width', '238px', 'important');
-        el.style.setProperty('min-width', '238px', 'important');
-        el.style.setProperty('max-width', '238px', 'important');
-        el.style.setProperty('height', '150px', 'important');
-        el.style.setProperty('min-height', '150px', 'important');
-        el.style.setProperty('max-height', '150px', 'important');
-        el.style.setProperty('border-radius', '14px', 'important');
-        el.style.setProperty('box-sizing', 'border-box', 'important');
-        // Kart icindeki tum yuvarlak rozet / ikon halkalarini bul ve opak logo hologramiyla doldur
-        el.querySelectorAll('*').forEach(function(sub){
-          var r = sub.getBoundingClientRect();
-          var cs = getComputedStyle(sub);
-          var br = cs.borderRadius;
-          if (r.width >= 20 && r.width <= 58 && Math.abs(r.width - r.height) <= 5 && (br.indexOf('50%') !== -1 || parseFloat(br) >= 12)) {
-            sub.style.setProperty('opacity', '1', 'important');
-            sub.style.setProperty('background', OPAK_HOLO, 'important');
-            sub.style.setProperty('background-image', OPAK_HOLO, 'important');
-            sub.style.setProperty('background-color', '#2dd4bf', 'important');
-            sub.style.setProperty('backdrop-filter', 'none', 'important');
-            sub.style.setProperty('box-shadow', '0 0 18px rgba(56,189,248,0.42), inset 0 0 0 1.5px rgba(255,255,255,0.65)', 'important');
-          }
-        });
-        var p = el.parentElement;
-        if (p) {
-          p.style.setProperty('display', 'flex', 'important');
-          p.style.setProperty('flex-wrap', 'wrap', 'important');
-          p.style.setProperty('justify-content', 'center', 'important');
-          p.style.setProperty('gap', '14px', 'important');
-          p.style.setProperty('max-width', '500px', 'important');
-          p.style.setProperty('width', '100%', 'important');
-          p.style.setProperty('margin', '0 auto', 'important');
-          var gp = p.parentElement;
-          if (gp && gp.tagName !== 'BODY') {
-            gp.style.setProperty('max-width', '560px', 'important');
-            gp.style.setProperty('width', 'min(560px, 94vw)', 'important');
-            gp.style.setProperty('padding', '32px 24px', 'important');
-            gp.style.setProperty('margin', '0 auto', 'important');
-            gp.style.setProperty('box-sizing', 'border-box', 'important');
-          }
-        }
-      }
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hizala);
-  else hizala();
-  setTimeout(hizala, 80);
-  setTimeout(hizala, 350);
-  setTimeout(hizala, 900);
-})();
-</script>
+
+
 </body>
 </html>
