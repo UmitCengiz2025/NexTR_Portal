@@ -3628,20 +3628,22 @@ html[data-theme="dark"] #sudHubSimgeHost {
 /* [NX-HOLO-UNIFY-V2-BIT] */
 
 /* [NX-HOLO-UNIFY-V3-BAS] */
-/* 1) Ust Logo ve Kart Daireleri: Saydamlik iptal, birebir ayni opak hologram dolgu + jiroskop/fare renk donusu */
 .nx-welcome-logo,
+.nx-logo-seal,
 .nx-sck-holo-pul {
   opacity: 1 !important;
   mix-blend-mode: normal !important;
+  box-shadow: none !important;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) saturate(1.22) brightness(1.04) !important;
   background: radial-gradient(circle at 32% 28%, #ddd6fe 0%, #93c5fd 38%, #67e8f9 68%, #312e81 100%) !important;
-  filter: hue-rotate(var(--h-hue-rotate, 0deg)) saturate(1.25) brightness(1.06) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.7) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
 }
+.nx-logo-seal-glow,
 .nx-sck-holo-pul::before,
 .nx-sck-holo-pul::after {
   display: none !important;
   content: none !important;
+  box-shadow: none !important;
 }
 .nx-sck-holo-pul span {
   color: #0f172a !important;
@@ -3649,16 +3651,14 @@ html[data-theme="dark"] #sudHubSimgeHost {
   opacity: 1 !important;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
 }
-
-/* 2) Altin Oran (1.618 : 1) Kart Olculeri — Hem giris hem icerideki tum kartlar */
 .nx-welcome-card {
-  width: min(580px, 94vw) !important;
-  max-width: 580px !important;
-  padding: 36px 34px 30px !important;
+  width: min(620px, 94vw) !important;
+  max-width: 620px !important;
+  padding: 34px 32px 28px !important;
   border-radius: 22px !important;
-  border: 1px solid rgba(74, 222, 128, 0.24) !important;
+  border: 1px solid rgba(74, 222, 128, 0.22) !important;
   background: rgba(11, 21, 16, 0.88) !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+  box-shadow: none !important;
 }
 .nx-welcome-grid {
   display: grid !important;
@@ -3668,26 +3668,31 @@ html[data-theme="dark"] #sudHubSimgeHost {
 }
 .nx-welcome-holo-kart,
 .nx-secili-cihaz-kart {
+  position: relative !important;
   aspect-ratio: 1.618 / 1 !important;
   width: 100% !important;
   max-width: 340px !important;
-  min-height: 152px !important;
+  min-height: 168px !important;
   padding: 16px 18px 13px !important;
   border-radius: 14px !important;
   border: 1px solid rgba(74, 222, 128, 0.28) !important;
-  background: rgba(11, 21, 16, 0.82) !important;
+  background: rgba(11, 21, 16, 0.84) !important;
   background-image: none !important;
   color: #f8fafc !important;
+  box-shadow: none !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
+  overflow: hidden !important;
 }
-html[data-theme="dark"] .nx-a5-sec,
-html[data-theme="dark"] .nx-ico-grup-kutu,
-html[data-theme="dark"] .nx-ico-detay,
-html[data-theme="dark"] #yerelSimgeHost,
-html[data-theme="dark"] #sudHubSimgeHost {
-  background: rgba(11, 21, 16, 0.86) !important;
-  border-color: rgba(74, 222, 128, 0.24) !important;
-}
+.nx-welcome-holo-kart .nx-sck-holo-ust,
+.nx-secili-cihaz-kart .nx-sck-holo-ust { opacity: 0.28 !important; }
+.nx-welcome-holo-kart .nx-sck-bg-logo,
+.nx-secili-cihaz-kart .nx-sck-bg-logo { opacity: 0.35 !important; }
+.nx-welcome-holo-kart .nx-sck-baslik,
+.nx-secili-cihaz-kart .nx-sck-baslik { font-size: 1.02rem !important; font-weight: 700 !important; color: #ffffff !important; }
+.nx-welcome-holo-kart .nx-sck-alt,
+.nx-secili-cihaz-kart .nx-sck-alt { font-size: 0.78rem !important; color: #cbd5e1 !important; }
+.nx-welcome-holo-kart .nx-sck-altbar,
+.nx-secili-cihaz-kart .nx-sck-altbar { font-size: 0.72rem !important; color: #94a3b8 !important; border-top: 1px solid rgba(255, 255, 255, 0.09) !important; }
 /* [NX-HOLO-UNIFY-V3-BIT] */
