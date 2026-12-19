@@ -51,6 +51,27 @@
 }
 </style>
   <link rel="stylesheet" href="static/css/nx_kart_standart.css">
+<style id="nx-tek-standart-override">
+  html, body {
+    background: radial-gradient(circle at 50% 18%, #0e2b23 0%, #05110e 52%, #020806 100%) !important;
+    background-color: #05110e !important;
+  }
+  /* Giris kartlarini (Devam Et & + Yeni Uye) 340x214 (CR80 1.586:1) tek olcuye sabitle */
+  [class*="card"]:has(> *), .nx-card, .auth-card, .login-card, .gate-card, .role-card {
+    max-width: 340px !important;
+  }
+  #gateGrid > *, .gate-grid > *, .auth-cards > *, .entry-cards > *, .login-cards > * {
+    width: 340px !important;
+    min-width: 300px !important;
+    max-width: 340px !important;
+    height: 214px !important;
+    min-height: 214px !important;
+    max-height: 214px !important;
+    aspect-ratio: 1.586 / 1 !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(52, 211, 153, 0.28) !important;
+  }
+</style>
 </head>
 <body>
   <main class="nx-a5-wrap">
