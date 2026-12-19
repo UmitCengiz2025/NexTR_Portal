@@ -134,6 +134,8 @@
 </script>
 
 
+
+
 <style id="nx-tek-standart-override">
   html, body {
     background: radial-gradient(circle at 50% 18%, #0e2b23 0%, #05110e 52%, #020806 100%) !important;
@@ -142,34 +144,32 @@
 </style>
 <script id="nx-kart-olcu-zorla">
 (function(){
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function(regs){
-      regs.forEach(function(r){ r.update(); });
-    });
-  }
   function hizala(){
     document.querySelectorAll('div, button, a').forEach(function(el){
       var t = (el.textContent || '').trim();
       if ((t.startsWith('Devam Et') || t.startsWith('+ Yeni Üye')) && t.length < 90 && el.children.length >= 1) {
-        el.style.setProperty('width', '340px', 'important');
-        el.style.setProperty('min-width', '340px', 'important');
-        el.style.setProperty('max-width', '340px', 'important');
-        el.style.setProperty('height', '214px', 'important');
-        el.style.setProperty('min-height', '214px', 'important');
-        el.style.setProperty('max-height', '214px', 'important');
-        el.style.setProperty('border-radius', '16px', 'important');
+        el.style.setProperty('width', '238px', 'important');
+        el.style.setProperty('min-width', '238px', 'important');
+        el.style.setProperty('max-width', '238px', 'important');
+        el.style.setProperty('height', '150px', 'important');
+        el.style.setProperty('min-height', '150px', 'important');
+        el.style.setProperty('max-height', '150px', 'important');
+        el.style.setProperty('border-radius', '14px', 'important');
         var p = el.parentElement;
         if (p) {
           p.style.setProperty('display', 'flex', 'important');
           p.style.setProperty('flex-wrap', 'wrap', 'important');
           p.style.setProperty('justify-content', 'center', 'important');
-          p.style.setProperty('gap', '20px', 'important');
-          p.style.setProperty('max-width', '760px', 'important');
+          p.style.setProperty('gap', '14px', 'important');
+          p.style.setProperty('max-width', '510px', 'important');
           p.style.setProperty('width', '100%', 'important');
+          p.style.setProperty('margin', '0 auto', 'important');
           var gp = p.parentElement;
           if (gp && gp.tagName !== 'BODY') {
-            gp.style.setProperty('max-width', '780px', 'important');
-            gp.style.setProperty('width', 'min(780px, 94vw)', 'important');
+            gp.style.setProperty('max-width', '560px', 'important');
+            gp.style.setProperty('width', 'min(560px, 94vw)', 'important');
+            gp.style.setProperty('padding', '32px 24px', 'important');
+            gp.style.setProperty('margin', '0 auto', 'important');
           }
         }
       }
