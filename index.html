@@ -146,64 +146,37 @@
 
 
 
+
+
 <style id="nx-tek-standart-override">
-  html, body {
-    background: radial-gradient(circle at 50% 18%, #0e2b23 0%, #05110e 52%, #020806 100%) !important;
-    background-color: #05110e !important;
+  .gate-orb, .holo-orb, .card-orb, .orb, [class*="orb"], [class*="seal"] {
+    opacity: 1 !important;
   }
 </style>
 <script id="nx-kart-olcu-zorla">
 (function(){
-  var OPAK_HOLO = 'linear-gradient(135deg, #38bdf8 0%, #2dd4bf 36%, #c084fc 70%, #fbbf24 100%)';
-  function hizala(){
-    document.querySelectorAll('div, button, a').forEach(function(el){
-      var t = (el.textContent || '').trim();
-      if ((t.startsWith('Devam Et') || t.startsWith('+ Yeni Üye')) && t.length < 90 && el.children.length >= 1) {
-        el.style.setProperty('width', '238px', 'important');
-        el.style.setProperty('min-width', '238px', 'important');
-        el.style.setProperty('max-width', '238px', 'important');
-        el.style.setProperty('height', '150px', 'important');
-        el.style.setProperty('min-height', '150px', 'important');
-        el.style.setProperty('max-height', '150px', 'important');
-        el.style.setProperty('border-radius', '14px', 'important');
-        el.style.setProperty('box-sizing', 'border-box', 'important');
-        el.querySelectorAll('*').forEach(function(sub){
-          var r = sub.getBoundingClientRect();
-          var cs = getComputedStyle(sub);
-          if (r.width >= 20 && r.width <= 58 && Math.abs(r.width - r.height) <= 5 && (cs.borderRadius.indexOf('50%') !== -1 || parseFloat(cs.borderRadius) >= 12)) {
-            sub.style.setProperty('opacity', '1', 'important');
-            sub.style.setProperty('background', OPAK_HOLO, 'important');
-            sub.style.setProperty('background-image', OPAK_HOLO, 'important');
-            sub.style.setProperty('background-color', '#2dd4bf', 'important');
-            sub.style.setProperty('box-shadow', '0 0 18px rgba(56,189,248,0.45), inset 0 0 0 1.5px rgba(255,255,255,0.7)', 'important');
-          }
-        });
-        var p = el.parentElement;
-        if (p) {
-          p.style.setProperty('display', 'flex', 'important');
-          p.style.setProperty('flex-wrap', 'wrap', 'important');
-          p.style.setProperty('justify-content', 'center', 'important');
-          p.style.setProperty('gap', '14px', 'important');
-          p.style.setProperty('max-width', '500px', 'important');
-          p.style.setProperty('width', '100%', 'important');
-          p.style.setProperty('margin', '0 auto', 'important');
-          var gp = p.parentElement;
-          if (gp && gp.tagName !== 'BODY') {
-            gp.style.setProperty('max-width', '560px', 'important');
-            gp.style.setProperty('width', 'min(560px, 94vw)', 'important');
-            gp.style.setProperty('padding', '32px 24px', 'important');
-            gp.style.setProperty('margin', '0 auto', 'important');
-            gp.style.setProperty('box-sizing', 'border-box', 'important');
-          }
+  var OPAK = 'linear-gradient(135deg, #38bdf8 0%, #2dd4bf 36%, #c084fc 70%, #fbbf24 100%)';
+  function opakYap(){
+    document.querySelectorAll('div, span').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var cs = getComputedStyle(el);
+      if (r.width >= 22 && r.width <= 56 && Math.abs(r.width - r.height) <= 4 && (cs.borderRadius.indexOf('50%') !== -1 || parseFloat(cs.borderRadius) >= 13)) {
+        // Sadece giris kartlari icindeki yuvarlak rozetlere uygula
+        var kart = el.closest('div, button, a');
+        if (kart && (kart.textContent.indexOf('Devam Et') !== -1 || kart.textContent.indexOf('+ Yeni Üye') !== -1)) {
+          el.style.setProperty('opacity', '1', 'important');
+          el.style.setProperty('background', OPAK, 'important');
+          el.style.setProperty('background-image', OPAK, 'important');
+          el.style.setProperty('background-color', '#2dd4bf', 'important');
+          el.style.setProperty('box-shadow', '0 0 16px rgba(56,189,248,0.45), inset 0 0 0 1.5px rgba(255,255,255,0.75)', 'important');
         }
       }
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hizala);
-  else hizala();
-  setTimeout(hizala, 100);
-  setTimeout(hizala, 400);
-  setTimeout(hizala, 1000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', opakYap);
+  else opakYap();
+  setTimeout(opakYap, 120);
+  setTimeout(opakYap, 500);
 })();
 </script>
 </body>
