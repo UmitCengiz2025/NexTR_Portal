@@ -3626,3 +3626,44 @@ html[data-theme="dark"] #sudHubSimgeHost {
   -webkit-backdrop-filter: blur(12px) !important;
 }
 /* [NX-HOLO-UNIFY-V2-BIT] */
+
+/* [NX-HOLO-UNIFY-V3-BAS] */
+.nx-welcome-logo,
+.nx-sck-holo-pul {
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  background: radial-gradient(circle at 32% 28%, #ddd6fe 0%, #93c5fd 38%, #67e8f9 68%, #312e81 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.65) !important;
+}
+.nx-sck-holo-pul::before,
+.nx-sck-holo-pul::after {
+  display: none !important;
+  content: none !important;
+}
+.nx-sck-holo-pul span {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+.nx-welcome-holo-kart,
+.nx-secili-cihaz-kart {
+  width: 100% !important;
+  max-width: 340px !important;
+  min-height: 126px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(74, 222, 128, 0.28) !important;
+  background: rgba(11, 21, 16, 0.82) !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .nx-a5-sec,
+html[data-theme="dark"] .nx-ico-grup-kutu,
+html[data-theme="dark"] .nx-ico-detay,
+html[data-theme="dark"] #yerelSimgeHost,
+html[data-theme="dark"] #sudHubSimgeHost {
+  background: rgba(11, 21, 16, 0.86) !important;
+  border-color: rgba(74, 222, 128, 0.24) !important;
+}
+/* [NX-HOLO-UNIFY-V3-BIT] */
