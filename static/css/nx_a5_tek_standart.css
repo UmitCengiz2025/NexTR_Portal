@@ -3325,3 +3325,304 @@ a:hover {
       max-height: 74px !important;
     }
   }
+
+/* [NX-WELCOME-SYNC-V1-BAS] */
+.nx-welcome-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99990 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  background: radial-gradient(circle at 50% 42%, rgba(16, 36, 26, 0.94), rgba(6, 12, 10, 0.98)) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.nx-welcome-card {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(560px, 94vw) !important;
+  max-width: 560px !important;
+  padding: 34px 32px 28px !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(74, 222, 128, 0.24) !important;
+  background: rgba(11, 21, 16, 0.88) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+  text-align: center !important;
+  color: #f8fafc !important;
+  box-sizing: border-box !important;
+}
+.nx-welcome-logo, .nx-logo-seal {
+  position: relative !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 30%, rgba(196, 181, 253, 0.88), rgba(125, 211, 252, 0.58) 62%, rgba(30, 41, 59, 0.96)) !important;
+  box-shadow: 0 0 26px rgba(139, 92, 246, 0.42), inset 0 0 12px rgba(255, 255, 255, 0.35) !important;
+}
+.nx-welcome-logo {
+  width: 98px !important;
+  height: 98px !important;
+  margin: 0 auto 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+.nx-welcome-logo img {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 68px !important;
+  height: 68px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+.nx-welcome-baslik {
+  margin: 0 0 10px !important;
+  font-size: 1.48rem !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+}
+.nx-welcome-alt {
+  margin: 0 auto 24px !important;
+  max-width: 440px !important;
+  font-size: 0.88rem !important;
+  line-height: 1.5 !important;
+  color: #cbd5e1 !important;
+}
+.nx-welcome-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin-bottom: 20px !important;
+  width: 100% !important;
+}
+/* Hem giriş kartları hem içerideki tüm seçili modül kartları aynı koyu saydam cam ve ölçüde */
+.nx-welcome-holo-kart,
+.nx-secili-cihaz-kart,
+.nx-ico-detay .nx-secili-cihaz-kart,
+#sudHubSimgeHost .nx-secili-cihaz-kart,
+#yerelSimgeHost .nx-secili-cihaz-kart {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 340px !important;
+  min-height: 126px !important;
+  padding: 15px 16px 12px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(74, 222, 128, 0.24) !important;
+  background: rgba(11, 21, 16, 0.76) !important;
+  background-image: none !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45) !important;
+  text-align: left !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+}
+.nx-sck-holo-ust {
+  opacity: 0.22 !important;
+}
+/* Kart üzerindeki hologram daireler opak ve üst logonun hologram fonuyla birebir aynı */
+.nx-sck-holo-pul {
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  background: radial-gradient(circle at 35% 30%, rgba(196, 181, 253, 0.95), rgba(125, 211, 252, 0.78) 62%, rgba(30, 41, 59, 0.98)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.5) !important;
+}
+.nx-sck-holo-pul span {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+.nx-secili-cihaz-kart .nx-sck-ust {
+  padding-right: 44px !important;
+}
+.nx-secili-cihaz-kart .nx-sck-baslik {
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+.nx-secili-cihaz-kart .nx-sck-alt {
+  margin-top: 4px !important;
+  font-size: 0.78rem !important;
+  color: #cbd5e1 !important;
+}
+.nx-secili-cihaz-kart .nx-sck-aciklama {
+  font-size: 0.78rem !important;
+  color: #94a3b8 !important;
+  margin: 8px 0 !important;
+}
+.nx-secili-cihaz-kart .nx-sck-altbar {
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-size: 0.72rem !important;
+  color: #94a3b8 !important;
+}
+.nx-welcome-guest {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 10px 22px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #e2e8f0 !important;
+  font-size: 0.84rem !important;
+  cursor: pointer !important;
+}
+/* ç alandaki tüm gri paneller ve arka plan giriş ekranındaki koyu yeşil camla aynı olsun */
+html[data-theme="dark"] body {
+  background: radial-gradient(circle at 50% 35%, #0f2319, #060c0a) !important;
+}
+html[data-theme="dark"] .nx-a5-sec,
+html[data-theme="dark"] .nx-ico-grup-kutu,
+html[data-theme="dark"] .nx-ico-detay,
+html[data-theme="dark"] .nx-a5-card,
+html[data-theme="dark"] #sudHubSimgeHost {
+  background: rgba(11, 21, 16, 0.86) !important;
+  border-color: rgba(74, 222, 128, 0.22) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+@media (max-width: 540px) {
+  .nx-welcome-card { padding: 24px 18px 20px !important; }
+  .nx-welcome-grid { grid-template-columns: 1fr !important; }
+}
+/* [NX-WELCOME-SYNC-V1-BIT] */
+
+/* [NX-HOLO-UNIFY-V2-BAS] */
+/* 1) Karsilama ekrani ve kart olculeri */
+.nx-welcome-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99990 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  background: radial-gradient(circle at 50% 42%, rgba(16, 36, 26, 0.94), rgba(6, 12, 10, 0.98)) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.nx-welcome-card {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(560px, 94vw) !important;
+  max-width: 560px !important;
+  padding: 34px 32px 28px !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(74, 222, 128, 0.24) !important;
+  background: rgba(11, 21, 16, 0.88) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+  text-align: center !important;
+  color: #f8fafc !important;
+}
+.nx-welcome-logo {
+  position: relative !important;
+  width: 98px !important;
+  height: 98px !important;
+  margin: 0 auto 18px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: radial-gradient(circle at 35% 30%, rgba(196, 181, 253, 0.92), rgba(125, 211, 252, 0.68) 62%, rgba(30, 41, 59, 0.98)) !important;
+  box-shadow: 0 0 28px rgba(139, 92, 246, 0.48), inset 0 0 12px rgba(255, 255, 255, 0.4) !important;
+  overflow: hidden !important;
+}
+.nx-welcome-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin-bottom: 20px !important;
+  width: 100% !important;
+}
+
+/* 2) Kart uzerindeki hologram daireler (GIRIS, +UYE, CIHAZ vb.) opak ve ust logo fonuyla ayni */
+.nx-sck-holo-pul {
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  background: radial-gradient(circle at 35% 30%, rgba(196, 181, 253, 0.95), rgba(125, 211, 252, 0.78) 62%, rgba(30, 41, 59, 0.98)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.55), inset 0 0 8px rgba(255, 255, 255, 0.55) !important;
+}
+.nx-sck-holo-pul span {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+/* 3) Hem giris kartlari hem icerideki tum secili modul kartlari ayni koyu saydam cam ve olcude */
+.nx-welcome-holo-kart,
+.nx-secili-cihaz-kart,
+.nx-ico-detay .nx-secili-cihaz-kart,
+#sudHubSimgeHost .nx-secili-cihaz-kart,
+#yerelSimgeHost .nx-secili-cihaz-kart {
+  position: relative !important;
+  width: min(340px, 92vw) !important;
+  max-width: 340px !important;
+  min-height: 126px !important;
+  padding: 15px 16px 12px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(74, 222, 128, 0.25) !important;
+  background: rgba(11, 21, 16, 0.78) !important;
+  background-image: none !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48) !important;
+  text-align: left !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+}
+.nx-welcome-holo-kart {
+  width: 100% !important;
+}
+.nx-sck-holo-ust {
+  opacity: 0.18 !important;
+}
+.nx-secili-cihaz-kart .nx-sck-baslik {
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+.nx-secili-cihaz-kart .nx-sck-alt {
+  margin-top: 4px !important;
+  font-size: 0.78rem !important;
+  color: #cbd5e1 !important;
+}
+.nx-secili-cihaz-kart .nx-sck-aciklama {
+  font-size: 0.78rem !important;
+  color: #94a3b8 !important;
+  margin: 8px 0 !important;
+}
+.nx-secili-cihaz-kart .nx-sck-altbar {
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-size: 0.72rem !important;
+  color: #94a3b8 !important;
+}
+
+/* 4) Ic alandaki gri panelleri giris ekranindaki koyu cam rengi ve opakligina esitle */
+html[data-theme="dark"] body {
+  background: radial-gradient(circle at 50% 35%, #0f2319, #060c0a) !important;
+}
+html[data-theme="dark"] .nx-a5-sec,
+html[data-theme="dark"] .nx-ico-grup-kutu,
+html[data-theme="dark"] .nx-ico-detay,
+html[data-theme="dark"] .nx-a5-card,
+html[data-theme="dark"] #sudHubSimgeHost {
+  background: rgba(11, 21, 16, 0.86) !important;
+  border-color: rgba(74, 222, 128, 0.22) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+/* [NX-HOLO-UNIFY-V2-BIT] */

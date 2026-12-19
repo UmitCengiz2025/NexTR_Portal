@@ -106,7 +106,7 @@
       return;
     }
 
-    var odyMi = odyolojiHostMu() || Boolean(document.getElementById("sudHubSimgeHost"));
+    var odyMi = odyolojiHostMu();
     var baslik = odyMi ? "Sudeloji Klinik Odyoloji" : "NexTR Dijital Ekosistem";
     var wlcUid = String(Date.now()).slice(-6);
     function holoGradSvg(ic, gradId) {

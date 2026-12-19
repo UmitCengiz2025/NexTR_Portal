@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-19T13:33:50Z",
+  "guncelleme_utc": "2026-12-19T15:04:06Z",
   "canli_maclar": [
     {
       "mac_kodu": "Adana-A1-K3",
@@ -51,7 +51,7 @@
     },
     {
       "mac_kodu": "Adana-A4-K6",
-      "mac": "4. Ayak • #1 AKERBEY (Benter:%25.1 | AGF:%24), #6 NAHİT ABİ (Benter:%25.0 | AGF:%25), #2 ALTINBORA (Benter:%24.4 | AGF:%23), #7 NALIN SESİ (Benter:%15.0 | AGF:%14)",
+      "mac": "4. Ayak • #6 NAHİT ABİ (Benter:%26.5 | AGF:%25), #1 AKERBEY (Benter:%24.5 | AGF:%24), #2 ALTINBORA (Benter:%23.8 | AGF:%23), #7 NALIN SESİ (Benter:%14.6 | AGF:%14)",
       "brans": "Adana",
       "turnuva": "1400m Kum",
       "canli_mi": true,
@@ -59,9 +59,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 25.0,
+      "konsensus_p": 26.5,
       "piyasa_p": 25.0,
-      "ev_pct": 0.0,
+      "ev_pct": 1.5,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
@@ -226,8 +226,8 @@
       "kombinasyon_sayisi": 4,
       "yatirilan_tl": 10.0,
       "kupon_tutma_pct": 45.69,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
+      "tutulan_ayak_sayisi": 1,
+      "cozulen_ayak_sayisi": 1,
       "durum": "ACIK",
       "ikramiye_tl": 0.0,
       "net_kar_tl": 0.0,
@@ -246,8 +246,8 @@
             "#2 MADAM ORACLE (Benter:%7.4 | AGF:%9)"
           ],
           "benter_p": 0.9193,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAZANDI",
+          "kazanan_at": "#4 GENERAL BRIELLA (Gny:1.10)"
         },
         {
           "ayak_no": 2,
@@ -295,76 +295,6 @@
             "#7 YENERSULTAN (Benter:%29.8 | AGF:%23)"
           ],
           "benter_p": 0.2982,
-          "durum": "ACIK",
-          "kazanan_at": ""
-        }
-      ],
-      "kupon_baslik": "TJK · Adana TEK_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-TEK-1219-ADAN-K4",
-      "olusturma_ts": 1797660885.8538997,
-      "tarih_iso": "2026-12-19",
-      "tarih_str": "19.12.2026 09:14:45",
-      "hipodrom": "Adana",
-      "kupon_modu": "TEK_GANYAN",
-      "kombinasyon_sayisi": 1,
-      "yatirilan_tl": 5.0,
-      "kupon_tutma_pct": 35.01,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": 0.0,
-      "ort_brier_benter": null,
-      "cozum_zamani": "",
-      "oyun_turu": "TEK_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 4,
-          "saat": "16:00",
-          "ayak_tipi": "BANKO_TEK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#2 MİRZACAN (Benter:%35.0 | AGF:%27)"
-          ],
-          "benter_p": 0.3501,
-          "durum": "ACIK",
-          "kazanan_at": ""
-        }
-      ],
-      "kupon_baslik": "TJK · Adana TEK_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-TEK-1219-ADAN-K7",
-      "olusturma_ts": 1797660218.1996863,
-      "tarih_iso": "2026-12-19",
-      "tarih_str": "19.12.2026 09:03:38",
-      "hipodrom": "Adana",
-      "kupon_modu": "TEK_GANYAN",
-      "kombinasyon_sayisi": 1,
-      "yatirilan_tl": 5.0,
-      "kupon_tutma_pct": 27.76,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": 0.0,
-      "ort_brier_benter": null,
-      "cozum_zamani": "",
-      "oyun_turu": "TEK_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 7,
-          "saat": "17:30",
-          "ayak_tipi": "BANKO_TEK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#4 GENERAL BRIELLA (Benter:%27.8 | AGF:%20)"
-          ],
-          "benter_p": 0.2776,
           "durum": "ACIK",
           "kazanan_at": ""
         }
@@ -525,8 +455,8 @@
       "kombinasyon_sayisi": 24,
       "yatirilan_tl": 36.0,
       "kupon_tutma_pct": 1.8,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
+      "tutulan_ayak_sayisi": 1,
+      "cozulen_ayak_sayisi": 3,
       "durum": "ACIK",
       "ikramiye_tl": 0.0,
       "net_kar_tl": 0.0,
@@ -545,8 +475,8 @@
             "#3 BAY ARAZ (Benter:%15.0 | AGF:%0)"
           ],
           "benter_p": 0.309,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAYBETTI",
+          "kazanan_at": "#5 ÖZGÜNALP (Gny:4.35)"
         },
         {
           "ayak_no": 2,
@@ -559,8 +489,8 @@
             "#7 NALIN SESİ (Benter:%14.9 | AGF:%0)"
           ],
           "benter_p": 0.3013,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAYBETTI",
+          "kazanan_at": "#8 YÜKENOĞLU (Gny:12.85)"
         },
         {
           "ayak_no": 3,
@@ -573,8 +503,8 @@
             "#2 MADAM ORACLE (Benter:%21.2 | AGF:%0)"
           ],
           "benter_p": 0.4901,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAZANDI",
+          "kazanan_at": "#4 GENERAL BRIELLA (Gny:1.10)"
         },
         {
           "ayak_no": 4,
@@ -604,8 +534,8 @@
       "kombinasyon_sayisi": 12,
       "yatirilan_tl": 24.0,
       "kupon_tutma_pct": 5.82,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
+      "tutulan_ayak_sayisi": 1,
+      "cozulen_ayak_sayisi": 2,
       "durum": "ACIK",
       "ikramiye_tl": 0.0,
       "net_kar_tl": 0.0,
@@ -624,8 +554,8 @@
             "#7 NALIN SESİ (Benter:%14.9 | AGF:%0)"
           ],
           "benter_p": 0.3013,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAYBETTI",
+          "kazanan_at": "#8 YÜKENOĞLU (Gny:12.85)"
         },
         {
           "ayak_no": 2,
@@ -638,8 +568,8 @@
             "#2 MADAM ORACLE (Benter:%21.2 | AGF:%0)"
           ],
           "benter_p": 0.4901,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAZANDI",
+          "kazanan_at": "#4 GENERAL BRIELLA (Gny:1.10)"
         },
         {
           "ayak_no": 3,
@@ -1120,6 +1050,76 @@
       "kupon_baslik": "TJK · Adana CIFTE"
     },
     {
+      "kupon_no": "TJK-TEK-1219-ADAN-K4",
+      "olusturma_ts": 1797660885.8538997,
+      "tarih_iso": "2026-12-19",
+      "tarih_str": "19.12.2026 09:14:45",
+      "hipodrom": "Adana",
+      "kupon_modu": "TEK_GANYAN",
+      "kombinasyon_sayisi": 1,
+      "yatirilan_tl": 5.0,
+      "kupon_tutma_pct": 35.01,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 1,
+      "durum": "KAYBETTI",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": -5.0,
+      "ort_brier_benter": 0.1226,
+      "cozum_zamani": "19.12.2026 16:46",
+      "oyun_turu": "TEK_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 4,
+          "saat": "16:00",
+          "ayak_tipi": "BANKO_TEK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#2 MİRZACAN (Benter:%35.0 | AGF:%27)"
+          ],
+          "benter_p": 0.3501,
+          "durum": "KAYBETTI",
+          "kazanan_at": "#7 ÇİRKİN VE GÜZEL (Gny:4.25)"
+        }
+      ],
+      "kupon_baslik": "TJK · Adana TEK_GANYAN"
+    },
+    {
+      "kupon_no": "TJK-TEK-1219-ADAN-K7",
+      "olusturma_ts": 1797660218.1996863,
+      "tarih_iso": "2026-12-19",
+      "tarih_str": "19.12.2026 09:03:38",
+      "hipodrom": "Adana",
+      "kupon_modu": "TEK_GANYAN",
+      "kombinasyon_sayisi": 1,
+      "yatirilan_tl": 5.0,
+      "kupon_tutma_pct": 27.76,
+      "tutulan_ayak_sayisi": 1,
+      "cozulen_ayak_sayisi": 1,
+      "durum": "KAZANDI",
+      "ikramiye_tl": 5.5,
+      "net_kar_tl": 0.5,
+      "ort_brier_benter": 0.5219,
+      "cozum_zamani": "19.12.2026 17:44",
+      "oyun_turu": "TEK_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 7,
+          "saat": "17:30",
+          "ayak_tipi": "BANKO_TEK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#4 GENERAL BRIELLA (Benter:%27.8 | AGF:%20)"
+          ],
+          "benter_p": 0.2776,
+          "durum": "KAZANDI",
+          "kazanan_at": "#4 GENERAL BRIELLA (Gny:1.10)"
+        }
+      ],
+      "kupon_baslik": "TJK · Adana TEK_GANYAN"
+    },
+    {
       "kupon_no": "TJK-TEK-1218-ANTA-K6",
       "olusturma_ts": 1797589937.9080462,
       "tarih_iso": "2026-12-18",
@@ -1157,17 +1157,17 @@
   ],
   "kasa_ozeti": {
     "hesap_sahibi": "NexTR.tr",
-    "bakiye_tl": 7386.35,
-    "net_kar_tl": -2308.65,
-    "beklenen_kazanc_tl": 305.0,
-    "beklenen_getiri_tl": 305.0,
-    "sonuclanan_kazanc_tl": 0,
-    "sonuclanan_kayip_tl": -15.0,
-    "sonuclanan_net_tl": -2308.65,
-    "acik_kupon_sayisi": 18,
-    "sonuclanan_sayisi": 2,
-    "kazanan_sayisi": 19,
-    "kaybeden_sayisi": 121,
+    "bakiye_tl": 7391.85,
+    "net_kar_tl": -2313.15,
+    "beklenen_kazanc_tl": 295.0,
+    "beklenen_getiri_tl": 295.0,
+    "sonuclanan_kazanc_tl": 0.5,
+    "sonuclanan_kayip_tl": -20.0,
+    "sonuclanan_net_tl": -2313.15,
+    "acik_kupon_sayisi": 16,
+    "sonuclanan_sayisi": 4,
+    "kazanan_sayisi": 20,
+    "kaybeden_sayisi": 122,
     "iade_sayisi": 0
   }
 }

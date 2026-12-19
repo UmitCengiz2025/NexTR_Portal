@@ -822,3 +822,21 @@ oscStilOku: _s("oscStilOku"), oscStilAyarla: _s("oscStilAyarla"), oscSecicileriB
 if (doc.readyState === "loading") on(doc, "DOMContentLoaded", kur); else kur();
 _altModulleriSiraliYukle();
 })(window);
+
+/* [NX-HOST-BRAND-FIX-V1] */
+(function(){
+  function _nxHostBrandSync(){
+    var h = String((window.location && window.location.hostname) || "").toLowerCase();
+    var odyMi = (h === "odyoloji.nextr.tr" || h === "sudeloji.nextr.tr");
+    if (!odyMi) {
+      var b = document.querySelector(".nx-a5-brand");
+      if (b && b.textContent.indexOf("odyoloji.nextr.tr") !== -1) b.textContent = "nextr.tr";
+      var wb = document.getElementById("nxWlcBaslik");
+      if (wb && wb.textContent.indexOf("Sudeloji") !== -1) wb.textContent = "NexTR Dijital Ekosistem";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _nxHostBrandSync);
+  else _nxHostBrandSync();
+  setTimeout(_nxHostBrandSync, 150);
+  setTimeout(_nxHostBrandSync, 600);
+})();
