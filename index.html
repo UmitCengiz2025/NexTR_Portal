@@ -136,6 +136,8 @@
 
 
 
+
+
 <style id="nx-tek-standart-override">
   html, body {
     background: radial-gradient(circle at 50% 18%, #0e2b23 0%, #05110e 52%, #020806 100%) !important;
@@ -144,6 +146,20 @@
 </style>
 <script id="nx-kart-olcu-zorla">
 (function(){
+  // Eski Service Worker onbellegini bir kez temizle ve guncel surumu yukle
+  if ('caches' in window && !sessionStorage.getItem('nx_sw_cleared_v3')) {
+    sessionStorage.setItem('nx_sw_cleared_v3', '1');
+    caches.keys().then(function(keys){
+      return Promise.all(keys.map(function(k){ return caches.delete(k); }));
+    }).then(function(){
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs){
+          regs.forEach(function(r){ r.unregister(); });
+          location.reload(true);
+        });
+      }
+    });
+  }
   function hizala(){
     document.querySelectorAll('div, button, a').forEach(function(el){
       var t = (el.textContent || '').trim();
@@ -177,8 +193,8 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hizala);
   else hizala();
-  setTimeout(hizala, 120);
-  setTimeout(hizala, 500);
+  setTimeout(hizala, 100);
+  setTimeout(hizala, 450);
 })();
 </script>
 </body>
