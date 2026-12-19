@@ -52,21 +52,7 @@
 </style>
   <link rel="stylesheet" href="static/css/nx_kart_standart.css">
 
-<style id="nx-tek-standart-override">
-  html, body {
-    background: radial-gradient(circle at 50% 18%, #0e2b23 0%, #05110e 52%, #020806 100%) !important;
-    background-color: #05110e !important;
-  }
-  .nx-entry-card, .sud-entry-card, .entry-card, .giris-kart {
-    width: 340px !important;
-    min-width: 320px !important;
-    max-width: 92vw !important;
-    height: 214px !important;
-    min-height: 214px !important;
-    border-radius: 16px !important;
-    border: 1px solid rgba(52, 211, 153, 0.28) !important;
-  }
-</style>
+
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -144,6 +130,54 @@
   }
   esitle(); setTimeout(esitle, 150); setTimeout(esitle, 600);
   new MutationObserver(esitle).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+<style id="nx-tek-standart-override">
+  html, body {
+    background: radial-gradient(circle at 50% 18%, #0e2b23 0%, #05110e 52%, #020806 100%) !important;
+    background-color: #05110e !important;
+  }
+  /* Dis giris cercevesini iki 340x214 yatay karti sigdiracak sekilde genislet */
+  div:has(> div > *:contains("Devam Et")),
+  .gate-box, .auth-box, .entry-box, .login-box, .welcome-box, .nx-gate-card {
+    max-width: 780px !important;
+    width: min(780px, 94vw) !important;
+  }
+</style>
+<script id="nx-kart-olcu-zorla">
+(function(){
+  function hizala(){
+    document.querySelectorAll('div, button, a').forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if ((t.startsWith('Devam Et') || t.startsWith('+ Yeni Üye')) && t.length < 90 && el.children.length >= 1) {
+        el.style.setProperty('width', '340px', 'important');
+        el.style.setProperty('min-width', '340px', 'important');
+        el.style.setProperty('max-width', '340px', 'important');
+        el.style.setProperty('height', '214px', 'important');
+        el.style.setProperty('min-height', '214px', 'important');
+        el.style.setProperty('max-height', '214px', 'important');
+        el.style.setProperty('border-radius', '16px', 'important');
+        var p = el.parentElement;
+        if (p) {
+          p.style.setProperty('display', 'flex', 'important');
+          p.style.setProperty('flex-wrap', 'wrap', 'important');
+          p.style.setProperty('justify-content', 'center', 'important');
+          p.style.setProperty('gap', '20px', 'important');
+          p.style.setProperty('max-width', '760px', 'important');
+          p.style.setProperty('width', '100%', 'important');
+          var gp = p.parentElement;
+          if (gp && gp.tagName !== 'BODY') {
+            gp.style.setProperty('max-width', '780px', 'important');
+            gp.style.setProperty('width', 'min(780px, 94vw)', 'important');
+          }
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hizala);
+  else hizala();
+  setTimeout(hizala, 150);
+  setTimeout(hizala, 600);
 })();
 </script>
 </body>
