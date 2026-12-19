@@ -5,7 +5,7 @@
   "mt5_bagli": true,
   "hesap_canli_kar_usd": 0,
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-19T15:09:52Z",
+  "guncelleme_utc": "2026-12-19T15:12:59Z",
   "hesap_modu": "DEMO",
   "canli_hesap": false,
   "broker_stealth_kilit": true,
@@ -14358,7 +14358,7 @@
     "ok": true,
     "kaynak": "MT5_H4_CANLI_34",
     "havuz_sayisi": 33,
-    "guncelleme_utc": "2026-12-19 15:09:51 UTC",
+    "guncelleme_utc": "2026-12-19 15:12:59 UTC",
     "maks_bar": 3000,
     "carpanlar": [
       "3.5x",
