@@ -1,0 +1,14 @@
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+_ARSIV/
+_YEDEK/
+data/*.jsonl
+*.session
+*.log
+*.pem
+*.key
+__pycache__/
+tek*.py
