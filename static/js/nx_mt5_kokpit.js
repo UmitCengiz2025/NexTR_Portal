@@ -731,7 +731,13 @@
     var simdi = new Date();
     var tatilMi = (simdi.getUTCDay() === 0 || simdi.getUTCDay() === 6);
     var topDk = ((simdi.getUTCHours() + 2) % 24) * 60 + simdi.getUTCMinutes();
-    var sol = liste.slice(0, 17), sag = liste.slice(17, 33);
+    var sabitSira = ["USTEC","USDCHF","EURUSD","XAUUSD","USDCAD","CADCHF","CHFJPY","EURCAD","GBPCAD","US500","EURJPY","GBPUSD","AUDUSD","AUDCAD","GBPJPY","NZDUSD","AUDJPY","GBPNZD","NZDCHF","AUDNZD","AUDCHF","EURCHF","GBPAUD","EURNZD","CADJPY","NZDCAD","EURAUD","GBPCHF","EURGBP","NZDJPY","UK100","USDJPY","DE40"];
+    var sirali = liste.slice().sort(function (a, b) {
+      var ia = sabitSira.indexOf(String(a.sembol || a.mac_kodu || "").toUpperCase());
+      var ib = sabitSira.indexOf(String(b.sembol || b.mac_kodu || "").toUpperCase());
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
+    var sol = sirali.slice(0, 17), sag = sirali.slice(17, 33);
     var baslik = '<div style="display:grid;grid-template-columns:64px 16px 1fr 78px 92px 1fr;gap:6px;padding:4px 6px;color:#64748b;font-size:10.5px;border-bottom:1px solid #1e293b;"><span>SEMBOL</span><span></span><span>SINYAL &amp; FAZ</span><span>EV %</span><span>KAR / SPR</span><span>SEANS (24S)</span></div>';
 
     grid.innerHTML =
@@ -747,7 +753,7 @@
       ? ["", "http://127.0.0.1:5000", "https://nextr.tr"]
       : ["https://nextr.tr", "http://127.0.0.1:5000"];
     var adaylar = apiBases.map(function (b) {
-      return { url: b + "/api/mt5/kokpit-paket", kaynak: b.indexOf("api.nextr.tr") !== -1 ? "CANLI (api.nextr.tr)" : "CANLI (:5000)", canli: true };
+      return { url: b + "/api/mt5/public-hud-ozet", kaynak: b.indexOf("api.nextr.tr") !== -1 ? "CANLI (api.nextr.tr)" : "CANLI (:5000)", canli: false };
     }).concat([
       { url: "mt5_snapshot.json", kaynak: "SNAPSHOT", canli: false },
       { url: "mt5/mt5_snapshot.json", kaynak: "SNAPSHOT", canli: false },
