@@ -137,7 +137,7 @@
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">MT5 Konsol · Pisagor v33.19</span>
+          <span class="nx-a5-brand">MT5 Konsol · Pisagor v33.20</span>
           <span class="nx-a5-subtitle">33 Varlık 4H Matris · Dinamik Rejim · Hayalet TP/SL</span>
         </div>
       </div>
@@ -335,7 +335,33 @@
   </main>
 
   <script>
-  (function () {
+  (
+function _nxDedupeVeSirala33(liste) {
+  if (!Array.isArray(liste)) return [];
+  const harita = new Map();
+  for (const r of liste) {
+    if (!r || typeof r !== "object") continue;
+    const sym = String(r.sembol || r.symbol || "").trim().toUpperCase();
+    if (!sym) continue;
+    const yHam = String(r.yon || r.sinyal || "FLAT").toUpperCase();
+    const karar = String(r.karar || r.gercek_karar || "");
+    const yon = (yHam.includes("FLAT") || karar.toUpperCase().includes("FLAT") || (yHam !== "BUY" && yHam !== "SELL")) ? "FLAT" : yHam;
+    const sira = Number.isFinite(Number(r.hud_sira)) ? Number(r.hud_sira) : 999;
+    const temiz = Object.assign({}, r, {
+      sembol: sym,
+      yon: yon,
+      sinyal: yon,
+      hud_sira: sira,
+      karar: yon === "FLAT" ? "BEKLE (FLAT - Yön Yok)" : karar
+    });
+    if (!harita.has(sym) || sira < harita.get(sym).hud_sira) {
+      harita.set(sym, temiz);
+    }
+  }
+  return Array.from(harita.values()).sort((a, b) => a.hud_sira - b.hud_sira).slice(0, 33);
+}
+
+function () {
     "use strict";
     var snap = null;
     var aktifTab = "matris";
