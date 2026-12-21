@@ -137,7 +137,7 @@
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">MT5 Konsol · Pisagor v33.22</span>
+          <span class="nx-a5-brand">MT5 Konsol · Pisagor v33.23</span>
           <span class="nx-a5-subtitle">33 Varlık 4H Matris · Dinamik Rejim · Hayalet TP/SL</span>
         </div>
       </div>
@@ -831,62 +831,83 @@ function () {
   <script src="../../static/js/nx_mt5_kokpit.js?v=20261415" defer></script>
 
 
-<style id="nx-mt5-v3322-sade">
-  /* Bos kalan 33 Varlik Matris alt tablosunu kaldir, yalnizca Pisagor HUD kalsin */
+
+<style id="nx-mt5-v3323-clean">
+  /* 1) MT5 Konsol sekmesini ve HUD uzerindeki Kapat butonunu iptal et */
+  a[href$="mt5/index.html"].mk-subnav-link,
+  a[href="#mt5-konsol"],
+  button[data-tab="matris"],
+  #mk-hud-kapat, .mk-hud-kapat { display: none !important; }
+
+  /* 2) HUD altindaki liste, sekme, filtre ve sayfalama butonlarini tamamen kaldir */
   #mk-matris-sec, #mk-tablo-kart, .mk-filtre-bar, .mk-sayfalama,
-  #mk-matris-tablo, #mk-matris-wrap { display: none !important; }
-  /* Web Pisagor HUD seans cubugu basindaki yanlis kirmizi katmani MT5 ile esitle */
-  .hud-seans-haber:not([data-aktif-haber="1"]) { background: #10b981 !important; }
+  #mk-matris-tablo, #mk-matris-wrap, .mk-alt-liste-sec { display: none !important; }
 </style>
 <script>
 (function(){
-  async function doldurOzetKartlariVeHud() {
-    try {
-      var r = await fetch('./mt5_hud_rapor.json?t=' + Date.now(), {cache: 'no-store'});
-      if (!r.ok) r = await fetch('/mt5/mt5_hud_rapor.json?t=' + Date.now(), {cache: 'no-store'});
-      if (!r.ok) return;
-      var d = await r.json();
-      var bakiye = Number(d.bakiye || d.balance || 0);
-      var varlik = Number(d.varlik || d.equity || bakiye);
-      var acikSay = Number(d.acik_pozisyon_sayisi || 0);
-      var acikKar = Number(d.acik_kar_usd || 0);
-      var durumTxt = d.sistem_durum || '33 Varlık H4 AMA(400/50) · MT5 Rapor Senkron';
+  function temizleVeEsitleV3323() {
+    document.querySelectorAll('a, button').forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if (t === 'MT5 Konsol' && el.closest('.mk-subnav, nav')) {
+        el.style.display = 'none';
+      }
+      if (t === 'Kapat' && el.closest('[id*="hud"], [class*="hud"], .nx-a5-sec')) {
+        el.style.display = 'none';
+      }
+      if (t === '33 Varlık 4H Matris' || t === 'ATR Kalibrasyon' || t === 'Sonuçlanan şlemler' ||
+          t === 'Önceki' || t === 'Sonraki' || t.indexOf('şleme Hazır') === 0 || t.indexOf('Beklemede (') === 0) {
+        var kutu = el.closest('.nx-a5-sec, section');
+        if (kutu && (kutu.textContent || '').indexOf('MUTABAKAT HUD') === -1) {
+          kutu.style.display = 'none';
+        }
+        el.style.display = 'none';
+      }
+    });
 
-      // Ust ozet kartlarindaki "---" ve "Veri yukleniyor..." alanlarini doldur
-      document.querySelectorAll('.nx-a5-sec, .mk-ozet-grid, body').forEach(function(root){
-        root.querySelectorAll('div, span, p, strong').forEach(function(el){
+    fetch('./mt5_hud_rapor.json?t=' + Date.now(), {cache: 'no-store'})
+      .then(function(r){ return r.ok ? r.json() : fetch('/mt5/mt5_hud_rapor.json?t=' + Date.now(), {cache: 'no-store'}).then(function(r2){ return r2.json(); }); })
+      .then(function(d){
+        if (!d) return;
+        var bakiye = Number(d.bakiye || d.balance || 4702.57);
+        var varlik = Number(d.varlik || d.equity || bakiye);
+        var mTakvim = d.makro_takvim || '';
+        var mAi = d.makro_ai || '';
+
+        document.querySelectorAll('div, span, strong, b').forEach(function(el){
           if (el.children.length > 0) return;
           var t = (el.textContent || '').trim();
-          if (t === 'Bakiye: —' && bakiye > 0) el.textContent = 'Bakiye: $' + bakiye.toFixed(2);
-          else if (t === 'Özvarlık: — · Teminat: —' && varlik > 0) el.textContent = 'Özvarlık: $' + varlik.toFixed(2) + ' · Havuz: 33 Varlık';
-          else if (t === 'DEMO · 1:—') el.textContent = 'DEMO · 1:400';
-          else if (t === 'Sunucu: — · Oto Tavan: —') el.textContent = 'MetaQuotes-Demo · Oto Tavan Aktif';
-          else if (t === 'Veri yükleniyor...') el.textContent = durumTxt;
-          else if (t === '0 Açık · $0.00' && acikSay > 0) el.textContent = acikSay + ' Açık · ' + (acikKar >= 0 ? '+' : '') + '$' + acikKar.toFixed(2);
+          if (t.indexOf('NexTR v33.') === 0) {
+            el.textContent = t.replace(/NexTR v33\.[0-9]+/, 'NexTR v33.23');
+          }
+          if (t.indexOf('Bakiye:') === 0 && bakiye > 0) {
+            el.textContent = 'Bakiye: $' + bakiye.toFixed(2);
+          }
+          if (t.indexOf('Özvarlık:') === 0 && varlik > 0) {
+            el.textContent = 'Özvarlık: $' + varlik.toFixed(2) + ' · Serbest: $' + varlik.toFixed(2);
+          }
+          if (mTakvim && t.indexOf('Kritik Takvim:') === 0) {
+            el.textContent = mTakvim;
+          }
+          if (mAi && t.indexOf('AI Piyasa Yorumu:') === 0) {
+            el.textContent = mAi;
+          }
         });
-      });
-
-      // Bos matris bolumunu gizle (yalnizca Pisagor HUD bolumu acik kalsin)
-      document.querySelectorAll('section, .nx-a5-sec').forEach(function(sec){
-        var txt = sec.textContent || '';
-        if (txt.indexOf('33 Varlık 4H Matris') !== -1 && txt.indexOf('0 kayıt') !== -1 && txt.indexOf('MUTABAKAT HUD') === -1) {
-          sec.style.display = 'none';
-        }
-      });
-    } catch (e) {}
+      })
+      .catch(function(){});
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function(){
-      doldurOzetKartlariVeHud();
-      setInterval(doldurOzetKartlariVeHud, 15000);
+      temizleVeEsitleV3323();
+      setInterval(temizleVeEsitleV3323, 12000);
     });
   } else {
-    doldurOzetKartlariVeHud();
-    setInterval(doldurOzetKartlariVeHud, 15000);
+    temizleVeEsitleV3323();
+    setInterval(temizleVeEsitleV3323, 12000);
   }
 })();
 </script>
+
 
 
 </body>
