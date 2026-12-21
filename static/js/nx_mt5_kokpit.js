@@ -726,7 +726,7 @@
     if (!liste.length) return;
     var hd = veri.hesap_detay || veri.hesap || {};
     var ust = document.getElementById("nx-hud-ust-ozet");
-    if (ust) ust.textContent = "BAKIYE: $" + Number(hd.bakiye_usd || 0).toFixed(2) + " | HAVUZ: " + liste.length + " VARLIK | " + (veri.guncelleme_utc || "Snapshot");
+    if (ust) ust.textContent = "[" + (veri._hud_kaynak || "SNAPSHOT") + "] BAKIYE: $" + Number(hd.bakiye_usd || 0).toFixed(2) + " | HAVUZ: " + liste.length + " VARLIK | " + (veri.tick_zaman || veri.guncelleme_utc || "Anlık");
 
     var simdi = new Date();
     var tatilMi = (simdi.getUTCDay() === 0 || simdi.getUTCDay() === 6);
@@ -742,19 +742,36 @@
   function hudVeriCek() {
     var cached = window.__nxHudVeriState && window.__nxHudVeriState();
     if (cached) hudCiz(cached);
-    var urls = ["/api/mt5/kokpit-paket", "mt5_snapshot.json", "mt5/mt5_snapshot.json", "../mt5_snapshot.json"];
+    var isLoc = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+    var apiBases = isLoc
+      ? ["", "http://127.0.0.1:5000", "https://nextr.tr"]
+      : ["https://nextr.tr", "http://127.0.0.1:5000"];
+    var adaylar = apiBases.map(function (b) {
+      return { url: b + "/api/mt5/kokpit-paket", kaynak: b.indexOf("api.nextr.tr") !== -1 ? "CANLI (api.nextr.tr)" : "CANLI (:5000)", canli: true };
+    }).concat([
+      { url: "mt5_snapshot.json", kaynak: "SNAPSHOT", canli: false },
+      { url: "mt5/mt5_snapshot.json", kaynak: "SNAPSHOT", canli: false },
+      { url: "../mt5_snapshot.json", kaynak: "SNAPSHOT", canli: false }
+    ]);
     var idx = 0;
     function dene() {
-      if (idx >= urls.length) return;
-      fetch(urls[idx++], { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      if (idx >= adaylar.length) return;
+      var item = adaylar[idx++];
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var tm = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 2200) : null;
+      var opts = { cache: "no-store" };
+      if (item.canli) opts.credentials = "include";
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(item.url, opts)
+        .then(function (r) { if (tm) clearTimeout(tm); return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (d) {
           if (d && (Array.isArray(d.canli_maclar) || Array.isArray(d.gecit_matris))) {
+            d._hud_kaynak = item.kaynak;
             if (window.__nxHudVeriState) window.__nxHudVeriState(d);
             hudCiz(d);
           } else { dene(); }
         })
-        .catch(function () { dene(); });
+        .catch(function () { if (tm) clearTimeout(tm); dene(); });
     }
     dene();
   }
