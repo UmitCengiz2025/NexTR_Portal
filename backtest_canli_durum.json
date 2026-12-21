@@ -1,11 +1,11 @@
 {
   "ok": true,
   "surum": "v33.16",
-  "motor_durumu": "HATA",
-  "ilerleme_yuzde": 55.0,
-  "tamamlanan_varlik": 33,
+  "motor_durumu": "CALISIYOR",
+  "ilerleme_yuzde": 27.3,
+  "tamamlanan_varlik": 20,
   "toplam_varlik": 33,
-  "aktif_sembol": "Portföy Korelasyon Kilidi (13Y · 2014–2026)",
+  "aktif_sembol": "AUDCHF (2014–2026 Veri & ATR Şok)",
   "pencere_baslangic": "2014-01-01",
   "pencere_bitis": "2026-12-21",
   "isinma_baslangic": "2013-06-01",
@@ -229,6 +229,5 @@
     "korelasyon_red": 20168,
     "maden_dusuk_vol_red": 900,
     "kuyruk_riski_lot_yarilandi": 84
-  },
-  "hata": "name 'kanonik' is not defined"
+  }
 }
