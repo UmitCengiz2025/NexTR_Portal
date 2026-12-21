@@ -788,3 +788,39 @@ window.__nxHudGetir = function () {
   setTimeout(bagla, 200);
   setInterval(function () { bagla(); var p = document.getElementById("mk-panel-pisagorhud"); if (p && p.style.display === "block" && !document.hidden && window.__nxHudGetir) window.__nxHudGetir(); else if (window.__nxHudCache) window.__nxHudCiz(window.__nxHudCache); }, 15000);
 })();
+
+window.__nxAltTabloKilitle = function () {
+  var v = window.__nxHudCache;
+  if (!v) return;
+  var liste = Array.isArray(v.canli_maclar) ? v.canli_maclar : [];
+  if (!liste.length) return;
+  var tSira = Array.isArray(v.tsv_sira) ? v.tsv_sira : [];
+  var sirali = liste.slice().sort(function (a, b) {
+    if (tSira.length) {
+      var ia = tSira.indexOf(String(a.sembol || a.mac_kodu || "").toUpperCase());
+      var ib = tSira.indexOf(String(b.sembol || b.mac_kodu || "").toUpperCase());
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    }
+    return 0;
+  });
+  var tbody = document.querySelector("#mk-panel-matris tbody") || document.querySelector("table tbody");
+  if (!tbody) return;
+  var ilkHucre = tbody.querySelector("tr td strong");
+  var beklenenIlk = String(sirali[0].sembol || sirali[0].mac_kodu || "");
+  if (ilkHucre && ilkHucre.textContent.trim() === beklenenIlk && tbody.getAttribute("data-nx-locked") === "1") return;
+  tbody.setAttribute("data-nx-locked", "1");
+  tbody.innerHTML = sirali.map(function (r) {
+    var s = String(r.sembol || r.mac_kodu || ""), y = String(r.yon || "-"), f = Number(r.faz_pct || 0).toFixed(0);
+    var mn = Number(r.min_konsensus_pct || 18), mx = Number(r.maks_faz_pct || 45), ev = Number(r.ev_pct || 0);
+    var sp = Number(r.spread_h4_atr_pct || 0).toFixed(1), swp = Number(r.swap_10g_atr_pct || 0).toFixed(1);
+    var yClr = y === "BUY" ? "#059669" : (y === "SELL" ? "#dc2626" : "#64748b");
+    var evClr = ev >= 0 ? "#059669" : "#dc2626";
+    return '<tr><td><strong>' + s + '</strong><br><small style="color:#64748b;">' + (r.sinif || "") + '</small></td>' +
+      '<td><strong style="color:' + yClr + ';">' + y + ' · %' + f + '</strong> <small style="color:#64748b;">(%' + mn + '-%' + mx + ')</small></td>' +
+      '<td>' + Number(r.mesafe_atr || 0).toFixed(2) + '× / ' + Number(r.esik_atr || 0).toFixed(2) + '×<br><small style="color:#64748b;">' + (r.rejim || "") + '</small></td>' +
+      '<td>' + Number(r.spread_pt || 0).toFixed(0) + ' / ' + Number(r.max_spread_pt || 0).toFixed(0) + ' pt<br><small style="color:#64748b;">Sp/ATR: %' + sp + ' · 10G Swp: %' + swp + '</small></td>' +
+      '<td><strong style="color:' + evClr + ';">' + (ev >= 0 ? '+' : '') + ev.toFixed(1) + '%</strong></td>' +
+      '<td><span style="padding:2px 8px;border:1px solid #cbd5e1;border-radius:999px;font-size:11px;">' + (r.karar || "BEKLE") + '</span></td></tr>';
+  }).join("");
+};
+setInterval(window.__nxAltTabloKilitle, 600);
