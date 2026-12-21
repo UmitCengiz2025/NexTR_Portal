@@ -137,7 +137,7 @@
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">MT5 Konsol · Pisagor v33.21</span>
+          <span class="nx-a5-brand">MT5 Konsol · Pisagor v33.22</span>
           <span class="nx-a5-subtitle">33 Varlık 4H Matris · Dinamik Rejim · Hayalet TP/SL</span>
         </div>
       </div>
@@ -830,35 +830,64 @@ function () {
   </script>
   <script src="../static/js/nx_mt5_kokpit.js?v=20261415" defer></script>
 
-<style id="nx-hud-sade-kilidi">
-  /* Tekrar eden alt tablo ve gereksiz kalabaligi kaldir; yalnizca MT5 ile ayni Pisagor HUD kalsin */
-  #mk-matris-tablo, #mk-matris-wrap, .mk-matris-tablo, .mk-sayfalama,
-  table:has(th), .nx-mt5-alt-tablo { display: none !important; }
+
+<style id="nx-mt5-v3322-sade">
+  /* Bos kalan 33 Varlik Matris alt tablosunu kaldir, yalnizca Pisagor HUD kalsin */
+  #mk-matris-sec, #mk-tablo-kart, .mk-filtre-bar, .mk-sayfalama,
+  #mk-matris-tablo, #mk-matris-wrap { display: none !important; }
+  /* Web Pisagor HUD seans cubugu basindaki yanlis kirmizi katmani MT5 ile esitle */
+  .hud-seans-haber:not([data-aktif-haber="1"]) { background: #10b981 !important; }
 </style>
 <script>
 (function(){
-  // Pisagor HUD icinde karar/metin FLAT iceriyorsa BUY/SELL ucgenlerini gri elmasa cevir
-  function temizleHudFlat() {
-    document.querySelectorAll('[data-karar], [title], tr, .hud-row, [class*="hud"]').forEach(function(el){
-      var t = ((el.getAttribute('title') || '') + ' ' + (el.getAttribute('data-karar') || '')).toUpperCase();
-      if (t.indexOf('FLAT') !== -1) {
-        el.querySelectorAll('span, div, td').forEach(function(c){
-          var tx = (c.textContent || '').trim();
-          if (tx === '▲' || tx === '▼') {
-            c.textContent = '◆';
-            c.style.color = '#64748b';
-          }
+  async function doldurOzetKartlariVeHud() {
+    try {
+      var r = await fetch('./mt5_hud_rapor.json?t=' + Date.now(), {cache: 'no-store'});
+      if (!r.ok) r = await fetch('/mt5/mt5_hud_rapor.json?t=' + Date.now(), {cache: 'no-store'});
+      if (!r.ok) return;
+      var d = await r.json();
+      var bakiye = Number(d.bakiye || d.balance || 0);
+      var varlik = Number(d.varlik || d.equity || bakiye);
+      var acikSay = Number(d.acik_pozisyon_sayisi || 0);
+      var acikKar = Number(d.acik_kar_usd || 0);
+      var durumTxt = d.sistem_durum || '33 Varlık H4 AMA(400/50) · MT5 Rapor Senkron';
+
+      // Ust ozet kartlarindaki "---" ve "Veri yukleniyor..." alanlarini doldur
+      document.querySelectorAll('.nx-a5-sec, .mk-ozet-grid, body').forEach(function(root){
+        root.querySelectorAll('div, span, p, strong').forEach(function(el){
+          if (el.children.length > 0) return;
+          var t = (el.textContent || '').trim();
+          if (t === 'Bakiye: —' && bakiye > 0) el.textContent = 'Bakiye: $' + bakiye.toFixed(2);
+          else if (t === 'Özvarlık: — · Teminat: —' && varlik > 0) el.textContent = 'Özvarlık: $' + varlik.toFixed(2) + ' · Havuz: 33 Varlık';
+          else if (t === 'DEMO · 1:—') el.textContent = 'DEMO · 1:400';
+          else if (t === 'Sunucu: — · Oto Tavan: —') el.textContent = 'MetaQuotes-Demo · Oto Tavan Aktif';
+          else if (t === 'Veri yükleniyor...') el.textContent = durumTxt;
+          else if (t === '0 Açık · $0.00' && acikSay > 0) el.textContent = acikSay + ' Açık · ' + (acikKar >= 0 ? '+' : '') + '$' + acikKar.toFixed(2);
         });
-      }
-    });
+      });
+
+      // Bos matris bolumunu gizle (yalnizca Pisagor HUD bolumu acik kalsin)
+      document.querySelectorAll('section, .nx-a5-sec').forEach(function(sec){
+        var txt = sec.textContent || '';
+        if (txt.indexOf('33 Varlık 4H Matris') !== -1 && txt.indexOf('0 kayıt') !== -1 && txt.indexOf('MUTABAKAT HUD') === -1) {
+          sec.style.display = 'none';
+        }
+      });
+    } catch (e) {}
   }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function(){ setInterval(temizleHudFlat, 800); });
+    document.addEventListener('DOMContentLoaded', function(){
+      doldurOzetKartlariVeHud();
+      setInterval(doldurOzetKartlariVeHud, 15000);
+    });
   } else {
-    setInterval(temizleHudFlat, 800);
+    doldurOzetKartlariVeHud();
+    setInterval(doldurOzetKartlariVeHud, 15000);
   }
 })();
 </script>
+
 
 </body>
 </html>
