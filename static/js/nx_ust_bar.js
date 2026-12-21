@@ -413,7 +413,7 @@ if (!d) return;
 on(byId("nxOnayCikisBtn"), "click", function () {
 var p = (global.NexTRRoleGate && global.NexTRRoleGate.cikisYap) ? global.NexTRRoleGate.cikisYap() : Promise.resolve(true);
 Promise.resolve(p).finally(function () {
-try { ls.removeItem("sud_auth_session_token"); ls.removeItem("nx_auth_me_cache"); global.sessionStorage.clear(); global.sessionStorage.setItem("nx_manuel_cikis", "1"); } catch (_) {}
+try { ls.removeItem("sud_auth_session_token"); ls.removeItem("nx_auth_me_cache"); ls.removeItem("sudeloji_k1_history_v1"); ls.removeItem("sudeloji_k1_clinician_queue_v1"); sessionStorage.removeItem("sudeloji_admin_pin"); global.sessionStorage.clear(); global.sessionStorage.setItem("nx_manuel_cikis", "1"); } catch (_) {}
 cekmeceKapat(); oturumGuncelle({ authenticated: false, role: "misafir", full_name: "" });
 });
 });
