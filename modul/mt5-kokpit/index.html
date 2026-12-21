@@ -137,7 +137,7 @@
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
         <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">MT5 Konsol · Pisagor v33.20</span>
+          <span class="nx-a5-brand">MT5 Konsol · Pisagor v33.21</span>
           <span class="nx-a5-subtitle">33 Varlık 4H Matris · Dinamik Rejim · Hayalet TP/SL</span>
         </div>
       </div>
@@ -829,5 +829,36 @@ function () {
   })();
   </script>
   <script src="../../static/js/nx_mt5_kokpit.js?v=20261415" defer></script>
+
+<style id="nx-hud-sade-kilidi">
+  /* Tekrar eden alt tablo ve gereksiz kalabaligi kaldir; yalnizca MT5 ile ayni Pisagor HUD kalsin */
+  #mk-matris-tablo, #mk-matris-wrap, .mk-matris-tablo, .mk-sayfalama,
+  table:has(th), .nx-mt5-alt-tablo { display: none !important; }
+</style>
+<script>
+(function(){
+  // Pisagor HUD icinde karar/metin FLAT iceriyorsa BUY/SELL ucgenlerini gri elmasa cevir
+  function temizleHudFlat() {
+    document.querySelectorAll('[data-karar], [title], tr, .hud-row, [class*="hud"]').forEach(function(el){
+      var t = ((el.getAttribute('title') || '') + ' ' + (el.getAttribute('data-karar') || '')).toUpperCase();
+      if (t.indexOf('FLAT') !== -1) {
+        el.querySelectorAll('span, div, td').forEach(function(c){
+          var tx = (c.textContent || '').trim();
+          if (tx === '▲' || tx === '▼') {
+            c.textContent = '◆';
+            c.style.color = '#64748b';
+          }
+        });
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setInterval(temizleHudFlat, 800); });
+  } else {
+    setInterval(temizleHudFlat, 800);
+  }
+})();
+</script>
+
 </body>
 </html>
