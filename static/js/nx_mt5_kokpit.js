@@ -765,37 +765,32 @@
   }
 
   function hudVeriCek() {
-    var cached = window.__nxHudVeriState && window.__nxHudVeriState();
-    if (cached) hudCiz(cached);
-    var isLoc = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
-    var apiBases = isLoc ? ["", "http://127.0.0.1:5000", "https://nextr.tr"] : ["https://nextr.tr", "http://127.0.0.1:5000"];
-    var adaylar = apiBases.map(function (b) {
-      return { url: b + "/api/mt5/public-hud-ozet", kaynak: b.indexOf("api.nextr.tr") !== -1 ? "CANLI (api.nextr.tr)" : "CANLI (:5000)" };
-    }).concat([
-      { url: "mt5_snapshot.json", kaynak: "SNAPSHOT" },
-      { url: "mt5/mt5_snapshot.json", kaynak: "SNAPSHOT" },
-      { url: "../mt5_snapshot.json", kaynak: "SNAPSHOT" }
-    ]);
+    if (sonHudVeri) hudCiz(sonHudVeri);
+    var ts = "?t=" + Math.floor(Date.now() / 15000);
+    var adaylar = [
+      { url: "mt5_hud_rapor.json" + ts, kaynak: "MT5 RAPOR" },
+      { url: "mt5/mt5_hud_rapor.json" + ts, kaynak: "MT5 RAPOR" },
+      { url: "../mt5/mt5_hud_rapor.json" + ts, kaynak: "MT5 RAPOR" },
+      { url: "mt5_snapshot.json" + ts, kaynak: "SNAPSHOT" },
+      { url: "mt5/mt5_snapshot.json" + ts, kaynak: "SNAPSHOT" }
+    ];
     var idx = 0;
     function dene() {
       if (idx >= adaylar.length) return;
       var item = adaylar[idx++];
-      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-      var tm = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 2200) : null;
-      fetch(item.url, ctrl ? { cache: "no-store", signal: ctrl.signal } : { cache: "no-store" })
-        .then(function (r) { if (tm) clearTimeout(tm); return r.ok ? r.json() : Promise.reject(r.status); })
+      fetch(item.url, { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (d) {
           if (d && (Array.isArray(d.canli_maclar) || Array.isArray(d.gecit_matris))) {
             d._hud_kaynak = item.kaynak;
-            if (window.__nxHudVeriState) window.__nxHudVeriState(d);
+            sonHudVeri = d;
             hudCiz(d);
           } else { dene(); }
         })
-        .catch(function () { if (tm) clearTimeout(tm); dene(); });
+        .catch(function () { dene(); });
     }
     dene();
   }
-
   function hudPanelGarantiEt() {
     var panel = document.getElementById("mk-panel-pisagorhud");
     if (!panel) {
