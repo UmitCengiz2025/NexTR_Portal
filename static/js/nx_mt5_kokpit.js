@@ -653,7 +653,8 @@
   }
 
   function hudPanelKur() {
-    var sekmeler = document.getElementById("mk-sekmeler") || document.querySelector("[role='tablist']");
+    var refSonucBtn = Array.from(document.querySelectorAll("button, a")).find(function (el) { return (el.textContent || "").trim().indexOf("Sonuçlanan şlemler") !== -1; });
+    var sekmeler = document.getElementById("mk-sekmeler") || document.querySelector("[role='tablist']") || (refSonucBtn ? refSonucBtn.parentElement : null);
     if (!sekmeler || document.getElementById("nx-btn-pisagor-hud")) return;
 
     var btn = document.createElement("button");
@@ -665,7 +666,8 @@
     btn.textContent = "Pisagor HUD (33 Varlık)";
     sekmeler.appendChild(btn);
 
-    var refPanel = document.getElementById("mk-panel-matris") || sekmeler.parentElement;
+    var tblRef = Array.from(document.querySelectorAll("table")).find(function (t) { return (t.textContent || "").indexOf("Sinyal & Dalga Fazı") !== -1; });
+    var refPanel = document.getElementById("mk-panel-matris") || (tblRef ? tblRef.closest("div") : sekmeler.parentElement);
     var panel = document.createElement("div");
     panel.id = "mk-panel-pisagorhud";
     panel.style.cssText = "display:none;margin-top:12px;background:#0b0f19;color:#e2e8f0;border:1px solid #1e293b;border-radius:12px;padding:12px;font-family:Consolas,monospace;font-size:12px;";
@@ -814,3 +816,4 @@
     if (p && p.style.display === "block" && !document.hidden) window.hudVeriCekVeCiz();
   }, 2000);
 })();
+setTimeout(function () { if (window.__nxHudPanelKurRef) window.__nxHudPanelKurRef(); }, 150);
