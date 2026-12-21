@@ -1920,5 +1920,7 @@
       "en_iyi_carpan": "3.5x"
     }
   ],
-  "hud_surum": "v33.21"
+  "hud_surum": "v33.23",
+  "makro_takvim": "Kritik Takvim: 23.12 16:30 TSİ Kanada (CAD) GDP m/m (Beklenti: 0.2%) verisi izleniyor; veri saatinde ±30 dk otomatik koruma kalkanı devrede.",
+  "makro_ai": "AI Piyasa Yorumu: Hafta boyunca CAD, JPY, USD paritelerinde yüksek oynaklık ve yön kırılımı bekleniyor; AMA(50/400) sinyallerinde spread kontrolü aktif."
 }

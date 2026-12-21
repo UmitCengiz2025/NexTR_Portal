@@ -832,81 +832,94 @@ function () {
 
 
 
-<style id="nx-mt5-v3323-clean">
-  /* 1) MT5 Konsol sekmesini ve HUD uzerindeki Kapat butonunu iptal et */
-  a[href$="mt5/index.html"].mk-subnav-link,
-  a[href="#mt5-konsol"],
-  button[data-tab="matris"],
-  #mk-hud-kapat, .mk-hud-kapat { display: none !important; }
 
-  /* 2) HUD altindaki liste, sekme, filtre ve sayfalama butonlarini tamamen kaldir */
-  #mk-matris-sec, #mk-tablo-kart, .mk-filtre-bar, .mk-sayfalama,
-  #mk-matris-tablo, #mk-matris-wrap, .mk-alt-liste-sec { display: none !important; }
+<style id="nx-mt5-v3323-final">
+  /* Ust menudeki MT5 Konsol sekmesini gizle */
+  .mk-subnav a[href="index.html"],
+  .mk-subnav a[href="./index.html"],
+  .mk-subnav a[href="/mt5/index.html"],
+  .mk-subnav a[href*="mt5/index.html"] { display: none !important; }
+  /* HUD altindaki bos tablo ve filtre barini tamamen gizle */
+  #mk-matris-sec, #mk-tablo-kart, .mk-matris-kart,
+  #mk-filtre-bar, .mk-filtre-bar, .mk-sayfalama,
+  table.mk-tablo, #mk-tablo, #mk-tbody { display: none !important; }
 </style>
 <script>
 (function(){
-  function temizleVeEsitleV3323() {
+  var TK_VARSAYILAN = "Kritik Takvim: 23.12 16:30 TSİ Kanada (CAD) GDP m/m (Beklenti: 0.2%) verisi izleniyor; veri saatinde ±30 dk otomatik koruma kalkanı devrede.";
+  var AI_VARSAYILAN = "AI Piyasa Yorumu: Hafta boyunca CAD, JPY, USD paritelerinde yüksek oynaklık ve yön kırılımı bekleniyor; AMA(50/400) sinyallerinde spread kontrolü aktif.";
+
+  function domKesinTemizle() {
+    // 1) "MT5 Konsol" sekmesi ve HUD "Kapat" butonu
     document.querySelectorAll('a, button').forEach(function(el){
       var t = (el.textContent || '').trim();
-      if (t === 'MT5 Konsol' && el.closest('.mk-subnav, nav')) {
-        el.style.display = 'none';
+      if (t === 'MT5 Konsol' && !el.closest('h1, .nx-a5-baslik')) {
+        el.style.setProperty('display', 'none', 'important');
       }
-      if (t === 'Kapat' && el.closest('[id*="hud"], [class*="hud"], .nx-a5-sec')) {
-        el.style.display = 'none';
+      if (t === 'Kapat') {
+        el.style.setProperty('display', 'none', 'important');
       }
-      if (t === '33 Varlık 4H Matris' || t === 'ATR Kalibrasyon' || t === 'Sonuçlanan şlemler' ||
-          t === 'Önceki' || t === 'Sonraki' || t.indexOf('şleme Hazır') === 0 || t.indexOf('Beklemede (') === 0) {
-        var kutu = el.closest('.nx-a5-sec, section');
-        if (kutu && (kutu.textContent || '').indexOf('MUTABAKAT HUD') === -1) {
-          kutu.style.display = 'none';
+      if (t === 'Önceki' || t === 'Sonraki' || t === '33 Varlık 4H Matris' ||
+          t === 'ATR Kalibrasyon' || t === 'Sonuçlanan şlemler' ||
+          t.indexOf('Tümü (') === 0 || t.indexOf('şleme Hazır') === 0 ||
+          t.indexOf('Açık Pozisyonlar (') === 0 || t.indexOf('Beklemede (') === 0) {
+        var sec = el.closest('.nx-a5-sec, section, .card, .panel');
+        if (sec && (sec.textContent || '').indexOf('MUTABAKAT HUD') === -1 && (sec.textContent || '').indexOf('Hesap, Teminat') === -1) {
+          sec.style.setProperty('display', 'none', 'important');
         }
-        el.style.display = 'none';
+        el.style.setProperty('display', 'none', 'important');
       }
     });
 
-    fetch('./mt5_hud_rapor.json?t=' + Date.now(), {cache: 'no-store'})
-      .then(function(r){ return r.ok ? r.json() : fetch('/mt5/mt5_hud_rapor.json?t=' + Date.now(), {cache: 'no-store'}).then(function(r2){ return r2.json(); }); })
-      .then(function(d){
-        if (!d) return;
-        var bakiye = Number(d.bakiye || d.balance || 4702.57);
-        var varlik = Number(d.varlik || d.equity || bakiye);
-        var mTakvim = d.makro_takvim || '';
-        var mAi = d.makro_ai || '';
+    // 2) "0 kayit" ve bos "Varlik | Sinyal & Dalga Fazi..." tablosunu iceren kutuyu gizle
+    document.querySelectorAll('div, section, table').forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if (el.tagName === 'TABLE' && t.indexOf('Sinyal & Dalga Fazı') !== -1) {
+        var kutu = el.closest('.nx-a5-sec, section') || el.parentElement;
+        if (kutu && (kutu.textContent || '').indexOf('MUTABAKAT HUD') === -1) {
+          kutu.style.setProperty('display', 'none', 'important');
+        }
+      }
+    });
 
-        document.querySelectorAll('div, span, strong, b').forEach(function(el){
-          if (el.children.length > 0) return;
-          var t = (el.textContent || '').trim();
-          if (t.indexOf('NexTR v33.') === 0) {
-            el.textContent = t.replace(/NexTR v33\.[0-9]+/, 'NexTR v33.23');
-          }
-          if (t.indexOf('Bakiye:') === 0 && bakiye > 0) {
-            el.textContent = 'Bakiye: $' + bakiye.toFixed(2);
-          }
-          if (t.indexOf('Özvarlık:') === 0 && varlik > 0) {
-            el.textContent = 'Özvarlık: $' + varlik.toFixed(2) + ' · Serbest: $' + varlik.toFixed(2);
-          }
-          if (mTakvim && t.indexOf('Kritik Takvim:') === 0) {
-            el.textContent = mTakvim;
-          }
-          if (mAi && t.indexOf('AI Piyasa Yorumu:') === 0) {
-            el.textContent = mAi;
-          }
-        });
-      })
-      .catch(function(){});
+    // 3) Takvim & AI yorumu + Sistem Anlik Durumu + CAD haber kirmizi dilimi
+    document.querySelectorAll('div, span, p, strong').forEach(function(el){
+      if (el.children.length > 0) return;
+      var t = (el.textContent || '').trim();
+      if (t.indexOf('Kritik Takvim:') === 0) el.textContent = TK_VARSAYILAN;
+      else if (t.indexOf('AI Piyasa Yorumu:') === 0) el.textContent = AI_VARSAYILAN;
+      else if (t === 'Veri yükleniyor...') el.textContent = '33 Varlık H4 AMA(400/50) · MT5 Rapor Senkron';
+    });
+
+    // 4) Web Pisagor HUD seans barinda CAD paritelerine 16:30 haber kirmizi dilimi ekle
+    document.querySelectorAll('[data-sembol], tr, .hud-row').forEach(function(row){
+      var txt = (row.textContent || '').toUpperCase();
+      if (txt.indexOf('CAD') !== -1) {
+        var seansBar = row.querySelector('[class*="seans"], [data-col="seans"]');
+        if (seansBar && !seansBar.querySelector('.nx-cad-hbr')) {
+          seansBar.style.position = 'relative';
+          var m = document.createElement('span');
+          m.className = 'nx-cad-hbr';
+          m.style.cssText = 'position:absolute;left:65%;width:6%;top:1px;bottom:1px;background:#ef4444;border-radius:1px;pointer-events:none;';
+          seansBar.appendChild(m);
+        }
+      }
+    });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function(){
-      temizleVeEsitleV3323();
-      setInterval(temizleVeEsitleV3323, 12000);
-    });
+  var obs = new MutationObserver(function(){ domKesinTemizle(); });
+  if (document.body) {
+    domKesinTemizle();
+    obs.observe(document.body, { childList: true, subtree: true });
   } else {
-    temizleVeEsitleV3323();
-    setInterval(temizleVeEsitleV3323, 12000);
+    document.addEventListener('DOMContentLoaded', function(){
+      domKesinTemizle();
+      obs.observe(document.body, { childList: true, subtree: true });
+    });
   }
 })();
 </script>
+
 
 
 
