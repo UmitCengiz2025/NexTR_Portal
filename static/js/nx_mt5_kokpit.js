@@ -681,9 +681,13 @@ window.__nxHudCiz = function (veri) {
   var topDk = ((simdi.getUTCHours() + 2) % 24) * 60 + simdi.getUTCMinutes();
   var srvSaat = String(Math.floor(topDk / 60)).padStart(2, "0") + ":" + String(topDk % 60).padStart(2, "0");
   var nowPct = Math.min(98, Math.max(1, (topDk / 1440) * 100));
+  var tSira = Array.isArray(veri.tsv_sira) ? veri.tsv_sira : [];
   var sirali = liste.slice().sort(function (a, b) {
-    var pa = Number(a.acik_lot || 0) > 0 ? 1 : 0, pb = Number(b.acik_lot || 0) > 0 ? 1 : 0;
-    if (pb !== pa) return pb - pa;
+    if (tSira.length) {
+      var ia = tSira.indexOf(String(a.sembol || a.mac_kodu || "").toUpperCase());
+      var ib = tSira.indexOf(String(b.sembol || b.mac_kodu || "").toUpperCase());
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    }
     return Number(b.ev_pct || -999) - Number(a.ev_pct || -999);
   });
   var sol = sirali.slice(0, 17), sag = sirali.slice(17, 33);
