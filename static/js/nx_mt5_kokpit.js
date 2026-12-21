@@ -791,6 +791,33 @@
     }
     dene();
   }
+
+  window.hudVeriCek = function () {
+    if (sonHudVeri) hudCiz(sonHudVeri);
+    var ts = "?t=" + Math.floor(Date.now() / 15000);
+    var adaylar = [
+      { url: "mt5_hud_rapor.json" + ts, kaynak: "MT5 RAPOR" },
+      { url: "mt5/mt5_hud_rapor.json" + ts, kaynak: "MT5 RAPOR" },
+      { url: "../mt5/mt5_hud_rapor.json" + ts, kaynak: "MT5 RAPOR" },
+      { url: "mt5_snapshot.json" + ts, kaynak: "SNAPSHOT" }
+    ];
+    var idx = 0;
+    function dene() {
+      if (idx >= adaylar.length) return;
+      var item = adaylar[idx++];
+      fetch(item.url, { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (d) {
+          if (d && (Array.isArray(d.canli_maclar) || Array.isArray(d.gecit_matris))) {
+            d._hud_kaynak = item.kaynak;
+            sonHudVeri = d;
+            hudCiz(d);
+          } else { dene(); }
+        })
+        .catch(function () { dene(); });
+    }
+    dene();
+  };
   function hudPanelGarantiEt() {
     var panel = document.getElementById("mk-panel-pisagorhud");
     if (!panel) {
@@ -822,7 +849,7 @@
   function hudAcVeGoster(kaydir) {
     var panel = hudPanelGarantiEt();
     panel.style.display = "block";
-    hudVeriCek();
+    window.hudVeriCek();
     if (kaydir) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -857,6 +884,6 @@
   setInterval(function () {
     butonlariBagla();
     var p = document.getElementById("mk-panel-pisagorhud");
-    if (p && p.style.display === "block" && !document.hidden) hudVeriCek();
+    if (p && p.style.display === "block" && !document.hidden) window.hudVeriCek();
   }, 2500);
 })();
