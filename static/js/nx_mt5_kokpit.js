@@ -704,9 +704,9 @@
         '<div style="position:absolute;top:1px;bottom:1px;left:' + kPct + '%;right:0;background:#94a3b8;"></div>' +
         '<div style="position:absolute;top:1.5px;bottom:1.5px;left:' + c1Pct + '%;width:' + Math.max(2, c2Pct - c1Pct) + '%;background:#10b981;"></div>' +
         (haberEngel && !tatilMi ? '<div style="position:absolute;top:1px;bottom:1px;left:' + Math.max(0, nowPct - 3) + '%;width:6%;background:#dc2626;"></div>' : '') +
-        '<div style="position:absolute;top:0;bottom:0;left:' + c1Pct + '%;width:1.5px;background:#eab308;"></div>' +
-        '<div style="position:absolute;top:0;bottom:0;left:' + c2Pct + '%;width:1.5px;background:#eab308;"></div>' +
-        (!tatilMi ? '<div style="position:absolute;top:0;bottom:0;left:' + nowPct + '%;width:1.5px;background:#0f172a;"></div>' : '') +
+        '<div style="position:absolute;top:0;bottom:0;left:' + c1Pct + '%;width:1.5px;background:#ea580c;"></div>' +
+        '<div style="position:absolute;top:0;bottom:0;left:' + c2Pct + '%;width:1.5px;background:#ea580c;"></div>' +
+        
       '</div>' +
     '</div>';
   }
@@ -744,9 +744,24 @@
     var sol = sirali.slice(0, 17), sag = sirali.slice(17, 33);
     var baslik = '<div style="display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;gap:5px;padding:4px 6px;background:rgba(15,23,42,0.04);color:var(--text-muted,#4b5563);font-weight:700;font-size:10px;border-bottom:1px solid #cbd5e1;"><span>SEMBOL</span><span></span><span>SINYAL &amp; FAZ</span><span>EV %</span><span>KAR / SPR</span><span>SEANS (24S)</span></div>';
 
+    var srvSaat = String(Math.floor(topDk / 60)).padStart(2, "0") + ":" + String(topDk % 60).padStart(2, "0");
+    var nowPct = Math.min(98, Math.max(1, (topDk / 1440) * 100));
+    function vlineKatman() {
+      if (tatilMi) return "";
+      return '<div style="position:absolute;top:24px;bottom:16px;left:0;right:0;pointer-events:none;display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;gap:5px;padding:0 6px;">' +
+        '<span></span><span></span><span></span><span></span><span></span>' +
+        '<div style="position:relative;height:100%;">' +
+          '<div style="position:absolute;top:0;bottom:0;left:' + nowPct + '%;width:1.5px;background:#0f172a;"></div>' +
+          '<span style="position:absolute;bottom:-15px;left:' + Math.min(82, Math.max(0, nowPct - 8)) + '%;font-size:9.5px;font-weight:700;color:#0f172a;background:#f8fafc;padding:0 2px;">' + srvSaat + '</span>' +
+        '</div></div>';
+    }
     grid.innerHTML =
-      '<div style="border:1px solid var(--border-color,#e5e7eb);border-radius:8px;overflow:hidden;background:var(--bg-card,#ffffff);">' + baslik + sol.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + '</div>' +
-      '<div style="border:1px solid var(--border-color,#e5e7eb);border-radius:8px;overflow:hidden;background:var(--bg-card,#ffffff);">' + baslik + sag.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + '</div>';
+      '<div style="position:relative;border:1px solid #cbd5e1;border-radius:8px;padding-bottom:16px;overflow:hidden;background:var(--bg-card,#ffffff);">' + baslik + sol.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + vlineKatman() + '</div>' +
+      '<div style="position:relative;border:1px solid #cbd5e1;border-radius:8px;padding-bottom:16px;overflow:hidden;background:var(--bg-card,#ffffff);">' + baslik + sag.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + vlineKatman() + '</div>';
+    var mBox = document.getElementById("nx-hud-makro-alt");
+    if (mBox && veri.makro_ozet) {
+      mBox.innerHTML = '<div style="color:#b45309;font-weight:600;">' + (veri.makro_ozet.takvim || "") + '</div><div style="color:#1e3a8a;margin-top:2px;">' + (veri.makro_ozet.ai || "") + '</div>';
+    }
   }
 
   function hudVeriCek() {
@@ -797,7 +812,7 @@
         '</div>' +
         '<div id="nx-hud-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:10px;margin-top:8px;width:100%;"></div>' +
         '<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--border-color,#e5e7eb);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;">' +
-          '<span style="color:var(--text-muted,#4b5563);">KAR ORTASI: SPREAD (GR=NORMAL, KIRMIZI=AŞIM) | SEANS: SARI=ORTAK</span>' +
+          '<span style="color:var(--text-muted,#4b5563);">KAR ORTASI: SPREAD (GR=NORMAL, KIRMIZI=AŞIM) | SEANS: TURUNCU=ORTAK</span>' +
           '<span style="color:var(--accent-color,#1e3a8a);font-weight:600;">FAZ BANDI: Ekstrem %7-%72 | Trend %10-%78 | FLAT %18-%45</span>' +
         '</div>';
       var hedefKonteyner = document.getElementById("mk-panel-matris") || document.querySelector("table");
