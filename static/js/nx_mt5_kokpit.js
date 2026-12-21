@@ -628,11 +628,10 @@
     }
   }, 1500);
 })();
-
 /* === [NEXTR_WEB_PISAGOR_HUD_33_V1] === */
 (function () {
-  if (window.__nxWebPisagorHud33V1) return;
-  window.__nxWebPisagorHud33V1 = true;
+  if (window.__nxWebPisagorHud33V2) return;
+  window.__nxWebPisagorHud33V2 = true;
   var sonHudVeri = null;
 
   function escH(s) {
@@ -652,76 +651,9 @@
     return { o: 65, c1: 900, c2: 1110, k: 1380 };
   }
 
-  function hudPanelKur() {
-    var refSonucBtn = Array.from(document.querySelectorAll("button, a")).find(function (el) { return (el.textContent || "").trim().indexOf("Sonuçlanan şlemler") !== -1; });
-    var ustBar = Array.from(document.querySelectorAll("a, button")).find(function (el) { return (el.textContent || "").trim().indexOf("Pozisyon & Risk") !== -1; });
-    if (ustBar && ustBar.parentElement && !document.getElementById("nx-ust-pisagor-hud")) {
-      var uBtn = document.createElement("button");
-      uBtn.type = "button"; uBtn.id = "nx-ust-pisagor-hud";
-      uBtn.className = ustBar.className.replace("is-active", "").trim();
-      uBtn.textContent = "Pisagor HUD (33)";
-      uBtn.onclick = function () { var b = document.getElementById("nx-btn-pisagor-hud"); if (b) { b.click(); b.scrollIntoView({ behavior: "smooth" }); } };
-      ustBar.parentElement.appendChild(uBtn);
-    }
-    var sekmeler = document.getElementById("mk-sekmeler") || document.querySelector("[role='tablist']") || (refSonucBtn ? refSonucBtn.parentElement : null);
-    if (!sekmeler || document.getElementById("nx-btn-pisagor-hud")) return;
-
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "nx-btn-pisagor-hud";
-    btn.setAttribute("data-mk-sekme", "pisagorhud");
-    var refBtn = sekmeler.querySelector("button");
-    btn.className = refBtn ? refBtn.className.replace("is-active", "").trim() : "";
-    btn.textContent = "Pisagor HUD (33 Varlık)";
-    sekmeler.appendChild(btn);
-
-    var tblRef = Array.from(document.querySelectorAll("table")).find(function (t) { return (t.textContent || "").indexOf("Sinyal & Dalga Fazı") !== -1; });
-    var refPanel = document.getElementById("mk-panel-matris") || (tblRef ? tblRef.closest("div") : sekmeler.parentElement);
-    var panel = document.createElement("div");
-    panel.id = "mk-panel-pisagorhud";
-    panel.style.cssText = "display:none;margin-top:12px;background:#0b0f19;color:#e2e8f0;border:1px solid #1e293b;border-radius:12px;padding:12px;font-family:Consolas,monospace;font-size:12px;";
-    panel.innerHTML =
-      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #1e293b;">' +
-        '<div style="color:#38bdf8;font-weight:700;">NexTR v33.18 | 33 VARLIK (1-33) MUTABAKAT HUD</div>' +
-        '<div id="nx-hud-ust-ozet" style="color:#94a3b8;">Snapshot yükleniyor...</div>' +
-      '</div>' +
-      '<div id="nx-hud-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:12px;margin-top:10px;"></div>' +
-      '<div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:11px;">' +
-        '<span style="color:#94a3b8;">KAR ORTASI: SPREAD (GR=NORMAL, KIRMIZI=AŞIM) | SEANS: SARI=ORTAK</span>' +
-        '<span style="color:#38bdf8;">FAZ BANDI: Ekstrem %7-%72 | Trend %10-%78 | FLAT %18-%45</span>' +
-      '</div>';
-
-    if (refPanel && refPanel.parentNode) refPanel.parentNode.insertBefore(panel, refPanel.nextSibling);
-
-    sekmeler.addEventListener("click", function (ev) {
-      var t = ev.target.closest("button");
-      if (!t) return;
-      var hudAktif = (t.id === "nx-btn-pisagor-hud");
-      btn.classList.toggle("is-active", hudAktif);
-      panel.style.display = hudAktif ? "block" : "none";
-      ["matris", "pozisyonlar", "kalib", "denetim"].forEach(function (k) {
-        var el = document.getElementById("mk-panel-" + k);
-        if (el && hudAktif) el.style.display = "none";
-        else if (el && !hudAktif && el.classList.contains("acik")) el.style.display = "";
-      });
-      if (hudAktif) hudVeriCekVeCiz();
-    });
-  }
-
-  window.__nxHudPanelKurRef = hudPanelKur;
-  window.__nxHudEscH = escH;
-  window.__nxHudSeansPencere = seansPencere;
-  window.__nxHudSonVeri = function (v) { if (v !== undefined) sonHudVeri = v; return sonHudVeri; };
-})();
-/* === [NEXTR_WEB_PISAGOR_HUD_33_RENDER] === */
-(function () {
-  if (window.__nxWebPisagorHud33Render) return;
-  window.__nxWebPisagorHud33Render = true;
-
   function satirHtml(r, topDk, tatilMi) {
-    var escH = window.__nxHudEscH;
-    var sw = window.__nxHudSeansPencere(r.sembol || r.mac_kodu || "");
     var sym = String(r.sembol || r.mac_kodu || "");
+    var sw = seansPencere(sym);
     var yon = String(r.yon || "-");
     var faz = Math.max(0, Math.min(100, Number(r.faz_pct || 0)));
     var minK = Number(r.min_konsensus_pct || 18);
@@ -779,9 +711,17 @@
     '</div>';
   }
 
+  window.__nxHudSatirHtml = satirHtml;
+  window.__nxHudVeriState = function (v) { if (v !== undefined) sonHudVeri = v; return sonHudVeri; };
+})();
+/* === [NEXTR_WEB_PISAGOR_HUD_33_UI] === */
+(function () {
+  if (window.__nxWebPisagorHud33Ui) return;
+  window.__nxWebPisagorHud33Ui = true;
+
   function hudCiz(veri) {
     var grid = document.getElementById("nx-hud-grid");
-    if (!grid || !veri) return;
+    if (!grid || !veri || !window.__nxHudSatirHtml) return;
     var liste = Array.isArray(veri.canli_maclar) ? veri.canli_maclar : (Array.isArray(veri.gecit_matris) ? veri.gecit_matris : []);
     if (!liste.length) return;
     var hd = veri.hesap_detay || veri.hesap || {};
@@ -795,12 +735,12 @@
     var baslik = '<div style="display:grid;grid-template-columns:64px 16px 1fr 78px 92px 1fr;gap:6px;padding:4px 6px;color:#64748b;font-size:10.5px;border-bottom:1px solid #1e293b;"><span>SEMBOL</span><span></span><span>SINYAL &amp; FAZ</span><span>EV %</span><span>KAR / SPR</span><span>SEANS (24S)</span></div>';
 
     grid.innerHTML =
-      '<div style="border:1px solid #1e293b;border-radius:8px;overflow:hidden;">' + baslik + sol.map(function (r) { return satirHtml(r, topDk, tatilMi); }).join("") + '</div>' +
-      '<div style="border:1px solid #1e293b;border-radius:8px;overflow:hidden;">' + baslik + sag.map(function (r) { return satirHtml(r, topDk, tatilMi); }).join("") + '</div>';
+      '<div style="border:1px solid #1e293b;border-radius:8px;overflow:hidden;">' + baslik + sol.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + '</div>' +
+      '<div style="border:1px solid #1e293b;border-radius:8px;overflow:hidden;">' + baslik + sag.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + '</div>';
   }
 
-  window.hudVeriCekVeCiz = function () {
-    var cached = window.__nxHudSonVeri && window.__nxHudSonVeri();
+  function hudVeriCek() {
+    var cached = window.__nxHudVeriState && window.__nxHudVeriState();
     if (cached) hudCiz(cached);
     var urls = ["/api/mt5/kokpit-paket", "mt5_snapshot.json", "mt5/mt5_snapshot.json", "../mt5_snapshot.json"];
     var idx = 0;
@@ -810,19 +750,81 @@
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (d) {
           if (d && (Array.isArray(d.canli_maclar) || Array.isArray(d.gecit_matris))) {
-            if (window.__nxHudSonVeri) window.__nxHudSonVeri(d);
+            if (window.__nxHudVeriState) window.__nxHudVeriState(d);
             hudCiz(d);
           } else { dene(); }
         })
         .catch(function () { dene(); });
     }
     dene();
-  };
+  }
 
+  function hudPanelGarantiEt() {
+    var panel = document.getElementById("mk-panel-pisagorhud");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "mk-panel-pisagorhud";
+      panel.style.cssText = "display:none;margin:14px 0;background:#0b0f19;color:#e2e8f0;border:1px solid #1e293b;border-radius:12px;padding:12px;font-family:Consolas,monospace;font-size:12px;";
+      panel.innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #1e293b;">' +
+          '<div style="color:#38bdf8;font-weight:700;">NexTR v33.18 | 33 VARLIK (1-33) MUTABAKAT HUD</div>' +
+          '<div style="display:flex;gap:10px;align-items:center;">' +
+            '<span id="nx-hud-ust-ozet" style="color:#94a3b8;">Snapshot yükleniyor...</span>' +
+            '<button type="button" id="nx-hud-kapat-btn" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:2px 8px;cursor:pointer;">Kapat</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="nx-hud-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:12px;margin-top:10px;"></div>' +
+        '<div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:11px;">' +
+          '<span style="color:#94a3b8;">KAR ORTASI: SPREAD (GR=NORMAL, KIRMIZI=AŞIM) | SEANS: SARI=ORTAK</span>' +
+          '<span style="color:#38bdf8;">FAZ BANDI: Ekstrem %7-%72 | Trend %10-%78 | FLAT %18-%45</span>' +
+        '</div>';
+      var hedefKonteyner = document.getElementById("mk-panel-matris") || document.querySelector("table");
+      if (hedefKonteyner && hedefKonteyner.parentNode) hedefKonteyner.parentNode.insertBefore(panel, hedefKonteyner);
+      else document.body.appendChild(panel);
+      var kBtn = document.getElementById("nx-hud-kapat-btn");
+      if (kBtn) kBtn.onclick = function () { panel.style.display = "none"; if (location.hash === "#pisagor-hud") history.replaceState(null, "", location.pathname); };
+    }
+    return panel;
+  }
+
+  function hudAcVeGoster() {
+    var panel = hudPanelGarantiEt();
+    panel.style.display = "block";
+    hudVeriCek();
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function butonlariBagla() {
+    hudPanelGarantiEt();
+    var ustBar = Array.from(document.querySelectorAll("a, button")).find(function (el) { return (el.textContent || "").trim().indexOf("Pozisyon & Risk") !== -1; });
+    if (ustBar && ustBar.parentElement && !document.getElementById("nx-ust-pisagor-hud")) {
+      var uLink = document.createElement("a");
+      uLink.id = "nx-ust-pisagor-hud";
+      uLink.href = "#pisagor-hud";
+      uLink.className = ustBar.className.replace("is-active", "").trim();
+      uLink.textContent = "Pisagor HUD (33)";
+      uLink.addEventListener("click", function (ev) { ev.preventDefault(); history.replaceState(null, "", "#pisagor-hud"); hudAcVeGoster(); });
+      ustBar.parentElement.appendChild(uLink);
+    }
+    var altSec = Array.from(document.querySelectorAll("button, a")).find(function (el) { return (el.textContent || "").trim().indexOf("Sonuçlanan şlemler") !== -1; });
+    if (altSec && altSec.parentElement && !document.getElementById("nx-btn-pisagor-hud")) {
+      var aBtn = document.createElement("button");
+      aBtn.type = "button";
+      aBtn.id = "nx-btn-pisagor-hud";
+      aBtn.className = altSec.className.replace("is-active", "").trim();
+      aBtn.textContent = "Pisagor HUD (33 Varlık)";
+      aBtn.addEventListener("click", function () { history.replaceState(null, "", "#pisagor-hud"); hudAcVeGoster(); });
+      altSec.parentElement.appendChild(aBtn);
+    }
+    if (location.hash === "#pisagor-hud") hudAcVeGoster();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", butonlariBagla);
+  else butonlariBagla();
+  setTimeout(butonlariBagla, 250);
   setInterval(function () {
-    if (window.__nxHudPanelKurRef) window.__nxHudPanelKurRef();
+    butonlariBagla();
     var p = document.getElementById("mk-panel-pisagorhud");
-    if (p && p.style.display === "block" && !document.hidden) window.hudVeriCekVeCiz();
-  }, 2000);
+    if (p && p.style.display === "block" && !document.hidden) hudVeriCek();
+  }, 2500);
 })();
-setTimeout(function () { if (window.__nxHudPanelKurRef) window.__nxHudPanelKurRef(); }, 150);
