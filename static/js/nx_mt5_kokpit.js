@@ -654,6 +654,15 @@
 
   function hudPanelKur() {
     var refSonucBtn = Array.from(document.querySelectorAll("button, a")).find(function (el) { return (el.textContent || "").trim().indexOf("Sonuçlanan şlemler") !== -1; });
+    var ustBar = Array.from(document.querySelectorAll("a, button")).find(function (el) { return (el.textContent || "").trim().indexOf("Pozisyon & Risk") !== -1; });
+    if (ustBar && ustBar.parentElement && !document.getElementById("nx-ust-pisagor-hud")) {
+      var uBtn = document.createElement("button");
+      uBtn.type = "button"; uBtn.id = "nx-ust-pisagor-hud";
+      uBtn.className = ustBar.className.replace("is-active", "").trim();
+      uBtn.textContent = "Pisagor HUD (33)";
+      uBtn.onclick = function () { var b = document.getElementById("nx-btn-pisagor-hud"); if (b) { b.click(); b.scrollIntoView({ behavior: "smooth" }); } };
+      ustBar.parentElement.appendChild(uBtn);
+    }
     var sekmeler = document.getElementById("mk-sekmeler") || document.querySelector("[role='tablist']") || (refSonucBtn ? refSonucBtn.parentElement : null);
     if (!sekmeler || document.getElementById("nx-btn-pisagor-hud")) return;
 
