@@ -339,7 +339,7 @@
             var evLeft = evPos ? 50 : (50 - evHalfW);
             var evClr = evPos ? "#10b981" : "#ef4444";
             var evTip = evNum == null ? "EV Ölçülmedi" : ("Beklenen Getiri (EV): " + (evNum >= 0 ? "+" : "") + evNum.toFixed(1) + "%");
-            var evHtml = evNum == null ? '<span class="mk-meta">—</span>' : ('<div title="' + evTip + '" style="cursor:help;padding:4px 0;"><div style="position:relative;height:8px;border-radius:4px;background:rgba(148,163,184,0.18);"><div style="position:absolute;top:1px;bottom:1px;left:' + evLeft + '%;width:' + evHalfW + '%;background:' + evClr + ';border-radius:2px;"></div><div style="position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;background:#cbd5e1;"></div></div></div>');
+            var evHtml = evNum == null ? '<span class="mk-meta">—</span>' : ('<div title="' + evTip + '" style="cursor:help;padding:4px 0;"><div style="position:relative;height:8px;border-radius:4px;background:rgba(148,163,184,0.18);"><div style="position:absolute;top:1px;bottom:1px;left:' + evLeft + '%;width:' + evHalfW + '%;background:' + evClr + ';border-radius:2px;"></div><div style="position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;background:#94a3b8;"></div></div></div>');
             var aliasSub = r.broker_alias ? (" · Broker: " + r.broker_alias) : "";
             var selCls = kanonikSembol(r.sembol) === seciliDetaySembol ? "is-selected" : "";
             var spAtrPct = r.spread_h4_atr_pct != null ? Number(r.spread_h4_atr_pct) : null;
@@ -683,25 +683,25 @@
     var haberEngel = (karar.toUpperCase().indexOf("MAKRO") !== -1 || durum.toUpperCase().indexOf("ENGEL") !== -1 || spBad);
     var tip = sym + " | " + karar + " | Faz:%" + faz.toFixed(0) + "(%" + minK + "-%" + maxK + ") | EV:" + (ev >= 0 ? "+" : "") + ev.toFixed(1) + "% | SPR:%" + spPct.toFixed(1);
 
-    return '<div title="' + escH(tip) + '" style="display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;align-items:center;gap:5px;padding:2px 6px;border-bottom:1px solid var(--border-color,#e5e7eb);cursor:help;font-size:11px;line-height:1.25;">' +
+    return '<div title="' + escH(tip) + '" style="display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;align-items:center;gap:5px;padding:2px 6px;border-bottom:1px solid #cbd5e1;cursor:help;font-size:11px;line-height:1.25;">' +
       '<strong style="color:var(--text-primary,#111111);font-weight:700;">' + escH(sym) + '</strong>' +
       '<span style="color:' + triClr + ';text-align:center;font-size:10px;">' + tri + '</span>' +
-      '<div style="position:relative;height:8px;background:rgba(15,23,42,0.08);border-radius:2px;">' +
+      '<div style="position:relative;height:8px;background:#e2e8f0;border-radius:2px;">' +
         '<div style="position:absolute;top:1.5px;bottom:1.5px;left:0;width:' + faz + '%;background:' + fazClr + ';border-radius:1px;"></div>' +
         '<div style="position:absolute;top:-1px;bottom:-1px;left:' + minK + '%;width:1.5px;background:#0284c7;"></div>' +
         '<div style="position:absolute;top:-1px;bottom:-1px;left:' + maxK + '%;width:1.5px;background:#e11d48;"></div>' +
       '</div>' +
-      '<div style="position:relative;height:8px;background:rgba(15,23,42,0.08);border-radius:2px;">' +
+      '<div style="position:relative;height:8px;background:#e2e8f0;border-radius:2px;">' +
         (evW > 0 ? '<div style="position:absolute;top:1.5px;bottom:1.5px;left:' + evLeft + '%;width:' + evW + '%;background:' + (ev >= 0 ? '#059669' : '#dc2626') + ';"></div>' : '') +
         '<div style="position:absolute;top:-1px;bottom:-1px;left:50%;width:1px;background:#64748b;"></div>' +
       '</div>' +
-      '<div style="position:relative;height:8px;background:rgba(15,23,42,0.08);border-radius:2px;">' +
+      '<div style="position:relative;height:8px;background:#e2e8f0;border-radius:2px;">' +
         (karW > 0 ? '<div style="position:absolute;top:1.5px;bottom:1.5px;left:' + karLeft + '%;width:' + karW + '%;background:' + (kar >= 0 ? '#059669' : '#dc2626') + ';"></div>' : '') +
         '<div style="position:absolute;top:-1px;bottom:-1px;left:' + (50 - sprHalf) + '%;width:' + (sprHalf * 2) + '%;background:' + sprClr + ';"></div>' +
       '</div>' +
-      '<div style="position:relative;height:8px;background:rgba(15,23,42,0.08);border-radius:2px;overflow:hidden;">' +
-        '<div style="position:absolute;top:1px;bottom:1px;left:0;width:' + oPct + '%;background:#cbd5e1;"></div>' +
-        '<div style="position:absolute;top:1px;bottom:1px;left:' + kPct + '%;right:0;background:#cbd5e1;"></div>' +
+      '<div style="position:relative;height:8px;background:#e2e8f0;border-radius:2px;overflow:hidden;">' +
+        '<div style="position:absolute;top:1px;bottom:1px;left:0;width:' + oPct + '%;background:#94a3b8;"></div>' +
+        '<div style="position:absolute;top:1px;bottom:1px;left:' + kPct + '%;right:0;background:#94a3b8;"></div>' +
         '<div style="position:absolute;top:1.5px;bottom:1.5px;left:' + c1Pct + '%;width:' + Math.max(2, c2Pct - c1Pct) + '%;background:#10b981;"></div>' +
         (haberEngel && !tatilMi ? '<div style="position:absolute;top:1px;bottom:1px;left:' + Math.max(0, nowPct - 3) + '%;width:6%;background:#dc2626;"></div>' : '') +
         '<div style="position:absolute;top:0;bottom:0;left:' + c1Pct + '%;width:1.5px;background:#eab308;"></div>' +
@@ -742,7 +742,7 @@
       return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
     });
     var sol = sirali.slice(0, 17), sag = sirali.slice(17, 33);
-    var baslik = '<div style="display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;gap:5px;padding:4px 6px;background:rgba(15,23,42,0.04);color:var(--text-muted,#4b5563);font-weight:700;font-size:10px;border-bottom:1px solid var(--border-color,#e5e7eb);"><span>SEMBOL</span><span></span><span>SINYAL &amp; FAZ</span><span>EV %</span><span>KAR / SPR</span><span>SEANS (24S)</span></div>';
+    var baslik = '<div style="display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;gap:5px;padding:4px 6px;background:rgba(15,23,42,0.04);color:var(--text-muted,#4b5563);font-weight:700;font-size:10px;border-bottom:1px solid #cbd5e1;"><span>SEMBOL</span><span></span><span>SINYAL &amp; FAZ</span><span>EV %</span><span>KAR / SPR</span><span>SEANS (24S)</span></div>';
 
     grid.innerHTML =
       '<div style="border:1px solid var(--border-color,#e5e7eb);border-radius:8px;overflow:hidden;background:var(--bg-card,#ffffff);">' + baslik + sol.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + '</div>' +
@@ -788,7 +788,7 @@
       panel.id = "mk-panel-pisagorhud";
       panel.style.cssText = "display:none;width:100%;box-sizing:border-box;margin:12px 0;background:var(--bg-card,#ffffff);color:var(--text-primary,#111111);border:1px solid var(--border-color,#e5e7eb);border-radius:10px;padding:10px 12px;font-family:Consolas,monospace;font-size:11px;box-shadow:0 1px 3px rgba(0,0,0,0.04);";
       panel.innerHTML =
-        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--border-color,#e5e7eb);">' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #cbd5e1;">' +
           '<div style="color:var(--accent-color,#1e3a8a);font-weight:700;font-size:12px;">NexTR v33.18 | 33 VARLIK (1-33) MUTABAKAT HUD</div>' +
           '<div style="display:flex;gap:10px;align-items:center;">' +
             '<span id="nx-hud-ust-ozet" style="color:var(--text-muted,#4b5563);font-weight:600;">Yükleniyor...</span>' +
@@ -809,11 +809,11 @@
     return panel;
   }
 
-  function hudAcVeGoster() {
+  function hudAcVeGoster(kaydir) {
     var panel = hudPanelGarantiEt();
     panel.style.display = "block";
     hudVeriCek();
-    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (kaydir) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function butonlariBagla() {
@@ -825,7 +825,7 @@
       uLink.href = "#pisagor-hud";
       uLink.className = ustBar.className.replace("is-active", "").trim();
       uLink.textContent = "Pisagor HUD (33)";
-      uLink.addEventListener("click", function (ev) { ev.preventDefault(); history.replaceState(null, "", "#pisagor-hud"); hudAcVeGoster(); });
+      uLink.addEventListener("click", function (ev) { ev.preventDefault(); history.replaceState(null, "", "#pisagor-hud"); hudAcVeGoster(true); });
       ustBar.parentElement.appendChild(uLink);
     }
     var altSec = Array.from(document.querySelectorAll("button, a")).find(function (el) { return (el.textContent || "").trim().indexOf("Sonuçlanan şlemler") !== -1; });
@@ -835,10 +835,10 @@
       aBtn.id = "nx-btn-pisagor-hud";
       aBtn.className = altSec.className.replace("is-active", "").trim();
       aBtn.textContent = "Pisagor HUD (33 Varlık)";
-      aBtn.addEventListener("click", function () { history.replaceState(null, "", "#pisagor-hud"); hudAcVeGoster(); });
+      aBtn.addEventListener("click", function () { history.replaceState(null, "", "#pisagor-hud"); hudAcVeGoster(true); });
       altSec.parentElement.appendChild(aBtn);
     }
-    if (location.hash === "#pisagor-hud") hudAcVeGoster();
+    if (location.hash === "#pisagor-hud" && !window.__nxHudIlkAcildi) { window.__nxHudIlkAcildi = true; hudAcVeGoster(true); }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", butonlariBagla);
