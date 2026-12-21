@@ -681,10 +681,10 @@ window.__nxHudCiz = function (veri) {
   var topDk = ((simdi.getUTCHours() + 2) % 24) * 60 + simdi.getUTCMinutes();
   var srvSaat = String(Math.floor(topDk / 60)).padStart(2, "0") + ":" + String(topDk % 60).padStart(2, "0");
   var nowPct = Math.min(98, Math.max(1, (topDk / 1440) * 100));
-  var sira = ["USTEC","USDCHF","EURUSD","XAUUSD","USDCAD","CADCHF","CHFJPY","EURCAD","GBPCAD","US500","EURJPY","GBPUSD","AUDUSD","AUDCAD","GBPJPY","NZDUSD","AUDJPY","GBPNZD","NZDCHF","AUDNZD","AUDCHF","EURCHF","GBPAUD","EURNZD","CADJPY","NZDCAD","EURAUD","GBPCHF","EURGBP","NZDJPY","UK100","USDJPY","DE40"];
   var sirali = liste.slice().sort(function (a, b) {
-    var ia = sira.indexOf(String(a.sembol || a.mac_kodu || "").toUpperCase()), ib = sira.indexOf(String(b.sembol || b.mac_kodu || "").toUpperCase());
-    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    var pa = Number(a.acik_lot || 0) > 0 ? 1 : 0, pb = Number(b.acik_lot || 0) > 0 ? 1 : 0;
+    if (pb !== pa) return pb - pa;
+    return Number(b.ev_pct || -999) - Number(a.ev_pct || -999);
   });
   var sol = sirali.slice(0, 17), sag = sirali.slice(17, 33);
   var baslik = '<div style="display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;gap:5px;padding:4px 6px;background:rgba(15,23,42,0.04);color:#4b5563;font-weight:700;font-size:10px;border-bottom:1px solid #cbd5e1;"><span>SEMBOL</span><span></span><span>SINYAL &amp; FAZ</span><span>EV %</span><span>KAR / SPR</span><span>SEANS (24S)</span></div>';
