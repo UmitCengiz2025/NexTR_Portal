@@ -751,7 +751,7 @@
       return '<div style="position:absolute;top:24px;bottom:16px;left:0;right:0;pointer-events:none;display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;gap:5px;padding:0 6px;">' +
         '<span></span><span></span><span></span><span></span><span></span>' +
         '<div style="position:relative;height:100%;">' +
-          '<div style="position:absolute;top:0;bottom:0;left:' + nowPct + '%;width:1.5px;background:#0f172a;"></div>' +
+          '<div style="position:absolute;top:0;bottom:0;left:' + nowPct + '%;width:1px;background:#0f172a;"></div>' +
           '<span style="position:absolute;bottom:-15px;left:' + Math.min(82, Math.max(0, nowPct - 8)) + '%;font-size:9.5px;font-weight:700;color:#0f172a;background:#f8fafc;padding:0 2px;">' + srvSaat + '</span>' +
         '</div></div>';
     }
