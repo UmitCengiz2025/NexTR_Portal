@@ -786,5 +786,5 @@ window.__nxHudGetir = function () {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bagla); else bagla();
   setTimeout(bagla, 200);
-  setInterval(function () { bagla(); var p = document.getElementById("mk-panel-pisagorhud"); if (p && p.style.display === "block" && !document.hidden && window.__nxHudGetir) window.__nxHudGetir(); }, 15000);
+  setInterval(function () { bagla(); var p = document.getElementById("mk-panel-pisagorhud"); if (p && p.style.display === "block" && !document.hidden && window.__nxHudGetir) window.__nxHudGetir(); else if (window.__nxHudCache) window.__nxHudCiz(window.__nxHudCache); }, 15000);
 })();
