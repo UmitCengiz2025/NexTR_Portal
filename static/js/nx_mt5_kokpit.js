@@ -696,32 +696,6 @@ window.__nxHudCiz = function (veri) {
     if (tatilMi) return "";
     return '<div style="position:absolute;top:24px;bottom:16px;left:0;right:0;pointer-events:none;display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;gap:5px;padding:0 6px;"><span></span><span></span><span></span><span></span><span></span><div style="position:relative;height:100%;"><div style="position:absolute;top:0;bottom:0;left:' + nowPct + '%;width:1px;background:#0f172a;"></div><span style="position:absolute;bottom:-15px;left:' + Math.min(82, Math.max(0, nowPct - 8)) + '%;font-size:9.5px;font-weight:700;color:#0f172a;background:#f8fafc;padding:0 2px;">' + srvSaat + '</span></div></div>';
   }
-  try {
-    var altTbody = document.querySelector("#mk-panel-matris tbody") || document.querySelector("table tbody");
-    var siraSel = Array.from(document.querySelectorAll("select")).find(function (s) { return s.innerHTML.indexOf("EV / Kâr") !== -1; });
-    if (siraSel && !siraSel.querySelector('option[value="mt5_hud"]')) {
-      var opt = document.createElement("option");
-      opt.value = "mt5_hud"; opt.textContent = "MT5 HUD Sırası (1-33)";
-      siraSel.insertBefore(opt, siraSel.firstChild);
-      siraSel.value = "mt5_hud";
-      siraSel.addEventListener("change", function () { if (window.__nxHudCache) window.__nxHudCiz(window.__nxHudCache); });
-    }
-    if (altTbody && (!siraSel || siraSel.value === "mt5_hud")) {
-      altTbody.innerHTML = sirali.map(function (r) {
-        var s = String(r.sembol || r.mac_kodu || ""), y = String(r.yon || "-"), f = Number(r.faz_pct || 0).toFixed(0);
-        var mn = Number(r.min_konsensus_pct || 18), mx = Number(r.maks_faz_pct || 45), ev = Number(r.ev_pct || 0);
-        var sp = Number(r.spread_h4_atr_pct || 0).toFixed(1), swp = Number(r.swap_10g_atr_pct || 0).toFixed(1);
-        var yClr = y === "BUY" ? "#059669" : (y === "SELL" ? "#dc2626" : "#64748b");
-        var evClr = ev >= 0 ? "#059669" : "#dc2626";
-        return '<tr><td><strong>' + s + '</strong><br><small style="color:#64748b;">' + (r.sinif || "") + '</small></td>' +
-          '<td><strong style="color:' + yClr + ';">' + y + ' · %' + f + '</strong> <small style="color:#64748b;">(%' + mn + '-%' + mx + ')</small></td>' +
-          '<td>' + Number(r.mesafe_atr || 0).toFixed(2) + '× / ' + Number(r.esik_atr || 0).toFixed(2) + '×<br><small style="color:#64748b;">' + (r.rejim || "") + '</small></td>' +
-          '<td>' + Number(r.spread_pt || 0).toFixed(0) + ' / ' + Number(r.max_spread_pt || 0).toFixed(0) + ' pt<br><small style="color:#64748b;">Sp/ATR: %' + sp + ' · 10G Swp: %' + swp + '</small></td>' +
-          '<td><strong style="color:' + evClr + ';">' + (ev >= 0 ? '+' : '') + ev.toFixed(1) + '%</strong></td>' +
-          '<td><span style="padding:2px 8px;border:1px solid #cbd5e1;border-radius:999px;font-size:11px;">' + (r.karar || "BEKLE") + '</span></td></tr>';
-      }).join("");
-    }
-  } catch (_) {}
   grid.innerHTML =
     '<div style="position:relative;border:1px solid #cbd5e1;border-radius:8px;padding-bottom:16px;overflow:hidden;background:#ffffff;">' + baslik + sol.map(function (r) { return window.__nxHudSatirHtml(r, tatilMi); }).join("") + vl() + '</div>' +
     '<div style="position:relative;border:1px solid #cbd5e1;border-radius:8px;padding-bottom:16px;overflow:hidden;background:#ffffff;">' + baslik + sag.map(function (r) { return window.__nxHudSatirHtml(r, tatilMi); }).join("") + vl() + '</div>';
