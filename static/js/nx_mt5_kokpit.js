@@ -630,8 +630,8 @@
 })();
 /* === [NEXTR_WEB_PISAGOR_HUD_33_V1] === */
 (function () {
-  if (window.__nxWebPisagorHud33V2) return;
-  window.__nxWebPisagorHud33V2 = true;
+  if (window.__nxWebPisagorHud33Light) return;
+  window.__nxWebPisagorHud33Light = true;
   var sonHudVeri = null;
 
   function escH(s) {
@@ -668,12 +668,12 @@
     var durum = String(r.durum_metin || "");
 
     var tri = yon === "BUY" ? "▲" : (yon === "SELL" ? "▼" : "◆");
-    var triClr = yon === "BUY" ? "#38bdf8" : (yon === "SELL" ? "#f97316" : "#64748b");
-    var fazClr = faz < minK ? "#f59e0b" : (faz > maxK ? "#f97316" : (yon === "SELL" ? "#ef4444" : (yon === "BUY" ? "#10b981" : "#64748b")));
+    var triClr = yon === "BUY" ? "#0284c7" : (yon === "SELL" ? "#ea580c" : "#94a3b8");
+    var fazClr = faz < minK ? "#d97706" : (faz > maxK ? "#ea580c" : (yon === "SELL" ? "#dc2626" : (yon === "BUY" ? "#059669" : "#64748b")));
     var evW = Math.min(48, Math.round(Math.abs(ev) * 0.65));
     var evLeft = ev >= 0 ? 50 : (50 - evW);
-    var sprHalf = Math.max(2, Math.min(12, Math.round((spPct / Math.max(1, spLim)) * 7)));
-    var sprClr = spBad ? "#ef4444" : "#64748b";
+    var sprHalf = Math.max(2, Math.min(11, Math.round((spPct / Math.max(1, spLim)) * 6)));
+    var sprClr = spBad ? "#dc2626" : "#64748b";
     var karW = poz > 0 ? Math.max(3, Math.min(45 - sprHalf, Math.round((Math.abs(kar) / 150) * (45 - sprHalf)))) : 0;
     var karLeft = kar >= 0 ? (50 + sprHalf) : (50 - sprHalf - karW);
 
@@ -683,30 +683,30 @@
     var haberEngel = (karar.toUpperCase().indexOf("MAKRO") !== -1 || durum.toUpperCase().indexOf("ENGEL") !== -1 || spBad);
     var tip = sym + " | " + karar + " | Faz:%" + faz.toFixed(0) + "(%" + minK + "-%" + maxK + ") | EV:" + (ev >= 0 ? "+" : "") + ev.toFixed(1) + "% | SPR:%" + spPct.toFixed(1);
 
-    return '<div title="' + escH(tip) + '" style="display:grid;grid-template-columns:64px 16px 1fr 78px 92px 1fr;align-items:center;gap:6px;padding:3px 6px;border-bottom:1px solid rgba(30,41,59,0.7);cursor:help;">' +
-      '<strong style="color:#f1f5f9;">' + escH(sym) + '</strong>' +
-      '<span style="color:' + triClr + ';text-align:center;">' + tri + '</span>' +
-      '<div style="position:relative;height:9px;background:#141e30;border-radius:2px;">' +
-        '<div style="position:absolute;top:2px;bottom:2px;left:0;width:' + faz + '%;background:' + fazClr + ';"></div>' +
-        '<div style="position:absolute;top:-1px;bottom:-1px;left:' + minK + '%;width:1.5px;background:#38bdf8;"></div>' +
-        '<div style="position:absolute;top:-1px;bottom:-1px;left:' + maxK + '%;width:1.5px;background:#f43f5e;"></div>' +
+    return '<div title="' + escH(tip) + '" style="display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;align-items:center;gap:5px;padding:2px 6px;border-bottom:1px solid var(--border-color,#e5e7eb);cursor:help;font-size:11px;line-height:1.25;">' +
+      '<strong style="color:var(--text-primary,#111111);font-weight:700;">' + escH(sym) + '</strong>' +
+      '<span style="color:' + triClr + ';text-align:center;font-size:10px;">' + tri + '</span>' +
+      '<div style="position:relative;height:8px;background:rgba(15,23,42,0.08);border-radius:2px;">' +
+        '<div style="position:absolute;top:1.5px;bottom:1.5px;left:0;width:' + faz + '%;background:' + fazClr + ';border-radius:1px;"></div>' +
+        '<div style="position:absolute;top:-1px;bottom:-1px;left:' + minK + '%;width:1.5px;background:#0284c7;"></div>' +
+        '<div style="position:absolute;top:-1px;bottom:-1px;left:' + maxK + '%;width:1.5px;background:#e11d48;"></div>' +
       '</div>' +
-      '<div style="position:relative;height:9px;background:#141e30;border-radius:2px;">' +
-        (evW > 0 ? '<div style="position:absolute;top:2px;bottom:2px;left:' + evLeft + '%;width:' + evW + '%;background:' + (ev >= 0 ? '#10b981' : '#ef4444') + ';"></div>' : '') +
-        '<div style="position:absolute;top:-1px;bottom:-1px;left:50%;width:1px;background:#cbd5e1;"></div>' +
+      '<div style="position:relative;height:8px;background:rgba(15,23,42,0.08);border-radius:2px;">' +
+        (evW > 0 ? '<div style="position:absolute;top:1.5px;bottom:1.5px;left:' + evLeft + '%;width:' + evW + '%;background:' + (ev >= 0 ? '#059669' : '#dc2626') + ';"></div>' : '') +
+        '<div style="position:absolute;top:-1px;bottom:-1px;left:50%;width:1px;background:#64748b;"></div>' +
       '</div>' +
-      '<div style="position:relative;height:9px;background:#141e30;border-radius:2px;">' +
-        (karW > 0 ? '<div style="position:absolute;top:2px;bottom:2px;left:' + karLeft + '%;width:' + karW + '%;background:' + (kar >= 0 ? '#10b981' : '#ef4444') + ';"></div>' : '') +
+      '<div style="position:relative;height:8px;background:rgba(15,23,42,0.08);border-radius:2px;">' +
+        (karW > 0 ? '<div style="position:absolute;top:1.5px;bottom:1.5px;left:' + karLeft + '%;width:' + karW + '%;background:' + (kar >= 0 ? '#059669' : '#dc2626') + ';"></div>' : '') +
         '<div style="position:absolute;top:-1px;bottom:-1px;left:' + (50 - sprHalf) + '%;width:' + (sprHalf * 2) + '%;background:' + sprClr + ';"></div>' +
       '</div>' +
-      '<div style="position:relative;height:9px;background:#141e30;border-radius:2px;overflow:hidden;">' +
-        '<div style="position:absolute;top:1px;bottom:1px;left:0;width:' + oPct + '%;background:#374151;"></div>' +
-        '<div style="position:absolute;top:1px;bottom:1px;left:' + kPct + '%;right:0;background:#374151;"></div>' +
-        '<div style="position:absolute;top:2px;bottom:2px;left:' + c1Pct + '%;width:' + Math.max(2, c2Pct - c1Pct) + '%;background:#10b981;"></div>' +
-        (haberEngel && !tatilMi ? '<div style="position:absolute;top:1px;bottom:1px;left:' + Math.max(0, nowPct - 3) + '%;width:6%;background:#ef4444;"></div>' : '') +
-        '<div style="position:absolute;top:0;bottom:0;left:' + c1Pct + '%;width:1px;background:#facc15;"></div>' +
-        '<div style="position:absolute;top:0;bottom:0;left:' + c2Pct + '%;width:1px;background:#facc15;"></div>' +
-        (!tatilMi ? '<div style="position:absolute;top:0;bottom:0;left:' + nowPct + '%;width:1.5px;background:#f8fafc;"></div>' : '') +
+      '<div style="position:relative;height:8px;background:rgba(15,23,42,0.08);border-radius:2px;overflow:hidden;">' +
+        '<div style="position:absolute;top:1px;bottom:1px;left:0;width:' + oPct + '%;background:#cbd5e1;"></div>' +
+        '<div style="position:absolute;top:1px;bottom:1px;left:' + kPct + '%;right:0;background:#cbd5e1;"></div>' +
+        '<div style="position:absolute;top:1.5px;bottom:1.5px;left:' + c1Pct + '%;width:' + Math.max(2, c2Pct - c1Pct) + '%;background:#10b981;"></div>' +
+        (haberEngel && !tatilMi ? '<div style="position:absolute;top:1px;bottom:1px;left:' + Math.max(0, nowPct - 3) + '%;width:6%;background:#dc2626;"></div>' : '') +
+        '<div style="position:absolute;top:0;bottom:0;left:' + c1Pct + '%;width:1.5px;background:#eab308;"></div>' +
+        '<div style="position:absolute;top:0;bottom:0;left:' + c2Pct + '%;width:1.5px;background:#eab308;"></div>' +
+        (!tatilMi ? '<div style="position:absolute;top:0;bottom:0;left:' + nowPct + '%;width:1.5px;background:#0f172a;"></div>' : '') +
       '</div>' +
     '</div>';
   }
@@ -716,8 +716,8 @@
 })();
 /* === [NEXTR_WEB_PISAGOR_HUD_33_UI] === */
 (function () {
-  if (window.__nxWebPisagorHud33Ui) return;
-  window.__nxWebPisagorHud33Ui = true;
+  if (window.__nxWebPisagorHud33LightUi) return;
+  window.__nxWebPisagorHud33LightUi = true;
 
   function hudCiz(veri) {
     var grid = document.getElementById("nx-hud-grid");
@@ -726,7 +726,11 @@
     if (!liste.length) return;
     var hd = veri.hesap_detay || veri.hesap || {};
     var ust = document.getElementById("nx-hud-ust-ozet");
-    if (ust) ust.textContent = "[" + (veri._hud_kaynak || "SNAPSHOT") + "] BAKIYE: $" + Number(hd.bakiye_usd || 0).toFixed(2) + " | HAVUZ: " + liste.length + " VARLIK | " + (veri.tick_zaman || veri.guncelleme_utc || "Anlık");
+    if (ust) {
+      var kyk = veri._hud_kaynak || "SNAPSHOT";
+      ust.textContent = "[" + kyk + "] BAKIYE: $" + Number(hd.bakiye_usd || 0).toFixed(2) + " | HAVUZ: " + liste.length + " VARLIK | " + (veri.tick_zaman || veri.guncelleme_utc || "Anlık");
+      ust.style.color = kyk.indexOf("CANLI") !== -1 ? "#059669" : "#4b5563";
+    }
 
     var simdi = new Date();
     var tatilMi = (simdi.getUTCDay() === 0 || simdi.getUTCDay() === 6);
@@ -738,26 +742,24 @@
       return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
     });
     var sol = sirali.slice(0, 17), sag = sirali.slice(17, 33);
-    var baslik = '<div style="display:grid;grid-template-columns:64px 16px 1fr 78px 92px 1fr;gap:6px;padding:4px 6px;color:#64748b;font-size:10.5px;border-bottom:1px solid #1e293b;"><span>SEMBOL</span><span></span><span>SINYAL &amp; FAZ</span><span>EV %</span><span>KAR / SPR</span><span>SEANS (24S)</span></div>';
+    var baslik = '<div style="display:grid;grid-template-columns:56px 14px 1fr 64px 76px 1fr;gap:5px;padding:4px 6px;background:rgba(15,23,42,0.04);color:var(--text-muted,#4b5563);font-weight:700;font-size:10px;border-bottom:1px solid var(--border-color,#e5e7eb);"><span>SEMBOL</span><span></span><span>SINYAL &amp; FAZ</span><span>EV %</span><span>KAR / SPR</span><span>SEANS (24S)</span></div>';
 
     grid.innerHTML =
-      '<div style="border:1px solid #1e293b;border-radius:8px;overflow:hidden;">' + baslik + sol.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + '</div>' +
-      '<div style="border:1px solid #1e293b;border-radius:8px;overflow:hidden;">' + baslik + sag.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + '</div>';
+      '<div style="border:1px solid var(--border-color,#e5e7eb);border-radius:8px;overflow:hidden;background:var(--bg-card,#ffffff);">' + baslik + sol.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + '</div>' +
+      '<div style="border:1px solid var(--border-color,#e5e7eb);border-radius:8px;overflow:hidden;background:var(--bg-card,#ffffff);">' + baslik + sag.map(function (r) { return window.__nxHudSatirHtml(r, topDk, tatilMi); }).join("") + '</div>';
   }
 
   function hudVeriCek() {
     var cached = window.__nxHudVeriState && window.__nxHudVeriState();
     if (cached) hudCiz(cached);
     var isLoc = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
-    var apiBases = isLoc
-      ? ["", "http://127.0.0.1:5000", "https://nextr.tr"]
-      : ["https://nextr.tr", "http://127.0.0.1:5000"];
+    var apiBases = isLoc ? ["", "http://127.0.0.1:5000", "https://nextr.tr"] : ["https://nextr.tr", "http://127.0.0.1:5000"];
     var adaylar = apiBases.map(function (b) {
-      return { url: b + "/api/mt5/public-hud-ozet", kaynak: b.indexOf("api.nextr.tr") !== -1 ? "CANLI (api.nextr.tr)" : "CANLI (:5000)", canli: false };
+      return { url: b + "/api/mt5/public-hud-ozet", kaynak: b.indexOf("api.nextr.tr") !== -1 ? "CANLI (api.nextr.tr)" : "CANLI (:5000)" };
     }).concat([
-      { url: "mt5_snapshot.json", kaynak: "SNAPSHOT", canli: false },
-      { url: "mt5/mt5_snapshot.json", kaynak: "SNAPSHOT", canli: false },
-      { url: "../mt5_snapshot.json", kaynak: "SNAPSHOT", canli: false }
+      { url: "mt5_snapshot.json", kaynak: "SNAPSHOT" },
+      { url: "mt5/mt5_snapshot.json", kaynak: "SNAPSHOT" },
+      { url: "../mt5_snapshot.json", kaynak: "SNAPSHOT" }
     ]);
     var idx = 0;
     function dene() {
@@ -765,10 +767,7 @@
       var item = adaylar[idx++];
       var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
       var tm = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 2200) : null;
-      var opts = { cache: "no-store" };
-      if (item.canli) opts.credentials = "include";
-      if (ctrl) opts.signal = ctrl.signal;
-      fetch(item.url, opts)
+      fetch(item.url, ctrl ? { cache: "no-store", signal: ctrl.signal } : { cache: "no-store" })
         .then(function (r) { if (tm) clearTimeout(tm); return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (d) {
           if (d && (Array.isArray(d.canli_maclar) || Array.isArray(d.gecit_matris))) {
@@ -787,19 +786,19 @@
     if (!panel) {
       panel = document.createElement("div");
       panel.id = "mk-panel-pisagorhud";
-      panel.style.cssText = "display:none;margin:14px 0;background:#0b0f19;color:#e2e8f0;border:1px solid #1e293b;border-radius:12px;padding:12px;font-family:Consolas,monospace;font-size:12px;";
+      panel.style.cssText = "display:none;width:100%;box-sizing:border-box;margin:12px 0;background:var(--bg-card,#ffffff);color:var(--text-primary,#111111);border:1px solid var(--border-color,#e5e7eb);border-radius:10px;padding:10px 12px;font-family:Consolas,monospace;font-size:11px;box-shadow:0 1px 3px rgba(0,0,0,0.04);";
       panel.innerHTML =
-        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #1e293b;">' +
-          '<div style="color:#38bdf8;font-weight:700;">NexTR v33.18 | 33 VARLIK (1-33) MUTABAKAT HUD</div>' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--border-color,#e5e7eb);">' +
+          '<div style="color:var(--accent-color,#1e3a8a);font-weight:700;font-size:12px;">NexTR v33.18 | 33 VARLIK (1-33) MUTABAKAT HUD</div>' +
           '<div style="display:flex;gap:10px;align-items:center;">' +
-            '<span id="nx-hud-ust-ozet" style="color:#94a3b8;">Snapshot yükleniyor...</span>' +
-            '<button type="button" id="nx-hud-kapat-btn" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:2px 8px;cursor:pointer;">Kapat</button>' +
+            '<span id="nx-hud-ust-ozet" style="color:var(--text-muted,#4b5563);font-weight:600;">Yükleniyor...</span>' +
+            '<button type="button" id="nx-hud-kapat-btn" style="background:rgba(15,23,42,0.06);color:var(--text-primary,#111111);border:1px solid var(--border-color,#e5e7eb);border-radius:6px;padding:2px 8px;cursor:pointer;font-weight:600;">Kapat</button>' +
           '</div>' +
         '</div>' +
-        '<div id="nx-hud-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:12px;margin-top:10px;"></div>' +
-        '<div style="margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:11px;">' +
-          '<span style="color:#94a3b8;">KAR ORTASI: SPREAD (GR=NORMAL, KIRMIZI=AŞIM) | SEANS: SARI=ORTAK</span>' +
-          '<span style="color:#38bdf8;">FAZ BANDI: Ekstrem %7-%72 | Trend %10-%78 | FLAT %18-%45</span>' +
+        '<div id="nx-hud-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:10px;margin-top:8px;width:100%;"></div>' +
+        '<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--border-color,#e5e7eb);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;">' +
+          '<span style="color:var(--text-muted,#4b5563);">KAR ORTASI: SPREAD (GR=NORMAL, KIRMIZI=AŞIM) | SEANS: SARI=ORTAK</span>' +
+          '<span style="color:var(--accent-color,#1e3a8a);font-weight:600;">FAZ BANDI: Ekstrem %7-%72 | Trend %10-%78 | FLAT %18-%45</span>' +
         '</div>';
       var hedefKonteyner = document.getElementById("mk-panel-matris") || document.querySelector("table");
       if (hedefKonteyner && hedefKonteyner.parentNode) hedefKonteyner.parentNode.insertBefore(panel, hedefKonteyner);
