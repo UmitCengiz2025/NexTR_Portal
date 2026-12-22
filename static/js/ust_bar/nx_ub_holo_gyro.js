@@ -141,7 +141,7 @@
           '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="0" id="nxWlcGirisBtn">' +
             '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
             '<div class="nx-sck-bg-logo" aria-hidden="true">' + holoGradSvg(IKONLAR.giris, "nxWlcGradG_" + wlcUid) + '</div>' +
-            '<div class="nx-sck-holo-pul" aria-hidden="true"><span>GİRİŞ</span></div>' +
+            '<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow" aria-hidden="true"></span><span class="nx-logo-seal-sweep" aria-hidden="true"></span><img src="/static/img/logo_aa.png?v=20261262" alt="" aria-hidden="true"></div>' +
             '<div class="nx-sck-ust">' +
               '<div class="nx-sck-baslik" id="nxWlcGirisAd">Üye Girişi</div>' +
               '<div class="nx-sck-alt" id="nxWlcGirisAcik">WhatsApp / E-posta Kod &amp; QR</div>' +
@@ -151,7 +151,7 @@
           '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="1" id="nxWlcKayitBtn">' +
             '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
             '<div class="nx-sck-bg-logo" aria-hidden="true">' + holoGradSvg(YENI_UYE_SVG, "nxWlcGradK_" + wlcUid) + '</div>' +
-            '<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow" aria-hidden="true"></span><span class="nx-logo-seal-sweep" aria-hidden="true"></span><img src="/static/img/logo_aa.png?v=1797972654" alt="" aria-hidden="true" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='static/img/logo_aa.png?v=1797972654';}"></div>' +
+            '<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow" aria-hidden="true"></span><span class="nx-logo-seal-sweep" aria-hidden="true"></span><img src="/static/img/logo_aa.png?v=20261262" alt="" aria-hidden="true"></div>' +
             '<div class="nx-sck-ust">' +
               '<div class="nx-sck-baslik">+ Yeni Üye</div>' +
               '<div class="nx-sck-alt">Hızlı Kayıt &amp; Cihaz HES</div>' +

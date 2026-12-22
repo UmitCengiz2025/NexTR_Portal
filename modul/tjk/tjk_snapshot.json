@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-22T20:51:51Z",
+  "guncelleme_utc": "2026-12-22T21:46:12Z",
   "canli_maclar": [
     {
       "mac_kodu": "Adana-A1-K3",
@@ -95,7 +95,536 @@
       "karar": "İKİLİ / GEÇİŞ"
     }
   ],
-  "aktif_kuponlar": [],
+  "aktif_kuponlar": [
+    {
+      "kupon_no": "TJK-4LU-1223-ANTAL",
+      "olusturma_ts": 1797973277.9873793,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Antalya",
+      "kupon_modu": "4LU_GANYAN",
+      "kombinasyon_sayisi": 24,
+      "yatirilan_tl": 36.0,
+      "kupon_tutma_pct": 13.46,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "4LU_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 5,
+          "saat": "20:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#6 YAĞIZ EFENDİ (Benter:%51.0 | AGF:%39)",
+            "#1 BRAVO ÇEVİK (Benter:%20.3 | AGF:%23)"
+          ],
+          "benter_p": 0.7126,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 2,
+          "kosu_no": 6,
+          "saat": "20:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#2 SERT KALELİ (Benter:%39.3 | AGF:%45)",
+            "#4 ERKŞAN (Benter:%27.2 | AGF:%23)"
+          ],
+          "benter_p": 0.6656,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 3,
+          "kosu_no": 7,
+          "saat": "21:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#1 ÇERKES ENVER (Benter:%32.5 | AGF:%32)",
+            "#4 KARAKÖPRÜ ATEŞİ (Benter:%20.3 | AGF:%17)"
+          ],
+          "benter_p": 0.5279,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 4,
+          "kosu_no": 8,
+          "saat": "21:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#2 DAĞARDI (Benter:%33.6 | AGF:%31)",
+            "#9 KARUK GÜZELİ (Benter:%10.1 | AGF:%10)",
+            "#12 NİLPERİ (Benter:%10.0 | AGF:%15)"
+          ],
+          "benter_p": 0.5374,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Antalya 4LU_GANYAN"
+    },
+    {
+      "kupon_no": "TJK-3LU-1223-ANTAL",
+      "olusturma_ts": 1797973277.9870837,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Antalya",
+      "kupon_modu": "3LU_GANYAN",
+      "kombinasyon_sayisi": 12,
+      "yatirilan_tl": 24.0,
+      "kupon_tutma_pct": 18.88,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "3LU_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 6,
+          "saat": "20:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#2 SERT KALELİ (Benter:%39.3 | AGF:%45)",
+            "#4 ERKŞAN (Benter:%27.2 | AGF:%23)"
+          ],
+          "benter_p": 0.6656,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 2,
+          "kosu_no": 7,
+          "saat": "21:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#1 ÇERKES ENVER (Benter:%32.5 | AGF:%32)",
+            "#4 KARAKÖPRÜ ATEŞİ (Benter:%20.3 | AGF:%17)"
+          ],
+          "benter_p": 0.5279,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 3,
+          "kosu_no": 8,
+          "saat": "21:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#2 DAĞARDI (Benter:%33.6 | AGF:%31)",
+            "#9 KARUK GÜZELİ (Benter:%10.1 | AGF:%10)",
+            "#12 NİLPERİ (Benter:%10.0 | AGF:%15)"
+          ],
+          "benter_p": 0.5374,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Antalya 3LU_GANYAN"
+    },
+    {
+      "kupon_no": "TJK-CFT-1223-ANTA-K5",
+      "olusturma_ts": 1797973277.985639,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Antalya",
+      "kupon_modu": "CIFTE",
+      "kombinasyon_sayisi": 4,
+      "yatirilan_tl": 10.0,
+      "kupon_tutma_pct": 47.43,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "CIFTE",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 5,
+          "saat": "20:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#6 YAĞIZ EFENDİ (Benter:%51.0 | AGF:%39)",
+            "#1 BRAVO ÇEVİK (Benter:%20.3 | AGF:%23)"
+          ],
+          "benter_p": 0.7126,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 2,
+          "kosu_no": 6,
+          "saat": "20:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#2 SERT KALELİ (Benter:%39.3 | AGF:%45)",
+            "#4 ERKŞAN (Benter:%27.2 | AGF:%23)"
+          ],
+          "benter_p": 0.6656,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Antalya CIFTE"
+    },
+    {
+      "kupon_no": "TJK-TEK-1223-ANTA-K5",
+      "olusturma_ts": 1797973277.9844723,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Antalya",
+      "kupon_modu": "TEK_GANYAN",
+      "kombinasyon_sayisi": 1,
+      "yatirilan_tl": 5.0,
+      "kupon_tutma_pct": 50.98,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "TEK_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 5,
+          "saat": "20:00",
+          "ayak_tipi": "BANKO_TEK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#6 YAĞIZ EFENDİ (Benter:%51.0 | AGF:%39)"
+          ],
+          "benter_p": 0.5098,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Antalya TEK_GANYAN"
+    },
+    {
+      "kupon_no": "TJK-TEK-1223-ANTA-K3",
+      "olusturma_ts": 1797973277.9843028,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Antalya",
+      "kupon_modu": "TEK_GANYAN",
+      "kombinasyon_sayisi": 1,
+      "yatirilan_tl": 5.0,
+      "kupon_tutma_pct": 27.5,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "TEK_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 3,
+          "saat": "19:00",
+          "ayak_tipi": "BANKO_TEK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#8 MAEGELLE (Benter:%27.5 | AGF:%21)"
+          ],
+          "benter_p": 0.275,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Antalya TEK_GANYAN"
+    },
+    {
+      "kupon_no": "TJK-4LU-1223-ADANA",
+      "olusturma_ts": 1797973277.9813347,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Adana",
+      "kupon_modu": "4LU_GANYAN",
+      "kombinasyon_sayisi": 24,
+      "yatirilan_tl": 36.0,
+      "kupon_tutma_pct": 10.48,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "4LU_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 5,
+          "saat": "16:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#9 MARCO KING (Benter:%45.2 | AGF:%49)",
+            "#4 OĞLUM GALİBEY (Benter:%20.8 | AGF:%24)"
+          ],
+          "benter_p": 0.6602,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 2,
+          "kosu_no": 6,
+          "saat": "17:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#7 KOCAEFE (Benter:%29.7 | AGF:%24)",
+            "#4 HEDBE (Benter:%19.1 | AGF:%20)"
+          ],
+          "benter_p": 0.488,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 3,
+          "kosu_no": 7,
+          "saat": "17:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#8 TUTKUN KIZ (Benter:%52.7 | AGF:%40)",
+            "#1 YILKAR (Benter:%15.7 | AGF:%19)"
+          ],
+          "benter_p": 0.6833,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 4,
+          "kosu_no": 8,
+          "saat": "18:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#9 GONDAR (Benter:%19.4 | AGF:%31)",
+            "#11 UMUTSER (Benter:%16.6 | AGF:%16)",
+            "#10 MESTAN BEY (Benter:%11.6 | AGF:%14)"
+          ],
+          "benter_p": 0.4761,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Adana 4LU_GANYAN"
+    },
+    {
+      "kupon_no": "TJK-3LU-1223-ADANA",
+      "olusturma_ts": 1797973277.9796708,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Adana",
+      "kupon_modu": "3LU_GANYAN",
+      "kombinasyon_sayisi": 12,
+      "yatirilan_tl": 24.0,
+      "kupon_tutma_pct": 15.88,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "3LU_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 6,
+          "saat": "17:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#7 KOCAEFE (Benter:%29.7 | AGF:%24)",
+            "#4 HEDBE (Benter:%19.1 | AGF:%20)"
+          ],
+          "benter_p": 0.488,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 2,
+          "kosu_no": 7,
+          "saat": "17:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#8 TUTKUN KIZ (Benter:%52.7 | AGF:%40)",
+            "#1 YILKAR (Benter:%15.7 | AGF:%19)"
+          ],
+          "benter_p": 0.6833,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 3,
+          "kosu_no": 8,
+          "saat": "18:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#9 GONDAR (Benter:%19.4 | AGF:%31)",
+            "#11 UMUTSER (Benter:%16.6 | AGF:%16)",
+            "#10 MESTAN BEY (Benter:%11.6 | AGF:%14)"
+          ],
+          "benter_p": 0.4761,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Adana 3LU_GANYAN"
+    },
+    {
+      "kupon_no": "TJK-CFT-1223-ADAN-K1",
+      "olusturma_ts": 1797973277.9794445,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Adana",
+      "kupon_modu": "CIFTE",
+      "kombinasyon_sayisi": 4,
+      "yatirilan_tl": 10.0,
+      "kupon_tutma_pct": 41.89,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "CIFTE",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 1,
+          "saat": "14:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#3 ROCKSTAR (Benter:%27.1 | AGF:%20)",
+            "#4 KAŞEMUM KARA (Benter:%22.4 | AGF:%25)"
+          ],
+          "benter_p": 0.4955,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        },
+        {
+          "ayak_no": 2,
+          "kosu_no": 2,
+          "saat": "15:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#1 ARDANUÇDAN (Benter:%78.0 | AGF:%78)",
+            "#8 TEPEBAĞ KIZI (Benter:%6.6 | AGF:%0)"
+          ],
+          "benter_p": 0.8455,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Adana CIFTE"
+    },
+    {
+      "kupon_no": "TJK-TEK-1223-ADAN-K7",
+      "olusturma_ts": 1797973277.9790366,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Adana",
+      "kupon_modu": "TEK_GANYAN",
+      "kombinasyon_sayisi": 1,
+      "yatirilan_tl": 5.0,
+      "kupon_tutma_pct": 52.68,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "TEK_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 7,
+          "saat": "17:30",
+          "ayak_tipi": "BANKO_TEK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#8 TUTKUN KIZ (Benter:%52.7 | AGF:%40)"
+          ],
+          "benter_p": 0.5268,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Adana TEK_GANYAN"
+    },
+    {
+      "kupon_no": "TJK-TEK-1223-ADAN-K1",
+      "olusturma_ts": 1797973277.977123,
+      "tarih_iso": "2026-12-23",
+      "tarih_str": "23.12.2026 00:01:17",
+      "hipodrom": "Adana",
+      "kupon_modu": "TEK_GANYAN",
+      "kombinasyon_sayisi": 1,
+      "yatirilan_tl": 5.0,
+      "kupon_tutma_pct": 27.13,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 0,
+      "durum": "ACIK",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": 0.0,
+      "ort_brier_benter": null,
+      "cozum_zamani": "",
+      "oyun_turu": "TEK_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 1,
+          "saat": "14:30",
+          "ayak_tipi": "BANKO_TEK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#3 ROCKSTAR (Benter:%27.1 | AGF:%20)"
+          ],
+          "benter_p": 0.2713,
+          "durum": "ACIK",
+          "kazanan_at": ""
+        }
+      ],
+      "kupon_baslik": "TJK · Adana TEK_GANYAN"
+    }
+  ],
   "kupon_gecmisi": [
     {
       "kupon_no": "TJK-CFT-1222-ANTA-K6",
@@ -639,534 +1168,21 @@
         }
       ],
       "kupon_baslik": "TJK · Adana TEK_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-TEK-1222-ADAN-K4",
-      "olusturma_ts": 1797939346.798361,
-      "tarih_iso": "2026-12-22",
-      "tarih_str": "22.12.2026 14:35:46",
-      "hipodrom": "Adana",
-      "kupon_modu": "TEK_GANYAN",
-      "kombinasyon_sayisi": 1,
-      "yatirilan_tl": 5.0,
-      "kupon_tutma_pct": 25.42,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 1,
-      "durum": "KAYBETTI",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": -5.0,
-      "ort_brier_benter": 0.0646,
-      "cozum_zamani": "22.12.2026 16:30",
-      "oyun_turu": "TEK_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 4,
-          "saat": "16:00",
-          "ayak_tipi": "BANKO_TEK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#3 RUNNER ON RIVER (Benter:%25.4 | AGF:%19)"
-          ],
-          "benter_p": 0.2542,
-          "durum": "KAYBETTI",
-          "kazanan_at": "#4 MY BOY GÖKSU (Gny:7.10)"
-        }
-      ],
-      "kupon_baslik": "TJK · Adana TEK_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-TEK-1221-BURS-K5",
-      "olusturma_ts": 1797836204.6133442,
-      "tarih_iso": "2026-12-21",
-      "tarih_str": "21.12.2026 09:56:44",
-      "hipodrom": "Bursa",
-      "kupon_modu": "TEK_GANYAN",
-      "kombinasyon_sayisi": 1,
-      "yatirilan_tl": 5.0,
-      "kupon_tutma_pct": 27.62,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 1,
-      "durum": "KAYBETTI",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": -5.0,
-      "ort_brier_benter": 0.0763,
-      "cozum_zamani": "21.12.2026 16:50",
-      "oyun_turu": "TEK_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 5,
-          "saat": "16:00",
-          "ayak_tipi": "BANKO_TEK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#3 BALKI TAY (Benter:%27.6 | AGF:%22)"
-          ],
-          "benter_p": 0.2762,
-          "durum": "KAYBETTI",
-          "kazanan_at": "#2 TANTARIK (Gny:10.90)"
-        }
-      ],
-      "kupon_baslik": "TJK · Bursa TEK_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-CFT-1221-SANL-K1",
-      "olusturma_ts": 1797833556.8322752,
-      "tarih_iso": "2026-12-21",
-      "tarih_str": "21.12.2026 09:12:36",
-      "hipodrom": "Şanlıurfa",
-      "kupon_modu": "CIFTE",
-      "kombinasyon_sayisi": 4,
-      "yatirilan_tl": 10.0,
-      "kupon_tutma_pct": 42.43,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 2,
-      "durum": "KAYBETTI",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": -10.0,
-      "ort_brier_benter": 0.4287,
-      "cozum_zamani": "21.12.2026 18:46",
-      "oyun_turu": "CIFTE",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 1,
-          "saat": "18:00",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#2 KLIMMORE (Benter:%33.6 | AGF:%35)",
-            "#1 ASİLBOY (Benter:%27.0 | AGF:%33)"
-          ],
-          "benter_p": 0.6063,
-          "durum": "KAYBETTI",
-          "kazanan_at": "#7 OSMAN HAN (Gny:14.15)"
-        },
-        {
-          "ayak_no": 2,
-          "kosu_no": 2,
-          "saat": "18:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#11 ZIZKA (Benter:%50.6 | AGF:%62)",
-            "#9 WAR COMANDER (Benter:%19.3 | AGF:%28)"
-          ],
-          "benter_p": 0.6998,
-          "durum": "KAYBETTI",
-          "kazanan_at": "#2 MARDİ GRAS (Gny:3.55)"
-        }
-      ],
-      "kupon_baslik": "TJK · Şanlıurfa CIFTE"
-    },
-    {
-      "kupon_no": "TJK-TEK-1221-SANL-K6",
-      "olusturma_ts": 1797833556.8319016,
-      "tarih_iso": "2026-12-21",
-      "tarih_str": "21.12.2026 09:12:36",
-      "hipodrom": "Şanlıurfa",
-      "kupon_modu": "TEK_GANYAN",
-      "kombinasyon_sayisi": 1,
-      "yatirilan_tl": 5.0,
-      "kupon_tutma_pct": 27.21,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 1,
-      "durum": "IADE",
-      "ikramiye_tl": 5.0,
-      "net_kar_tl": 0.0,
-      "ort_brier_benter": null,
-      "cozum_zamani": "22.12.2026 21:13",
-      "oyun_turu": "TEK_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 6,
-          "saat": "20:30",
-          "ayak_tipi": "BANKO_TEK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#7 SÜRATLİ KIZ (Benter:%27.2 | AGF:%21)"
-          ],
-          "benter_p": 0.2721,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        }
-      ],
-      "kupon_baslik": "TJK · Şanlıurfa TEK_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-TEK-1221-BURS-K6",
-      "olusturma_ts": 1797833556.8286433,
-      "tarih_iso": "2026-12-21",
-      "tarih_str": "21.12.2026 09:12:36",
-      "hipodrom": "Bursa",
-      "kupon_modu": "TEK_GANYAN",
-      "kombinasyon_sayisi": 1,
-      "yatirilan_tl": 5.0,
-      "kupon_tutma_pct": 29.46,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 1,
-      "durum": "KAYBETTI",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": -5.0,
-      "ort_brier_benter": 0.0868,
-      "cozum_zamani": "21.12.2026 16:50",
-      "oyun_turu": "TEK_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 6,
-          "saat": "16:30",
-          "ayak_tipi": "BANKO_TEK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#5 ROGER KING (Benter:%29.5 | AGF:%22)"
-          ],
-          "benter_p": 0.2946,
-          "durum": "KAYBETTI",
-          "kazanan_at": "#6 LAST BREATH (Gny:5.25)"
-        }
-      ],
-      "kupon_baslik": "TJK · Bursa TEK_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-CFT-1221-BURS-K6",
-      "olusturma_ts": 1797833046.417945,
-      "tarih_iso": "2026-12-21",
-      "tarih_str": "21.12.2026 09:04:06",
-      "hipodrom": "Bursa",
-      "kupon_modu": "CIFTE",
-      "kombinasyon_sayisi": 4,
-      "yatirilan_tl": 10.0,
-      "kupon_tutma_pct": 31.59,
-      "tutulan_ayak_sayisi": 1,
-      "cozulen_ayak_sayisi": 2,
-      "durum": "KAYBETTI",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": -10.0,
-      "ort_brier_benter": 0.2096,
-      "cozum_zamani": "21.12.2026 17:31",
-      "oyun_turu": "CIFTE",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 6,
-          "saat": "16:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#5 ROGER KING (Benter:%37.7 | AGF:%42)",
-            "#7 PERSIAN MEMO (Benter:%14.0 | AGF:%23)"
-          ],
-          "benter_p": 0.5173,
-          "durum": "KAYBETTI",
-          "kazanan_at": "#6 LAST BREATH (Gny:5.25)"
-        },
-        {
-          "ayak_no": 2,
-          "kosu_no": 7,
-          "saat": "17:00",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#9 MEGA LOVE (Benter:%46.7 | AGF:%55)",
-            "#1 DUCENS MULIER (Benter:%14.3 | AGF:%14)"
-          ],
-          "benter_p": 0.6106,
-          "durum": "KAZANDI",
-          "kazanan_at": "#1 DUCENS MULIER (Gny:2.60)"
-        }
-      ],
-      "kupon_baslik": "TJK · Bursa CIFTE"
-    },
-    {
-      "kupon_no": "TJK-CFT-1221-SANL-K7",
-      "olusturma_ts": 1797832953.4798858,
-      "tarih_iso": "2026-12-21",
-      "tarih_str": "21.12.2026 09:02:33",
-      "hipodrom": "Şanlıurfa",
-      "kupon_modu": "CIFTE",
-      "kombinasyon_sayisi": 4,
-      "yatirilan_tl": 10.0,
-      "kupon_tutma_pct": 25.01,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 2,
-      "durum": "IADE",
-      "ikramiye_tl": 10.0,
-      "net_kar_tl": 0.0,
-      "ort_brier_benter": null,
-      "cozum_zamani": "22.12.2026 21:03",
-      "oyun_turu": "CIFTE",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 7,
-          "saat": "21:00",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#4 KING ATEROK (Benter:%35.0 | AGF:%50)",
-            "#1 MAN OF VICTORY (Benter:%26.7 | AGF:%50)"
-          ],
-          "benter_p": 0.6168,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        },
-        {
-          "ayak_no": 2,
-          "kosu_no": 8,
-          "saat": "21:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#3 ÇERMİKŞAH (Benter:%21.4 | AGF:%33)",
-            "#2 TAM BİR SAVAŞÇI (Benter:%19.1 | AGF:%33)"
-          ],
-          "benter_p": 0.4055,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        }
-      ],
-      "kupon_baslik": "TJK · Şanlıurfa CIFTE"
-    },
-    {
-      "kupon_no": "TJK-4LU-1221-SANLI",
-      "olusturma_ts": 1797812153.7343752,
-      "tarih_iso": "2026-12-21",
-      "tarih_str": "21.12.2026 03:15:53",
-      "hipodrom": "Şanlıurfa",
-      "kupon_modu": "4LU_GANYAN",
-      "kombinasyon_sayisi": 24,
-      "yatirilan_tl": 36.0,
-      "kupon_tutma_pct": 0.36,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 4,
-      "durum": "IADE",
-      "ikramiye_tl": 36.0,
-      "net_kar_tl": 0.0,
-      "ort_brier_benter": null,
-      "cozum_zamani": "22.12.2026 15:48",
-      "oyun_turu": "4LU_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 5,
-          "saat": "20:00",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#12 PACIFIC GROVE (Benter:%11.1 | AGF:%0)",
-            "#6 BAKTAGÖR (Benter:%11.0 | AGF:%0)"
-          ],
-          "benter_p": 0.221,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        },
-        {
-          "ayak_no": 2,
-          "kosu_no": 6,
-          "saat": "20:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#7 SÜRATLİ KIZ (Benter:%12.2 | AGF:%0)",
-            "#3 PRENSES DİLARA (Benter:%11.7 | AGF:%0)"
-          ],
-          "benter_p": 0.2395,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        },
-        {
-          "ayak_no": 3,
-          "kosu_no": 7,
-          "saat": "21:00",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#4 KING ATEROK (Benter:%12.1 | AGF:%0)",
-            "#7 REBEL VAGABOND (Benter:%11.5 | AGF:%0)"
-          ],
-          "benter_p": 0.2353,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        },
-        {
-          "ayak_no": 4,
-          "kosu_no": 8,
-          "saat": "21:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#6 ÇIĞGİBİ (Benter:%10.9 | AGF:%0)",
-            "#5 DENİZİM GÜLÜ (Benter:%10.0 | AGF:%0)",
-            "#3 ÇERMİKŞAH (Benter:%8.2 | AGF:%0)"
-          ],
-          "benter_p": 0.2904,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        }
-      ],
-      "kupon_baslik": "TJK · Şanlıurfa 4LU_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-3LU-1221-SANLI",
-      "olusturma_ts": 1797812153.733971,
-      "tarih_iso": "2026-12-21",
-      "tarih_str": "21.12.2026 03:15:53",
-      "hipodrom": "Şanlıurfa",
-      "kupon_modu": "3LU_GANYAN",
-      "kombinasyon_sayisi": 12,
-      "yatirilan_tl": 24.0,
-      "kupon_tutma_pct": 1.64,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 3,
-      "durum": "IADE",
-      "ikramiye_tl": 24.0,
-      "net_kar_tl": 0.0,
-      "ort_brier_benter": null,
-      "cozum_zamani": "22.12.2026 15:48",
-      "oyun_turu": "3LU_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 6,
-          "saat": "20:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#7 SÜRATLİ KIZ (Benter:%12.2 | AGF:%0)",
-            "#3 PRENSES DİLARA (Benter:%11.7 | AGF:%0)"
-          ],
-          "benter_p": 0.2395,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        },
-        {
-          "ayak_no": 2,
-          "kosu_no": 7,
-          "saat": "21:00",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#4 KING ATEROK (Benter:%12.1 | AGF:%0)",
-            "#7 REBEL VAGABOND (Benter:%11.5 | AGF:%0)"
-          ],
-          "benter_p": 0.2353,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        },
-        {
-          "ayak_no": 3,
-          "kosu_no": 8,
-          "saat": "21:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#6 ÇIĞGİBİ (Benter:%10.9 | AGF:%0)",
-            "#5 DENİZİM GÜLÜ (Benter:%10.0 | AGF:%0)",
-            "#3 ÇERMİKŞAH (Benter:%8.2 | AGF:%0)"
-          ],
-          "benter_p": 0.2904,
-          "durum": "IPTAL_IADE",
-          "kazanan_at": "ZAMAN_ASIMI"
-        }
-      ],
-      "kupon_baslik": "TJK · Şanlıurfa 3LU_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-4LU-1221-BURSA",
-      "olusturma_ts": 1797811520.1245887,
-      "tarih_iso": "2026-12-21",
-      "tarih_str": "21.12.2026 03:05:20",
-      "hipodrom": "Bursa",
-      "kupon_modu": "4LU_GANYAN",
-      "kombinasyon_sayisi": 24,
-      "yatirilan_tl": 36.0,
-      "kupon_tutma_pct": 0.75,
-      "tutulan_ayak_sayisi": 1,
-      "cozulen_ayak_sayisi": 4,
-      "durum": "KAYBETTI",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": -36.0,
-      "ort_brier_benter": 0.1776,
-      "cozum_zamani": "21.12.2026 17:31",
-      "oyun_turu": "4LU_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 4,
-          "saat": "15:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#5 BÜYÜK İHTİMAL (Benter:%11.9 | AGF:%0)",
-            "#10 OĞLUM ATA (Benter:%11.3 | AGF:%0)"
-          ],
-          "benter_p": 0.2319,
-          "durum": "KAYBETTI",
-          "kazanan_at": "#1 SERTESEN (Gny:8.40)"
-        },
-        {
-          "ayak_no": 2,
-          "kosu_no": 5,
-          "saat": "16:00",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#3 BALKI TAY (Benter:%14.7 | AGF:%0)",
-            "#1 UÇAN YAPRAK (Benter:%14.5 | AGF:%0)"
-          ],
-          "benter_p": 0.2924,
-          "durum": "KAYBETTI",
-          "kazanan_at": "#2 TANTARIK (Gny:10.90)"
-        },
-        {
-          "ayak_no": 3,
-          "kosu_no": 6,
-          "saat": "16:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#5 ROGER KING (Benter:%18.5 | AGF:%0)",
-            "#2 ALL FIRST (Benter:%15.6 | AGF:%0)"
-          ],
-          "benter_p": 0.3408,
-          "durum": "KAYBETTI",
-          "kazanan_at": "#6 LAST BREATH (Gny:5.25)"
-        },
-        {
-          "ayak_no": 4,
-          "kosu_no": 7,
-          "saat": "17:00",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#1 DUCENS MULIER (Benter:%12.1 | AGF:%0)",
-            "#9 MEGA LOVE (Benter:%10.9 | AGF:%0)",
-            "#3 BOREAL (Benter:%9.5 | AGF:%0)"
-          ],
-          "benter_p": 0.3255,
-          "durum": "KAZANDI",
-          "kazanan_at": "#1 DUCENS MULIER (Gny:2.60)"
-        }
-      ],
-      "kupon_baslik": "TJK · Bursa 4LU_GANYAN"
     }
   ],
   "kasa_ozeti": {
     "hesap_sahibi": "NexTR.tr",
-    "bakiye_tl": 7165.3,
+    "bakiye_tl": 7005.3,
     "net_kar_tl": -2834.7,
-    "beklenen_kazanc_tl": 0,
-    "beklenen_getiri_tl": 0,
+    "beklenen_kazanc_tl": 160.0,
+    "beklenen_getiri_tl": 160.0,
     "sonuclanan_kazanc_tl": 47.1,
-    "sonuclanan_kayip_tl": -221.0,
+    "sonuclanan_kayip_tl": -150.0,
     "sonuclanan_net_tl": -2834.7,
-    "acik_kupon_sayisi": 0,
-    "sonuclanan_sayisi": 20,
+    "acik_kupon_sayisi": 10,
+    "sonuclanan_sayisi": 10,
     "kazanan_sayisi": 25,
     "kaybeden_sayisi": 156,
-    "iade_sayisi": 4
+    "iade_sayisi": 0
   }
 }
