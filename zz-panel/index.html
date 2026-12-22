@@ -5,10 +5,11 @@
 <title>NexTR 33 Varlik CanliZZ Web HUD</title>
 <style>
   body { background:#0b0f19; color:#f1f5f9; font-family:Consolas,monospace; margin:12px; }
-  .hdr { background:#0e1421; border:1px solid #1a2436; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; border-radius:4px; margin-bottom:10px; }
+  .hdr { background:#0e1421; border:1px solid #1a2436; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; border-radius:4px; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
   .btn { background:#0a241c; color:#86efac; border:1px solid #22c55e; padding:5px 12px; cursor:pointer; font-family:inherit; font-size:12px; border-radius:3px; text-decoration:none; }
   .btn-blue { background:#122236; color:#38bdf8; border:1px solid #38bdf8; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width: 960px) { .grid { grid-template-columns:1fr; } }
   table { width:100%; border-collapse:collapse; background:#0e1421; font-size:12px; }
   th { color:#64748b; text-align:left; padding:6px 8px; border-bottom:1px solid #182234; font-weight:normal; }
   td { padding:4px 8px; border-bottom:1px solid #131b2b; }
@@ -29,7 +30,7 @@
     <span id="ozetLbl" style="color:#38bdf8; margin-left:14px; font-weight:bold;">ACIK ISLEM: Yukleniyor...</span>
   </div>
   <div style="display:flex; gap:8px; align-items:center;">
-    <a href="/" class="btn btn-blue">PISAGOR BRIDGE HUD</a>
+    <a href="../" class="btn btn-blue">PISAGOR BRIDGE HUD</a>
     <span class="btn" id="saatLbl">--:--:--</span>
   </div>
 </div>
@@ -38,39 +39,94 @@
   <table><thead><tr><th>SEMBOL</th><th>TF</th><th>YON</th><th>POZ</th><th>LOT</th><th>KAR ($)</th><th>SEANS (24S)</th></tr></thead><tbody id="colR"></tbody></table>
 </div>
 <script>
-async function guncelle() {
+const VARLIKLAR = [
+  "EURUSD","GBPUSD","USDJPY","USDCHF","USDCAD","AUDUSD","NZDUSD",
+  "EURGBP","EURJPY","EURCHF","EURCAD","EURAUD","EURNZD",
+  "GBPJPY","GBPCHF","GBPCAD","GBPAUD","GBPNZD",
+  "AUDJPY","AUDCHF","AUDCAD","AUDNZD",
+  "NZDJPY","NZDCHF","NZDCAD","CADJPY","CADCHF","CHFJPY",
+  "XAUUSD","DE40","USTEC","US500","UK100"
+];
+
+function tabloCiz(satirlar, topPoz, topLot, topPnl, kaynakEtiket) {
   const now = new Date();
-  document.getElementById("saatLbl").textContent = now.toTimeString().slice(0,8);
   const pctNow = ((now.getHours()*60 + now.getMinutes()) / 1440 * 100).toFixed(1);
-  try {
-    const r = await fetch("/api/mt5/canli_zz_durum", { cache: "no-store" });
-    const d = await r.json();
-    if (!d || !d.ok) return;
-    const pnlSign = d.toplam_pnl >= 0 ? "+" : "";
-    document.getElementById("ozetLbl").textContent = `ACIK ISLEM (${d.toplam_poz} | ${d.toplam_lot.toFixed(2)}L): ${pnlSign}${d.toplam_pnl.toFixed(2)}$ (Magic: 20261221)`;
-    document.getElementById("ozetLbl").style.color = d.toplam_pnl >= 0 ? "#34d399" : "#f87171";
-    let hL = "", hR = "";
-    (d.satirlar || []).forEach((s, i) => {
-      const yCls = s.yon === "BUY" ? "up" : (s.yon === "SELL" ? "dn" : "nt");
-      const yIco = s.yon === "BUY" ? "&#9650;" : (s.yon === "SELL" ? "&#9660;" : "&#9670;");
-      const pCls = s.pnl >= 0 ? "pos-p" : "pos-n";
-      const pTxt = s.poz > 0 ? `${s.pnl >= 0 ? "+" : ""}${s.pnl.toFixed(2)}$` : "BEKLE";
-      const row = `<tr>
-        <td class="sym">${s.sembol}</td>
-        <td class="${s.tf==='H1'?'tf-h1':'tf-h4'}">${s.tf}</td>
-        <td class="${yCls}">${yIco}</td>
-        <td>${s.poz > 0 ? s.poz : ""}</td>
-        <td>${s.poz > 0 ? s.lot.toFixed(2)+"L" : ""}</td>
-        <td class="${s.poz > 0 ? pCls : 'nt'}">${pTxt}</td>
-        <td><div class="bar-bg"><div class="bar-ov"></div><div class="bar-now" style="left:${pctNow}%"></div></div></td>
-      </tr>`;
-      if (i < 17) hL += row; else hR += row;
-    });
-    document.getElementById("colL").innerHTML = hL;
-    document.getElementById("colR").innerHTML = hR;
-  } catch (e) {}
+  const pnlSign = topPnl >= 0 ? "+" : "";
+  const ozet = document.getElementById("ozetLbl");
+  ozet.textContent = `ACIK ISLEM (${topPoz} | ${topLot.toFixed(2)}L): ${pnlSign}${topPnl.toFixed(2)}$ ${kaynakEtiket}`;
+  ozet.style.color = topPnl >= 0 ? "#34d399" : "#f87171";
+
+  let hL = "", hR = "";
+  satirlar.forEach((s, i) => {
+    const yCls = s.yon === "BUY" ? "up" : (s.yon === "SELL" ? "dn" : "nt");
+    const yIco = s.yon === "BUY" ? "&#9650;" : (s.yon === "SELL" ? "&#9660;" : "&#9670;");
+    const pCls = s.pnl >= 0 ? "pos-p" : "pos-n";
+    const pTxt = s.poz > 0 ? `${s.pnl >= 0 ? "+" : ""}${s.pnl.toFixed(2)}$` : "BEKLE";
+    const row = `<tr>
+      <td class="sym">${s.sembol}</td>
+      <td class="${s.tf==='H1'?'tf-h1':'tf-h4'}">${s.tf}</td>
+      <td class="${yCls}">${yIco}</td>
+      <td>${s.poz > 0 ? s.poz : ""}</td>
+      <td>${s.poz > 0 ? s.lot.toFixed(2)+"L" : ""}</td>
+      <td class="${s.poz > 0 ? pCls : 'nt'}">${pTxt}</td>
+      <td><div class="bar-bg"><div class="bar-ov"></div><div class="bar-now" style="left:${pctNow}%"></div></div></td>
+    </tr>`;
+    if (i < 17) hL += row; else hR += row;
+  });
+  document.getElementById("colL").innerHTML = hL;
+  document.getElementById("colR").innerHTML = hR;
 }
-guncelle(); setInterval(guncelle, 2000);
+
+async function snapshotOku() {
+  for (const yol of ["../mt5_snapshot.json", "/mt5_snapshot.json"]) {
+    try {
+      const r = await fetch(yol + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) continue;
+      const snap = await r.json();
+      const kayitlar = Array.isArray(snap) ? snap : (snap.kayitlar || snap.satirlar || snap.data || []);
+      const harita = {};
+      kayitlar.forEach(item => {
+        const raw = String(item.sembol || item.symbol || "").toUpperCase();
+        const key = raw.includes("NAS100") ? "USTEC" : (raw.includes("GER40") ? "DE40" : raw.slice(0, 6));
+        if (key) harita[key] = item;
+      });
+      let topPoz = 0, topLot = 0, topPnl = 0;
+      const satirlar = VARLIKLAR.map(s => {
+        const k = harita[s] || {};
+        const yonHam = String(k.yon || k.karar || k.sinyal || "").toUpperCase();
+        const yon = (yonHam.includes("AL") || yonHam.includes("BUY")) ? "BUY" : ((yonHam.includes("SAT") || yonHam.includes("SELL")) ? "SELL" : "BEKLE");
+        const poz = Number(k.poz || k.acik_poz || 0);
+        const lot = Number(k.lot || k.acik_lot || 0);
+        const pnl = Number(k.pnl || k.kar || k.acik_pnl || 0);
+        topPoz += poz; topLot += lot; topPnl += pnl;
+        return { sembol: s, tf: s === "DE40" ? "H1" : "H4", yon, poz, lot, pnl };
+      });
+      const ts = snap.guncelleme || snap.zaman || "";
+      tabloCiz(satirlar, topPoz, topLot, topPnl, `[SNAPSHOT ${ts}]`);
+      return;
+    } catch (e) {}
+  }
+}
+
+async function guncelle() {
+  document.getElementById("saatLbl").textContent = new Date().toTimeString().slice(0,8);
+  try {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), 1200);
+    const r = await fetch("/api/mt5/canli_zz_durum", { cache: "no-store", signal: ctrl.signal });
+    clearTimeout(tid);
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d.ok) {
+        tabloCiz(d.satirlar || [], d.toplam_poz || 0, d.toplam_lot || 0, d.toplam_pnl || 0, "[CANLI MT5]");
+        return;
+      }
+    }
+  } catch (e) {}
+  await snapshotOku();
+}
+
+guncelle(); setInterval(guncelle, 3000);
 </script>
 </body>
 </html>
