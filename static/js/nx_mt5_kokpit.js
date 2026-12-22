@@ -1,5 +1,31 @@
 /* NexTR v116 — MT5 Kokpit Doğruluk, US100->USTEC Eşitlemesi, Hızlı Filtreler & Sembol Detay Çekmecesi */
-(function () {
+(
+function _nxDedupeVeSirala33(liste) {
+  if (!Array.isArray(liste)) return [];
+  const harita = new Map();
+  for (const r of liste) {
+    if (!r || typeof r !== "object") continue;
+    const sym = String(r.sembol || r.symbol || "").trim().toUpperCase();
+    if (!sym) continue;
+    const yHam = String(r.yon || r.sinyal || "FLAT").toUpperCase();
+    const karar = String(r.karar || r.gercek_karar || "");
+    const yon = (yHam.includes("FLAT") || karar.toUpperCase().includes("FLAT") || (yHam !== "BUY" && yHam !== "SELL")) ? "FLAT" : yHam;
+    const sira = Number.isFinite(Number(r.hud_sira)) ? Number(r.hud_sira) : 999;
+    const temiz = Object.assign({}, r, {
+      sembol: sym,
+      yon: yon,
+      sinyal: yon,
+      hud_sira: sira,
+      karar: yon === "FLAT" ? "BEKLE (FLAT - Yön Yok)" : karar
+    });
+    if (!harita.has(sym) || sira < harita.get(sym).hud_sira) {
+      harita.set(sym, temiz);
+    }
+  }
+  return Array.from(harita.values()).sort((a, b) => a.hud_sira - b.hud_sira).slice(0, 33);
+}
+
+function () {
   if (window.__nxMt5UnchainedKokpitV116) return;
   window.__nxMt5UnchainedKokpitV116 = true;
 
@@ -724,7 +750,7 @@ window.__nxHudGetir = function () {
       panel.style.cssText = "display:none;width:100%;box-sizing:border-box;margin:12px 0;background:#ffffff;color:#111111;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-family:Consolas,monospace;font-size:11px;";
       panel.innerHTML =
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #cbd5e1;">' +
-          '<div style="color:#1e3a8a;font-weight:700;font-size:12px;">NexTR v33.18 | 33 VARLIK (1-33) MUTABAKAT HUD</div>' +
+          '<div style="color:#1e3a8a;font-weight:700;font-size:12px;">NexTR v33.23 | 33 VARLIK (1-33) MUTABAKAT HUD</div>' +
           '<div style="display:flex;gap:10px;align-items:center;"><span id="nx-hud-ust-ozet" style="color:#4b5563;font-weight:600;">Rapor okunuyor...</span><button type="button" id="nx-hud-kapat-btn" style="background:rgba(15,23,42,0.06);color:#111111;border:1px solid #cbd5e1;border-radius:6px;padding:2px 8px;cursor:pointer;font-weight:600;">Kapat</button></div>' +
         '</div>' +
         '<div id="nx-hud-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:10px;margin-top:8px;width:100%;"></div>' +
