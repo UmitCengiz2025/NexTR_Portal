@@ -852,3 +852,106 @@
   setTimeout(styleWelcomeNodes, 250);
   setTimeout(styleWelcomeNodes, 900);
 })();
+
+
+/* === v137 KESIN DOM AYDINLIK KARSILAMA & LOGO HOLOGRAMI === */
+(function(){
+  if (window.__nxV137Applied) return;
+  window.__nxV137Applied = true;
+
+  // Eski Service Worker cache temizle
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs){
+      for (var i = 0; i < regs.length; i++) regs[i].update();
+    });
+  }
+
+  var deg = 0;
+  function fastHoloLoop(){
+    deg = (deg + 5.0) % 360;
+    document.documentElement.style.setProperty("--nx-holo-deg", deg.toFixed(1));
+    document.documentElement.style.setProperty("--nx-holo-hue", deg.toFixed(1));
+    requestAnimationFrame(fastHoloLoop);
+  }
+  requestAnimationFrame(fastHoloLoop);
+
+  window.addEventListener("pointermove", function(e){
+    var rx = (e.clientX / Math.max(1, window.innerWidth)) * 100;
+    var ry = (e.clientY / Math.max(1, window.innerHeight)) * 100;
+    document.documentElement.style.setProperty("--nx-holo-x", rx.toFixed(2));
+    document.documentElement.style.setProperty("--nx-holo-y", ry.toFixed(2));
+  }, {passive: true});
+
+  function applyExactLightWelcome(){
+    document.documentElement.setAttribute("data-theme", "light");
+    var btns = document.querySelectorAll("button, a, div");
+    var guestBtn = null;
+    for (var i = 0; i < btns.length; i++) {
+      var t = (btns[i].textContent || "").trim();
+      if (t === "Üyeliksiz Deneme ile Devam Et") {
+        guestBtn = btns[i];
+        break;
+      }
+    }
+    if (!guestBtn) return;
+
+    // Guest butonu stili (aydinlik beyaz)
+    guestBtn.style.setProperty("background", "#ffffff", "important");
+    guestBtn.style.setProperty("color", "#0f172a", "important");
+    guestBtn.style.setProperty("border", "1px solid #cbd5e1", "important");
+
+    // Ana dis cam kutu (guestBtn'in parent konteyneri)
+    var outerBox = guestBtn.parentElement;
+    while (outerBox && outerBox.offsetWidth < 460 && outerBox.parentElement) {
+      outerBox = outerBox.parentElement;
+    }
+    if (outerBox && outerBox !== document.body) {
+      outerBox.style.setProperty("background", "rgba(255, 255, 255, 0.90)", "important");
+      outerBox.style.setProperty("border", "1px solid rgba(148, 163, 184, 0.50)", "important");
+      outerBox.style.setProperty("box-shadow", "0 24px 60px rgba(15, 23, 42, 0.14)", "important");
+      outerBox.style.setProperty("color", "#0f172a", "important");
+
+      // Arka plan overlay'i de aydinlik yap
+      var overlay = outerBox.parentElement;
+      if (overlay && overlay !== document.body) {
+        overlay.style.setProperty("background", "radial-gradient(circle at calc(var(--nx-holo-x,50)*1%) calc(var(--nx-holo-y,50)*1%), #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%)", "important");
+      }
+
+      // Tum metinleri koyu lacivert yap
+      var texts = outerBox.querySelectorAll("h1,h2,h3,p,span,div,strong,small");
+      for (var j = 0; j < texts.length; j++) {
+        var el = texts[j];
+        if (el === outerBox) continue;
+        // Kart kutularini (Devam Et / + Yeni Uye) yakala
+        if (el.offsetWidth >= 180 && el.offsetWidth <= 380 && el.offsetHeight >= 110 && el.offsetHeight <= 240) {
+          el.style.setProperty("background", "linear-gradient(145deg, #ffffff, #f1f5f9)", "important");
+          el.style.setProperty("border", "1px solid #cbd5e1", "important");
+          el.style.setProperty("box-shadow", "0 10px 25px rgba(15, 23, 42, 0.08)", "important");
+        }
+        el.style.setProperty("color", "#0f172a", "important");
+      }
+
+      // Kart uzerindeki yuvarlak rozetlere (24px-46px) logo arkasindaki renkli hologrami uygula
+      var dots = outerBox.querySelectorAll("span, div, i");
+      for (var k = 0; k < dots.length; k++) {
+        var d = dots[k];
+        var w = d.offsetWidth, h = d.offsetHeight;
+        if (w >= 22 && w <= 46 && Math.abs(w - h) <= 4) {
+          var br = window.getComputedStyle(d).borderRadius;
+          if (br && (br.indexOf("50%") >= 0 || parseFloat(br) >= 12)) {
+            d.style.setProperty("background", "conic-gradient(from calc(var(--nx-holo-deg,0)*1deg), #38bdf8, #818cf8, #e879f9, #facc15, #34d399, #38bdf8)", "important");
+            d.style.setProperty("border", "1.5px solid #ffffff", "important");
+            d.style.setProperty("box-shadow", "0 0 14px rgba(129, 140, 248, 0.55), inset 0 0 6px rgba(255,255,255,0.85)", "important");
+          }
+        }
+      }
+    }
+  }
+
+  var obs = new MutationObserver(function(){ applyExactLightWelcome(); });
+  if (document.documentElement) {
+    obs.observe(document.documentElement, {childList: true, subtree: true});
+  }
+  setInterval(applyExactLightWelcome, 300);
+  setTimeout(applyExactLightWelcome, 50);
+})();
