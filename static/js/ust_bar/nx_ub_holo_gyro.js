@@ -761,3 +761,29 @@
     _core()._onHoloReady(global._nxUbHolo);
   }
 })(window);
+
+
+/* === v135 TAM EKRAN HIZLI HOLOGRAM & AYDINLIK KARSILAMA === */
+(function(){
+  try {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.documentElement.setAttribute("data-chassis-theme", "light");
+    var ang = 0;
+    function fastTick(){
+      ang = (ang + 2.4) % 360;
+      document.documentElement.style.setProperty("--nx-holo-hue", ang.toFixed(1));
+      requestAnimationFrame(fastTick);
+    }
+    requestAnimationFrame(fastTick);
+    window.addEventListener("pointermove", function(e){
+      var rx = (e.clientX / Math.max(1, window.innerWidth)) * 100;
+      var ry = (e.clientY / Math.max(1, window.innerHeight)) * 100;
+      var tx = ((rx - 50) / 50) * 14;
+      var ty = ((ry - 50) / 50) * 14;
+      document.documentElement.style.setProperty("--nx-holo-x", rx.toFixed(2));
+      document.documentElement.style.setProperty("--nx-holo-y", ry.toFixed(2));
+      document.documentElement.style.setProperty("--nx-tilt-x", (-ty).toFixed(2) + "deg");
+      document.documentElement.style.setProperty("--nx-tilt-y", (tx).toFixed(2) + "deg");
+    }, {passive: true});
+  } catch(_e) {}
+})();

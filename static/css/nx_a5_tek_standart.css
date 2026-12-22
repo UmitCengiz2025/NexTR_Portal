@@ -3696,3 +3696,52 @@ html[data-theme="dark"] #sudHubSimgeHost {
 .nx-welcome-holo-kart .nx-sck-altbar,
 .nx-secili-cihaz-kart .nx-sck-altbar { font-size: 0.72rem !important; color: #94a3b8 !important; border-top: 1px solid rgba(255, 255, 255, 0.09) !important; }
 /* [NX-HOLO-UNIFY-V3-BIT] */
+
+
+/* === v135 AYDINLIK KARSILAMA KAPISI & TAM EKRAN HIZLI FARE HOLOGRAMI === */
+#nxWelcomeGate, .nx-welcome-gate {
+  background: radial-gradient(circle at calc(var(--nx-holo-x, 50) * 1%) calc(var(--nx-holo-y, 50) * 1%),
+              rgba(224, 242, 254, 0.96) 0%,
+              rgba(241, 245, 249, 0.98) 48%,
+              rgba(226, 232, 240, 0.99) 100%) !important;
+  color: #0f172a !important;
+}
+#nxWelcomeGate .nx-wlc-card, .nx-welcome-gate .nx-wlc-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(148, 163, 184, 0.45) !important;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+  color: #0f172a !important;
+}
+#nxWelcomeGate .nx-wlc-card *, .nx-welcome-gate .nx-wlc-card * {
+  color: #0f172a !important;
+}
+#nxWelcomeGate .nx-wlc-sub, .nx-welcome-gate .nx-wlc-sub {
+  color: #334155 !important;
+}
+/* Kart uzerindeki daire hologram: Logo arkasindaki renkli hologram ile birebir */
+.nx-wlc-badge-holo, .nx-card-holo-circle, .nx-gate-card-circle {
+  position: relative !important;
+  border-radius: 9999px !important;
+  background: conic-gradient(
+    from calc(var(--nx-holo-hue, 0) * 1deg),
+    #06b6d4, #3b82f6, #8b5cf6, #ec4899, #10b981, #06b6d4
+  ) !important;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.38), inset 0 0 10px rgba(255,255,255,0.65) !important;
+  animation: nxHoloCircleSpin 3.2s linear infinite !important;
+}
+.nx-wlc-badge-holo::after, .nx-card-holo-circle::after, .nx-gate-card-circle::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.90);
+  z-index: 0;
+}
+.nx-wlc-badge-holo > *, .nx-card-holo-circle > *, .nx-gate-card-circle > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes nxHoloCircleSpin {
+  0%   { filter: hue-rotate(0deg) saturate(1.25); }
+  100% { filter: hue-rotate(360deg) saturate(1.25); }
+}
