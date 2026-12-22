@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>NexTR 33 Varlik CanliZZ Web HUD</title>
+<style>
+  body { background:#0b0f19; color:#f1f5f9; font-family:Consolas,monospace; margin:12px; }
+  .hdr { background:#0e1421; border:1px solid #1a2436; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; border-radius:4px; margin-bottom:10px; }
+  .btn { background:#0a241c; color:#86efac; border:1px solid #22c55e; padding:5px 12px; cursor:pointer; font-family:inherit; font-size:12px; border-radius:3px; text-decoration:none; }
+  .btn-blue { background:#122236; color:#38bdf8; border:1px solid #38bdf8; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  table { width:100%; border-collapse:collapse; background:#0e1421; font-size:12px; }
+  th { color:#64748b; text-align:left; padding:6px 8px; border-bottom:1px solid #182234; font-weight:normal; }
+  td { padding:4px 8px; border-bottom:1px solid #131b2b; }
+  .sym { color:#38bdf8; font-weight:bold; }
+  .tf-h4 { color:#a78bfa; font-weight:bold; }
+  .tf-h1 { color:#38bdf8; font-weight:bold; }
+  .up { color:#38bdf8; } .dn { color:#f97316; } .nt { color:#64748b; }
+  .pos-p { color:#34d399; font-weight:bold; } .pos-n { color:#f87171; font-weight:bold; }
+  .bar-bg { background:#141e30; height:8px; border-radius:2px; position:relative; width:108px; overflow:hidden; }
+  .bar-ov { background:#14766e; height:100%; position:absolute; left:35%; width:35%; }
+  .bar-now { background:#f8fafc; width:2px; height:100%; position:absolute; }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div>
+    <strong style="color:#facc15;">NexTR 33 VARLIK CANLI ZIGZAG WEB HUD</strong>
+    <span id="ozetLbl" style="color:#38bdf8; margin-left:14px; font-weight:bold;">ACIK ISLEM: Yukleniyor...</span>
+  </div>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <a href="/" class="btn btn-blue">PISAGOR BRIDGE HUD</a>
+    <span class="btn" id="saatLbl">--:--:--</span>
+  </div>
+</div>
+<div class="grid">
+  <table><thead><tr><th>SEMBOL</th><th>TF</th><th>YON</th><th>POZ</th><th>LOT</th><th>KAR ($)</th><th>SEANS (24S)</th></tr></thead><tbody id="colL"></tbody></table>
+  <table><thead><tr><th>SEMBOL</th><th>TF</th><th>YON</th><th>POZ</th><th>LOT</th><th>KAR ($)</th><th>SEANS (24S)</th></tr></thead><tbody id="colR"></tbody></table>
+</div>
+<script>
+async function guncelle() {
+  const now = new Date();
+  document.getElementById("saatLbl").textContent = now.toTimeString().slice(0,8);
+  const pctNow = ((now.getHours()*60 + now.getMinutes()) / 1440 * 100).toFixed(1);
+  try {
+    const r = await fetch("/api/mt5/canli_zz_durum", { cache: "no-store" });
+    const d = await r.json();
+    if (!d || !d.ok) return;
+    const pnlSign = d.toplam_pnl >= 0 ? "+" : "";
+    document.getElementById("ozetLbl").textContent = `ACIK ISLEM (${d.toplam_poz} | ${d.toplam_lot.toFixed(2)}L): ${pnlSign}${d.toplam_pnl.toFixed(2)}$ (Magic: 20261221)`;
+    document.getElementById("ozetLbl").style.color = d.toplam_pnl >= 0 ? "#34d399" : "#f87171";
+    let hL = "", hR = "";
+    (d.satirlar || []).forEach((s, i) => {
+      const yCls = s.yon === "BUY" ? "up" : (s.yon === "SELL" ? "dn" : "nt");
+      const yIco = s.yon === "BUY" ? "&#9650;" : (s.yon === "SELL" ? "&#9660;" : "&#9670;");
+      const pCls = s.pnl >= 0 ? "pos-p" : "pos-n";
+      const pTxt = s.poz > 0 ? `${s.pnl >= 0 ? "+" : ""}${s.pnl.toFixed(2)}$` : "BEKLE";
+      const row = `<tr>
+        <td class="sym">${s.sembol}</td>
+        <td class="${s.tf==='H1'?'tf-h1':'tf-h4'}">${s.tf}</td>
+        <td class="${yCls}">${yIco}</td>
+        <td>${s.poz > 0 ? s.poz : ""}</td>
+        <td>${s.poz > 0 ? s.lot.toFixed(2)+"L" : ""}</td>
+        <td class="${s.poz > 0 ? pCls : 'nt'}">${pTxt}</td>
+        <td><div class="bar-bg"><div class="bar-ov"></div><div class="bar-now" style="left:${pctNow}%"></div></div></td>
+      </tr>`;
+      if (i < 17) hL += row; else hR += row;
+    });
+    document.getElementById("colL").innerHTML = hL;
+    document.getElementById("colR").innerHTML = hR;
+  } catch (e) {}
+}
+guncelle(); setInterval(guncelle, 2000);
+</script>
+</body>
+</html>
