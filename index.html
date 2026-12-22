@@ -10,19 +10,19 @@
   <title>nextr.tr · Dijital Ekosistem Ana Portalı</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=1797970168">
-  <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=1797970168v48">
-  <script src="/config.js?v=1797970168v32"></script>
-  <script src="/static/js/core/sud_static_api_shim.js?v=1797970168v32"></script>
-  <script src="/static/js/nx_tema_tekil.js?v=1797970168v35"></script>
-  <script src="/static/js/nx_glass_select.js?v=1797970168v48" defer></script>
-  <script src="/static/js/nx_tactile_cihaz.js?v=1797970168v43" defer></script>
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=1797970328">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=1797970328v48">
+  <script src="/config.js?v=1797970328v32"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=1797970328v32"></script>
+  <script src="/static/js/nx_tema_tekil.js?v=1797970328v35"></script>
+  <script src="/static/js/nx_glass_select.js?v=1797970328v48" defer></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=1797970328v43" defer></script>
   <style>/* Ana Sayfa Tek Ekran */ .nx-a5-wrap{padding-top:10px;padding-bottom:16px;} .nx-a5-bar{margin-bottom:10px;padding:6px 0 10px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-sec-head{padding-bottom:8px;margin-bottom:6px;} .nx-a5-row{padding:7px 8px;} .nx-a5-footer{padding-top:8px;}</style>
-  <script src="/static/js/nx_ikon_yonetici.js?v=1797970168v14"></script>
-  <script src="/static/js/nx_ses_gorsellestirici.js?v=1797970168"></script>
-  <script src="/static/js/nx_giris_dalga_gorsellestirici.js?v=1797970168" defer></script>
-  <script src="/static/js/nx_ust_bar.js?v=1797970168" defer></script>
-  <script src="/static/js/nx_simge_secici.js?v=1797970168"></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=1797970328v14"></script>
+  <script src="/static/js/nx_ses_gorsellestirici.js?v=1797970328"></script>
+  <script src="/static/js/nx_giris_dalga_gorsellestirici.js?v=1797970328" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=1797970328" defer></script>
+  <script src="/static/js/nx_simge_secici.js?v=1797970328"></script>
 
 <style id="nx-giris-kart-olcu-esitle">
 /* Giriş kartlarını ana sayfadaki kart (yaklaşık 460x265px) ile birebir eşitle */
@@ -64,6 +64,126 @@
     background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 36%, #c084fc 70%, #fbbf24 100%) !important;
   }
 </style>
+
+<style id="nxV138LightWelcome">
+/* === v138 DOGUDAN HTML ICI AYDINLIK KARSILAMA & HIZLI FARE HOLOGRAMI === */
+#nxWelcomeGate, #nxWelcomeOverlay, .nx-wlc-gate, .nx-wlc-overlay {
+  background: radial-gradient(circle at calc(var(--nx-holo-x, 50) * 1%) calc(var(--nx-holo-y, 50) * 1%),
+              #e0f2fe 0%, #f1f5f9 52%, #e2e8f0 100%) !important;
+  color: #0f172a !important;
+}
+#nxWelcomeGate > div, #nxWelcomeOverlay > div, .nx-wlc-gate > div, .nx-wlc-overlay > div,
+.nx-wlc-box, .nx-wlc-panel, .nx-wlc-shell {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid rgba(148, 163, 184, 0.45) !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff !important;
+  color: #0f172a !important;
+}
+#nxWelcomeGate h1, #nxWelcomeGate h2, #nxWelcomeGate p, #nxWelcomeGate span, #nxWelcomeGate div,
+#nxWelcomeOverlay h1, #nxWelcomeOverlay h2, #nxWelcomeOverlay p, #nxWelcomeOverlay span, #nxWelcomeOverlay div,
+.nx-wlc-gate h1, .nx-wlc-gate h2, .nx-wlc-gate p, .nx-wlc-gate span,
+.nx-wlc-overlay h1, .nx-wlc-overlay h2, .nx-wlc-overlay p, .nx-wlc-overlay span {
+  color: #0f172a !important;
+}
+/* Devam Et ve + Yeni Uye Kartlari */
+.nx-wlc-card, .nx-wlc-opt, .nx-wlc-btn-card, [class*="wlc-card"], [id*="wlcCard"], [id*="WlcCard"] {
+  background: linear-gradient(145deg, #ffffff, #f8fafc) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff !important;
+  color: #0f172a !important;
+}
+.nx-wlc-card *, .nx-wlc-opt *, .nx-wlc-btn-card *, [class*="wlc-card"] * {
+  color: #0f172a !important;
+}
+/* Kart Uzerindeki Daire Rozet -> Logo Arkasi Renkli Hologram */
+.nx-v138-logo-holo {
+  background: conic-gradient(
+    from calc(var(--nx-holo-deg, 0) * 1deg),
+    #38bdf8 0%,
+    #818cf8 22%,
+    #e879f9 45%,
+    #fde047 68%,
+    #34d399 88%,
+    #38bdf8 100%
+  ) !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 0 16px rgba(129, 140, 248, 0.55), inset 0 0 8px rgba(255, 255, 255, 0.85) !important;
+  color: #0f172a !important;
+}
+</style>
+<script id="nxV138Script">
+(function(){
+  if (window.__nxV138Init) return;
+  window.__nxV138Init = true;
+  document.documentElement.setAttribute("data-theme", "light");
+  var deg = 0;
+  function spin(){
+    deg = (deg + 5.5) % 360;
+    document.documentElement.style.setProperty("--nx-holo-deg", deg.toFixed(1));
+    requestAnimationFrame(spin);
+  }
+  requestAnimationFrame(spin);
+
+  window.addEventListener("pointermove", function(e){
+    var rx = (e.clientX / Math.max(1, window.innerWidth)) * 100;
+    var ry = (e.clientY / Math.max(1, window.innerHeight)) * 100;
+    document.documentElement.style.setProperty("--nx-holo-x", rx.toFixed(2));
+    document.documentElement.style.setProperty("--nx-holo-y", ry.toFixed(2));
+  }, {passive: true});
+
+  function paintWelcomeDOM(){
+    var all = document.querySelectorAll("button, a, div, span");
+    var guest = null;
+    for (var i = 0; i < all.length; i++){
+      if ((all[i].textContent || "").trim() === "Üyeliksiz Deneme ile Devam Et"){
+        guest = all[i]; break;
+      }
+    }
+    if (!guest) return;
+    guest.style.setProperty("background", "#ffffff", "important");
+    guest.style.setProperty("color", "#0f172a", "important");
+    guest.style.setProperty("border", "1px solid #cbd5e1", "important");
+
+    var shell = guest.parentElement;
+    while (shell && shell.offsetWidth < 450 && shell.parentElement) shell = shell.parentElement;
+    if (!shell || shell === document.body) return;
+
+    shell.style.setProperty("background", "rgba(255, 255, 255, 0.90)", "important");
+    shell.style.setProperty("border", "1px solid rgba(148, 163, 184, 0.45)", "important");
+    shell.style.setProperty("box-shadow", "0 24px 60px rgba(15, 23, 42, 0.14)", "important");
+
+    var rootBg = shell.parentElement;
+    if (rootBg && rootBg !== document.body){
+      rootBg.style.setProperty("background", "radial-gradient(circle at calc(var(--nx-holo-x,50)*1%) calc(var(--nx-holo-y,50)*1%), #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%)", "important");
+    }
+
+    var nodes = shell.querySelectorAll("*");
+    for (var j = 0; j < nodes.length; j++){
+      var el = nodes[j];
+      var w = el.offsetWidth, h = el.offsetHeight;
+      // Devam Et / + Yeni Uye kart kutulari
+      if (w >= 170 && w <= 420 && h >= 100 && h <= 260 && el.tagName !== "IMG" && el.tagName !== "CANVAS"){
+        el.style.setProperty("background", "linear-gradient(145deg, #ffffff, #f1f5f9)", "important");
+        el.style.setProperty("border", "1px solid #cbd5e1", "important");
+        el.style.setProperty("box-shadow", "0 10px 24px rgba(15, 23, 42, 0.08)", "important");
+      }
+      // Kart sag ust yuvarlak rozetler (20px - 48px daire)
+      if (w >= 20 && w <= 48 && Math.abs(w - h) <= 4 && el.tagName !== "IMG"){
+        var br = window.getComputedStyle(el).borderRadius;
+        if (br && (br.indexOf("50%") >= 0 || parseFloat(br) >= 12)){
+          el.classList.add("nx-v138-logo-holo");
+        }
+      }
+      if (el.tagName !== "IMG" && el.tagName !== "SVG" && el.tagName !== "PATH"){
+        el.style.setProperty("color", "#0f172a", "important");
+      }
+    }
+  }
+  setInterval(paintWelcomeDOM, 200);
+  document.addEventListener("DOMContentLoaded", paintWelcomeDOM);
+})();
+</script>
+
 </head>
 <body>
   <main class="nx-a5-wrap">
