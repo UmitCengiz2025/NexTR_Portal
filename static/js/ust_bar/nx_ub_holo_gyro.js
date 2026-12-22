@@ -787,3 +787,68 @@
     }, {passive: true});
   } catch(_e) {}
 })();
+
+
+/* === v136 HIZLI TAM EKRAN FARE HOLOGRAM & AYDINLIK KART YONETICISI === */
+(function(){
+  if (window.__nxV136HoloLoaded) return;
+  window.__nxV136HoloLoaded = true;
+  var deg = 0;
+  function spinLoop() {
+    deg = (deg + 4.2) % 360;
+    var r = document.documentElement.style;
+    r.setProperty("--nx-holo-deg", deg.toFixed(1));
+    r.setProperty("--nx-holo-hue", deg.toFixed(1));
+    requestAnimationFrame(spinLoop);
+  }
+  requestAnimationFrame(spinLoop);
+
+  function onGlobalMove(cx, cy) {
+    var w = Math.max(1, window.innerWidth);
+    var h = Math.max(1, window.innerHeight);
+    var nx = (cx / w);
+    var ny = (cy / h);
+    var rx = nx * 100;
+    var ry = ny * 100;
+    var sx = (nx - 0.5) * 16;
+    var sy = (ny - 0.5) * 16;
+    var r = document.documentElement.style;
+    r.setProperty("--nx-holo-x", rx.toFixed(2));
+    r.setProperty("--nx-holo-y", ry.toFixed(2));
+    r.setProperty("--nx-holo-sx", sx.toFixed(1));
+    r.setProperty("--nx-holo-sy", sy.toFixed(1));
+    // Karsilama kartlari ve logoya anlik hafif 3D egim tepkisi
+    var box = document.querySelector("#nxWelcomeBox, .nx-wlc-box, #nxWelcomeOverlay > div");
+    if (box) {
+      var tx = ((0.5 - ny) * 7).toFixed(2);
+      var ty = ((nx - 0.5) * 9).toFixed(2);
+      box.style.transform = "perspective(1100px) rotateX(" + tx + "deg) rotateY(" + ty + "deg)";
+    }
+  }
+
+  window.addEventListener("pointermove", function(e){ onGlobalMove(e.clientX, e.clientY); }, {passive: true});
+  window.addEventListener("mousemove", function(e){ onGlobalMove(e.clientX, e.clientY); }, {passive: true});
+
+  // DOM yuklenince karsilama kartlari ve sag ust daire rozetleri aydinlik + logo hologramina bagla
+  function styleWelcomeNodes() {
+    document.documentElement.setAttribute("data-theme", "light");
+    var allEls = document.querySelectorAll("#nxWelcomeOverlay *, .nx-wlc-overlay *, [id*='wlc'] *, [id*='Wlc'] *");
+    for (var i = 0; i < allEls.length; i++) {
+      var el = allEls[i];
+      var cs = window.getComputedStyle(el);
+      var w = el.offsetWidth;
+      var h = el.offsetHeight;
+      // Kart uzerindeki kucuk yuvarlak rozetleri yakala (20px - 46px arasi daire)
+      if (w >= 20 && w <= 48 && Math.abs(w - h) <= 4 && parseFloat(cs.borderRadius) >= 12) {
+        el.classList.add("nx-card-holo-dot");
+      }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", styleWelcomeNodes);
+  } else {
+    styleWelcomeNodes();
+  }
+  setTimeout(styleWelcomeNodes, 250);
+  setTimeout(styleWelcomeNodes, 900);
+})();

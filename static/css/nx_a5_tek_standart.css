@@ -3745,3 +3745,65 @@ html[data-theme="dark"] #sudHubSimgeHost {
   0%   { filter: hue-rotate(0deg) saturate(1.25); }
   100% { filter: hue-rotate(360deg) saturate(1.25); }
 }
+
+
+/* === v136 GERCEK KARSILAMA KARTLARI AYDINLIK MOD + HIZLI TAM EKRAN HOLOGRAM === */
+#nxWelcomeOverlay, .nx-wlc-overlay, [id*="Welcome"], [class*="wlc-overlay"] {
+  background: radial-gradient(circle at calc(var(--nx-holo-x, 50) * 1%) calc(var(--nx-holo-y, 50) * 1%),
+              rgba(224, 242, 254, 0.92) 0%,
+              rgba(241, 245, 249, 0.95) 55%,
+              rgba(226, 232, 240, 0.97) 100%) !important;
+  color: #0f172a !important;
+}
+#nxWelcomeBox, .nx-wlc-box, .nx-wlc-panel, .nx-wlc-card-wrap,
+#nxWelcomeOverlay > div, .nx-wlc-overlay > div {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid rgba(148, 163, 184, 0.45) !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  color: #0f172a !important;
+}
+#nxWelcomeOverlay h1, #nxWelcomeOverlay h2, #nxWelcomeOverlay p, #nxWelcomeOverlay span, #nxWelcomeOverlay div,
+.nx-wlc-overlay h1, .nx-wlc-overlay h2, .nx-wlc-overlay p, .nx-wlc-overlay span {
+  color: #0f172a !important;
+}
+#nxWelcomeOverlay .nx-wlc-sub, .nx-wlc-overlay .nx-wlc-sub, #nxWelcomeOverlay p {
+  color: #334155 !important;
+}
+/* Devam Et ve + Yeni Uye Kartlari (Aydinlik Cam Kart) */
+#nxWlcDevamKart, #nxWlcYeniKart, .nx-wlc-opt-card, .nx-wlc-action-card,
+#nxWelcomeOverlay button[id*="Wlc"], .nx-wlc-overlay button[id*="Wlc"],
+#nxWelcomeOverlay [role="button"], .nx-wlc-overlay [role="button"] {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.92)) !important;
+  border: 1px solid rgba(148, 163, 184, 0.55) !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff !important;
+  color: #0f172a !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+#nxWlcDevamKart *, #nxWlcYeniKart *, .nx-wlc-opt-card *, .nx-wlc-action-card * {
+  color: #0f172a !important;
+}
+/* Uyeliksis Deneme ile Devam Et Butonu */
+#nxWlcMisafirBtn, .nx-wlc-guest-btn {
+  background: #ffffff !important;
+  border: 1px solid rgba(100, 116, 139, 0.45) !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+}
+/* Kart Uzerindeki Daire Rozet: Ortadaki Logo Arkasi Renkli Hologram Ile Birebir */
+.nx-wlc-mini-seal, .nx-wlc-card-seal, .nx-card-holo-dot,
+#nxWlcDevamKart span[style*="border-radius"], #nxWlcYeniKart span[style*="border-radius"],
+.nx-wlc-opt-card span[style*="border-radius"], .nx-wlc-action-card span[style*="border-radius"] {
+  background: linear-gradient(
+    calc(var(--nx-holo-deg, 135) * 1deg),
+    #67e8f9 0%,
+    #a5b4fc 28%,
+    #f0abfc 55%,
+    #fde047 80%,
+    #6ee7b7 100%
+  ) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow:
+    calc(var(--nx-holo-sx, 0) * 1px) calc(var(--nx-holo-sy, 0) * 1px) 14px rgba(139, 92, 246, 0.45),
+    inset 0 0 8px rgba(255, 255, 255, 0.85) !important;
+  filter: hue-rotate(calc(var(--nx-holo-deg, 0) * 1deg)) saturate(1.3) brightness(1.06) !important;
+}
