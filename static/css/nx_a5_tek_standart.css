@@ -3326,484 +3326,63 @@ a:hover {
     }
   }
 
-/* [NX-WELCOME-SYNC-V1-BAS] */
+/* === [NX-LIGHT-WELCOME-FINAL] === */
 .nx-welcome-overlay {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 99990 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 16px !important;
-  background: radial-gradient(circle at 50% 42%, rgba(16, 36, 26, 0.94), rgba(6, 12, 10, 0.98)) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  position: fixed !important; inset: 0 !important; z-index: 99990 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important;
+  background: radial-gradient(circle at var(--nx-holo-x, 50%) var(--nx-holo-y, 50%), rgba(224,242,254,0.88) 0%, rgba(241,245,249,0.92) 52%, rgba(226,232,240,0.95) 100%) !important;
+  backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important;
 }
 .nx-welcome-card {
-  position: relative !important;
-  z-index: 2 !important;
-  width: min(560px, 94vw) !important;
-  max-width: 560px !important;
-  padding: 34px 32px 28px !important;
-  border-radius: 22px !important;
-  border: 1px solid rgba(74, 222, 128, 0.24) !important;
-  background: rgba(11, 21, 16, 0.88) !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
-  text-align: center !important;
-  color: #f8fafc !important;
-  box-sizing: border-box !important;
-}
-.nx-welcome-logo, .nx-logo-seal {
-  position: relative !important;
-  border-radius: 50% !important;
-  background: radial-gradient(circle at 35% 30%, rgba(196, 181, 253, 0.88), rgba(125, 211, 252, 0.58) 62%, rgba(30, 41, 59, 0.96)) !important;
-  box-shadow: 0 0 26px rgba(139, 92, 246, 0.42), inset 0 0 12px rgba(255, 255, 255, 0.35) !important;
+  position: relative !important; z-index: 2 !important; width: min(580px, 94vw) !important; max-width: 580px !important;
+  padding: 32px 30px 26px !important; border-radius: 22px !important;
+  border: 1px solid rgba(148,163,184,0.45) !important; background: rgba(255,255,255,0.86) !important;
+  box-shadow: 0 22px 54px rgba(15,23,42,0.12), inset 0 1px 0 rgba(255,255,255,0.95) !important;
+  text-align: center !important; color: #0f172a !important;
 }
 .nx-welcome-logo {
-  width: 98px !important;
-  height: 98px !important;
-  margin: 0 auto 18px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
+  position: relative !important; width: 104px !important; height: 104px !important; margin: 0 auto 16px !important;
+  border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  overflow: hidden !important; background: #ffffff !important; border: 2px solid #ffffff !important;
+  box-shadow: 0 10px 28px rgba(59,130,246,0.22) !important;
 }
-.nx-welcome-logo img {
-  position: relative !important;
-  z-index: 2 !important;
-  width: 68px !important;
-  height: 68px !important;
-  object-fit: contain !important;
-  display: block !important;
+.nx-welcome-logo .nx-logo-seal-glow, .nx-sck-holo-pul .nx-logo-seal-glow {
+  display: block !important; position: absolute !important; inset: -35% !important; z-index: 1 !important; pointer-events: none !important;
+  background: conic-gradient(from var(--nx-holo-hue, 0deg), #ff6b9d, #ffd166, #06d6a0, #38bdf8, #a78bfa, #ff6b9d) !important;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) saturate(1.3) brightness(1.06) !important; opacity: 0.92 !important;
 }
-.nx-welcome-baslik {
-  margin: 0 0 10px !important;
-  font-size: 1.48rem !important;
-  font-weight: 700 !important;
-  color: #f8fafc !important;
+.nx-welcome-logo .nx-logo-seal-sweep, .nx-sck-holo-pul .nx-logo-seal-sweep {
+  display: block !important; position: absolute !important; inset: 0 !important; z-index: 2 !important; pointer-events: none !important;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.88) 50%, transparent 60%) !important;
+  background-size: 240% 100% !important; animation: nxLogoIsikAk 2.0s linear infinite !important;
 }
-.nx-welcome-alt {
-  margin: 0 auto 24px !important;
-  max-width: 440px !important;
-  font-size: 0.88rem !important;
-  line-height: 1.5 !important;
-  color: #cbd5e1 !important;
+.nx-welcome-logo img { position: relative !important; z-index: 3 !important; width: 68% !important; height: 68% !important; object-fit: contain !important; }
+.nx-welcome-baslik { margin: 0 0 8px !important; font-size: 1.45rem !important; font-weight: 700 !important; color: #0f172a !important; text-shadow: none !important; }
+.nx-welcome-alt { margin: 0 auto 20px !important; max-width: 440px !important; font-size: 0.88rem !important; color: #334155 !important; }
+.nx-welcome-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; margin-bottom: 18px !important; width: 100% !important; }
+.nx-welcome-holo-kart {
+  position: relative !important; width: 100% !important; min-height: 124px !important; padding: 15px 16px 12px !important;
+  border-radius: 14px !important; border: 1px solid rgba(148,163,184,0.55) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(241,245,249,0.92)) !important;
+  color: #0f172a !important; box-shadow: 0 10px 24px rgba(15,23,42,0.08) !important;
+  text-align: left !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; overflow: hidden !important;
 }
-.nx-welcome-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 14px !important;
-  margin-bottom: 20px !important;
-  width: 100% !important;
+.nx-welcome-holo-kart .nx-sck-baslik { font-size: 1.02rem !important; font-weight: 700 !important; color: #0f172a !important; text-shadow: none !important; }
+.nx-welcome-holo-kart .nx-sck-alt { margin-top: 4px !important; font-size: 0.78rem !important; color: #334155 !important; text-shadow: none !important; }
+.nx-welcome-holo-kart .nx-sck-altbar { margin-top: 10px !important; padding-top: 7px !important; border-top: 1px solid rgba(148,163,184,0.28) !important; font-size: 0.72rem !important; color: #475569 !important; text-shadow: none !important; }
+.nx-welcome-holo-kart .nx-sck-holo-pul, .nx-secili-cihaz-kart .nx-sck-holo-pul {
+  position: absolute !important; top: 12px !important; right: 12px !important; width: 38px !important; height: 38px !important;
+  border-radius: 50% !important; overflow: hidden !important; opacity: 1 !important; mix-blend-mode: normal !important;
+  background: conic-gradient(from var(--nx-holo-hue, 0deg), #ff6b9d, #ffd166, #06d6a0, #38bdf8, #a78bfa, #ff6b9d) !important;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) saturate(1.3) brightness(1.06) !important;
+  border: 1.5px solid #ffffff !important; box-shadow: 0 3px 12px rgba(99,102,241,0.35) !important;
 }
-/* Hem giriş kartları hem içerideki tüm seçili modül kartları aynı koyu saydam cam ve ölçüde */
-.nx-welcome-holo-kart,
-.nx-secili-cihaz-kart,
-.nx-ico-detay .nx-secili-cihaz-kart,
-#sudHubSimgeHost .nx-secili-cihaz-kart,
-#yerelSimgeHost .nx-secili-cihaz-kart {
-  position: relative !important;
-  width: 100% !important;
-  max-width: 340px !important;
-  min-height: 126px !important;
-  padding: 15px 16px 12px !important;
-  border-radius: 14px !important;
-  border: 1px solid rgba(74, 222, 128, 0.24) !important;
-  background: rgba(11, 21, 16, 0.76) !important;
-  background-image: none !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
-  color: #f8fafc !important;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45) !important;
-  text-align: left !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  overflow: hidden !important;
-}
-.nx-sck-holo-ust {
-  opacity: 0.22 !important;
-}
-/* Kart üzerindeki hologram daireler opak ve üst logonun hologram fonuyla birebir aynı */
-.nx-sck-holo-pul {
-  opacity: 1 !important;
-  mix-blend-mode: normal !important;
-  background: radial-gradient(circle at 35% 30%, rgba(196, 181, 253, 0.95), rgba(125, 211, 252, 0.78) 62%, rgba(30, 41, 59, 0.98)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.65) !important;
-  box-shadow: 0 0 14px rgba(139, 92, 246, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.5) !important;
-}
-.nx-sck-holo-pul span {
-  color: #0f172a !important;
-  font-weight: 700 !important;
-  opacity: 1 !important;
-}
-.nx-secili-cihaz-kart .nx-sck-ust {
-  padding-right: 44px !important;
-}
-.nx-secili-cihaz-kart .nx-sck-baslik {
-  font-size: 1.02rem !important;
-  font-weight: 700 !important;
-  color: #ffffff !important;
-}
-.nx-secili-cihaz-kart .nx-sck-alt {
-  margin-top: 4px !important;
-  font-size: 0.78rem !important;
-  color: #cbd5e1 !important;
-}
-.nx-secili-cihaz-kart .nx-sck-aciklama {
-  font-size: 0.78rem !important;
-  color: #94a3b8 !important;
-  margin: 8px 0 !important;
-}
-.nx-secili-cihaz-kart .nx-sck-altbar {
-  margin-top: 10px !important;
-  padding-top: 8px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  font-size: 0.72rem !important;
-  color: #94a3b8 !important;
+.nx-welcome-holo-kart .nx-sck-holo-pul span, .nx-secili-cihaz-kart .nx-sck-holo-pul span {
+  position: relative !important; z-index: 3 !important; color: #0f172a !important; font-weight: 800 !important; font-size: 8.5px !important;
 }
 .nx-welcome-guest {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 10px 22px !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  color: #e2e8f0 !important;
-  font-size: 0.84rem !important;
-  cursor: pointer !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 9px 20px !important;
+  border-radius: 10px !important; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important;
+  font-size: 0.84rem !important; font-weight: 500 !important; cursor: pointer !important;
 }
-/* ç alandaki tüm gri paneller ve arka plan giriş ekranındaki koyu yeşil camla aynı olsun */
-html[data-theme="dark"] body {
-  background: radial-gradient(circle at 50% 35%, #0f2319, #060c0a) !important;
-}
-html[data-theme="dark"] .nx-a5-sec,
-html[data-theme="dark"] .nx-ico-grup-kutu,
-html[data-theme="dark"] .nx-ico-detay,
-html[data-theme="dark"] .nx-a5-card,
-html[data-theme="dark"] #sudHubSimgeHost {
-  background: rgba(11, 21, 16, 0.86) !important;
-  border-color: rgba(74, 222, 128, 0.22) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-}
-@media (max-width: 540px) {
-  .nx-welcome-card { padding: 24px 18px 20px !important; }
-  .nx-welcome-grid { grid-template-columns: 1fr !important; }
-}
-/* [NX-WELCOME-SYNC-V1-BIT] */
-
-/* [NX-HOLO-UNIFY-V2-BAS] */
-/* 1) Karsilama ekrani ve kart olculeri */
-.nx-welcome-overlay {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 99990 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 16px !important;
-  background: radial-gradient(circle at 50% 42%, rgba(16, 36, 26, 0.94), rgba(6, 12, 10, 0.98)) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-}
-.nx-welcome-card {
-  position: relative !important;
-  z-index: 2 !important;
-  width: min(560px, 94vw) !important;
-  max-width: 560px !important;
-  padding: 34px 32px 28px !important;
-  border-radius: 22px !important;
-  border: 1px solid rgba(74, 222, 128, 0.24) !important;
-  background: rgba(11, 21, 16, 0.88) !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
-  text-align: center !important;
-  color: #f8fafc !important;
-}
-.nx-welcome-logo {
-  position: relative !important;
-  width: 98px !important;
-  height: 98px !important;
-  margin: 0 auto 18px !important;
-  border-radius: 50% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: radial-gradient(circle at 35% 30%, rgba(196, 181, 253, 0.92), rgba(125, 211, 252, 0.68) 62%, rgba(30, 41, 59, 0.98)) !important;
-  box-shadow: 0 0 28px rgba(139, 92, 246, 0.48), inset 0 0 12px rgba(255, 255, 255, 0.4) !important;
-  overflow: hidden !important;
-}
-.nx-welcome-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 14px !important;
-  margin-bottom: 20px !important;
-  width: 100% !important;
-}
-
-/* 2) Kart uzerindeki hologram daireler (GIRIS, +UYE, CIHAZ vb.) opak ve ust logo fonuyla ayni */
-.nx-sck-holo-pul {
-  opacity: 1 !important;
-  mix-blend-mode: normal !important;
-  background: radial-gradient(circle at 35% 30%, rgba(196, 181, 253, 0.95), rgba(125, 211, 252, 0.78) 62%, rgba(30, 41, 59, 0.98)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.7) !important;
-  box-shadow: 0 0 14px rgba(139, 92, 246, 0.55), inset 0 0 8px rgba(255, 255, 255, 0.55) !important;
-}
-.nx-sck-holo-pul span {
-  color: #0f172a !important;
-  font-weight: 700 !important;
-  opacity: 1 !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) !important;
-}
-
-/* 3) Hem giris kartlari hem icerideki tum secili modul kartlari ayni koyu saydam cam ve olcude */
-.nx-welcome-holo-kart,
-.nx-secili-cihaz-kart,
-.nx-ico-detay .nx-secili-cihaz-kart,
-#sudHubSimgeHost .nx-secili-cihaz-kart,
-#yerelSimgeHost .nx-secili-cihaz-kart {
-  position: relative !important;
-  width: min(340px, 92vw) !important;
-  max-width: 340px !important;
-  min-height: 126px !important;
-  padding: 15px 16px 12px !important;
-  border-radius: 14px !important;
-  border: 1px solid rgba(74, 222, 128, 0.25) !important;
-  background: rgba(11, 21, 16, 0.78) !important;
-  background-image: none !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
-  color: #f8fafc !important;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48) !important;
-  text-align: left !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  overflow: hidden !important;
-}
-.nx-welcome-holo-kart {
-  width: 100% !important;
-}
-.nx-sck-holo-ust {
-  opacity: 0.18 !important;
-}
-.nx-secili-cihaz-kart .nx-sck-baslik {
-  font-size: 1.02rem !important;
-  font-weight: 700 !important;
-  color: #ffffff !important;
-}
-.nx-secili-cihaz-kart .nx-sck-alt {
-  margin-top: 4px !important;
-  font-size: 0.78rem !important;
-  color: #cbd5e1 !important;
-}
-.nx-secili-cihaz-kart .nx-sck-aciklama {
-  font-size: 0.78rem !important;
-  color: #94a3b8 !important;
-  margin: 8px 0 !important;
-}
-.nx-secili-cihaz-kart .nx-sck-altbar {
-  margin-top: 10px !important;
-  padding-top: 8px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  font-size: 0.72rem !important;
-  color: #94a3b8 !important;
-}
-
-/* 4) Ic alandaki gri panelleri giris ekranindaki koyu cam rengi ve opakligina esitle */
-html[data-theme="dark"] body {
-  background: radial-gradient(circle at 50% 35%, #0f2319, #060c0a) !important;
-}
-html[data-theme="dark"] .nx-a5-sec,
-html[data-theme="dark"] .nx-ico-grup-kutu,
-html[data-theme="dark"] .nx-ico-detay,
-html[data-theme="dark"] .nx-a5-card,
-html[data-theme="dark"] #sudHubSimgeHost {
-  background: rgba(11, 21, 16, 0.86) !important;
-  border-color: rgba(74, 222, 128, 0.22) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-}
-/* [NX-HOLO-UNIFY-V2-BIT] */
-
-/* [NX-HOLO-UNIFY-V3-BAS] */
-.nx-welcome-logo,
-.nx-logo-seal,
-.nx-sck-holo-pul {
-  opacity: 1 !important;
-  mix-blend-mode: normal !important;
-  box-shadow: none !important;
-  filter: hue-rotate(var(--h-hue-rotate, 0deg)) saturate(1.22) brightness(1.04) !important;
-  background: radial-gradient(circle at 32% 28%, #ddd6fe 0%, #93c5fd 38%, #67e8f9 68%, #312e81 100%) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
-}
-.nx-logo-seal-glow,
-.nx-sck-holo-pul::before,
-.nx-sck-holo-pul::after {
-  display: none !important;
-  content: none !important;
-  box-shadow: none !important;
-}
-.nx-sck-holo-pul span {
-  color: #0f172a !important;
-  font-weight: 800 !important;
-  opacity: 1 !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
-}
-.nx-welcome-card {
-  width: min(620px, 94vw) !important;
-  max-width: 620px !important;
-  padding: 34px 32px 28px !important;
-  border-radius: 22px !important;
-  border: 1px solid rgba(74, 222, 128, 0.22) !important;
-  background: rgba(11, 21, 16, 0.88) !important;
-  box-shadow: none !important;
-}
-.nx-welcome-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 16px !important;
-  margin-bottom: 22px !important;
-}
-.nx-welcome-holo-kart,
-.nx-secili-cihaz-kart {
-  position: relative !important;
-  aspect-ratio: 1.618 / 1 !important;
-  width: 100% !important;
-  max-width: 340px !important;
-  min-height: 168px !important;
-  padding: 16px 18px 13px !important;
-  border-radius: 14px !important;
-  border: 1px solid rgba(74, 222, 128, 0.28) !important;
-  background: rgba(11, 21, 16, 0.84) !important;
-  background-image: none !important;
-  color: #f8fafc !important;
-  box-shadow: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  overflow: hidden !important;
-}
-.nx-welcome-holo-kart .nx-sck-holo-ust,
-.nx-secili-cihaz-kart .nx-sck-holo-ust { opacity: 0.28 !important; }
-.nx-welcome-holo-kart .nx-sck-bg-logo,
-.nx-secili-cihaz-kart .nx-sck-bg-logo { opacity: 0.35 !important; }
-.nx-welcome-holo-kart .nx-sck-baslik,
-.nx-secili-cihaz-kart .nx-sck-baslik { font-size: 1.02rem !important; font-weight: 700 !important; color: #ffffff !important; }
-.nx-welcome-holo-kart .nx-sck-alt,
-.nx-secili-cihaz-kart .nx-sck-alt { font-size: 0.78rem !important; color: #cbd5e1 !important; }
-.nx-welcome-holo-kart .nx-sck-altbar,
-.nx-secili-cihaz-kart .nx-sck-altbar { font-size: 0.72rem !important; color: #94a3b8 !important; border-top: 1px solid rgba(255, 255, 255, 0.09) !important; }
-/* [NX-HOLO-UNIFY-V3-BIT] */
-
-
-/* === v135 AYDINLIK KARSILAMA KAPISI & TAM EKRAN HIZLI FARE HOLOGRAMI === */
-#nxWelcomeGate, .nx-welcome-gate {
-  background: radial-gradient(circle at calc(var(--nx-holo-x, 50) * 1%) calc(var(--nx-holo-y, 50) * 1%),
-              rgba(224, 242, 254, 0.96) 0%,
-              rgba(241, 245, 249, 0.98) 48%,
-              rgba(226, 232, 240, 0.99) 100%) !important;
-  color: #0f172a !important;
-}
-#nxWelcomeGate .nx-wlc-card, .nx-welcome-gate .nx-wlc-card {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(148, 163, 184, 0.45) !important;
-  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255,255,255,0.9) !important;
-  color: #0f172a !important;
-}
-#nxWelcomeGate .nx-wlc-card *, .nx-welcome-gate .nx-wlc-card * {
-  color: #0f172a !important;
-}
-#nxWelcomeGate .nx-wlc-sub, .nx-welcome-gate .nx-wlc-sub {
-  color: #334155 !important;
-}
-/* Kart uzerindeki daire hologram: Logo arkasindaki renkli hologram ile birebir */
-.nx-wlc-badge-holo, .nx-card-holo-circle, .nx-gate-card-circle {
-  position: relative !important;
-  border-radius: 9999px !important;
-  background: conic-gradient(
-    from calc(var(--nx-holo-hue, 0) * 1deg),
-    #06b6d4, #3b82f6, #8b5cf6, #ec4899, #10b981, #06b6d4
-  ) !important;
-  box-shadow: 0 0 18px rgba(59, 130, 246, 0.38), inset 0 0 10px rgba(255,255,255,0.65) !important;
-  animation: nxHoloCircleSpin 3.2s linear infinite !important;
-}
-.nx-wlc-badge-holo::after, .nx-card-holo-circle::after, .nx-gate-card-circle::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.90);
-  z-index: 0;
-}
-.nx-wlc-badge-holo > *, .nx-card-holo-circle > *, .nx-gate-card-circle > * {
-  position: relative;
-  z-index: 1;
-}
-@keyframes nxHoloCircleSpin {
-  0%   { filter: hue-rotate(0deg) saturate(1.25); }
-  100% { filter: hue-rotate(360deg) saturate(1.25); }
-}
-
-
-/* === v136 GERCEK KARSILAMA KARTLARI AYDINLIK MOD + HIZLI TAM EKRAN HOLOGRAM === */
-#nxWelcomeOverlay, .nx-wlc-overlay, [id*="Welcome"], [class*="wlc-overlay"] {
-  background: radial-gradient(circle at calc(var(--nx-holo-x, 50) * 1%) calc(var(--nx-holo-y, 50) * 1%),
-              rgba(224, 242, 254, 0.92) 0%,
-              rgba(241, 245, 249, 0.95) 55%,
-              rgba(226, 232, 240, 0.97) 100%) !important;
-  color: #0f172a !important;
-}
-#nxWelcomeBox, .nx-wlc-box, .nx-wlc-panel, .nx-wlc-card-wrap,
-#nxWelcomeOverlay > div, .nx-wlc-overlay > div {
-  background: rgba(255, 255, 255, 0.86) !important;
-  border: 1px solid rgba(148, 163, 184, 0.45) !important;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
-  color: #0f172a !important;
-}
-#nxWelcomeOverlay h1, #nxWelcomeOverlay h2, #nxWelcomeOverlay p, #nxWelcomeOverlay span, #nxWelcomeOverlay div,
-.nx-wlc-overlay h1, .nx-wlc-overlay h2, .nx-wlc-overlay p, .nx-wlc-overlay span {
-  color: #0f172a !important;
-}
-#nxWelcomeOverlay .nx-wlc-sub, .nx-wlc-overlay .nx-wlc-sub, #nxWelcomeOverlay p {
-  color: #334155 !important;
-}
-/* Devam Et ve + Yeni Uye Kartlari (Aydinlik Cam Kart) */
-#nxWlcDevamKart, #nxWlcYeniKart, .nx-wlc-opt-card, .nx-wlc-action-card,
-#nxWelcomeOverlay button[id*="Wlc"], .nx-wlc-overlay button[id*="Wlc"],
-#nxWelcomeOverlay [role="button"], .nx-wlc-overlay [role="button"] {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.92)) !important;
-  border: 1px solid rgba(148, 163, 184, 0.55) !important;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff !important;
-  color: #0f172a !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
-}
-#nxWlcDevamKart *, #nxWlcYeniKart *, .nx-wlc-opt-card *, .nx-wlc-action-card * {
-  color: #0f172a !important;
-}
-/* Uyeliksis Deneme ile Devam Et Butonu */
-#nxWlcMisafirBtn, .nx-wlc-guest-btn {
-  background: #ffffff !important;
-  border: 1px solid rgba(100, 116, 139, 0.45) !important;
-  color: #0f172a !important;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
-}
-/* Kart Uzerindeki Daire Rozet: Ortadaki Logo Arkasi Renkli Hologram Ile Birebir */
-.nx-wlc-mini-seal, .nx-wlc-card-seal, .nx-card-holo-dot,
-#nxWlcDevamKart span[style*="border-radius"], #nxWlcYeniKart span[style*="border-radius"],
-.nx-wlc-opt-card span[style*="border-radius"], .nx-wlc-action-card span[style*="border-radius"] {
-  background: linear-gradient(
-    calc(var(--nx-holo-deg, 135) * 1deg),
-    #67e8f9 0%,
-    #a5b4fc 28%,
-    #f0abfc 55%,
-    #fde047 80%,
-    #6ee7b7 100%
-  ) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
-  box-shadow:
-    calc(var(--nx-holo-sx, 0) * 1px) calc(var(--nx-holo-sy, 0) * 1px) 14px rgba(139, 92, 246, 0.45),
-    inset 0 0 8px rgba(255, 255, 255, 0.85) !important;
-  filter: hue-rotate(calc(var(--nx-holo-deg, 0) * 1deg)) saturate(1.3) brightness(1.06) !important;
-}
+@media (max-width: 540px) { .nx-welcome-card { padding: 22px 16px 18px !important; } .nx-welcome-grid { grid-template-columns: 1fr !important; } }

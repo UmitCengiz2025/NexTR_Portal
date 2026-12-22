@@ -9,7 +9,7 @@
     derinlik: 50,
     yukseklik: 50,
     konum: 55,
-    hiz: 50,
+    hiz: 105,
     cizgiSayisi: 0
   };
 
@@ -314,15 +314,15 @@
     if (sayfaModu) {
       ctx.clearRect(0, 0, w, h);
     } else {
-      ctx.fillStyle = "#020804";
+      ctx.fillStyle = "#f4f7fb";
       ctx.fillRect(0, 0, w, h);
 
       var sisMerkezY = Math.max(h * 0.16, konumY - h * 0.12);
       var sisYaricap = Math.max(w, h) * 0.72;
       var sisGrad = ctx.createRadialGradient(w * 0.5, sisMerkezY, Math.min(w, h) * 0.04, w * 0.5, sisMerkezY, sisYaricap);
-      sisGrad.addColorStop(0.0, "rgba(10, 46, 18, " + (0.68 + sesEnerji * 0.16).toFixed(3) + ")");
-      sisGrad.addColorStop(0.45, "rgba(6, 26, 11, " + (0.32 + sesEnerji * 0.08).toFixed(3) + ")");
-      sisGrad.addColorStop(1.0, "rgba(2, 8, 4, 0)");
+      sisGrad.addColorStop(0.0, "rgba(186, 230, 253, " + (0.68 + sesEnerji * 0.16).toFixed(3) + ")");
+      sisGrad.addColorStop(0.45, "rgba(167, 243, 208, " + (0.32 + sesEnerji * 0.08).toFixed(3) + ")");
+      sisGrad.addColorStop(1.0, "rgba(241, 245, 249, 0)");
       ctx.fillStyle = sisGrad;
       ctx.fillRect(0, 0, w, h);
     }
@@ -468,8 +468,8 @@
 
     if (!sayfaModu) {
       var altVinyet = ctx.createLinearGradient(0, h * 0.82, 0, h);
-      altVinyet.addColorStop(0.0, "rgba(2, 8, 4, 0)");
-      altVinyet.addColorStop(1.0, "rgba(2, 8, 4, 0.78)");
+      altVinyet.addColorStop(0.0, "rgba(241, 245, 249, 0)");
+      altVinyet.addColorStop(1.0, "rgba(226, 232, 240, 0.65)");
       ctx.fillStyle = altVinyet;
       ctx.fillRect(0, h * 0.82, w, h * 0.18);
     }
