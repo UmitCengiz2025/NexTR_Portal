@@ -314,7 +314,7 @@
     if (sayfaModu) {
       ctx.clearRect(0, 0, w, h);
     } else {
-      ctx.fillStyle = "#f4f7fb";
+      ctx.fillStyle = "#dce4ee";
       ctx.fillRect(0, 0, w, h);
 
       var sisMerkezY = Math.max(h * 0.16, konumY - h * 0.12);
@@ -391,10 +391,10 @@
           hGrad.addColorStop(1.0, "rgba(13, 148, 136, " + altAlfa.toFixed(3) + ")");
         }
       } else {
-        var bazAlpha = 0.52 + netlik * (0.34 + sesEnerji * 0.12);
-        var rK = "rgba(46, 125, 50, " + Math.min(0.92, bazAlpha * 0.85).toFixed(3) + ")";
-        var rO = "rgba(102, 187, 106, " + Math.min(0.95, bazAlpha).toFixed(3) + ")";
-        var rT = "rgba(174, 213, 129, " + Math.min(0.98, bazAlpha).toFixed(3) + ")";
+        var bazAlpha = 0.72 + netlik * (0.34 + sesEnerji * 0.12);
+        var rK = "rgba(13, 148, 136, " + Math.min(0.92, bazAlpha * 0.85).toFixed(3) + ")";
+        var rO = "rgba(37, 99, 235, " + Math.min(0.95, bazAlpha).toFixed(3) + ")";
+        var rT = "rgba(124, 58, 237, " + Math.min(0.98, bazAlpha).toFixed(3) + ")";
         hGrad.addColorStop(0.0, rK);
         hGrad.addColorStop(0.28, rO);
         hGrad.addColorStop(0.5, rT);
