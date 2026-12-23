@@ -121,9 +121,9 @@ function uygula(){
   if(document.getElementById('nx-filter-bar'))return;
   const map=new Map();let parent=null;
   document.querySelectorAll('a[href*="/modul/"]').forEach(a=>{
-    const mh=(a.getAttribute('href')||'').match(/\/modul\/([^\/?#]+)/);
+    const mh=(a.getAttribute('href')||'').match(/\/modul\/([a-z0-9-]+)/i);
     if(!mh)return;
-    const slug=mh[1].replace(/\.html$/,'');
+    const slug=mh[1].split('/')[0].replace(/\.html$/,'');
     if(!slug||slug==='index'||map.has(slug))return;
     const kart=(a.parentElement&&a.parentElement.children.length===1&&a.parentElement.parentElement)?a.parentElement:a;
     if(!parent)parent=kart.parentElement;
