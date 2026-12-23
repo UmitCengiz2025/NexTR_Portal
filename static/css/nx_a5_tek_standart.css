@@ -3412,3 +3412,119 @@ a:hover {
 }
 .nx-welcome-guest:hover { background: #ffffff !important; border-color: #64748b !important; }
 @media (max-width: 540px) { .nx-welcome-card { padding: 22px 16px 18px !important; } .nx-welcome-grid { grid-template-columns: 1fr !important; } }
+
+
+/* === [NX-V135-GORSEL-DIL-OPAKLIK-METAL-DOKU] === */
+:root {
+  --nx-panel-opacity: 0.86;
+  --nx-bg-svg-url: none;
+  --nx-bg-svg-size: 32px;
+}
+
+.nx-a5-sec,
+html[data-nx-std-layout="1"] body .nx-a5-sec {
+  background-color: color-mix(in srgb, var(--nx-surface) calc(var(--nx-panel-opacity) * 100%), transparent) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--nx-bg-svg-url);
+  background-repeat: repeat;
+  background-size: var(--nx-bg-svg-size, 32px) var(--nx-bg-svg-size, 32px);
+  opacity: 0.14;
+  transition: opacity 0.4s ease;
+}
+
+html[data-nx-bg-doku="metal"] body::before {
+  opacity: 0.92;
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 1px, rgba(15,23,42,0.06) 1px, rgba(15,23,42,0.06) 2px, transparent 2px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(0,0,0,0.04) 45px, rgba(255,255,255,0.06) 90px),
+    linear-gradient(135deg, #d6dce2 0%, #b8c0c8 35%, #cfd5dc 65%, #aeb7c0 100%) !important;
+}
+
+html[data-theme="dark"][data-nx-bg-doku="metal"] body::before {
+  filter: brightness(0.32) contrast(1.15);
+}
+
+.nx-welcome-overlay {
+  background: color-mix(in srgb, var(--nx-bg) 82%, transparent) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.nx-welcome-card {
+  width: min(920px, 95vw) !important;
+  max-width: 920px !important;
+  background: color-mix(in srgb, var(--nx-surface) calc(var(--nx-panel-opacity) * 100%), transparent) !important;
+  border: 1px solid var(--nx-border) !important;
+  color: var(--nx-text) !important;
+}
+
+.nx-welcome-logo {
+  width: 148px !important;
+  height: 148px !important;
+  background: #141720 !important;
+  border: 2px solid rgba(255, 255, 255, 0.65) !important;
+}
+
+.nx-welcome-logo img { width: 66% !important; height: 66% !important; }
+.nx-welcome-baslik { color: var(--nx-text) !important; }
+.nx-welcome-alt { color: var(--nx-muted) !important; }
+.nx-welcome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important; }
+
+.nx-welcome-holo-kart {
+  min-height: 224px !important;
+  padding: 18px 20px 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(24, 32, 28, 0.24) !important;
+  color: #111815 !important;
+  background-color: #e1e7e0 !important;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 1px, transparent 1px, transparent 3px),
+    linear-gradient(135deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.04) 48%, rgba(24,32,28,0.06) 100%),
+    linear-gradient(145deg, #e1e7e0 0%, #cfd8ce 100%) !important;
+}
+
+.nx-welcome-holo-kart .nx-sck-baslik { color: #0f1713 !important; font-size: 19px !important; }
+.nx-welcome-holo-kart .nx-sck-alt { color: #24302a !important; font-size: 13.5px !important; }
+.nx-welcome-holo-kart .nx-sck-altbar { color: #2c3832 !important; border-top-color: rgba(24,32,28,0.16) !important; }
+
+.nx-welcome-holo-kart .nx-sck-holo-pul {
+  width: 28px !important;
+  height: 28px !important;
+  top: 12px !important;
+  right: 12px !important;
+  background: #141720 !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+}
+
+.nx-sck-holo-pul {
+  width: 38px !important;
+  height: 38px !important;
+  background: #141720 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+}
+
+.nx-sck-holo-pul img,
+.nx-welcome-holo-kart .nx-sck-holo-pul img {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 68% !important;
+  height: 68% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.nx-welcome-guest {
+  background: var(--nx-surface) !important;
+  color: var(--nx-text) !important;
+  border: 1px solid var(--nx-border-strong) !important;
+}

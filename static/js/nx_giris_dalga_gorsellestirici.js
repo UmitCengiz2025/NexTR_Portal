@@ -793,3 +793,83 @@
     durum: durum
   };
 })(window);
+
+
+/* === [NX-V135-OPAKLIK-VE-ASENKRON-DOKU-MOTORU] === */
+(function () {
+  if (window.__nxV135DokuMotoru) return;
+  window.__nxV135DokuMotoru = true;
+
+  var OPACITY_KEY = "nx_panel_opacity_v1";
+  var DOKU_MOD_KEY = "nx_bg_doku_mod_v1";
+  var bgDesenTimer = 0;
+
+  function uygulaOpaklik(val) {
+    var v = Math.max(0.35, Math.min(1.0, parseFloat(val) || 0.86));
+    document.documentElement.style.setProperty("--nx-panel-opacity", v.toFixed(2));
+    try { localStorage.setItem(OPACITY_KEY, v.toFixed(2)); } catch (_) {}
+    var lbl = document.getElementById("nxOpaklikDegerLbl");
+    if (lbl) lbl.textContent = "%" + Math.round(v * 100);
+    var inp = document.getElementById("nxPanelOpaklikRange");
+    if (inp && Math.abs(parseFloat(inp.value) - v) > 0.01) inp.value = v.toFixed(2);
+  }
+
+  function rastgeleBgDesenSec() {
+    var arsiv = (Array.isArray(window.SUD_VITRIN_SVG_ARSIV) && window.SUD_VITRIN_SVG_ARSIV.length)
+      ? window.SUD_VITRIN_SVG_ARSIV
+      : ["circuit-board.svg", "graph-paper.svg", "bubbles.svg", "stripes.svg", "diagonal-lines.svg"];
+    var sec = arsiv[Math.floor(Math.random() * arsiv.length)] || "graph-paper.svg";
+    document.documentElement.style.setProperty("--nx-bg-svg-url", 'url("/static/img/vitrin_ikonlar/' + encodeURIComponent(sec) + '")');
+    document.documentElement.style.setProperty("--nx-bg-svg-size", (sec.length > 18 ? 38 : 28) + "px");
+  }
+
+  function uygulaDokuModu(mod) {
+    var m = (mod === "metal") ? "metal" : "oto";
+    document.documentElement.setAttribute("data-nx-bg-doku", m);
+    try { localStorage.setItem(DOKU_MOD_KEY, m); } catch (_) {}
+    if (bgDesenTimer) { clearInterval(bgDesenTimer); bgDesenTimer = 0; }
+    if (m === "oto") {
+      rastgeleBgDesenSec();
+      bgDesenTimer = setInterval(rastgeleBgDesenSec, 13000);
+    }
+    var sel = document.getElementById("nxBgDokuModSec");
+    if (sel) {
+      sel.setAttribute("data-value", m);
+      sel.querySelectorAll(".nx-gs-opt").forEach(function (b) {
+        b.classList.toggle("is-selected", b.getAttribute("data-value") === m);
+      });
+      var trig = sel.querySelector(".nx-gs-label");
+      if (trig) trig.textContent = (m === "metal") ? "Sabit (Fırçalanmış Metal)" : "Otomatik (Asenkron Döngü)";
+    }
+  }
+
+  window.NexTRGorunumDoku = {
+    uygulaOpaklik: uygulaOpaklik,
+    uygulaDokuModu: uygulaDokuModu
+  };
+
+  var kayitOp = "0.86", kayitMod = "oto";
+  try {
+    kayitOp = localStorage.getItem(OPACITY_KEY) || "0.86";
+    kayitMod = localStorage.getItem(DOKU_MOD_KEY) || "oto";
+  } catch (_) {}
+
+  uygulaOpaklik(kayitOp);
+  uygulaDokuModu(kayitMod);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var inp = document.getElementById("nxPanelOpaklikRange");
+    if (inp) {
+      inp.value = kayitOp;
+      inp.addEventListener("input", function () { uygulaOpaklik(this.value); });
+    }
+    var sel = document.getElementById("nxBgDokuModSec");
+    if (sel) {
+      sel.querySelectorAll(".nx-gs-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          uygulaDokuModu(this.getAttribute("data-value"));
+        });
+      });
+    }
+  });
+})();

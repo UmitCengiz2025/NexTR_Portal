@@ -508,7 +508,7 @@
             '<div class="nx-secili-cihaz-kart" role="button" tabindex="0" aria-label="Seçili Cihaz Kartı">' +
               '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
               '<div class="nx-sck-bg-logo" data-sck-ico="1" aria-hidden="true"></div>' +
-              '<div class="nx-sck-holo-pul" aria-hidden="true"><span data-sck-kod="1"></span></div>' +
+              '<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow"></span><span class="nx-logo-seal-sweep"></span><img src="/static/img/logo_aa.png" alt="NexTR"></div>' +
               '<div class="nx-sck-ust">' +
                 '<div class="nx-sck-baslik" data-sck-baslik="1"></div>' +
                 '<div class="nx-sck-alt" data-sck-alt="1"></div>' +
@@ -891,7 +891,7 @@
         kartEl.addEventListener("dragstart", function (e) { e.preventDefault(); });
         kartEl.addEventListener("mousedown", onFareBasla);
         global.addEventListener("mouseup", onFareBirak);
-        host.addEventListener("mousemove", onFareHareket);
+        global.addEventListener("mousemove", onFareHareket, { passive: true });
         host.addEventListener("mouseleave", onAlandanCik);
         global.addEventListener("nx-holo-gyro", onGyroVeri);
         alan.addEventListener("touchstart", onDokunBasla, { passive: true });
@@ -936,7 +936,7 @@
           if (aciRaf) global.cancelAnimationFrame(aciRaf);
           kartEl.removeEventListener("mousedown", onFareBasla);
           global.removeEventListener("mouseup", onFareBirak);
-          host.removeEventListener("mousemove", onFareHareket);
+          global.removeEventListener("mousemove", onFareHareket);
           host.removeEventListener("mouseleave", onAlandanCik);
           global.removeEventListener("nx-holo-gyro", onGyroVeri);
         };

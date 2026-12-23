@@ -1,187 +1,400 @@
-<!DOCTYPE html>
-<html lang="tr" data-theme="light">
-<head>
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Site Ayarları, Tema &amp; Dokunsal Kontrol · nextr.tr</title>
-  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=20261255">
-  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-form-grid{margin-bottom:6px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-tick-row{margin-bottom:6px;padding:7px 10px;} .nx-a5-footer{margin-top:6px;padding-top:6px;}</style>
-  <script src="../config.js"></script>
-  <script src="../static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="../static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
-  <script src="../static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="../static/js/nx_simge_secici.js?v=20261212v67"></script>
-  <script src="../static/js/nx_giris_dalga_gorsellestirici.js?v=20261255" defer></script>
-  <script src="../static/js/nx_ust_bar.js?v=20261255" defer></script>
-</head>
-<body>
-  <main class="nx-a5-wrap">
-    <header class="nx-a5-bar">
-      <div class="nx-a5-bar-sol">
-        <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
-        <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">Site Ayarları</span>
-          <span class="nx-a5-subtitle">Tema, dokunsal motor, ses ve site geneli modül tercihleri</span>
+{% extends "base.html" %}
+{% block title %}NexTR | {{ aktif_baslik or 'Ayarlar ve Zero-Trust Vault' }}{% endblock %}
+{% block content %}
+<div class="mk-wrap" id="sys-ayar-kok">
+
+  <section class="nx-a5-sec" id="nx-yerel-tema-kart" style="margin-bottom:14px;">
+    <div class="nx-a5-sec-head">
+      <h2>Görünüm ve Tema (Aydınlık / Karanlık / Renkli / Dokulu)</h2>
+      <span class="nx-a5-badge">Tek Merkez</span>
+    </div>
+    <p class="nx-a5-desc">Seçilen tema tüm yerel NexTR sayfalarında otomatik geçerli olur.</p>
+    <div class="nx-a5-form-grid">
+      <div class="nx-a5-field">
+        <label class="nx-a5-label" for="nx-yerel-tema-sec">Arayüz Teması</label>
+        <div class="nx-glass-select" id="nx-yerel-tema-sec" data-name="nx_tema" data-value="light" data-nx-tema-secici="1">
+          <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="nx-gs-label">Aydınlık (Varsayılan)</span>
+            <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nx-gs-menu" role="listbox">
+            <button type="button" class="nx-gs-opt is-selected" role="option" data-value="light" data-selected="1">Aydınlık (Varsayılan)</button>
+            <button type="button" class="nx-gs-opt" role="option" data-value="dark">Karanlık</button>
+            <button type="button" class="nx-gs-opt" role="option" data-value="renkli">Renkli</button>
+            <button type="button" class="nx-gs-opt" role="option" data-value="dokulu">Dokulu</button>
+          </div>
         </div>
       </div>
-      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-        <a class="nx-a5-nav-link" href="../index.html" data-nx-ana="1">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-          <span>Ana Sayfa</span>
-        </a>
-      </nav>
-    </header>
-
-    <section class="nx-a5-sec" aria-labelledby="ayar-baslik">
-      <div class="nx-a5-sec-head">
-        <h1 id="ayar-baslik">Site Ayarları, Tema &amp; Dokunsal Kontrol</h1>
+      <div class="nx-a5-field">
+        <label class="nx-a5-label" for="nxPanelOpaklikRange">Sayfa Opaklığı (Arkaplan Çizgileri): <strong id="nxOpaklikDegerLbl">%86</strong></label>
+        <input type="range" id="nxPanelOpaklikRange" class="nx-slider-range" min="0.40" max="1.00" step="0.02" value="0.86">
       </div>
-
-      <div id="portalAyarSimgeHost" class="nx-ayar-simge-host" style="margin-bottom:10px;"></div>
-
-      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
-        <div class="nx-opt-ico-grid" role="group" aria-label="Hızlı Ayar İkonları">
-          <span class="nx-opt-ico-inline" id="nx-portal-tema-sec" data-name="nx_tema" data-value="light" data-nx-tema-secici="1">
-            <button type="button" class="nx-opt-ico-btn is-active" data-value="light" data-tema-deger="light" data-label="Aydınlık" data-selected="1" aria-pressed="true" title="Aydınlık Tema">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg></span>
-              <span>Aydınlık</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="dark" data-tema-deger="dark" data-label="Karanlık" aria-pressed="false" title="Karanlık Tema">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
-              <span>Karanlık</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="renkli" data-tema-deger="renkli" data-label="Renkli" aria-pressed="false" title="Renkli Tema">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/><path d="M12 12l-6.4 6.4"/></svg></span>
-              <span>Renkli</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="dokulu" data-tema-deger="dokulu" data-label="Dokulu" aria-pressed="false" title="Dokulu Tema">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg></span>
-              <span>Dokulu</span>
-            </button>
-          </span>
-          <span class="nx-opt-vsep" aria-hidden="true"></span>
-          <span class="nx-opt-ico-inline" id="nx-portal-osc-sec" data-name="nx_osc_stil" data-value="cizgi" data-nx-osc-secici="1">
-            <button type="button" class="nx-opt-ico-btn is-active" data-value="cizgi" data-label="Osiloskop" data-selected="1" aria-pressed="true" title="Osiloskop Çizgi">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 4 10 3-8 2 3h4"/></svg></span>
-              <span>Osiloskop</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="vumetre" data-label="VU-Metre" aria-pressed="false" title="VU-Metre Çubuk">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6"/><path d="M9.5 19v-10"/><path d="M14 19v-14"/><path d="M18.5 19v-8"/></svg></span>
-              <span>VU-Metre</span>
-            </button>
-          </span>
-          <span class="nx-opt-vsep" aria-hidden="true"></span>
-          <button type="button" class="nx-opt-ico-btn" id="btnPortalSplVuToggle" data-nx-splvu-toggle="1" aria-pressed="false" title="Tüm Sayfalarda Ortam SPL VU-Metre Aç / Kapat">
-            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></span>
-            <span>SPL VU</span>
+      <div class="nx-a5-field">
+        <label class="nx-a5-label" for="nxBgDokuModSec">Ekran Arkaplan Dokusu</label>
+        <div class="nx-glass-select" id="nxBgDokuModSec" data-name="nx_bg_doku" data-value="oto">
+          <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="nx-gs-label">Otomatik (Asenkron Döngü)</span>
+            <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
-          <button type="button" class="nx-opt-ico-btn is-active" id="btnPortalTactileToggle" data-nx-tactile-toggle="1" aria-pressed="true" title="Dokunsal Tik Sesi &amp; Titreşim Aç / Kapat">
-            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
-            <span>Tik Sesi</span>
-          </button>
-          <button type="button" class="nx-opt-ico-btn" id="btnPortalTactileTest" title="Tik Sesini Test Et">
-            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 5 18 12 6 19 6 5"/></svg></span>
-            <span>Tik Test</span>
-          </button>
+          <div class="nx-gs-menu" role="listbox">
+            <button type="button" class="nx-gs-opt is-selected" role="option" data-value="oto" data-selected="1">Otomatik (Asenkron Döngü)</button>
+            <button type="button" class="nx-gs-opt" role="option" data-value="metal">Sabit (Fırçalanmış Metal)</button>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
-        <div class="nx-slider-grid">
-          <label class="nx-slider-item">
-            <span class="nx-slider-head"><span>Master Volüm</span><strong id="lblPortalMasterVol">80%</strong></span>
-            <input class="nx-slider-range" type="range" id="rngPortalMasterVol" min="0" max="100" step="1" value="80">
+  <section class="nx-a5-sec" id="nx-yerel-dalga-kart" style="margin-bottom:14px;">
+    <div id="nxDalgaAyarHost"></div>
+  </section>
+
+
+  <section class="nx-a5-sec" id="nx-yerel-biyometrik-kart" style="margin-bottom:14px;">
+    <div class="nx-a5-sec-head">
+      <h2>Biyometrik Parmak İzi / Passkey (WebAuthn)</h2>
+      <span class="nx-a5-badge">Cihaz Kilidi</span>
+    </div>
+    <p class="nx-a5-desc">Parmak izi / Windows Hello yalnızca tarayıcı donanımında doğrulanır; sunucuda açık anahtar saklanır.</p>
+    <div id="bioHostUyari" class="nx-a5-result" style="display:none;margin-bottom:10px;"></div>
+    <div class="nx-a5-form-grid">
+      <div class="nx-a5-field">
+        <label class="nx-a5-label" for="bioCihazAdi">Cihaz Etiketi</label>
+        <input type="text" id="bioCihazAdi" class="nx-a5-input" value="Çalışma İstasyonu (Parmak İzi)" maxlength="60">
+      </div>
+    </div>
+    <div class="nx-a5-actions">
+      <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="bioKaydetBtn">Bu Cihaza Parmak İzi Tanımla</button>
+      <span id="bioDurumMesaj" class="mk-meta"></span>
+    </div>
+    <table class="nx-a5-table">
+      <thead><tr><th>Cihaz</th><th>Alan Adı (RP)</th><th>Son Kullanım</th><th>İşlem</th></tr></thead>
+      <tbody id="bioListeTbody"><tr><td colspan="4" class="mk-meta">Kayıtlı parmak izi cihazları yükleniyor...</td></tr></tbody>
+    </table>
+  </section>
+
+  <div class="mk-strip">
+    <div class="mk-strip-items">
+      <span><span class="mk-meta">Yetki:</span> <span class="nx-dot nx-dot-y"></span> <span id="ay-rol" class="mk-val">—</span></span>
+      <span><span class="mk-meta">Aktif Profil:</span> <span id="ay-profil" class="mk-val">—</span></span>
+      <span><span class="mk-meta">Sembol Evreni:</span> <span id="ay-sembol-say" class="mk-val">—</span></span>
+      <span><span class="mk-meta">Canlı Kalkan:</span> <span id="ay-kalkan-ozet" class="mk-val">—</span></span>
+    </div>
+    <div class="mk-actions">
+      <button type="button" class="nx-btn" id="ay-btn-yenile"><i class="fa-solid fa-rotate"></i> Yenile</button>
+      <a href="/modul/zz200-lab" class="nx-btn"><i class="fa-solid fa-sliders"></i> Risk Profilleri</a>
+      <a href="/modul/veritabani" class="nx-btn"><i class="fa-solid fa-database"></i> Veritabanı</a>
+    </div>
+  </div>
+
+  <div class="an-iki-kolon">
+    <div class="mk-card an-pad">
+      <div class="mk-denetim-ust">
+        <span class="mk-kpi-etiket">Operasyonel Sistem ve Ses Parametreleri</span>
+        <span class="mk-meta">Admin Yetkili Atomik Kayıt</span>
+      </div>
+      <form id="ay-form" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="an-form-grid">
+          <label class="an-field">
+            <span>Cuma Hafta Sonu Gap Kalkanı</span>
+            <div class="nx-glass-select an-input" data-nx-select="1" id="ay-cuma-aktif"><button type="button" class="nx-gs-opt" data-value="true">Aktif (Koruma Açık)</button><button type="button" class="nx-gs-opt" data-value="false">Pasif</button></div>
           </label>
-          <label class="nx-slider-item">
-            <span class="nx-slider-head"><span>AI Konuşma Hızı</span><strong id="lblPortalTtsHiz">1.00x</strong></span>
-            <input class="nx-slider-range" type="range" id="rngPortalTtsHiz" min="0.7" max="1.4" step="0.05" value="1.0">
+          <label class="an-field">
+            <span>Cuma Son Giriş Saati (TSİ)</span>
+            <input type="text" id="ay-cuma-saat" class="an-input" placeholder="20:30" maxlength="5" required>
           </label>
-          <label class="nx-slider-item">
-            <span class="nx-slider-head"><span>Kalibrasyon Ofset</span><strong id="lblPortalKalibOfset">0 dB</strong></span>
-            <input class="nx-slider-range" type="range" id="rngPortalKalibOfset" min="-15" max="15" step="1" value="0">
+          <label class="an-field">
+            <span>Telegram &amp; Bildirim Valfi</span>
+            <div class="nx-glass-select an-input" data-nx-select="1" id="ay-tg-valf"><button type="button" class="nx-gs-opt" data-value="acik">Açık</button><button type="button" class="nx-gs-opt" data-value="pasif">Pasif (Sessiz)</button></div>
           </label>
-          <label class="nx-slider-item">
-            <span class="nx-slider-head"><span>SPL Limit</span><strong id="lblPortalSplLimit">95 dB</strong></span>
-            <input class="nx-slider-range" type="range" id="rngPortalSplLimit" min="70" max="105" step="1" value="95">
+          <label class="an-field">
+            <span>Telegram Hattı</span>
+            <div class="nx-glass-select an-input" data-nx-select="1" id="ay-tg-aktif"><button type="button" class="nx-gs-opt" data-value="true">Aktif</button><button type="button" class="nx-gs-opt" data-value="false">Durduruldu</button></div>
+          </label>
+          <label class="an-field">
+            <span>Ses &amp; Şive Profili</span>
+            <div class="nx-glass-select an-input" data-nx-select="1" id="ay-ses-lehce"><button type="button" class="nx-gs-opt" data-value="standart">İstanbul Türkçesi (tr-TR)</button><button type="button" class="nx-gs-opt" data-value="ege">Ege Ağzı</button><button type="button" class="nx-gs-opt" data-value="karadeniz">Karadeniz Ağzı</button></div>
+          </label>
+          <label class="an-field">
+            <span>İletişim Üslubu</span>
+            <div class="nx-glass-select an-input" data-nx-select="1" id="ay-hiciv-modu"><button type="button" class="nx-gs-opt" data-value="kapali">Analitik</button><button type="button" class="nx-gs-opt" data-value="ince">İnce Nüans</button><button type="button" class="nx-gs-opt" data-value="babacan">Babacan</button><button type="button" class="nx-gs-opt" data-value="ince">Sarkastik</button></div>
+          </label>
+          <label class="an-field">
+            <span>Hiciv Dozu (0-100)</span>
+            <input type="number" id="ay-hiciv-doz" class="an-input" min="0" max="100" value="70">
           </label>
         </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="nx-btn aktif" id="ay-btn-kaydet">Ayarları Kaydet</button>
+          <span id="ay-kayit-not" class="mk-meta">Ham şifre ve API anahtarları tarayıcıya gönderilmez (Zero-Trust).</span>
+        </div>
+      </form>
+      <div id="ay-mesaj" class="mk-onkontrol-kutu mk-gizli"></div>
+    </div>
+
+    <div class="mk-card an-pad">
+      <div class="mk-kpi-etiket" style="margin-bottom:8px;">Zero-Trust Vault &amp; Maskeli Kanal Durumu</div>
+      <div class="table-wrap">
+        <table class="nx-tablo">
+          <thead><tr><th>Kanal / Anahtar</th><th>Durum</th><th>Maskeli Değer</th></tr></thead>
+          <tbody id="ay-tbody-vault">
+            <tr><td colspan="3" class="mk-meta">Vault durumu denetleniyor...</td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <div id="nxDalgaAyarHost" class="nx-ac-ctrl-kutu" style="margin-bottom:8px;"></div>
-
-      <div class="nx-a5-result" id="nx-portal-bilgi">Yükleniyor...</div>
-      <div class="nx-a5-footer">
-        <span>nextr.tr · Site Geneli Tercih Merkezi</span>
+      <div class="mk-kpi-etiket" style="margin:12px 0 8px 0;">Hizalanmış Canlı MT5 Risk Parametreleri (Salt-Okunur)</div>
+      <div class="table-wrap">
+        <table class="nx-tablo">
+          <tbody id="ay-tbody-risk">
+            <tr><td class="mk-meta">Okunuyor...</td></tr>
+          </tbody>
+        </table>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.NexTRTema && window.NexTRTema.bagla) window.NexTRTema.bagla();
 
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      if (window.NexTRTema && window.NexTRTema.bagla) window.NexTRTema.bagla();
-      if (window.NexTRTactile && window.NexTRTactile.bindSettingsToggle) window.NexTRTactile.bindSettingsToggle("btnPortalTactileToggle", "btnPortalTactileTest");
-      if (window.NexTRKonusanCizgi && window.NexTRKonusanCizgi.oscSecicileriBagla) window.NexTRKonusanCizgi.oscSecicileriBagla();
-      if (window.NexTRGirisDalga && window.NexTRGirisDalga.ayarPaneliBagla) window.NexTRGirisDalga.ayarPaneliBagla("nxDalgaAyarHost");
+  function b64uToBuf(b64u) {
+    var pad = "=".repeat((4 - (b64u.length % 4)) % 4);
+    var bin = atob(b64u.replace(/-/g, "+").replace(/_/g, "/") + pad);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+  function bufToB64u(buf) {
+    var bytes = new Uint8Array(buf);
+    var str = "";
+    for (var i = 0; i < bytes.length; i++) str += String.fromCharCode(bytes[i]);
+    return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
 
-      if (window.NexTRSimgeSecici) {
-        window.NexTRSimgeSecici.bagla("portalAyarSimgeHost", [
-          {"id": "maestro", "kisa": "Maestro AI", "baslik": "Konuşan Maestro AI & Ses Ayarları", "alt": "AI & Ses", "aciklama": "4 rol modu, sesli anlatım, konuşma hızı, üslup ve çizgi ayarları", "href": "maestro/index.html", "svg": "<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"></path><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"></path>", "viewBox": "0 0 24 24"},
-          {"id": "diller", "kisa": "Diller", "baslik": "24 Dil Bayraklı Grup Seçimi", "alt": "24 Dil", "aciklama": "Türkçe, İngilizce, Almanca, Arapça dahil 24 dil seçimi", "href": "diller/index.html", "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3.6 9h16.8M3.6 15h16.8\"></path><path d=\"M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path>", "viewBox": "0 0 24 24"},
-          {"id": "donanim", "kisa": "Donanım", "baslik": "Donanım, Kamera & Ses Aygıtları", "alt": "Kamera / Ses", "aciklama": "Kamera, mikrofon, hoparlör ve hitap tercihleri", "href": "donanim/index.html", "svg": "<path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"></path><circle cx=\"12\" cy=\"13\" r=\"4\"></circle>", "viewBox": "0 0 24 24"},
-          {"id": "isitsel", "kisa": "İşitsel", "baslik": "İşitsel Çıkış & SPL Bekçisi", "alt": "SPL Bekçisi", "aciklama": "SPL limiter, AGC, dokunsal tik ve mikrofon trim", "href": "isitsel/index.html", "svg": "<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"></path><path d=\"M19 5a10 10 0 0 1 0 14\"></path>", "viewBox": "0 0 24 24"},
-          {"id": "gorsel", "kisa": "Görsel", "baslik": "Görsel, Tema & Erişilebilirlik", "alt": "Erişim", "aciklama": "Tema, yazı ölçeği, yüksek kontrast ve hareket tercihleri", "href": "gorsel/index.html", "svg": "<path d=\"M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>", "viewBox": "0 0 24 24"},
-          {"id": "profil", "kisa": "Profil", "baslik": "Klinisyen & Akademik Profil", "alt": "Profil", "aciklama": "Kullanıcı statüsü, unvan ve kurum bilgileri", "href": "profil/index.html", "svg": "<path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle>", "viewBox": "0 0 24 24"},
-          {"id": "kayit", "kisa": "Kayıt & Drive", "baslik": "Kayıt Hedefleri, Lokal Adres & Google Drive", "alt": "Lokal / Bulut", "aciklama": "JSON/CSV, lokal sunucu adresi ve Google Drive yedeği", "href": "kayit/index.html", "svg": "<path d=\"M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"></path><path d=\"M12 12v6\"></path><path d=\"M9.5 15.5L12 18l2.5-2.5\"></path>", "viewBox": "0 0 24 24"},
-          {"id": "kvkk", "kisa": "KVKK", "baslik": "KVKK Yerel Veri & Yedekleme", "alt": "Veri Yedek", "aciklama": "Yerel veri envanteri, yedek indirme/yükleme ve sıfırlama", "href": "kvkk/index.html", "svg": "<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"></rect><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"></path>", "viewBox": "0 0 24 24"}
-        ]);
+  var uyariEl = document.getElementById("bioHostUyari");
+  var btn = document.getElementById("bioKaydetBtn");
+  var msgEl = document.getElementById("bioDurumMesaj");
+  var tbody = document.getElementById("bioListeTbody");
+
+  if (window.location.hostname === "127.0.0.1" && uyariEl) {
+    uyariEl.style.display = "block";
+    uyariEl.innerHTML = 'WebAuthn güvenlik standardı gereği IP adresinde (<code>127.0.0.1</code>) parmak izi tanımlanamaz. Tanımlamak için <a href="http://localhost:' + (window.location.port || "5000") + '/modul/sistem-ayarlar">http://localhost:' + (window.location.port || "5000") + '/modul/sistem-ayarlar</a> adresini açın.';
+  }
+
+  async function bioListeyiYukle() {
+    if (!tbody) return;
+    try {
+      var r = await fetch("/api/oturum/biyometrik/liste", { credentials: "same-origin" });
+      var v = await r.json().catch(function () { return {}; });
+      var liste = (v && v.kimlikler) || [];
+      if (!liste.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="mk-meta">Henüz kayıtlı parmak izi cihazı yok.</td></tr>';
+        return;
       }
+      tbody.innerHTML = liste.map(function (k) {
+        return '<tr><td>' + (k.cihaz_adi || "-") + '</td><td>' + (k.rp_id || "-") + '</td><td>' + (k.son_kullanim || "-") + '</td><td><button type="button" class="nx-btn" data-bio-sil="' + k.credential_id + '">Kaldır</button></td></tr>';
+      }).join("");
+      tbody.querySelectorAll("[data-bio-sil]").forEach(function (b) {
+        b.addEventListener("click", async function () {
+          var cid = this.getAttribute("data-bio-sil");
+          await fetch("/api/oturum/biyometrik/sil", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ credential_id: cid })
+          });
+          bioListeyiYukle();
+        });
+      });
+    } catch (_) {}
+  }
 
-      function sesAyarOku() {
-        var s = { masterVolum: 80, kalibOfsetDb: 0, splLimitDb: 95, ttsHiz: 1.0, ttsVolum: 100 };
-        try {
-          var p = JSON.parse(localStorage.getItem("nx_ses_ayarlar") || "{}");
-          for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) s[k] = Number(p[k]);
-        } catch (_) {}
-        return s;
+  if (btn) {
+    btn.addEventListener("click", async function () {
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        if (msgEl) msgEl.textContent = "Tarayıcı WebAuthn desteklemiyor.";
+        return;
       }
+      btn.disabled = true;
+      if (msgEl) msgEl.textContent = "Parmak izi / Windows Hello onayı bekleniyor...";
+      try {
+        var r1 = await fetch("/api/oturum/biyometrik/kayit-baslat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({})
+        });
+        var v1 = await r1.json().catch(function () { return {}; });
+        if (!r1.ok || !v1.basarili) {
+          if (msgEl) msgEl.textContent = v1.hata || "Kayıt başlatılamadı.";
+          btn.disabled = false;
+          return;
+        }
+        var sec = v1.secenekler;
+        var pk = {
+          challenge: b64uToBuf(sec.challenge),
+          rp: sec.rp,
+          user: { id: b64uToBuf(sec.user.id), name: sec.user.name, displayName: sec.user.displayName },
+          pubKeyCredParams: sec.pubKeyCredParams,
+          authenticatorSelection: sec.authenticatorSelection,
+          timeout: sec.timeout || 60000,
+          attestation: "none",
+          excludeCredentials: (sec.excludeCredentials || []).map(function (c) {
+            return { type: "public-key", id: b64uToBuf(c.id) };
+          })
+        };
+        var cred = await navigator.credentials.create({ publicKey: pk });
+        if (!cred || !cred.response.getPublicKey) {
+          if (msgEl) msgEl.textContent = "Tarayıcı açık anahtar aktarımı desteklemiyor (Chrome/Edge güncel sürüm önerilir).";
+          btn.disabled = false;
+          return;
+        }
+        var spki = cred.response.getPublicKey();
+        var authData = cred.response.getAuthenticatorData();
+        var alg = cred.response.getPublicKeyAlgorithm ? cred.response.getPublicKeyAlgorithm() : -7;
 
-      var rV = document.getElementById("rngPortalMasterVol"), lV = document.getElementById("lblPortalMasterVol");
-      var rH = document.getElementById("rngPortalTtsHiz"), lH = document.getElementById("lblPortalTtsHiz");
-      var rK = document.getElementById("rngPortalKalibOfset"), lK = document.getElementById("lblPortalKalibOfset");
-      var rS = document.getElementById("rngPortalSplLimit"), lS = document.getElementById("lblPortalSplLimit");
-
-      function sesYaz() {
-        var s = sesAyarOku();
-        if (rV) s.masterVolum = Number(rV.value);
-        if (rH) s.ttsHiz = Number(rH.value);
-        if (rK) s.kalibOfsetDb = Number(rK.value);
-        if (rS) s.splLimitDb = Number(rS.value);
-        if (lV) lV.textContent = s.masterVolum + "%";
-        if (lH) lH.textContent = Number(s.ttsHiz).toFixed(2) + "x";
-        if (lK) lK.textContent = (s.kalibOfsetDb > 0 ? "+" : "") + s.kalibOfsetDb + " dB";
-        if (lS) lS.textContent = s.splLimitDb + " dB";
-        try { localStorage.setItem("nx_ses_ayarlar", JSON.stringify(s)); } catch (_) {}
-      }
-
-      var ilk = sesAyarOku();
-      if (rV) { rV.value = String(ilk.masterVolum); rV.addEventListener("input", sesYaz); }
-      if (rH) { rH.value = String(ilk.ttsHiz); rH.addEventListener("input", sesYaz); }
-      if (rK) { rK.value = String(ilk.kalibOfsetDb); rK.addEventListener("input", sesYaz); }
-      if (rS) { rS.value = String(ilk.splLimitDb); rS.addEventListener("input", sesYaz); }
-      sesYaz();
-
-      var bilgi = document.getElementById("nx-portal-bilgi");
-      if (bilgi) {
-        var dom = (window.NEXTR_CONFIG && window.NEXTR_CONFIG.SITE_DOMAIN) || "nextr.tr";
-        var lok = localStorage.getItem("nx_lokal_sunucu_url") || "http://127.0.0.1:5000";
-        var drv = localStorage.getItem("nx_drive_aktif") === "1" ? "Açık" : "Kapalı";
-        bilgi.textContent = dom + " · Lokal: " + lok + " · Drive: " + drv;
+        var r2 = await fetch("/api/oturum/biyometrik/kayit-tamamla", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            credential_id: bufToB64u(cred.rawId),
+            client_data_json: bufToB64u(cred.response.clientDataJSON),
+            authenticator_data: bufToB64u(authData),
+            public_key_spki: bufToB64u(spki),
+            alg: alg,
+            cihaz_adi: (document.getElementById("bioCihazAdi").value || "").trim()
+          })
+        });
+        var v2 = await r2.json().catch(function () { return {}; });
+        if (!r2.ok || !v2.basarili) {
+          if (msgEl) msgEl.textContent = v2.hata || "Parmak izi kaydedilemedi.";
+        } else {
+          if (msgEl) msgEl.textContent = "Parmak izi cihaza tanımlandı.";
+          bioListeyiYukle();
+        }
+      } catch (err) {
+        if (msgEl) msgEl.textContent = (err && err.message) ? err.message : "İşlem iptal edildi.";
+      } finally {
+        btn.disabled = false;
       }
     });
-  </script>
-</body>
-</html>
+  }
+
+  bioListeyiYukle();
+  if (window.NexTRGirisDalga && window.NexTRGirisDalga.ayarPaneliBagla) {
+    window.NexTRGirisDalga.ayarPaneliBagla("nxDalgaAyarHost");
+  }
+});
+</script>
+<script src="/static/js/nx_giris_dalga_gorsellestirici.js?v=20261255"></script>
+<script src="/static/js/nx_sistem_ayarlar.js?v=1"></script>
+
+<!-- NEXTR_DECISIONS_GUI_KART_BASLANGIC -->
+<section id="nxDecisionsYonetimKarti" style="margin:18px 0;padding:16px 18px;border:1px solid var(--border-color,rgba(128,128,128,0.25));border-radius:12px;background:var(--card-bg,transparent);color:inherit;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+    <div>
+      <h3 style="margin:0;font-size:1.05rem;font-weight:600;color:inherit;">Gemini Decisions API &amp; Arşiv Yönetimi</h3>
+      <p style="margin:3px 0 0 0;font-size:0.84rem;opacity:0.8;color:inherit;">İddaa, TJK, MT5 ve KVKK karar süzgeci canlı gecikme testi ile yerel/Drive arşiv denetimi</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" id="btnDecisionsCanliTest" style="padding:7px 13px;border-radius:8px;border:1px solid var(--border-color,rgba(128,128,128,0.35));background:transparent;color:inherit;cursor:pointer;font-weight:500;">Canlı API Test Et</button>
+      <button type="button" id="btnArsivTemizle" style="padding:7px 13px;border-radius:8px;border:1px solid var(--border-color,rgba(128,128,128,0.35));background:transparent;color:inherit;cursor:pointer;font-weight:500;">Eski Yedekleri Temizle (Son 10 Kalsın)</button>
+    </div>
+  </div>
+
+  <div id="nxDecisionsOzetSatir" style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.88rem;margin-bottom:10px;color:inherit;">
+    <span>Durum: <strong id="nxDecDurum">Yükleniyor...</strong></span>
+    <span>Ort. Gecikme: <strong id="nxDecMs">-</strong></span>
+    <span>Toplam / Onay / Red: <strong id="nxDecSayac">-</strong></span>
+    <span>_ARSIV Boyutu: <strong id="nxArsivBoyut">-</strong></span>
+    <span>Disk D / K Boş: <strong id="nxDiskBos">-</strong></span>
+  </div>
+
+  <div style="width:100%;height:4px;border-radius:4px;background:rgba(128,128,128,0.18);overflow:hidden;margin-bottom:8px;">
+    <div id="nxDiskInceBar" style="width:0%;height:100%;background:#10b981;transition:width 0.35s ease;"></div>
+  </div>
+
+  <div id="nxDecisionsMesaj" style="font-size:0.82rem;opacity:0.85;color:inherit;"></div>
+</section>
+<script>
+(function(){
+  async function nxDecisionsYenile(){
+    try {
+      const [r1, r2] = await Promise.all([
+        fetch("/api/yonetim/decisions-ozet", {credentials:"same-origin"}),
+        fetch("/api/yonetim/disk-arsiv-durum", {credentials:"same-origin"})
+      ]);
+      if (r1.ok) {
+        const d = await r1.json();
+        const s = d.sayac || {};
+        document.getElementById("nxDecDurum").textContent = d.anahtar_hazir ? ("Aktif (" + (d.model || "gemini-decision-2") + ")") : "Anahtar Bekleniyor";
+        document.getElementById("nxDecMs").textContent = (d.ortalama_gecikme_ms || 0) + " ms";
+        document.getElementById("nxDecSayac").textContent = (s.toplam || 0) + " / " + (s.onay || 0) + " / " + (s.red || 0);
+      }
+      if (r2.ok) {
+        const k = await r2.json();
+        document.getElementById("nxArsivBoyut").textContent = (k.arsiv_toplam_mb || 0) + " MB (" + (k.arsiv_klasor_sayisi || 0) + " yedek)";
+        const dInfo = (k.diskler && k.diskler.D) || {};
+        const kInfo = (k.diskler && k.diskler.K) || {};
+        document.getElementById("nxDiskBos").textContent = "D: " + (dInfo.bos_gb ?? "-") + " GB | K: " + (kInfo.bos_gb ?? "-") + " GB";
+        const pct = Number(kInfo.dolu_pct || dInfo.dolu_pct || 0);
+        const bar = document.getElementById("nxDiskInceBar");
+        if (bar) {
+          bar.style.width = Math.min(100, Math.max(2, pct)) + "%";
+          bar.style.background = pct > 90 ? "#ef4444" : (pct > 75 ? "#f59e0b" : "#10b981");
+        }
+      }
+    } catch (e) {}
+  }
+
+  const btnTest = document.getElementById("btnDecisionsCanliTest");
+  if (btnTest) {
+    btnTest.addEventListener("click", async function(){
+      const msg = document.getElementById("nxDecisionsMesaj");
+      msg.textContent = "Gemini Decisions API canlı test isteği gönderiliyor...";
+      try {
+        const resp = await fetch("/api/yonetim/decisions-canli-test", {method:"POST", credentials:"same-origin"});
+        const data = await resp.json();
+        if (data.ok && data.test) {
+          msg.textContent = "Sonuç: " + data.test.sebep + " | Skor: " + data.test.skor + " | Süre: " + data.test.gecikme_ms + " ms";
+        } else {
+          msg.textContent = "Hata: " + (data.hata || "Bilinmeyen yanıt");
+        }
+        nxDecisionsYenile();
+      } catch (err) {
+        msg.textContent = "Bağlantı hatası: " + err;
+      }
+    });
+  }
+
+  const btnTemizle = document.getElementById("btnArsivTemizle");
+  if (btnTemizle) {
+    btnTemizle.addEventListener("click", async function(){
+      const msg = document.getElementById("nxDecisionsMesaj");
+      msg.textContent = "Eski _ARSIV yedekleri temizleniyor...";
+      try {
+        const resp = await fetch("/api/yonetim/disk-arsiv-durum", {
+          method:"POST",
+          credentials:"same-origin",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({koru_son: 10})
+        });
+        const data = await resp.json();
+        if (data.ok) {
+          msg.textContent = "Temizlik tamamlandı: " + data.silinen_adet + " eski yedek silindi, " + data.kazanilan_mb + " MB yer açıldı.";
+        }
+        nxDecisionsYenile();
+      } catch (err) {
+        msg.textContent = "Temizlik hatası: " + err;
+      }
+    });
+  }
+
+  nxDecisionsYenile();
+})();
+</script>
+<!-- NEXTR_DECISIONS_GUI_KART_BITIS -->
+{% endblock %}
