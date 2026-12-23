@@ -2,11 +2,11 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-23T06:11:50Z",
+  "guncelleme_utc": "2026-12-23T06:15:50Z",
   "canli_maclar": [
     {
       "mac_kodu": "İstanbul-A1-K3",
-      "mac": "1. Ayak • #5 SİNSİNATEŞİ (Benter:%21.5 | AGF:%17), #2 AÇAKIZ (Benter:%19.8 | AGF:%17), #3 LUSİA (Benter:%15.2 | AGF:%16), #1 KOŞAN NUR (Benter:%11.4 | AGF:%12)",
+      "mac": "1. Ayak • #5 SİNSİNATEŞİ (Benter:%21.3 | AGF:%17), #2 AÇAKIZ (Benter:%19.6 | AGF:%17), #3 LUSİA (Benter:%16.0 | AGF:%17), #1 KOŞAN NUR (Benter:%11.3 | AGF:%12)",
       "brans": "İstanbul",
       "turnuva": "1400m Sentetik",
       "canli_mi": true,
@@ -14,9 +14,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 21.5,
+      "konsensus_p": 21.3,
       "piyasa_p": 17.0,
-      "ev_pct": 4.5,
+      "ev_pct": 4.3,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
@@ -36,7 +36,7 @@
     },
     {
       "mac_kodu": "İstanbul-A3-K5",
-      "mac": "3. Ayak • #3 AMMAYAMAN (Benter:%31.4 | AGF:%31), #9 DIVINE SON (Benter:%28.2 | AGF:%23), #1 JOYFUL FOREVER (Benter:%14.5 | AGF:%14), #6 GIRALAMO (Benter:%10.8 | AGF:%10)",
+      "mac": "3. Ayak • #3 AMMAYAMAN (Benter:%32.1 | AGF:%32), #9 DIVINE SON (Benter:%27.9 | AGF:%23), #1 JOYFUL FOREVER (Benter:%14.4 | AGF:%14), #6 GIRALAMO (Benter:%10.6 | AGF:%10)",
       "brans": "İstanbul",
       "turnuva": "1500m Sentetik",
       "canli_mi": true,
@@ -44,9 +44,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 31.4,
-      "piyasa_p": 31.0,
-      "ev_pct": 0.4,
+      "konsensus_p": 32.1,
+      "piyasa_p": 32.0,
+      "ev_pct": 0.1,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
