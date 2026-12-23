@@ -2,11 +2,11 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-23T06:19:39Z",
+  "guncelleme_utc": "2026-12-23T06:26:21Z",
   "canli_maclar": [
     {
       "mac_kodu": "İstanbul-A1-K3",
-      "mac": "1. Ayak • #5 SİNSİNATEŞİ (Benter:%21.2 | AGF:%17), #2 AÇAKIZ (Benter:%20.7 | AGF:%18), #3 LUSİA (Benter:%15.9 | AGF:%17), #1 KOŞAN NUR (Benter:%11.2 | AGF:%12)",
+      "mac": "1. Ayak • #5 SİNSİNATEŞİ (Benter:%21.2 | AGF:%17), #2 AÇAKIZ (Benter:%19.5 | AGF:%17), #3 LUSİA (Benter:%15.9 | AGF:%17), #1 KOŞAN NUR (Benter:%11.2 | AGF:%12)",
       "brans": "İstanbul",
       "turnuva": "1400m Sentetik",
       "canli_mi": true,
@@ -14,14 +14,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 20.7,
-      "piyasa_p": 18.0,
-      "ev_pct": 2.7,
+      "konsensus_p": 21.2,
+      "piyasa_p": 17.0,
+      "ev_pct": 4.2,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
       "mac_kodu": "İstanbul-A2-K4",
-      "mac": "2. Ayak • #11 MEBRURE (Benter:%21.5 | AGF:%20), #10 GÜNEŞÇEKER (Benter:%19.1 | AGF:%19), #2 AKREP YÜREK (Benter:%15.2 | AGF:%15), #4 MALAZGİRT GÜNEŞİ (Benter:%12.3 | AGF:%10)",
+      "mac": "2. Ayak • #11 MEBRURE (Benter:%21.6 | AGF:%20), #10 GÜNEŞÇEKER (Benter:%19.2 | AGF:%19), #2 AKREP YÜREK (Benter:%15.3 | AGF:%15), #4 MALAZGİRT GÜNEŞİ (Benter:%12.3 | AGF:%10)",
       "brans": "İstanbul",
       "turnuva": "1200m Sentetik",
       "canli_mi": true,
@@ -29,14 +29,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 21.5,
+      "konsensus_p": 21.6,
       "piyasa_p": 20.0,
-      "ev_pct": 1.5,
+      "ev_pct": 1.6,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
       "mac_kodu": "İstanbul-A3-K5",
-      "mac": "3. Ayak • #3 AMMAYAMAN (Benter:%31.1 | AGF:%31), #9 DIVINE SON (Benter:%27.9 | AGF:%23), #1 JOYFUL FOREVER (Benter:%14.3 | AGF:%14)",
+      "mac": "3. Ayak • #3 AMMAYAMAN (Benter:%31.8 | AGF:%32), #9 DIVINE SON (Benter:%27.6 | AGF:%23), #1 JOYFUL FOREVER (Benter:%14.2 | AGF:%14)",
       "brans": "İstanbul",
       "turnuva": "1500m Sentetik",
       "canli_mi": true,
@@ -44,9 +44,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 31.1,
-      "piyasa_p": 31.0,
-      "ev_pct": 0.1,
+      "konsensus_p": 31.8,
+      "piyasa_p": 32.0,
+      "ev_pct": -0.2,
       "karar": "İKİLİ / GEÇİŞ"
     },
     {
@@ -66,7 +66,7 @@
     },
     {
       "mac_kodu": "İstanbul-A5-K7",
-      "mac": "5. Ayak • #1 RISING WARRIOR (Benter:%57.3 | AGF:%55)",
+      "mac": "5. Ayak • #1 RISING WARRIOR (Benter:%57.0 | AGF:%55)",
       "brans": "İstanbul",
       "turnuva": "1400m Kum",
       "canli_mi": true,
@@ -74,14 +74,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 57.3,
+      "konsensus_p": 57.0,
       "piyasa_p": 55.0,
-      "ev_pct": 2.3,
+      "ev_pct": 2.0,
       "karar": "BANKO (TEK)"
     },
     {
       "mac_kodu": "İstanbul-A6-K8",
-      "mac": "6. Ayak • #3 BİGASİ (Benter:%42.5 | AGF:%36), #5 O BİR KARACA (Benter:%21.3 | AGF:%20), #13 TARSUS BAHARI (Benter:%7.9 | AGF:%7)",
+      "mac": "6. Ayak • #3 BİGASİ (Benter:%43.4 | AGF:%37), #5 O BİR KARACA (Benter:%21.0 | AGF:%20), #13 TARSUS BAHARI (Benter:%7.8 | AGF:%7)",
       "brans": "İstanbul",
       "turnuva": "1200m Sentetik",
       "canli_mi": true,
@@ -89,9 +89,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 42.5,
-      "piyasa_p": 36.0,
-      "ev_pct": 6.5,
+      "konsensus_p": 43.4,
+      "piyasa_p": 37.0,
+      "ev_pct": 6.4,
       "karar": "İKİLİ / GEÇİŞ"
     }
   ],
