@@ -93,135 +93,67 @@
 
 
 <!-- NEXTR_MODUL_MAT_DURUM_V1 -->
-<style id="nx-modul-mat-durum-css">
-  #nx-filter-bar {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    margin: 14px 0 18px 0; padding: 10px 12px;
-    background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px;
-  }
-  .nx-fbtn {
-    border: 1px solid #94A3B8; border-radius: 7px; padding: 6px 12px;
-    font-size: 12px; font-weight: 700; cursor: pointer; background: #FFF; color: #1E293B;
-  }
-  .nx-fbtn.aktif { outline: 2px solid #0F172A; }
-  .nx-fbtn[data-f="yesil"] { background: #DCECE2; border-color: #96BFA7; color: #103B24; }
-  .nx-fbtn[data-f="sari"] { background: #F5ECC6; border-color: #D4BE72; color: #4A3706; }
-  .nx-fbtn[data-f="kirmizi"] { background: #F5D6D6; border-color: #CF9494; color: #5C1414; }
-  .nx-grp-wrap { margin-bottom: 22px; }
-  .nx-grp-baslik {
-    font-size: 15px; font-weight: 800; color: #0F172A;
-    margin: 0 0 10px 0; padding: 6px 10px;
-    background: #EEF2F6; border-left: 4px solid #1E3A8A; border-radius: 6px;
-  }
-  .nx-grp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
-  a[href*="/modul/"] { position: relative !important; display: block !important; padding-bottom: 26px !important; }
-  a[href*="/modul/"].nx-st-yesil { background: #DCECE2 !important; border-color: #96BFA7 !important; color: #103B24 !important; }
-  a[href*="/modul/"].nx-st-yesil * { color: #103B24 !important; }
-  a[href*="/modul/"].nx-st-sari { background: #F5ECC6 !important; border-color: #D4BE72 !important; color: #4A3706 !important; }
-  a[href*="/modul/"].nx-st-sari * { color: #4A3706 !important; }
-  a[href*="/modul/"].nx-st-kirmizi { background: #F5D6D6 !important; border-color: #CF9494 !important; color: #5C1414 !important; }
-  a[href*="/modul/"].nx-st-kirmizi * { color: #5C1414 !important; }
-  .nx-ver-rozet {
-    position: absolute; right: 10px; bottom: 6px;
-    font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; pointer-events: none;
-  }
-  .nx-st-yesil .nx-ver-rozet { background: rgba(16, 59, 36, 0.13); color: #103B24 !important; }
-  .nx-st-sari .nx-ver-rozet { background: rgba(74, 55, 6, 0.13); color: #4A3706 !important; }
-  .nx-st-kirmizi .nx-ver-rozet { background: rgba(92, 20, 20, 0.13); color: #5C1414 !important; }
+<style>
+#nx-filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:10px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px}
+.nx-fbtn{border:1px solid #94A3B8;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;background:#FFF;color:#1E293B}
+.nx-fbtn.aktif{outline:2px solid #0F172A}
+.nx-fbtn[data-f="yesil"]{background:#DCECE2;border-color:#96BFA7;color:#103B24}
+.nx-fbtn[data-f="sari"]{background:#F5ECC6;border-color:#D4BE72;color:#4A3706}
+.nx-fbtn[data-f="kirmizi"]{background:#F5D6D6;border-color:#CF9494;color:#5C1414}
+.nx-grp-wrap{margin-bottom:22px}
+.nx-grp-baslik{font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;padding:7px 12px;background:#EEF2F6;border-left:4px solid #1E3A8A;border-radius:6px}
+.nx-grp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.nx-kart{position:relative!important;display:block!important;padding-bottom:28px!important}
+.nx-st-yesil{background:#DCECE2!important;border-color:#96BFA7!important;color:#103B24!important}.nx-st-yesil *{color:#103B24!important}
+.nx-st-sari{background:#F5ECC6!important;border-color:#D4BE72!important;color:#4A3706!important}.nx-st-sari *{color:#4A3706!important}
+.nx-st-kirmizi{background:#F5D6D6!important;border-color:#CF9494!important;color:#5C1414!important}.nx-st-kirmizi *{color:#5C1414!important}
+.nx-ver-rozet{position:absolute;right:10px;bottom:6px;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(15,23,42,.1);pointer-events:none}
 </style>
-<script id="nx-modul-mat-durum-js">
+<script>
 (function(){
-  const YESIL = new Set(['admin-bildirimler', 'admin-lisanslar', 'admin-uyeler', 'admin-wa-tg-bildirim', 'ai-istisare', 'akustik-mercek', 'altyapi-durum', 'ama-backtest', 'ayar', 'esp-merkezi', 'formul-merkezi', 'iddaa-radar', 'ipc-gecidi', 'izci', 'kalibrasyon', 'kantitatif-arac', 'kasa', 'kasa-admin', 'kasa-uygulama', 'kripto', 'kshield', 'mt5-kokpit', 'oz-ogrenme', 'poisson-matris', 'rehber', 'sozlesme', 'tjk', 'tjk-radar', 'urun-toplu-telegram', 'urun-toplu-whatsapp', 'urun-wp-sekreter', 'veritabani', 'wfo-lab', 'zigzag-ama', 'zz200-lab']);
-  const KIRMIZI = new Set(['adas-yolar', 'admin-urun-takibi', 'filo-takip', 'personel-puantaj', 'urun-akustik-3d-kalip', 'urun-akustik-dis-kalip', 'urun-akustik-kalibrasyon', 'urun-akustik-kulaklik-soket', 'urun-arge-tasarim', 'urun-yolar']);
-  const GRUPLAR = [('fin', '1. Kantitatif Finans & Otomatik şlem', ['mt5-kokpit', 'kshield', 'zigzag-ama', 'zz200-lab', 'ama-backtest', 'wfo-lab', 'izci', 'kalibrasyon', 'kantitatif-arac', 'ipc-gecidi', 'formul-merkezi', 'oz-ogrenme', 'ai-istisare']), ('spor', '2. Spor Analitik, ddaa, TJK & Kripto', ['iddaa-radar', 'poisson-matris', 'tjk', 'tjk-radar', 'kripto']), ('klinik', '3. Odyoloji Klinik, Akustik & Yerel Kasa', ['akustik-mercek', 'kasa', 'kasa-admin', 'kasa-uygulama', 'urun-akustik-3d-kalip', 'urun-akustik-dis-kalip', 'urun-akustik-kalibrasyon', 'urun-akustik-kulaklik-soket', 'urun-arge-tasarim', 'tubitak-sunum']), ('iletisim', '4. letişim, AI Sekreter & ESP Ticari Ağ', ['urun-wp-sekreter', 'urun-toplu-whatsapp', 'urun-toplu-telegram', 'urun-canli-sekreter', 'urun-sesli-tts', 'rehber', 'esp-merkezi', 'urun-esp-ahilik', 'mahsuplasma', 'wa-tg-bildirim']), ('yonetim', '5. Yönetim, Üye Portalı & Altyapı', ['altyapi-durum', 'veritabani', 'ayar', 'donanim', 'admin-bildirimler', 'admin-lisanslar', 'admin-uyeler', 'admin-wa-tg-bildirim', 'admin-urun-takibi', 'sozlesme', 'uye-hesabim', 'uye-lisanslarim', 'uye-baglantilar', 'uye-bildirimler', 'adas-yolar', 'urun-yolar', 'filo-takip', 'personel-puantaj'])];
-  const kartMap = new Map();
-  let ilkParent = null;
-
-  document.querySelectorAll('a[href*="/modul/"]').forEach(function(el){
-    const m = (el.getAttribute('href') || '').match(/\/modul\/([^\/?#]+)/);
-    if (!m) return;
-    const slug = m[1].replace(/\.html$/, '');
-    if (slug === 'index') return;
-    if (!ilkParent) ilkParent = el.parentElement;
-
-    el.classList.remove('nx-st-yesil', 'nx-st-sari', 'nx-st-kirmizi');
-    let durum = 'sari', etiket = 'Hazır · 23.12.2026';
-    if (YESIL.has(slug)) { durum = 'yesil'; etiket = 'v33.25 · 23.12.2026'; }
-    else if (KIRMIZI.has(slug)) { durum = 'kirmizi'; etiket = 'Geliştirme · Beklemede'; }
-    el.classList.add('nx-st-' + durum);
-    el.dataset.nxDurum = durum;
-
-    let rozet = el.querySelector('.nx-ver-rozet');
-    if (!rozet) { rozet = document.createElement('span'); rozet.className = 'nx-ver-rozet'; el.appendChild(rozet); }
-    rozet.textContent = etiket;
-    kartMap.set(slug, el);
+const YESIL=new Set(['mt5-kokpit', 'kshield', 'zigzag-ama', 'zz200-lab', 'ama-backtest', 'wfo-lab', 'izci', 'kalibrasyon', 'kantitatif-arac', 'ipc-gecidi', 'formul-merkezi', 'oz-ogrenme', 'iddaa-radar', 'poisson-matris', 'tjk', 'tjk-radar', 'kripto', 'akustik-mercek', 'kasa', 'kasa-admin', 'kasa-uygulama', 'ai-istisare', 'esp-merkezi', 'urun-wp-sekreter', 'urun-toplu-whatsapp', 'urun-toplu-telegram', 'rehber', 'altyapi-durum', 'veritabani', 'ayar', 'admin-bildirimler', 'admin-lisanslar', 'admin-uyeler', 'admin-wa-tg-bildirim', 'sozlesme']),KIRMIZI=new Set(['adas-yolar', 'filo-takip', 'personel-puantaj', 'urun-yolar', 'urun-akustik-3d-kalip', 'urun-akustik-dis-kalip', 'urun-akustik-kalibrasyon', 'urun-akustik-kulaklik-soket', 'urun-arge-tasarim', 'admin-urun-takibi']),GRUPLAR=[('1. Kantitatif Finans & Otomatik şlem', ['mt5-kokpit', 'kshield', 'zigzag-ama', 'zz200-lab', 'ama-backtest', 'wfo-lab', 'izci', 'kalibrasyon', 'kantitatif-arac', 'ipc-gecidi', 'formul-merkezi', 'oz-ogrenme', 'ai-istisare']), ('2. Spor Analitik, ddaa, TJK & Kripto', ['iddaa-radar', 'poisson-matris', 'tjk', 'tjk-radar', 'kripto']), ('3. Odyoloji Klinik, Akustik & Yerel Kasa', ['akustik-mercek', 'kasa', 'kasa-admin', 'kasa-uygulama', 'urun-akustik-3d-kalip', 'urun-akustik-dis-kalip', 'urun-akustik-kalibrasyon', 'urun-akustik-kulaklik-soket', 'urun-arge-tasarim', 'tubitak-sunum']), ('4. letişim, AI Sekreter & ESP Ticari Ağ', ['urun-wp-sekreter', 'urun-toplu-whatsapp', 'urun-toplu-telegram', 'urun-canli-sekreter', 'urun-sesli-tts', 'rehber', 'esp-merkezi', 'urun-esp-ahilik', 'mahsuplasma', 'wa-tg-bildirim']), ('5. Yönetim, Üye Portalı & Altyapı', ['altyapi-durum', 'veritabani', 'ayar', 'donanim', 'admin-bildirimler', 'admin-lisanslar', 'admin-uyeler', 'admin-wa-tg-bildirim', 'admin-urun-takibi', 'sozlesme', 'uye-hesabim', 'uye-lisanslarim', 'uye-baglantilar', 'uye-bildirimler', 'adas-yolar', 'urun-yolar', 'filo-takip', 'personel-puantaj'])];
+function uygula(){
+  if(document.getElementById('nx-filter-bar'))return;
+  const map=new Map();let parent=null;
+  document.querySelectorAll('a[href*="/modul/"],[data-slug],.card,.modul-card,li,div').forEach(el=>{
+    if(el.closest('#nx-filter-bar')||el.closest('.nx-grp-wrap'))return;
+    let slug='';const h=el.getAttribute('href')||'';const mh=h.match(/\/modul\/([^\/?#]+)/);
+    if(mh)slug=mh[1].replace(/\.html$/,'');
+    else if(el.children.length>0&&el.children.length<=5&&el.textContent.includes('/modul/')&&!el.querySelector('a[href*="/modul/"]')){
+      const mt=el.textContent.match(/\/modul\/([a-z0-9-]+)/);if(mt)slug=mt[1];
+    }
+    if(!slug||slug==='index'||map.has(slug))return;
+    if(!parent)parent=el.parentElement;
+    el.classList.add('nx-kart');
+    let d='sari',et='Hazır · 23.12.2026';
+    if(YESIL.has(slug)){d='yesil';et='v33.25 · 23.12.2026';}
+    else if(KIRMIZI.has(slug)){d='kirmizi';et='Geliştirme · Beklemede';}
+    el.classList.add('nx-st-'+d);el.dataset.nxDurum=d;
+    let r=el.querySelector('.nx-ver-rozet');if(!r){r=document.createElement('span');r.className='nx-ver-rozet';el.appendChild(r);}
+    r.textContent=et;map.set(slug,el);
   });
-
-  if (!ilkParent || kartMap.size === 0) return;
-  const anaKapsayici = ilkParent.parentElement || ilkParent;
-
-  const bar = document.createElement('div');
-  bar.id = 'nx-filter-bar';
-  const say = {
-    tumu: kartMap.size,
-    yesil: [...kartMap.values()].filter(x => x.dataset.nxDurum === 'yesil').length,
-    sari: [...kartMap.values()].filter(x => x.dataset.nxDurum === 'sari').length,
-    kirmizi: [...kartMap.values()].filter(x => x.dataset.nxDurum === 'kirmizi').length,
-  };
-  [
-    ['tumu', 'Tümü (' + say.tumu + ')'],
-    ['yesil', 'Aktif & Denetlendi (' + say.yesil + ')'],
-    ['sari', 'Hazır / Bekleyen (' + say.sari + ')'],
-    ['kirmizi', 'Geliştirme / Prototip (' + say.kirmizi + ')'],
-  ].forEach(function(item, idx){
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'nx-fbtn' + (idx === 0 ? ' aktif' : '');
-    b.dataset.f = item[0]; b.textContent = item[1];
-    b.onclick = function(){
-      bar.querySelectorAll('.nx-fbtn').forEach(x => x.classList.remove('aktif'));
-      b.classList.add('aktif');
-      const f = item[0];
-      document.querySelectorAll('.nx-grp-wrap').forEach(function(gw){
-        let gorunen = 0;
-        gw.querySelectorAll('a[href*="/modul/"]').forEach(function(k){
-          const goster = (f === 'tumu' || k.dataset.nxDurum === f);
-          k.style.display = goster ? 'block' : 'none';
-          if (goster) gorunen++;
-        });
-        gw.style.display = gorunen > 0 ? 'block' : 'none';
-      });
-    };
-    bar.appendChild(b);
+  if(!parent||map.size<10)return;
+  const kok=parent.parentElement||parent,bar=document.createElement('div');bar.id='nx-filter-bar';
+  const v=[...map.values()];
+  [['tumu','Tümü ('+v.length+')'],['yesil','Aktif ('+v.filter(x=>x.dataset.nxDurum==='yesil').length+')'],['sari','Hazır ('+v.filter(x=>x.dataset.nxDurum==='sari').length+')'],['kirmizi','Geliştirme ('+v.filter(x=>x.dataset.nxDurum==='kirmizi').length+')']].forEach((it,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='nx-fbtn'+(i===0?' aktif':'');b.dataset.f=it[0];b.textContent=it[1];
+    b.onclick=()=>{bar.querySelectorAll('.nx-fbtn').forEach(x=>x.classList.remove('aktif'));b.classList.add('aktif');
+      document.querySelectorAll('.nx-grp-wrap').forEach(gw=>{let g=0;gw.querySelectorAll('.nx-kart').forEach(k=>{const ok=it[0]==='tumu'||k.dataset.nxDurum===it[0];k.style.display=ok?'block':'none';if(ok)g++;});gw.style.display=g>0?'block':'none';});
+    };bar.appendChild(b);
   });
-
-  const gruplarKok = document.createElement('div');
-  const yerlesen = new Set();
-
-  GRUPLAR.forEach(function(g){
-    const gw = document.createElement('div'); gw.className = 'nx-grp-wrap';
-    const h = document.createElement('h3'); h.className = 'nx-grp-baslik'; h.textContent = g[1];
-    const grid = document.createElement('div'); grid.className = 'nx-grp-grid';
-    g[2].forEach(function(sl){
-      const kart = kartMap.get(sl);
-      if (kart) { grid.appendChild(kart); yerlesen.add(sl); }
-    });
-    if (grid.children.length > 0) { gw.appendChild(h); gw.appendChild(grid); gruplarKok.appendChild(gw); }
+  const gk=document.createElement('div'),yer=new Set();
+  GRUPLAR.forEach(g=>{const gw=document.createElement('div');gw.className='nx-grp-wrap';const h=document.createElement('h3');h.className='nx-grp-baslik';h.textContent=g[0];const gr=document.createElement('div');gr.className='nx-grp-grid';
+    g[1].forEach(sl=>{const k=map.get(sl);if(k){gr.appendChild(k);yer.add(sl);}});
+    if(gr.children.length){gw.appendChild(h);gw.appendChild(gr);gk.appendChild(gw);}
   });
-
-  const kalanGrid = document.createElement('div'); kalanGrid.className = 'nx-grp-grid';
-  kartMap.forEach(function(kart, sl){ if (!yerlesen.has(sl)) kalanGrid.appendChild(kart); });
-  if (kalanGrid.children.length > 0) {
-    const gw = document.createElement('div'); gw.className = 'nx-grp-wrap';
-    const h = document.createElement('h3'); h.className = 'nx-grp-baslik'; h.textContent = 'Diğer Ekosistem Araçları';
-    gw.appendChild(h); gw.appendChild(kalanGrid); gruplarKok.appendChild(gw);
-  }
-
-  ilkParent.style.display = 'none';
-  anaKapsayici.insertBefore(bar, ilkParent);
-  anaKapsayici.insertBefore(gruplarKok, ilkParent);
+  const kg=document.createElement('div');kg.className='nx-grp-grid';map.forEach((k,sl)=>{if(!yer.has(sl))kg.appendChild(k);});
+  if(kg.children.length){const gw=document.createElement('div');gw.className='nx-grp-wrap';const h=document.createElement('h3');h.className='nx-grp-baslik';h.textContent='Diğer Araçlar';gw.appendChild(h);gw.appendChild(kg);gk.appendChild(gw);}
+  parent.style.display='none';kok.insertBefore(bar,parent);kok.insertBefore(gk,parent);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',uygula);else uygula();
+setTimeout(uygula,300);setTimeout(uygula,1000);
 })();
 </script>
 <!-- /NEXTR_MODUL_MAT_DURUM_V1 -->
-
 </body>
 </html>
