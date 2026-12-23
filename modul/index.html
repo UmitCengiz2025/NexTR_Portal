@@ -90,5 +90,82 @@
       <div class="nx-a5-footer"><span>nextr.tr · 56 Modül</span><a href="../index.html">Ana Portal</a></div>
     </section>
   </main>
+
+<!-- NEXTR_MODUL_MAT_DURUM_V1 -->
+<style id="nx-modul-mat-durum-css">
+  a[href*="/modul/"] {
+    position: relative !important;
+    transition: transform .15s ease, box-shadow .15s ease !important;
+  }
+  a[href*="/modul/"].nx-st-yesil {
+    background: #DCECE2 !important;
+    border-color: #96BFA7 !important;
+    color: #103B24 !important;
+  }
+  a[href*="/modul/"].nx-st-yesil * { color: #103B24 !important; }
+
+  a[href*="/modul/"].nx-st-sari {
+    background: #F5ECC6 !important;
+    border-color: #D4BE72 !important;
+    color: #4A3706 !important;
+  }
+  a[href*="/modul/"].nx-st-sari * { color: #4A3706 !important; }
+
+  a[href*="/modul/"].nx-st-kirmizi {
+    background: #F5D6D6 !important;
+    border-color: #CF9494 !important;
+    color: #5C1414 !important;
+  }
+  a[href*="/modul/"].nx-st-kirmizi * { color: #5C1414 !important; }
+
+  .nx-ver-rozet {
+    position: absolute;
+    right: 10px;
+    bottom: 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    opacity: 0.92;
+    pointer-events: none;
+  }
+  .nx-st-yesil .nx-ver-rozet { background: rgba(16, 59, 36, 0.12); color: #103B24 !important; }
+  .nx-st-sari .nx-ver-rozet { background: rgba(74, 55, 6, 0.12); color: #4A3706 !important; }
+  .nx-st-kirmizi .nx-ver-rozet { background: rgba(92, 20, 20, 0.12); color: #5C1414 !important; }
+</style>
+<script id="nx-modul-mat-durum-js">
+(function(){
+  const YESIL = new Set(['admin-bildirimler', 'admin-lisanslar', 'admin-uyeler', 'admin-wa-tg-bildirim', 'ai-istisare', 'akustik-mercek', 'altyapi-durum', 'ama-backtest', 'ayar', 'esp-merkezi', 'iddaa-radar', 'ipc-gecidi', 'izci', 'kalibrasyon', 'kantitatif-arac', 'kasa', 'kasa-admin', 'kasa-uygulama', 'kripto', 'kshield', 'mt5-kokpit', 'oz-ogrenme', 'poisson-matris', 'rehber', 'tjk', 'tjk-radar', 'urun-toplu-telegram', 'urun-toplu-whatsapp', 'urun-wp-sekreter', 'veritabani', 'wfo-lab', 'zigzag-ama', 'zz200-lab']);
+  const KIRMIZI = new Set(['adas-yolar', 'admin-urun-takibi', 'filo-takip', 'personel-puantaj', 'urun-akustik-3d-kalip', 'urun-akustik-dis-kalip', 'urun-akustik-kalibrasyon', 'urun-akustik-kulaklik-soket', 'urun-arge-tasarim', 'urun-yolar']);
+  document.querySelectorAll('a[href*="/modul/"]').forEach(function(el){
+    const href = el.getAttribute('href') || '';
+    const m = href.match(/\/modul\/([^\/?#]+)/);
+    if (!m) return;
+    const slug = m[1].replace(/\.html$/, '');
+    if (slug === 'index') return;
+    el.classList.remove('nx-st-yesil', 'nx-st-sari', 'nx-st-kirmizi');
+    let etiket = 'Hazır · 23.12.2026';
+    if (YESIL.has(slug)) {
+      el.classList.add('nx-st-yesil');
+      etiket = 'v33.25 · 23.12.2026';
+    } else if (KIRMIZI.has(slug)) {
+      el.classList.add('nx-st-kirmizi');
+      etiket = 'Geliştirme · Beklemede';
+    } else {
+      el.classList.add('nx-st-sari');
+    }
+    let rozet = el.querySelector('.nx-ver-rozet');
+    if (!rozet) {
+      rozet = document.createElement('span');
+      rozet.className = 'nx-ver-rozet';
+      el.appendChild(rozet);
+    }
+    rozet.textContent = etiket;
+  });
+})();
+</script>
+<!-- /NEXTR_MODUL_MAT_DURUM_V1 -->
+
 </body>
 </html>
