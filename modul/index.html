@@ -94,20 +94,25 @@
 
 <!-- NEXTR_MODUL_MAT_DURUM_V1 -->
 <style>
-#nx-filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:10px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px}
+#nx-filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:10px 12px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px}
 .nx-fbtn{border:1px solid #94A3B8;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;background:#FFF;color:#1E293B}
 .nx-fbtn.aktif{outline:2px solid #0F172A}
 .nx-fbtn[data-f="yesil"]{background:#DCECE2;border-color:#96BFA7;color:#103B24}
 .nx-fbtn[data-f="sari"]{background:#F5ECC6;border-color:#D4BE72;color:#4A3706}
 .nx-fbtn[data-f="kirmizi"]{background:#F5D6D6;border-color:#CF9494;color:#5C1414}
 .nx-grp-wrap{margin-bottom:22px}
-.nx-grp-baslik{font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;padding:7px 12px;background:#EEF2F6;border-left:4px solid #1E3A8A;border-radius:6px}
-.nx-grp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.nx-kart{position:relative!important;display:block!important;padding-bottom:28px!important}
-.nx-st-yesil{background:#DCECE2!important;border-color:#96BFA7!important;color:#103B24!important}.nx-st-yesil *{color:#103B24!important}
-.nx-st-sari{background:#F5ECC6!important;border-color:#D4BE72!important;color:#4A3706!important}.nx-st-sari *{color:#4A3706!important}
-.nx-st-kirmizi{background:#F5D6D6!important;border-color:#CF9494!important;color:#5C1414!important}.nx-st-kirmizi *{color:#5C1414!important}
-.nx-ver-rozet{position:absolute;right:10px;bottom:6px;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(15,23,42,.1);pointer-events:none}
+.nx-grp-baslik{font-size:14px;font-weight:800;color:#0F172A;margin:0 0 10px;padding:8px 12px;background:#EEF2F6;border-left:4px solid #1E3A8A;border-radius:6px}
+.nx-grp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:720px){.nx-grp-grid{grid-template-columns:1fr}}
+.nx-kart{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-height:68px!important;padding:12px 14px 26px!important;border-radius:10px!important;border:1.5px solid #CBD5E1!important;text-decoration:none!important;box-sizing:border-box!important}
+.nx-kart *{background:transparent!important}
+.nx-st-yesil{background:#DCECE2!important;border-color:#8AB89D!important;color:#103B24!important}.nx-st-yesil *{color:#103B24!important}
+.nx-st-sari{background:#F5ECC6!important;border-color:#CFB868!important;color:#4A3706!important}.nx-st-sari *{color:#4A3706!important}
+.nx-st-kirmizi{background:#F5D6D6!important;border-color:#CC8F8F!important;color:#5C1414!important}.nx-st-kirmizi *{color:#5C1414!important}
+.nx-ver-rozet{position:absolute!important;right:10px!important;bottom:6px!important;font-size:10px!important;font-weight:700!important;padding:2px 7px!important;border-radius:4px!important;pointer-events:none!important}
+.nx-st-yesil .nx-ver-rozet{background:rgba(16,59,36,.13)!important}
+.nx-st-sari .nx-ver-rozet{background:rgba(74,55,6,.13)!important}
+.nx-st-kirmizi .nx-ver-rozet{background:rgba(92,20,20,.13)!important}
 </style>
 <script>
 (function(){
@@ -115,22 +120,20 @@ const YESIL=new Set(['mt5-kokpit', 'kshield', 'zigzag-ama', 'zz200-lab', 'ama-ba
 function uygula(){
   if(document.getElementById('nx-filter-bar'))return;
   const map=new Map();let parent=null;
-  document.querySelectorAll('a[href*="/modul/"],[data-slug],.card,.modul-card,li,div').forEach(el=>{
-    if(el.closest('#nx-filter-bar')||el.closest('.nx-grp-wrap'))return;
-    let slug='';const h=el.getAttribute('href')||'';const mh=h.match(/\/modul\/([^\/?#]+)/);
-    if(mh)slug=mh[1].replace(/\.html$/,'');
-    else if(el.children.length>0&&el.children.length<=5&&el.textContent.includes('/modul/')&&!el.querySelector('a[href*="/modul/"]')){
-      const mt=el.textContent.match(/\/modul\/([a-z0-9-]+)/);if(mt)slug=mt[1];
-    }
+  document.querySelectorAll('a[href*="/modul/"]').forEach(a=>{
+    const mh=(a.getAttribute('href')||'').match(/\/modul\/([^\/?#]+)/);
+    if(!mh)return;
+    const slug=mh[1].replace(/\.html$/,'');
     if(!slug||slug==='index'||map.has(slug))return;
-    if(!parent)parent=el.parentElement;
-    el.classList.add('nx-kart');
+    const kart=(a.parentElement&&a.parentElement.children.length===1&&a.parentElement.parentElement)?a.parentElement:a;
+    if(!parent)parent=kart.parentElement;
+    kart.classList.add('nx-kart');
     let d='sari',et='Hazır · 23.12.2026';
     if(YESIL.has(slug)){d='yesil';et='v33.25 · 23.12.2026';}
     else if(KIRMIZI.has(slug)){d='kirmizi';et='Geliştirme · Beklemede';}
-    el.classList.add('nx-st-'+d);el.dataset.nxDurum=d;
-    let r=el.querySelector('.nx-ver-rozet');if(!r){r=document.createElement('span');r.className='nx-ver-rozet';el.appendChild(r);}
-    r.textContent=et;map.set(slug,el);
+    kart.classList.add('nx-st-'+d);kart.dataset.nxDurum=d;
+    let r=kart.querySelector('.nx-ver-rozet');if(!r){r=document.createElement('span');r.className='nx-ver-rozet';kart.appendChild(r);}
+    r.textContent=et;map.set(slug,kart);
   });
   if(!parent||map.size<10)return;
   const kok=parent.parentElement||parent,bar=document.createElement('div');bar.id='nx-filter-bar';
@@ -138,7 +141,7 @@ function uygula(){
   [['tumu','Tümü ('+v.length+')'],['yesil','Aktif ('+v.filter(x=>x.dataset.nxDurum==='yesil').length+')'],['sari','Hazır ('+v.filter(x=>x.dataset.nxDurum==='sari').length+')'],['kirmizi','Geliştirme ('+v.filter(x=>x.dataset.nxDurum==='kirmizi').length+')']].forEach((it,i)=>{
     const b=document.createElement('button');b.type='button';b.className='nx-fbtn'+(i===0?' aktif':'');b.dataset.f=it[0];b.textContent=it[1];
     b.onclick=()=>{bar.querySelectorAll('.nx-fbtn').forEach(x=>x.classList.remove('aktif'));b.classList.add('aktif');
-      document.querySelectorAll('.nx-grp-wrap').forEach(gw=>{let g=0;gw.querySelectorAll('.nx-kart').forEach(k=>{const ok=it[0]==='tumu'||k.dataset.nxDurum===it[0];k.style.display=ok?'block':'none';if(ok)g++;});gw.style.display=g>0?'block':'none';});
+      document.querySelectorAll('.nx-grp-wrap').forEach(gw=>{let g=0;gw.querySelectorAll('.nx-kart').forEach(k=>{const ok=it[0]==='tumu'||k.dataset.nxDurum===it[0];k.style.display=ok?'flex':'none';if(ok)g++;});gw.style.display=g>0?'block':'none';});
     };bar.appendChild(b);
   });
   const gk=document.createElement('div'),yer=new Set();
@@ -151,7 +154,7 @@ function uygula(){
   parent.style.display='none';kok.insertBefore(bar,parent);kok.insertBefore(gk,parent);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',uygula);else uygula();
-setTimeout(uygula,300);setTimeout(uygula,1000);
+setTimeout(uygula,250);
 })();
 </script>
 <!-- /NEXTR_MODUL_MAT_DURUM_V1 -->

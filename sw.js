@@ -1,4 +1,4 @@
-const NX_SW_REV = "nextr-v3325-20261223084631";
+const NX_SW_REV = "nextr-v3325-20261223084830";
 // NexTR Portal — Network-Only Service Worker (Önbellek Kapalı / Anında Güncelleme)
 self.addEventListener("install", () => {
   self.skipWaiting();
