@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-24T17:04:33Z",
+  "guncelleme_utc": "2026-12-24T17:56:29Z",
   "canli_maclar": [
     {
       "mac_kodu": "Antalya-A1-K3",
@@ -708,7 +708,9 @@
         }
       ],
       "kupon_baslik": "TJK · İstanbul TEK_GANYAN"
-    },
+    }
+  ],
+  "kupon_gecmisi": [
     {
       "kupon_no": "TJK-CFT-1223-SANL-K1",
       "olusturma_ts": 1798004328.2036488,
@@ -720,12 +722,12 @@
       "yatirilan_tl": 10.0,
       "kupon_tutma_pct": 40.13,
       "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
+      "cozulen_ayak_sayisi": 2,
+      "durum": "IADE",
+      "ikramiye_tl": 10.0,
       "net_kar_tl": 0.0,
       "ort_brier_benter": null,
-      "cozum_zamani": "",
+      "cozum_zamani": "24.12.2026 20:39",
       "oyun_turu": "CIFTE",
       "ayaklar": [
         {
@@ -739,8 +741,8 @@
             "#8 BİR ASLAN KIZI (Benter:%23.2 | AGF:%23)"
           ],
           "benter_p": 0.5042,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "IPTAL_IADE",
+          "kazanan_at": "ZAMAN_ASIMI"
         },
         {
           "ayak_no": 2,
@@ -753,8 +755,8 @@
             "#9 TUMBUL NURÇİÇEĞİ (Benter:%13.4 | AGF:%20)"
           ],
           "benter_p": 0.796,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "IPTAL_IADE",
+          "kazanan_at": "ZAMAN_ASIMI"
         }
       ],
       "kupon_baslik": "TJK · Şanlıurfa CIFTE"
@@ -770,12 +772,12 @@
       "yatirilan_tl": 10.0,
       "kupon_tutma_pct": 34.69,
       "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
+      "cozulen_ayak_sayisi": 2,
+      "durum": "IADE",
+      "ikramiye_tl": 10.0,
       "net_kar_tl": 0.0,
       "ort_brier_benter": null,
-      "cozum_zamani": "",
+      "cozum_zamani": "24.12.2026 20:29",
       "oyun_turu": "CIFTE",
       "ayaklar": [
         {
@@ -789,8 +791,8 @@
             "#2 BİRİNCİSOY (Benter:%11.6 | AGF:%12)"
           ],
           "benter_p": 0.5969,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "IPTAL_IADE",
+          "kazanan_at": "ZAMAN_ASIMI"
         },
         {
           "ayak_no": 2,
@@ -803,8 +805,8 @@
             "#15 ZIMBA GİBİ (Benter:%9.0 | AGF:%13)"
           ],
           "benter_p": 0.5812,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "IPTAL_IADE",
+          "kazanan_at": "ZAMAN_ASIMI"
         }
       ],
       "kupon_baslik": "TJK · Şanlıurfa CIFTE"
@@ -820,12 +822,12 @@
       "yatirilan_tl": 5.0,
       "kupon_tutma_pct": 25.1,
       "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
+      "cozulen_ayak_sayisi": 1,
+      "durum": "IADE",
+      "ikramiye_tl": 5.0,
       "net_kar_tl": 0.0,
       "ort_brier_benter": null,
-      "cozum_zamani": "",
+      "cozum_zamani": "24.12.2026 20:29",
       "oyun_turu": "TEK_GANYAN",
       "ayaklar": [
         {
@@ -838,8 +840,8 @@
             "#10 PEKALP (Benter:%25.1 | AGF:%19)"
           ],
           "benter_p": 0.251,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "IPTAL_IADE",
+          "kazanan_at": "ZAMAN_ASIMI"
         }
       ],
       "kupon_baslik": "TJK · Şanlıurfa TEK_GANYAN"
@@ -855,12 +857,12 @@
       "yatirilan_tl": 10.0,
       "kupon_tutma_pct": 61.36,
       "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
+      "cozulen_ayak_sayisi": 2,
+      "durum": "IADE",
+      "ikramiye_tl": 10.0,
       "net_kar_tl": 0.0,
       "ort_brier_benter": null,
-      "cozum_zamani": "",
+      "cozum_zamani": "24.12.2026 20:22",
       "oyun_turu": "CIFTE",
       "ayaklar": [
         {
@@ -874,8 +876,8 @@
             "#5 NOBLE STRENGTH (Benter:%29.4 | AGF:%29)"
           ],
           "benter_p": 0.7149,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "IPTAL_IADE",
+          "kazanan_at": "ZAMAN_ASIMI"
         },
         {
           "ayak_no": 2,
@@ -888,8 +890,8 @@
             "#4 SEVDE RAIDERS (Benter:%19.8 | AGF:%17)"
           ],
           "benter_p": 0.8583,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "IPTAL_IADE",
+          "kazanan_at": "ZAMAN_ASIMI"
         }
       ],
       "kupon_baslik": "TJK · İstanbul CIFTE"
@@ -905,12 +907,12 @@
       "yatirilan_tl": 10.0,
       "kupon_tutma_pct": 61.74,
       "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
+      "cozulen_ayak_sayisi": 2,
+      "durum": "IADE",
+      "ikramiye_tl": 10.0,
       "net_kar_tl": 0.0,
       "ort_brier_benter": null,
-      "cozum_zamani": "",
+      "cozum_zamani": "24.12.2026 20:16",
       "oyun_turu": "CIFTE",
       "ayaklar": [
         {
@@ -924,8 +926,8 @@
             "#1 AL SAROUT (Benter:%28.2 | AGF:%24)"
           ],
           "benter_p": 0.8267,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "IPTAL_IADE",
+          "kazanan_at": "ZAMAN_ASIMI"
         },
         {
           "ayak_no": 2,
@@ -938,14 +940,12 @@
             "#2 KOCA SEYİD (Benter:%25.7 | AGF:%23)"
           ],
           "benter_p": 0.7468,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "IPTAL_IADE",
+          "kazanan_at": "ZAMAN_ASIMI"
         }
       ],
       "kupon_baslik": "TJK · İstanbul CIFTE"
-    }
-  ],
-  "kupon_gecmisi": [
+    },
     {
       "kupon_no": "TJK-4LU-1223-SANLI",
       "olusturma_ts": 1797984693.2830427,
@@ -1172,17 +1172,17 @@
   ],
   "kasa_ozeti": {
     "hesap_sahibi": "NexTR.tr",
-    "bakiye_tl": 6945.3,
+    "bakiye_tl": 6990.3,
     "net_kar_tl": -2834.7,
-    "beklenen_kazanc_tl": 220.0,
-    "beklenen_getiri_tl": 220.0,
+    "beklenen_kazanc_tl": 175.0,
+    "beklenen_getiri_tl": 175.0,
     "sonuclanan_kazanc_tl": 0,
     "sonuclanan_kayip_tl": 0,
     "sonuclanan_net_tl": -2834.7,
-    "acik_kupon_sayisi": 17,
-    "sonuclanan_sayisi": 3,
+    "acik_kupon_sayisi": 12,
+    "sonuclanan_sayisi": 8,
     "kazanan_sayisi": 25,
     "kaybeden_sayisi": 156,
-    "iade_sayisi": 3
+    "iade_sayisi": 8
   }
 }

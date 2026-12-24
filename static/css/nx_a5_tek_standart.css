@@ -3817,3 +3817,13 @@ body:not([data-nx-tema="light"]) {
   backdrop-filter: blur(10px) !important;
   border: 1px solid rgba(74, 222, 128, 0.22) !important;
 }
+
+/* === [NX-V151-SES-ARIA-PRESSED-ACTIVE] === */
+#nxBarSesBtn[aria-pressed="true"],
+#nxBarSesBtn.is-active {
+  transform: translateY(1px) !important;
+  background: rgba(56, 189, 248, 0.20) !important;
+  border-color: rgba(56, 189, 248, 0.75) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.42), 0 0 10px rgba(56, 189, 248, 0.22) !important;
+  color: #38bdf8 !important;
+}

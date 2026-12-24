@@ -649,6 +649,20 @@ tCanvas.addEventListener('mousemove', (ev) => {
 });
 tCanvas.addEventListener('mouseleave', () => tooltipGizle());
 
+
+function tamEkranKilitle() {
+  const ana = document.querySelector('.ana');
+  if (ana && window.innerWidth > 960) {
+    const h = window.innerHeight - 104;
+    ana.style.height = h + 'px';
+    ana.style.maxHeight = h + 'px';
+  }
+}
+window.addEventListener('load', tamEkranKilitle);
+window.addEventListener('resize', tamEkranKilitle);
+setTimeout(tamEkranKilitle, 80);
+setTimeout(tamEkranKilitle, 350);
+
 veriCek();
 setInterval(veriCek, 1000);
 animasyon();
