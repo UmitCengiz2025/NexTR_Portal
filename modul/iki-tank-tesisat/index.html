@@ -302,9 +302,10 @@ function kararGuncelle() {
     metin.innerHTML = limitYorum + '<br><b>Piyasa Durumu:</b> %' + mavi + ' Alış / %' + kirm + ' Satış (' + (ivm >= 0 ? '+' : '') + ivm.toFixed(2) + 'R) • Beklenen koşul: [' + a.status + '].';
   }
 
-  const g50 = yak >= 50 || a.open;
-  const g75 = yak >= 75 || a.open;
-  const g100 = yak >= 100 || a.open;
+  const dN = Number(a.notr_pct || 50), dH = Number(a.hazirlik_pct || 75), dT = Number(a.tetik_pct || 100);
+  const g50 = yak >= dN || a.open;
+  const g75 = yak >= dH || a.open;
+  const g100 = yak >= dT || a.open;
   serit.innerHTML =
     '<span class="limit-hap ' + (g50 ? 'gecti' : '') + '">1) Eşik %50: ' + (g50 ? 'GEÇLD ✓' : 'ALTINDA') + '</span>' +
     '<span class="limit-hap ' + (g75 ? 'aktif-sari' : '') + '">2) Hazırlık %75: ' + (g75 ? 'GEÇLD ✓' : 'BEKLYOR') + '</span>' +
@@ -440,12 +441,19 @@ function tankCiz(ctx, x, y, w, h, pct, renk, baslik, icMetin, altEtiket, samandi
   ctx.fillStyle = renk + '99';
   ctx.fill();
 
+  const curA = veri.assets[seciliIdx] || {};
+  const dTetik = Number(curA.tetik_pct || 100);
+  const dHaz   = Number(curA.hazirlik_pct || 75);
+  const dNotr  = Number(curA.notr_pct || 50);
+  const yTetik = y + 4 + (h - 8) * (1 - dTetik / 100);
+  const yHaz   = y + 4 + (h - 8) * (1 - dHaz / 100);
+  const yNotr  = y + 4 + (h - 8) * (1 - dNotr / 100);
   ctx.fillStyle = '#34d399';
-  ctx.fillRect(x + 3, y + 6, w - 6, 2);
+  ctx.fillRect(x + 3, yTetik, w - 6, 2.2);
   ctx.fillStyle = '#facc15';
-  ctx.fillRect(x + 3, y + h * 0.27, w - 6, 1.2);
+  ctx.fillRect(x + 3, yHaz, w - 6, 1.4);
   ctx.fillStyle = '#64748b';
-  ctx.fillRect(x + 3, y + h * 0.52, w - 6, 1.2);
+  ctx.fillRect(x + 3, yNotr, w - 6, 1.2);
 
   if (maliyetOran > 0) {
     const my = y + h - 4 - (h - 8) * maliyetOran;
