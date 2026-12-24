@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-24T15:37:48Z",
+  "guncelleme_utc": "2026-12-24T15:40:41Z",
   "canli_maclar": [
     {
       "mac_kodu": "Antalya-A1-K3",
@@ -21,7 +21,7 @@
     },
     {
       "mac_kodu": "Antalya-A2-K4",
-      "mac": "2. Ayak • #9 DENİZ KESTANESİ (Benter:%32.8 | AGF:%32), #1 MOTOR (Benter:%18.2 | AGF:%14), #6 ÇELİKOVİÇ (Benter:%14.1 | AGF:%15)",
+      "mac": "2. Ayak • #9 DENİZ KESTANESİ (Benter:%32.8 | AGF:%32), #1 MOTOR (Benter:%18.2 | AGF:%14)",
       "brans": "Antalya",
       "turnuva": "1600m Sentetik",
       "canli_mi": true,
@@ -51,22 +51,22 @@
     },
     {
       "mac_kodu": "Antalya-A4-K6",
-      "mac": "4. Ayak • #6 SHAO KAHN (Benter:%21.7 | AGF:%24), #8 MISS VIRGINIA (Benter:%21.7 | AGF:%16), #10 CARITA LINDA (Benter:%18.4 | AGF:%17), #5 ROCINANTE (Benter:%13.1 | AGF:%14)",
+      "mac": "4. Ayak • #6 SHAO KAHN (Benter:%21.7 | AGF:%24), #8 MISS VIRGINIA (Benter:%21.7 | AGF:%16), #10 CARITA LINDA (Benter:%18.4 | AGF:%17)",
       "brans": "Antalya",
       "turnuva": "1500m Sentetik",
       "canli_mi": true,
       "saat_dk": "K6 • 20:30",
       "mbs": 1,
       "oran": 105.0,
-      "market": "GENİŞ KAPSAMA (%85+)",
+      "market": "İKİLİ / GEÇİŞ",
       "konsensus_p": 21.7,
       "piyasa_p": 24.0,
       "ev_pct": -2.3,
-      "karar": "GENİŞ KAPSAMA (%85+)"
+      "karar": "İKİLİ / GEÇİŞ"
     },
     {
       "mac_kodu": "Antalya-A5-K7",
-      "mac": "5. Ayak • #6 SILVEN (Benter:%59.7 | AGF:%51)",
+      "mac": "5. Ayak • #6 SILVEN (Benter:%60.3 | AGF:%51)",
       "brans": "Antalya",
       "turnuva": "2100m Sentetik",
       "canli_mi": true,
@@ -74,25 +74,25 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 59.7,
+      "konsensus_p": 60.3,
       "piyasa_p": 51.0,
-      "ev_pct": 8.7,
+      "ev_pct": 9.3,
       "karar": "BANKO (TEK)"
     },
     {
       "mac_kodu": "Antalya-A6-K8",
-      "mac": "6. Ayak • #2 UZUNKÖPRÜ (Benter:%38.3 | AGF:%35)",
+      "mac": "6. Ayak • #2 UZUNKÖPRÜ (Benter:%37.8 | AGF:%34), #13 KEMİK KAPTAN (Benter:%9.7 | AGF:%13)",
       "brans": "Antalya",
       "turnuva": "1400m Kum",
       "canli_mi": true,
       "saat_dk": "K8 • 21:30",
       "mbs": 1,
       "oran": 105.0,
-      "market": "BANKO (TEK)",
-      "konsensus_p": 38.3,
-      "piyasa_p": 35.0,
-      "ev_pct": 3.3,
-      "karar": "BANKO (TEK)"
+      "market": "ÇİFTE BANKO (KİLİT)",
+      "konsensus_p": 37.8,
+      "piyasa_p": 34.0,
+      "ev_pct": 3.8,
+      "karar": "ÇİFTE BANKO (KİLİT)"
     }
   ],
   "aktif_kuponlar": [

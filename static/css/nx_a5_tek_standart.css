@@ -3689,3 +3689,28 @@ html[data-theme="dark"][data-nx-bg-doku="metal"] body::before {
 @media (max-width: 840px) { .nx-welcome-kart-grid { grid-template-columns: minmax(0, 390px) !important; } }
 .nx-welcome-holo-kart, .nx-secili-cihaz-kart { width: 100% !important; max-width: 390px !important; min-height: 228px !important; border-radius: 14px !important; }
 #nxBarSesBtn.is-active { transform: translateY(1px) !important; background: rgba(56,189,248,0.16) !important; border-color: rgba(56,189,248,0.65) !important; box-shadow: inset 0 2px 5px rgba(0,0,0,0.32) !important; color: #38bdf8 !important; }
+
+/* === [NX-V138-TAM-GORSEL-ESITLEME] === */
+#nxWlcLogoKutu::before, .nx-welcome-logo-kutu::before,
+.nx-sck-holo-pul::before, .nx-welcome-holo-kart .nx-sck-holo-pul::before {
+  background: radial-gradient(circle at 32% 28%, rgba(251, 191, 146, 0.72) 0%, rgba(244, 143, 177, 0.58) 38%, rgba(167, 139, 250, 0.52) 72%, rgba(56, 189, 248, 0.45) 100%) !important;
+  opacity: 0.72 !important;
+}
+#nxWlcLogoKutu, .nx-welcome-logo-kutu,
+.nx-sck-holo-pul, .nx-welcome-holo-kart .nx-sck-holo-pul {
+  background: rgba(24, 28, 40, 0.85) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.48) !important;
+}
+.nx-welcome-box, .nx-welcome-card-shell, #nxWelcomeBox {
+  background: rgba(10, 18, 28, 0.44) !important;
+  backdrop-filter: blur(10px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.15) !important;
+}
+.nx-welcome-kart-grid {
+  grid-template-columns: repeat(2, minmax(0, 410px)) !important;
+  max-width: 860px !important;
+}
+.nx-welcome-holo-kart, .nx-secili-cihaz-kart {
+  max-width: 410px !important;
+  min-height: 235px !important;
+}
