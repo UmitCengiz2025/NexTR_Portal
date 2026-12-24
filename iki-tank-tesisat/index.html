@@ -117,7 +117,7 @@ function tooltipGizle() {
 
 async function veriCek() {
   try {
-    const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '' : 'https://nextr.tr';
+    const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '' : 'https://api.nextr.tr';
     const r = await fetch(API_BASE + '/api/iki-tank-durum', { cache: 'no-store' });
     const j = await r.json();
     if (j && Array.isArray(j.assets) && j.assets.length > 0) {
