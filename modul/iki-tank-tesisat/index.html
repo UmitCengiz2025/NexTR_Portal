@@ -44,7 +44,7 @@
   </style>
 </head>
 <body data-nx-baslik="İki Tank Tesisat · Canlı Hidrofor" data-nx-alt="Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası">
-  <header class="nx-a5-header" style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(148,163,184,0.2);background:rgba(11,20,32,0.88);"><div style="display:flex;align-items:center;gap:12px;"><a href="/index.html" style="width:46px;height:46px;min-width:46px;flex-shrink:0;border-radius:50%;background:#141720;border:1.5px solid rgba(255,255,255,0.5);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><img src="/static/img/logo_aa.png" alt="NexTR" style="width:68%;height:68%;object-fit:contain;"></a><div><div style="font-weight:700;font-size:15px;color:#f8fafc;">İki Tank Tesisat · Canlı Hidrofor</div><div style="font-size:11.5px;color:#94a3b8;">Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası</div></div></div><div style="display:flex;align-items:center;gap:8px;"><a href="/mt5/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(56,189,248,0.4);color:#f8fafc;font-size:12px;font-weight:600;">← MT5 Konsol</a><a href="/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(148,163,184,0.35);color:#f8fafc;font-size:12px;font-weight:600;">Ana Sayfa</a><button id="ses-toggle" class="nx-a5-btn is-active" onclick="sesAcKapat()">🔊 Sesli Anlatım: AÇIK</button></div></header>
+  <header class="nx-a5-header" style="display:flex !important;visibility:visible !important;opacity:1 !important;z-index:20 !important;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(148,163,184,0.2);background:rgba(11,20,32,0.88);"><div style="display:flex;align-items:center;gap:12px;"><a href="/index.html" style="width:46px;height:46px;min-width:46px;flex-shrink:0;border-radius:50%;background:#141720;border:1.5px solid rgba(255,255,255,0.5);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><img src="/static/img/logo_aa.png" alt="NexTR" style="width:68%;height:68%;object-fit:contain;"></a><div><div style="font-weight:700;font-size:15px;color:#f8fafc;">İki Tank Tesisat · Canlı Hidrofor</div><div style="font-size:11.5px;color:#94a3b8;">Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası</div></div></div><div style="display:flex;align-items:center;gap:8px;"><a href="/mt5/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(56,189,248,0.4);color:#f8fafc;font-size:12px;font-weight:600;">← MT5 Konsol</a><a href="/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(148,163,184,0.35);color:#f8fafc;font-size:12px;font-weight:600;">Ana Sayfa</a><button id="ses-toggle" class="nx-a5-btn is-active" onclick="sesAcKapat()">🔊 Sesli Anlatım: AÇIK</button></div></header>
   <div id="nxTooltip"></div>
   <div class="ana">
     <div class="kart">
@@ -435,7 +435,8 @@ function tankCiz(ctx, x, y, w, h, pct, renk, baslik, icMetin, altEtiket, samandi
   ctx.fillStyle = renk + '99';
   ctx.fill();
 
-  const curA = veri.assets[seciliIdx] || {};
+  const anaDepoMu = String(baslik || '').indexOf('ANA DEPO') !== -1;
+  const curA = anaDepoMu ? { tetik_pct: 100, hazirlik_pct: 75, notr_pct: 50 } : (veri.assets[seciliIdx] || {});
   const dTetik = Number(curA.tetik_pct || 100);
   const dHaz   = Number(curA.hazirlik_pct || 75);
   const dNotr  = Number(curA.notr_pct || 50);
