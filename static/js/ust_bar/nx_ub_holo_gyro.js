@@ -168,7 +168,7 @@
     var dalgaCanvas = document.getElementById("nxGirisDalgaCanvas");
     function dalgaBaslat() {
       if (global.NexTRGirisDalga && dalgaCanvas) {
-        global.NexTRGirisDalga.baslat(dalgaCanvas, { mode: "welcome" });
+        global.NexTRGirisDalga.baslat(dalgaCanvas, { mode: "portal", ikonlu: true });
       }
     }
     if (global.NexTRGirisDalga) {

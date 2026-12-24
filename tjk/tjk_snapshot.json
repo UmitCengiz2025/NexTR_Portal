@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-24T16:50:06Z",
+  "guncelleme_utc": "2026-12-24T17:04:33Z",
   "canli_maclar": [
     {
       "mac_kodu": "Antalya-A1-K3",
@@ -36,7 +36,7 @@
     },
     {
       "mac_kodu": "Antalya-A3-K5",
-      "mac": "3. Ayak • #4 THUNDER HORSE (Benter:%23.2 | AGF:%19), #2 TREASURE ISLAND (Benter:%22.6 | AGF:%28), #1 KİNJAL (Benter:%20.0 | AGF:%22), #7 WHISPER OF VICTORY (Benter:%16.1 | AGF:%13)",
+      "mac": "3. Ayak • #2 TREASURE ISLAND (Benter:%22.7 | AGF:%28), #4 THUNDER HORSE (Benter:%22.5 | AGF:%19), #1 KİNJAL (Benter:%20.9 | AGF:%22), #7 WHISPER OF VICTORY (Benter:%15.7 | AGF:%13)",
       "brans": "Antalya",
       "turnuva": "2100m Sentetik",
       "canli_mi": true,
@@ -44,9 +44,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 22.6,
+      "konsensus_p": 22.7,
       "piyasa_p": 28.0,
-      "ev_pct": -5.4,
+      "ev_pct": -5.3,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
