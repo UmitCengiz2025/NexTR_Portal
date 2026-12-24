@@ -3745,3 +3745,19 @@ html[data-nx-tema="light"] .nx-welcome-card {
 .nx-welcome-holo-kart .nx-sck-bg-logo svg {
   stroke-width: 1.9 !important;
 }
+
+/* === [NX-V144-INCE-AYAR] === */
+#nxWlcLogoKutu .nx-logo-seal-glow, .nx-welcome-logo .nx-logo-seal-glow {
+  opacity: 0.42 !important;
+  filter: saturate(0.75) brightness(0.88) !important;
+}
+.nx-welcome-holo-kart {
+  background-image:
+    radial-gradient(circle at 85% 22%, rgba(56, 189, 248, 0.14), transparent 45%),
+    radial-gradient(circle at 18% 82%, rgba(244, 114, 182, 0.12), transparent 48%),
+    repeating-linear-gradient(135deg, rgba(148, 163, 184, 0.05) 0px, rgba(148, 163, 184, 0.05) 1px, transparent 1px, transparent 18px) !important;
+}
+.nx-welcome-holo-kart .nx-sck-bg-logo {
+  opacity: 0.46 !important;
+  transform: scale(1.14) rotate(-4deg) !important;
+}
