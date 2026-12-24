@@ -798,3 +798,27 @@
     '.nx-welcome-holo-kart .nx-sck-bg-logo{opacity:0.46!important;transform:scale(1.14) rotate(-4deg)!important;}';
   document.head.appendChild(st);
 })();
+
+
+;(function(){
+  if (window.__nxGlobalDalgaV149) return;
+  window.__nxGlobalDalgaV149 = true;
+  function altSayfaDalgaKur() {
+    if (document.getElementById('nxGirisDalgaCanvas') || document.getElementById('nxGlobalDalgaCanvas')) return;
+    var c = document.createElement('canvas');
+    c.id = 'nxGlobalDalgaCanvas';
+    document.body.insertBefore(c, document.body.firstChild);
+    function baslat() {
+      if (window.NexTRGirisDalga) {
+        window.NexTRGirisDalga.baslat(c, { mode: 'portal', ikonlu: true });
+      }
+    }
+    if (window.NexTRGirisDalga) { baslat(); return; }
+    var s = document.createElement('script');
+    s.src = '/static/js/ust_bar/nx_giris_dalga.js?v=20261256';
+    s.onload = baslat;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', altSayfaDalgaKur);
+  else altSayfaDalgaKur();
+})(); /* nx-global-dalga-v149 */

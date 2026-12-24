@@ -3761,3 +3761,62 @@ html[data-nx-tema="light"] .nx-welcome-card {
   opacity: 0.46 !important;
   transform: scale(1.14) rotate(-4deg) !important;
 }
+
+/* === [NX-V149-TUM-SAYFALAR-ORTAK-GORSEL-DIL] === */
+html[data-nx-tema="dark"] body,
+body:not([data-nx-tema="light"]) {
+  background: radial-gradient(1200px circle at 50% -10%, #0f291e 0%, #081520 52%, #050b12 100%) !important;
+  background-attachment: fixed !important;
+  color: #f1f5f9 !important;
+}
+#nxGlobalDalgaCanvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  opacity: 0.55 !important;
+}
+body > *:not(#nxGlobalDalgaCanvas):not(#nxKarsilamaOverlay):not(#nxTooltip) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ust Bar ve Buton Buyuklukleri -> Anasayfa ile Birebir Ayni Olcu */
+.nx-a5-header {
+  min-height: 76px !important;
+  padding: 10px 22px !important;
+  background: rgba(8, 18, 28, 0.86) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.22) !important;
+}
+.nx-a5-header .nx-a5-btn,
+.nx-a5-nav .nx-a5-btn,
+.nx-a5-actions .nx-a5-btn {
+  min-width: 54px !important;
+  height: 52px !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  font-size: 11px !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  background: rgba(15, 28, 42, 0.85) !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  color: #e2e8f0 !important;
+  box-sizing: border-box !important;
+}
+.nx-a5-header .nx-a5-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+/* Alt sayfa kart ve panellerini anasayfa buzlu cam yuzeyiyle esitle */
+.nx-a5-sec, .mk-card, .kart, .karar-kutu {
+  background: rgba(10, 21, 33, 0.78) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(74, 222, 128, 0.22) !important;
+}
