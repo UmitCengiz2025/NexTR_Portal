@@ -193,10 +193,9 @@ async function veriCek() {
         notr_pct: item.notr_pct || k.notrPct
       });
     }).sort((x, y) => {
-      if (Boolean(x.open) !== Boolean(y.open)) return x.open ? -1 : 1;
-      const rx = Number(x.yakinlik_pct || 0) / Number(x.tetik_pct || 100);
-      const ry = Number(y.yakinlik_pct || 0) / Number(y.tetik_pct || 100);
-      return ry - rx;
+      const sx = x.open ? 10000 : (Number(x.yakinlik_pct || 0) * 10 + Number(x.yakinlik_pct || 0) / Number(x.tetik_pct || 100));
+      const sy = y.open ? 10000 : (Number(y.yakinlik_pct || 0) * 10 + Number(y.yakinlik_pct || 0) / Number(y.tetik_pct || 100));
+      return sy - sx;
     });
     if (seciliSym) {
       const ni = veri.assets.findIndex(x => x.symbol === seciliSym);
