@@ -840,3 +840,21 @@ _altModulleriSiraliYukle();
   setTimeout(_nxHostBrandSync, 150);
   setTimeout(_nxHostBrandSync, 600);
 })();
+
+
+;(function(){
+  if (window.__nxSesBtnSyncV136) return;
+  window.__nxSesBtnSyncV136 = true;
+  function syncSesBtn() {
+    var b = document.getElementById('nxBarSesBtn');
+    if (!b) return;
+    var kapali = localStorage.getItem('nx_ses_kapali') === '1' || localStorage.getItem('nx_tts_kapali') === '1';
+    b.classList.toggle('is-active', !kapali);
+  }
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#nxBarSesBtn')) setTimeout(syncSesBtn, 60);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncSesBtn);
+  else syncSesBtn();
+  setInterval(syncSesBtn, 1500);
+})(); /* nx-ses-btn-sync-v136 */
