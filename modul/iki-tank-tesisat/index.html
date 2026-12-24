@@ -44,7 +44,7 @@
   </style>
 </head>
 <body data-nx-baslik="İki Tank Tesisat · Canlı Hidrofor" data-nx-alt="Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası">
-  <header class="nx-a5-header" style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(148,163,184,0.2);background:rgba(11,20,32,0.88);"><div style="display:flex;align-items:center;gap:12px;"><a href="/index.html" style="width:46px;height:46px;min-width:46px;flex-shrink:0;border-radius:50%;background:#141720;border:1.5px solid rgba(255,255,255,0.5);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><img src="/static/img/logo_aa.png" alt="NexTR" style="width:68%;height:68%;object-fit:contain;"></a><div><div style="font-weight:700;font-size:15px;color:#f8fafc;">İki Tank Tesisat · Canlı Hidrofor</div><div style="font-size:11.5px;color:#94a3b8;">Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası</div></div></div><div style="display:flex;align-items:center;gap:8px;"><a href="/mt5/index.html" class="nx-a5-btn" style="text-decoration:none;">← MT5 Konsol</a><a href="/index.html" class="nx-a5-btn" style="text-decoration:none;">Ana Sayfa</a><button id="ses-toggle" class="nx-a5-btn is-active" onclick="sesAcKapat()">🔊 Sesli Anlatım: AÇIK</button></div></header>
+  <header class="nx-a5-header" style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(148,163,184,0.2);background:rgba(11,20,32,0.88);"><div style="display:flex;align-items:center;gap:12px;"><a href="/index.html" style="width:46px;height:46px;min-width:46px;flex-shrink:0;border-radius:50%;background:#141720;border:1.5px solid rgba(255,255,255,0.5);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><img src="/static/img/logo_aa.png" alt="NexTR" style="width:68%;height:68%;object-fit:contain;"></a><div><div style="font-weight:700;font-size:15px;color:#f8fafc;">İki Tank Tesisat · Canlı Hidrofor</div><div style="font-size:11.5px;color:#94a3b8;">Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası</div></div></div><div style="display:flex;align-items:center;gap:8px;"><a href="/mt5/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(56,189,248,0.4);color:#f8fafc;font-size:12px;font-weight:600;">← MT5 Konsol</a><a href="/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(148,163,184,0.35);color:#f8fafc;font-size:12px;font-weight:600;">Ana Sayfa</a><button id="ses-toggle" class="nx-a5-btn is-active" onclick="sesAcKapat()">🔊 Sesli Anlatım: AÇIK</button></div></header>
   <div id="nxTooltip"></div>
   <div class="ana">
     <div class="kart">
@@ -269,15 +269,16 @@ function kararGuncelle() {
   const mavi = Math.round(Number(a.mavi_pct ?? 50));
   const kirm = 100 - mavi;
 
+  const dN = Number(a.notr_pct || 50), dH = Number(a.hazirlik_pct || 75), dT = Number(a.tetik_pct || 100);
   let limitYorum = '';
-  if (a.open || yak >= 100) {
-    limitYorum = '<b>Tetik (%100) Sınırı Geçildi:</b> Emir eşiği %100 aşıldığı için vana açıldı ve işlem devreye alındı.';
-  } else if (yak >= 75) {
-    limitYorum = '<b>Hazırlık (%75) Geçildi, Tetik (%100) Bekleniyor:</b> Sınıra sadece %' + (100 - yak) + ' kaldı; %100 çizgisi geçildiği an emir açılacak.';
-  } else if (yak >= 50) {
-    limitYorum = '<b>Eşik (%50) Geçildi:</b> Nötr bölge aşıldı, baskı artıyor ancak emir açmak için önce %75 hazırlık, ardından %100 tetik çizgisi geçilmeli.';
+  if (a.open || yak >= dT) {
+    limitYorum = '<b>Tetik (%' + dT + ') Atmosfer Sınırı Geçildi:</b> Dinamik emir eşiği %' + dT + ' aşıldığı için vana açıldı ve işlem devreye alındı.';
+  } else if (yak >= dH) {
+    limitYorum = '<b>Hazırlık (%' + dH + ') Geçildi, Tetik (%' + dT + ') Bekleniyor:</b> Dinamik sınıra sadece %' + (dT - yak) + ' kaldı; %' + dT + ' çizgisi geçildiği an emir açılacak.';
+  } else if (yak >= dN) {
+    limitYorum = '<b>Eşik (%' + dN + ') Geçildi:</b> Nötr bölge aşıldı, baskı artıyor ancak emir açmak için önce %' + dH + ' hazırlık, ardından %' + dT + ' tetik çizgisi geçilmeli.';
   } else {
-    limitYorum = '<b>Eşik (%50) Altında:</b> Dolum %' + yak + ' ile %50 çizgisinin bile altında; piyasa yönsüz olduğu için işlem açılmıyor.';
+    limitYorum = '<b>Eşik (%' + dN + ') Altında:</b> Dolum %' + yak + ' ile %' + dN + ' çizgisinin bile altında; piyasa yönsüz olduğu için işlem açılmıyor.';
   }
 
   if (a.open) {
@@ -285,31 +286,24 @@ function kararGuncelle() {
     const karli = pnl >= 0;
     kutu.style.borderLeftColor = karli ? '#34d399' : '#f87171';
     baslik.style.color = karli ? '#34d399' : '#f87171';
-    const ac = Number(a.auto_cnt || 0), al = Number(a.auto_lot || 0);
-    const mc = Number(a.man_cnt || 0),  ml = Number(a.man_lot || 0);
-    const topLot = (ac + mc > 0) ? (al + ml) : Number(a.lot || 0);
-    const lotDokum = (ac > 0 || mc > 0)
-      ? (ac + ' Otomatik (' + al.toFixed(2) + 'L) + ' + mc + ' Manuel (' + ml.toFixed(2) + 'L) = Toplam ' + topLot.toFixed(2) + 'L aktif')
-      : ('Toplam ' + topLot.toFixed(2) + 'L aktif');
-    baslik.textContent = a.symbol + ' • VANA AÇIK (' + (a.dir === 'BUY' ? 'ALIŞ' : 'SATIŞ') + ' • ' + lotDokum + ')';
+    baslik.textContent = a.symbol + ' • VANA AÇIK (' + (a.dir === 'BUY' ? 'ALIŞ' : 'SATIŞ') + ' • ' + Number(a.lot).toFixed(2) + 'L)';
     metin.innerHTML = limitYorum + '<br>' + (karli
       ? '<b>Maliyet Eşiği Üstü (+' + pnl.toFixed(2) + '$):</b> Pozisyon kâr bölgesinde; iz süren stop devrede ve kâr tahliye hattından Ana Depoya aktarılıyor.'
       : '<b>Maliyet Eşiği Altı (' + pnl.toFixed(2) + '$):</b> Pozisyon zarar bölgesinde (risk limiti içinde); stop eşiği kırılırsa veya ivme ters dönerse kapatılacak.');
   } else {
-    kutu.style.borderLeftColor = yak >= 75 ? '#facc15' : '#38bdf8';
-    baslik.style.color = yak >= 75 ? '#facc15' : '#38bdf8';
-    baslik.textContent = a.symbol + ' • BEKLEMEDE (EŞK DOLUMU: %' + yak + ')';
+    kutu.style.borderLeftColor = yak >= dH ? '#facc15' : '#38bdf8';
+    baslik.style.color = yak >= dH ? '#facc15' : '#38bdf8';
+    baslik.textContent = a.symbol + ' • BEKLEMEDE (EŞK DOLUMU: %' + yak + ' / HEDEF: %' + dT + ')';
     metin.innerHTML = limitYorum + '<br><b>Piyasa Durumu:</b> %' + mavi + ' Alış / %' + kirm + ' Satış (' + (ivm >= 0 ? '+' : '') + ivm.toFixed(2) + 'R) • Beklenen koşul: [' + a.status + '].';
   }
 
-  const dN = Number(a.notr_pct || 50), dH = Number(a.hazirlik_pct || 75), dT = Number(a.tetik_pct || 100);
   const g50 = yak >= dN || a.open;
   const g75 = yak >= dH || a.open;
   const g100 = yak >= dT || a.open;
   serit.innerHTML =
-    '<span class="limit-hap ' + (g50 ? 'gecti' : '') + '">1) Eşik %50: ' + (g50 ? 'GEÇLD ✓' : 'ALTINDA') + '</span>' +
-    '<span class="limit-hap ' + (g75 ? 'aktif-sari' : '') + '">2) Hazırlık %75: ' + (g75 ? 'GEÇLD ✓' : 'BEKLYOR') + '</span>' +
-    '<span class="limit-hap ' + (g100 ? 'gecti' : '') + '">3) Tetik %100 (Emir): ' + (g100 ? 'AŞILDI (AÇIK) ✓' : 'KALAN %' + Math.max(0, 100 - yak)) + '</span>';
+    '<span class="limit-hap ' + (g50 ? 'gecti' : '') + '">1) Eşik %' + dN + ': ' + (g50 ? 'GEÇLD ✓' : 'ALTINDA') + '</span>' +
+    '<span class="limit-hap ' + (g75 ? 'aktif-sari' : '') + '">2) Hazırlık %' + dH + ': ' + (g75 ? 'GEÇLD ✓' : 'BEKLYOR') + '</span>' +
+    '<span class="limit-hap ' + (g100 ? 'gecti' : '') + '">3) Tetik %' + dT + ' (Emir): ' + (g100 ? 'AŞILDI (AÇIK) ✓' : 'KALAN %' + Math.max(0, dT - yak)) + '</span>';
 }
 
 function listeCiz() {
@@ -335,8 +329,8 @@ function listeCiz() {
         '<div style="font-size:11px;color:#94a3b8;margin-top:3px;">' + a.status + ' • Lot: ' + Number(a.lot || 0).toFixed(2) + 'L</div>' +
         '<div class="mini-bar-wrap">' +
           '<div class="mini-bar"><div class="mini-dol" style="width:' + dolPct + '%;background:' + dolClr + ';"></div></div>' +
-          '<span class="dik-cizgi dik-50" data-sinir="50"></span>' +
-          '<span class="dik-cizgi dik-75" data-sinir="75"></span>' +
+          '<span class="dik-cizgi dik-50" style="left:' + (a.notr_pct || 50) + '%;" data-sinir="50"></span>' +
+          '<span class="dik-cizgi dik-75" style="left:' + (a.hazirlik_pct || 75) + '%;" data-sinir="75"></span>' +
           '<span class="dik-cizgi dik-100" style="left:' + (a.tetik_pct || 100) + '%;right:auto;" data-sinir="100"></span>' +
         '</div>' +
       '</div>';
@@ -588,29 +582,36 @@ function animasyon() {
   tankCiz(ctx, 212, 168, 50, 215, yakPct,  '#34d399', 'EŞİK', '%' + Math.round(yakPct), 'Dolum', null, 0);
   tankCiz(ctx, 356, 168, 86, 215, kirmPct, '#f87171', 'KIRMIZI (SATIŞ)', '%' + Math.round(kirmPct), 'Satıcı Baskısı', ivm < -0.05 ? 1 : (ivm > 0.05 ? -1 : 0), 0);
 
-  lCizgiEtiket(ctx, 118, 184, 126, 206, '#34d399', 'Tetik (%100)', 'Emir sınırı', '100');
-  lCizgiEtiket(ctx, 118, 232, 126, 206, '#facc15', 'Hazırlık %75', 'Baskı artışı', '75');
-  lCizgiEtiket(ctx, 262, 282, 268, 342, '#94a3b8', 'Eşik %50 / Dolum %' + Math.round(yakPct), 'Üzerine gel & dinle', '50');
+  const tPct = Number(a.tetik_pct || 100);
+  const hPct = Number(a.hazirlik_pct || 75);
+  const nPct = Number(a.notr_pct || 50);
+  const tY = 172 + 207 * (1 - tPct / 100);
+  const hY = 172 + 207 * (1 - hPct / 100);
+  const nY = 172 + 207 * (1 - nPct / 100);
+
+  lCizgiEtiket(ctx, 118, Math.max(176, tY), 126, 206, '#34d399', 'Tetik (%' + tPct + ')', 'Dinamik s\u0131n\u0131r', '100');
+  lCizgiEtiket(ctx, 118, Math.max(tY + 24, hY), 126, 206, '#facc15', 'Haz\u0131rl\u0131k %' + hPct, 'Bask\u0131 art\u0131\u015f\u0131', '75');
+  lCizgiEtiket(ctx, 262, Math.max(hY + 24, nY), 268, 342, '#94a3b8', 'E\u015fik %' + nPct + ' / Dolum %' + Math.round(yakPct), '\u00dczerine gel & dinle', '50');
 
   boruAkis(ctx, 75, 405, 399, 405, Math.abs(ivm) > 0.05, ivm > 0 ? '#38bdf8' : '#f87171', ivm > 0);
   ctx.fillStyle = '#94a3b8';
   ctx.font = '10.5px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('MEMBRAN BASINÇ DENGE HATTI (ALICI <-> SATICI)', 237, 426);
+  ctx.fillText('MEMBRAN BASIN\u00c7 DENGE HATTI (ALICI <-> SATICI)', 237, 426);
 
   const rsk = Math.max(1, Number(veri.risk_usd || 29));
   const pnl = Number(a.pnl || 0);
   const parPct = a.open ? Math.max(15, Math.min(96, 42 + (pnl / rsk) * 40)) : Math.max(10, yakPct);
   const parClr = !a.open ? '#64748b' : (pnl >= 0 ? '#38bdf8' : '#f87171');
-  const parBaslik = a.open ? (a.symbol + ' [' + (a.dir === 'BUY' ? 'ALIŞ' : 'SATIŞ') + ']') : (a.symbol + ' [BEKLE]');
+  const parBaslik = a.open ? (a.symbol + ' [' + (a.dir === 'BUY' ? 'ALI\u015e' : 'SATI\u015e') + ']') : (a.symbol + ' [BEKLE]');
   const parIcMetin = a.open ? ((pnl >= 0 ? '+' : '') + pnl.toFixed(2) + '$') : ('%' + Math.round(yakPct));
-  const parAltMetin = a.open ? 'Açık K/Z' : 'Eşik Dolumu';
+  const parAltMetin = a.open ? 'A\u00e7\u0131k K/Z' : 'E\u015fik Dolumu';
 
   tankCiz(ctx, 494, 168, 108, 215, parPct, parClr, parBaslik, parIcMetin, parAltMetin, null, 0.36);
-  tankCiz(ctx, 738, 168, 108, 215, 68, '#34d399', 'ANA DEPO (KİLİT)', '$' + Number(veri.balance || 0).toFixed(0), 'Kasa Bakiyesi', null, 0);
+  tankCiz(ctx, 738, 168, 108, 215, 68, '#34d399', 'ANA DEPO (K\u0130L\u0130T)', '$' + Number(veri.balance || 0).toFixed(0), 'Kasa Bakiyesi', null, 0);
 
-  lCizgiEtiket(ctx, 602, 192, 614, 726, '#34d399', 'Tetik (%100) / Kâr Kilidi', a.open ? 'İz süren stop' : '%100 giriş sınırı', '100');
-  lCizgiEtiket(ctx, 602, 304, 614, 726, '#facc15', 'Maliyet Eşiği (0.00$)', 'Başabaş koruma', 'maliyet');
+  lCizgiEtiket(ctx, 602, Math.max(178, tY), 614, 726, '#34d399', 'Tetik (%' + tPct + ') / K\u00e2r Kilidi', a.open ? '\u0130z s\u00fcren stop' : ('%' + tPct + ' atmosfer s\u0131n\u0131r\u0131'), '100');
+  lCizgiEtiket(ctx, 602, 304, 614, 726, '#facc15', 'Maliyet E\u015fi\u011fi (0.00$)', 'Ba\u015faba\u015f koruma', 'maliyet');
 
   boruAkis(ctx, 548, 102, 792, 102, a.open, '#facc15', true);
   boruAkis(ctx, 548, 102, 548, 146, a.open, '#facc15', false);
