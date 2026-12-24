@@ -3775,13 +3775,10 @@ body:not([data-nx-tema="light"]) {
   width: 100vw !important;
   height: 100vh !important;
   pointer-events: none !important;
-  z-index: 0 !important;
-  opacity: 0.55 !important;
+  z-index: -1 !important;
+  opacity: 0.65 !important;
 }
-body > *:not(#nxGlobalDalgaCanvas):not(#nxKarsilamaOverlay):not(#nxTooltip) {
-  position: relative;
-  z-index: 1;
-}
+
 
 /* Ust Bar ve Buton Buyuklukleri -> Anasayfa ile Birebir Ayni Olcu */
 .nx-a5-header {
