@@ -3561,12 +3561,12 @@ html[data-theme="dark"][data-nx-bg-doku="metal"] body::before {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
-  z-index: 2 !important;
+  z-index: 5 !important;
   pointer-events: none !important;
   background: linear-gradient(115deg, transparent 44%, rgba(255,255,255,0.45) 47.5%, rgba(255,255,255,0.96) 50%, rgba(255,255,255,0.45) 52.5%, transparent 56%) !important;
   background-size: 280% 100% !important;
   mix-blend-mode: screen !important;
-  animation: nxSealSweep 3.2s linear infinite !important;
+  animation: nxLogoIsikAk 2.8s linear infinite !important;
 }
 #nxWlcLogoKutu img,
 .nx-welcome-logo-kutu img {
@@ -3618,12 +3618,12 @@ html[data-theme="dark"][data-nx-bg-doku="metal"] body::before {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
-  z-index: 2 !important;
+  z-index: 5 !important;
   pointer-events: none !important;
   background: linear-gradient(115deg, transparent 44%, rgba(255,255,255,0.45) 47.5%, rgba(255,255,255,0.96) 50%, rgba(255,255,255,0.45) 52.5%, transparent 56%) !important;
   background-size: 280% 100% !important;
   mix-blend-mode: screen !important;
-  animation: nxSealSweep 3.2s linear infinite !important;
+  animation: nxLogoIsikAk 2.8s linear infinite !important;
 }
 .nx-sck-holo-pul img,
 .nx-welcome-holo-kart .nx-sck-holo-pul img,
@@ -3659,5 +3659,6 @@ html[data-theme="dark"][data-nx-bg-doku="metal"] body::before {
   height: 4px !important; z-index: 4 !important;
   background: linear-gradient(90deg, #ff6b9d, #ffd166, #06d6a0, #38bdf8, #a78bfa, #ff6b9d) !important;
   background-size: 200% 100% !important;
+  animation: nxHoloBantAkis 4s linear infinite !important;
   filter: hue-rotate(var(--h-hue-rotate, 0deg)) !important;
 }

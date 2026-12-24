@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-24T15:07:25Z",
+  "guncelleme_utc": "2026-12-24T15:13:29Z",
   "canli_maclar": [
     {
       "mac_kodu": "Antalya-A1-K3",
@@ -66,7 +66,7 @@
     },
     {
       "mac_kodu": "Antalya-A5-K7",
-      "mac": "5. Ayak • #6 SILVEN (Benter:%59.2 | AGF:%50)",
+      "mac": "5. Ayak • #6 SILVEN (Benter:%59.7 | AGF:%51)",
       "brans": "Antalya",
       "turnuva": "2100m Sentetik",
       "canli_mi": true,
@@ -74,14 +74,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 59.2,
-      "piyasa_p": 50.0,
-      "ev_pct": 9.2,
+      "konsensus_p": 59.7,
+      "piyasa_p": 51.0,
+      "ev_pct": 8.7,
       "karar": "BANKO (TEK)"
     },
     {
       "mac_kodu": "Antalya-A6-K8",
-      "mac": "6. Ayak • #2 UZUNKÖPRÜ (Benter:%40.6 | AGF:%38)",
+      "mac": "6. Ayak • #2 UZUNKÖPRÜ (Benter:%40.2 | AGF:%38)",
       "brans": "Antalya",
       "turnuva": "1400m Kum",
       "canli_mi": true,
@@ -89,9 +89,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 40.6,
+      "konsensus_p": 40.2,
       "piyasa_p": 38.0,
-      "ev_pct": 2.6,
+      "ev_pct": 2.2,
       "karar": "BANKO (TEK)"
     }
   ],
