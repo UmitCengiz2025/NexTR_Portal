@@ -1,10 +1,10 @@
 {
   "ok": true,
   "kaynak": "MT5_TSV_RAPOR",
-  "tick_zaman": "2026-12-25 01:23:08 TS",
-  "guncelleme_utc": "2026-12-24T22:23:08Z",
+  "tick_zaman": "2026-12-25 01:25:10 TS",
+  "guncelleme_utc": "2026-12-24T22:25:10Z",
   "tsv_sira": [
-    "# HEARTBEAT EPOCH_TS:1798150986 2026-12-25 01:23:06 | AMA50/400_MOD3_MUTABAKAT",
+    "# HEARTBEAT EPOCH_TS:1798151108 2026-12-25 01:25:08 | AMA50/400_MOD3_MUTABAKAT",
     "USTEC",
     "USDJPY",
     "DE40",
@@ -305,7 +305,7 @@
       "ozet_3_madde": [
         "Sinyal & Rejim (FLAT (AMA400)): SELL · Dalga %55 ilerlemiş (%45 üstü yorgun bölge); yeni giriş için düzeltme beklenir. AMA400 uzaklığı 0.57× ATR (Eşik: 3.61×).",
         "Getiri & Maliyet Kalkanı: EV=-47.6%; Spread/H4_ATR=%2.96 (Maks %5); 10G Swap/TP=%0.0 ($+0.25) (Maks %10); 5-katman geçidi bekliyor (SEANS_ENGEL_LIKIDITE_DISI (NZDUSD | 02:17 TSI | Lon:23:17 NY:18:17)).",
-        "Giriş Kalkanı: NZDUSD son olaydan bu yana 13176sn geçti (< 14400sn 4H soğuma kilidi; kalan 1224sn); Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562)."
+        "Giriş Kalkanı: NZDUSD son olaydan bu yana 13298sn geçti (< 14400sn 4H soğuma kilidi; kalan 1102sn); Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562)."
       ],
       "onay": false,
       "sag_etiket": ">%45",
@@ -531,7 +531,7 @@
       "ozet_3_madde": [
         "Sinyal & Rejim (FLAT (AMA400)): BUY · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 1.59× ATR (Eşik: 3.59×).",
         "Getiri & Maliyet Kalkanı: EV=-70.5%; Spread/H4_ATR=%1.92 (Maks %5); 10G Swap/TP=%0.2 ($-0.01) (Maks %10); 5-katman geçidi bekliyor (SEANS_ENGEL_LIKIDITE_DISI (EURJPY | 02:17 TSI | Lon:23:17 NY:18:17)).",
-        "Giriş Kalkanı: EURJPY son olaydan bu yana 14090sn geçti (< 14400sn 4H soğuma kilidi; kalan 310sn); Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562)."
+        "Giriş Kalkanı: EURJPY son olaydan bu yana 14212sn geçti (< 14400sn 4H soğuma kilidi; kalan 188sn); Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562)."
       ],
       "onay": false,
       "sag_etiket": "KASA",
@@ -1554,7 +1554,7 @@
       "ozet_3_madde": [
         "Sinyal & Rejim (FLAT (AMA400)): - · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 0.84× ATR (Eşik: 3.56×).",
         "Getiri & Maliyet Kalkanı: EV=-81.4%; Spread/H4_ATR=%37.32 (Maks %5); 10G Swap/TP=%0.0 ($+0.01) (Maks %10); 5-katman geçidi bekliyor (Piyasa Takip Ediliyor).",
-        "Giriş Kalkanı: EURCHF son olaydan bu yana 13176sn geçti (< 14400sn 4H soğuma kilidi; kalan 1224sn); Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562)."
+        "Giriş Kalkanı: EURCHF son olaydan bu yana 13298sn geçti (< 14400sn 4H soğuma kilidi; kalan 1102sn); Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562)."
       ],
       "onay": false,
       "sag_etiket": "EV-",
@@ -1839,7 +1839,7 @@
       "ozet_3_madde": [
         "Sinyal & Rejim (FLAT (AMA400)): - · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 0.24× ATR (Eşik: 3.60×).",
         "Getiri & Maliyet Kalkanı: EV=-81.4%; Spread/H4_ATR=%4.45 (Maks %5); 10G Swap/TP=%4.9 ($-0.19) (Maks %10); 5-katman geçidi bekliyor (Piyasa Takip Ediliyor).",
-        "Giriş Kalkanı: NZDCAD son olaydan bu yana 13175sn geçti (< 14400sn 4H soğuma kilidi; kalan 1225sn); Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562)."
+        "Giriş Kalkanı: NZDCAD son olaydan bu yana 13297sn geçti (< 14400sn 4H soğuma kilidi; kalan 1103sn); Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562)."
       ],
       "onay": false,
       "sag_etiket": "EV-",
