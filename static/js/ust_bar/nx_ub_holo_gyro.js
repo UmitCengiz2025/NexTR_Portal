@@ -764,3 +764,23 @@
 })(window);
 
 
+
+
+;(function(){
+  setInterval(function(){
+    var ov = document.getElementById('nxKarsilamaOverlay');
+    if (ov) {
+      ov.style.setProperty('background', 'rgba(6, 13, 22, 0.45)', 'important');
+      var card = ov.querySelector('.nx-welcome-card');
+      if (card) {
+        card.style.setProperty('background', 'rgba(11, 20, 32, 0.42)', 'important');
+        card.style.setProperty('backdrop-filter', 'blur(10px)', 'important');
+      }
+      var glow = ov.querySelector('#nxWlcLogoKutu .nx-logo-seal-glow');
+      if (glow) {
+        glow.style.setProperty('opacity', '0.42', 'important');
+        glow.style.setProperty('filter', 'saturate(0.75) brightness(0.9)', 'important');
+      }
+    }
+  }, 500);
+})(); /* nx-wlc-inline-v145 */

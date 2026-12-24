@@ -44,11 +44,11 @@
   </style>
 </head>
 <body data-nx-baslik="İki Tank Tesisat · Canlı Hidrofor" data-nx-alt="7 H4 Varlık · Membran Basınç &amp; Lot Vanası">
-  <header class="nx-a5-header" style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(148,163,184,0.2);background:rgba(11,20,32,0.88);"><div style="display:flex;align-items:center;gap:12px;"><a href="/index.html" class="nx-logo-seal" style="width:48px !important;height:48px !important;min-width:48px !important;flex-shrink:0 !important;"><span class="nx-logo-seal-glow"></span><span class="nx-logo-seal-sweep"></span><img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="NexTR"></a><div><div style="font-weight:700;font-size:15px;color:#f8fafc;">İki Tank Tesisat · Canlı Hidrofor</div><div style="font-size:11.5px;color:#94a3b8;">7 H4 Varlık · Membran Basınç &amp; Lot Vanası</div></div></div><div style="display:flex;align-items:center;gap:8px;"><a href="/mt5/index.html" class="nx-a5-btn" style="text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid rgba(148,163,184,0.3);color:#e2e8f0;font-size:12px;">← MT5 Konsol</a><a href="/index.html" class="nx-a5-btn" style="text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid rgba(148,163,184,0.3);color:#e2e8f0;font-size:12px;">Ana Sayfa</a><button id="ses-toggle" class="ses-btn" onclick="sesAcKapat()">🔊 Sesli Anlatım: AÇIK</button></div></header>
+  <header class="nx-a5-header" style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(148,163,184,0.2);background:rgba(11,20,32,0.88);"><div style="display:flex;align-items:center;gap:12px;"><a href="/index.html" style="width:46px;height:46px;min-width:46px;flex-shrink:0;border-radius:50%;background:#141720;border:1.5px solid rgba(255,255,255,0.5);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><img src="/static/img/logo_aa.png" alt="NexTR" style="width:68%;height:68%;object-fit:contain;"></a><div><div style="font-weight:700;font-size:15px;color:#f8fafc;">İki Tank Tesisat · Canlı Hidrofor</div><div style="font-size:11.5px;color:#94a3b8;">7 H4 Varlık · Membran Basınç &amp; Lot Vanası</div></div></div><div style="display:flex;align-items:center;gap:8px;"><a href="/mt5/index.html" class="nx-a5-btn" style="text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid rgba(148,163,184,0.3);color:#e2e8f0;font-size:12px;">← MT5 Konsol</a><a href="/index.html" class="nx-a5-btn" style="text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid rgba(148,163,184,0.3);color:#e2e8f0;font-size:12px;">Ana Sayfa</a><button id="ses-toggle" class="ses-btn" onclick="sesAcKapat()">🔊 Sesli Anlatım: AÇIK</button></div></header>
   <div id="nxTooltip"></div>
   <div class="ana">
     <div class="kart">
-      <div style="font-size:12px;color:#94a3b8;margin-bottom:10px;font-weight:600;">7 SEÇİLMİŞ H4 VARLIK (DİK ÇİZGİLER: %50 • %75 • %100)</div>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:10px;font-weight:600;">TÜM VARLIKLAR • ATMOSFER BASINÇ KALİBRASYONU (%50 • %75 • %100)</div>
       <div id="varlik-liste"></div>
     </div>
     <div class="kart">
@@ -115,40 +115,80 @@ function tooltipGizle() {
   aktifHedefBolge = null;
 }
 
+function atmosferKalibreEt(sym, hamFaz, atrUzaklik, rejim) {
+  const s = String(sym || '').toUpperCase();
+  let katman = 'Standart Atmosfer (1.0x)';
+  let carpan = 1.0;
+  if (/XAU|XAG|DE40|US30|NAS100|USTEC|OIL|BRENT|WTI/.test(s)) {
+    katman = 'Derin Deniz / Yüksek Basınç (0.88x)';
+    carpan = 0.88;
+  } else if (/BTC|ETH|SOL|XRP|JPY|NZD/.test(s)) {
+    katman = 'İnce Atmosfer / Filtreli (1.08x)';
+    carpan = 1.08;
+  }
+  const kalibrePct = Math.max(5, Math.min(100, Math.round(hamFaz * carpan)));
+  return { katman, kalibrePct };
+}
+
 async function veriCek() {
+  let j = null;
   const apiUrl = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
     ? '/api/iki-tank-durum'
     : ('https://api.' + 'nextr.tr/api/iki-tank-durum');
-  let j = null;
   try {
     const r = await fetch(apiUrl, { cache: 'no-store' });
     if (r.ok) j = await r.json();
   } catch (e) {}
+
   if (!j || !Array.isArray(j.assets) || j.assets.length === 0) {
     try {
-      const r2 = await fetch('/mt5/mt5_snapshot.json', { cache: 'no-store' });
+      const r2 = await fetch('/mt5/mt5_snapshot.json?t=' + Date.now(), { cache: 'no-store' });
       if (r2.ok) {
         const s = await r2.json();
-        const syms = ['XAUUSD','GBPUSD','AUDUSD','USDCAD','DE40','EURUSD','USDJPY'];
-        const raw = Array.isArray(s.varliklar) ? s.varliklar : (Array.isArray(s.assets) ? s.assets : (Array.isArray(s.liste) ? s.liste : []));
-        const sec = syms.map((sym, idx) => {
-          const f = raw.find(x => String(x.symbol || x.sembol || x.parite || '').toUpperCase().includes(sym)) || {};
-          const ivm = Number(f.ivme_r ?? f.ivme ?? f.h4_ivme ?? 0);
+        const maclar = Array.isArray(s.canli_maclar) ? s.canli_maclar : [];
+        const hd = s.hesap_detay || {};
+        const assets = maclar.map((m) => {
+          const sym = String(m.sembol || m.broker_alias || 'VARLIK');
+          const hamFaz = Number(m.faz_pct ?? m.konsensus_p ?? 35);
+          const atrUzak = Number(m.ama400_uzaklik_atr ?? 0);
+          const kal = atmosferKalibreEt(sym, hamFaz, atrUzak, m.aktif_rejim);
+          const yonStr = String(m.yon || '').toUpperCase();
+          const ivm = Number(m.en_iyi_carpan ? (atrUzak * (yonStr.includes('SAT') || yonStr.includes('SELL') ? -1 : 1)) : atrUzak);
+          const mavi = yonStr.includes('AL') || yonStr.includes('BUY')
+            ? Math.min(95, Math.max(52, Math.round(Number(m.konsensus_p || 60))))
+            : (yonStr.includes('SAT') || yonStr.includes('SELL') ? Math.max(5, Math.min(48, 100 - Math.round(Number(m.konsensus_p || 60)))) : 50);
+          const lot = Number(m.acik_lot || 0);
+          const pnl = Number(m.anlik_net_usd || 0);
+          const acik = lot > 0.0001 || Math.abs(pnl) > 0.001;
+          const bekle = Array.isArray(m.bekle_nedenleri) && m.bekle_nedenleri.length > 0 ? m.bekle_nedenleri.join(' • ') : (m.durum_metin || m.karar || 'H4 Basınç İzleniyor');
           return {
-            symbol: sym, mode: idx < 4 ? 'SEBEKE' : 'CESME', ivme_r: ivm,
-            yakinlik_pct: Number(f.yakinlik_pct || f.esik_pct || Math.min(95, Math.max(25, Math.abs(ivm) * 45 + 35))),
-            mavi_pct: Number(f.mavi_pct || (50 + ivm * 18)),
-            lot: Number(f.lot || 0.05), open: Boolean(f.open || f.acik),
-            dir: f.dir || (ivm >= 0 ? 'BUY' : 'SELL'), pnl: Number(f.pnl || 0),
-            status: f.status || f.durum || f.sinyal || 'H4 zleme Aktif', pnl: Number(f.pnl ?? f.kar_zarar ?? f.profit ?? 0), open: Boolean(f.open ?? f.acik ?? f.poz_acik)
+            symbol: sym,
+            mode: kal.katman,
+            ivme_r: Number.isFinite(ivm) ? ivm : 0,
+            yakinlik_pct: acik ? 100 : kal.kalibrePct,
+            mavi_pct: mavi,
+            lot: acik ? lot : 0.05,
+            open: acik,
+            dir: (yonStr.includes('SAT') || yonStr.includes('SELL')) ? 'SELL' : 'BUY',
+            pnl: pnl,
+            status: bekle
           };
         });
-        j = { balance: Number(s.balance || s.bakiye || 2911), equity: Number(s.equity || s.ozvarlik || 2911), risk_usd: 29.11, assets: sec };
+        if (assets.length > 0) {
+          j = {
+            balance: Number(hd.bakiye || hd.balance || 2911),
+            equity: Number(hd.ozvarlik || hd.equity || 2911),
+            risk_usd: Number(hd.risk_usd || 29.11),
+            assets: assets
+          };
+        }
       }
     } catch (e2) {}
   }
+
   if (j && Array.isArray(j.assets) && j.assets.length > 0) {
     veri = j;
+    if (seciliIdx >= veri.assets.length) seciliIdx = 0;
     const eBal = document.getElementById('k-bal'); if (eBal) eBal.textContent = '$' + Number(veri.balance || 0).toFixed(2);
     const eEq  = document.getElementById('k-eq');  if (eEq)  eEq.textContent  = '$' + Number(veri.equity || 0).toFixed(2);
     const eRsk = document.getElementById('k-rsk'); if (eRsk) eRsk.textContent = '$' + Number(veri.risk_usd || 0).toFixed(2);
