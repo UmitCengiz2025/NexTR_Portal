@@ -508,7 +508,7 @@
             '<div class="nx-secili-cihaz-kart" role="button" tabindex="0" aria-label="Seçili Cihaz Kartı">' +
               '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
               '<div class="nx-sck-bg-logo" data-sck-ico="1" aria-hidden="true"></div>' +
-              '<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow"></span><span class="nx-logo-seal-sweep"></span><img src="/static/img/logo_aa.png" alt="NexTR"></div>' +
+              '<div class="nx-sck-holo-pul" aria-hidden="true"><img src="/static/img/logo_aa.png" alt="NexTR Logo"></div>' +
               '<div class="nx-sck-ust">' +
                 '<div class="nx-sck-baslik" data-sck-baslik="1"></div>' +
                 '<div class="nx-sck-alt" data-sck-alt="1"></div>' +

@@ -138,20 +138,20 @@
         '<h2 class="nx-welcome-baslik" id="nxWlcBaslik">' + htmlKacis(baslik) + '</h2>' +
         '<p class="nx-welcome-alt" id="nxWlcAltYazi"></p>' +
         '<div class="nx-welcome-grid">' +
-          '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="0" id="nxWlcGirisBtn">' +
+          '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="0" id="nxWlcGirisBtn"><div class="nx-sck-ust-serit"></div>' +
             '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
             '<div class="nx-sck-bg-logo" aria-hidden="true">' + holoGradSvg(IKONLAR.giris, "nxWlcGradG_" + wlcUid) + '</div>' +
-            '<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow" aria-hidden="true"></span><span class="nx-logo-seal-sweep" aria-hidden="true"></span><img src="/static/img/logo_aa.png?v=20261262" alt="" aria-hidden="true"></div>' +
+            '<div class="nx-sck-holo-pul" aria-hidden="true"><img src="/static/img/logo_aa.png" alt="NexTR Logo"></div>' +
             '<div class="nx-sck-ust">' +
               '<div class="nx-sck-baslik" id="nxWlcGirisAd">Üye Girişi</div>' +
               '<div class="nx-sck-alt" id="nxWlcGirisAcik">WhatsApp / E-posta Kod &amp; QR</div>' +
             '</div>' +
             '<div class="nx-sck-altbar"><span>Tıkla: aç · Eğ: hologram</span></div>' +
           '</button>' +
-          '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="1" id="nxWlcKayitBtn">' +
+          '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="1" id="nxWlcKayitBtn"><div class="nx-sck-ust-serit"></div>' +
             '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
             '<div class="nx-sck-bg-logo" aria-hidden="true">' + holoGradSvg(YENI_UYE_SVG, "nxWlcGradK_" + wlcUid) + '</div>' +
-            '<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow" aria-hidden="true"></span><span class="nx-logo-seal-sweep" aria-hidden="true"></span><img src="/static/img/logo_aa.png?v=20261262" alt="" aria-hidden="true"></div>' +
+            '<div class="nx-sck-holo-pul" aria-hidden="true"><img src="/static/img/logo_aa.png" alt="NexTR Logo"></div>' +
             '<div class="nx-sck-ust">' +
               '<div class="nx-sck-baslik">+ Yeni Üye</div>' +
               '<div class="nx-sck-alt">Hızlı Kayıt &amp; Cihaz HES</div>' +

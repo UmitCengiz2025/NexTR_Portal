@@ -3528,3 +3528,136 @@ html[data-theme="dark"][data-nx-bg-doku="metal"] body::before {
   color: var(--nx-text) !important;
   border: 1px solid var(--nx-border-strong) !important;
 }
+
+/* === [NX-TEK-STANDART-LOGO-VE-KART-V135] === */
+#nxWlcLogoKutu,
+.nx-welcome-logo-kutu {
+  position: relative !important;
+  width: 96px !important;
+  height: 96px !important;
+  border-radius: 50% !important;
+  background: #141720 !important;
+  border: 2px solid rgba(255, 255, 255, 0.58) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  transform-style: preserve-3d !important;
+}
+#nxWlcLogoKutu::before,
+.nx-welcome-logo-kutu::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -30% !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: radial-gradient(240px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%), #ff6b9d 0%, #ffd166 24%, #06d6a0 48%, #38bdf8 72%, #a78bfa 100%) !important;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) !important;
+  opacity: 0.78 !important;
+}
+#nxWlcLogoKutu::after,
+.nx-welcome-logo-kutu::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  background: linear-gradient(115deg, transparent 44%, rgba(255,255,255,0.45) 47.5%, rgba(255,255,255,0.96) 50%, rgba(255,255,255,0.45) 52.5%, transparent 56%) !important;
+  background-size: 280% 100% !important;
+  mix-blend-mode: screen !important;
+  animation: nxSealSweep 3.2s linear infinite !important;
+}
+#nxWlcLogoKutu img,
+.nx-welcome-logo-kutu img {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 66% !important;
+  height: 66% !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)) !important;
+}
+.nx-sck-holo-pul,
+.nx-welcome-holo-kart .nx-sck-holo-pul,
+.nx-altin-kart-pul {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  background: #141720 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.58) !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  filter: none !important;
+  padding: 0 !important;
+}
+.nx-sck-holo-pul span,
+.nx-welcome-holo-kart .nx-sck-holo-pul span,
+.nx-altin-kart-pul span { display: none !important; }
+.nx-sck-holo-pul::before,
+.nx-welcome-holo-kart .nx-sck-holo-pul::before,
+.nx-altin-kart-pul::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -30% !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: radial-gradient(120px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%), #ff6b9d 0%, #ffd166 24%, #06d6a0 48%, #38bdf8 72%, #a78bfa 100%) !important;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) !important;
+  opacity: 0.78 !important;
+}
+.nx-sck-holo-pul::after,
+.nx-welcome-holo-kart .nx-sck-holo-pul::after,
+.nx-altin-kart-pul::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  background: linear-gradient(115deg, transparent 44%, rgba(255,255,255,0.45) 47.5%, rgba(255,255,255,0.96) 50%, rgba(255,255,255,0.45) 52.5%, transparent 56%) !important;
+  background-size: 280% 100% !important;
+  mix-blend-mode: screen !important;
+  animation: nxSealSweep 3.2s linear infinite !important;
+}
+.nx-sck-holo-pul img,
+.nx-welcome-holo-kart .nx-sck-holo-pul img,
+.nx-altin-kart-pul img {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 66% !important;
+  height: 66% !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45)) !important;
+}
+.nx-welcome-holo-kart,
+.nx-secili-cihaz-kart {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 340px !important;
+  min-height: 214px !important;
+  border-radius: 14px !important;
+  padding: 18px 20px 14px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+.nx-welcome-holo-kart::before,
+.nx-secili-cihaz-kart::before,
+.nx-sck-ust-serit {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  height: 4px !important; z-index: 4 !important;
+  background: linear-gradient(90deg, #ff6b9d, #ffd166, #06d6a0, #38bdf8, #a78bfa, #ff6b9d) !important;
+  background-size: 200% 100% !important;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) !important;
+}
