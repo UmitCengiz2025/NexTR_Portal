@@ -784,3 +784,17 @@
     }
   }, 500);
 })(); /* nx-wlc-inline-v145 */
+
+
+;(function(){
+  if (document.getElementById('nxWlcDirectV148')) return;
+  var st = document.createElement('style');
+  st.id = 'nxWlcDirectV148';
+  st.textContent =
+    '.nx-welcome-overlay{background:rgba(6,13,22,0.46)!important;}' +
+    '.nx-welcome-card{background:rgba(11,20,32,0.40)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;border:1px solid rgba(255,255,255,0.16)!important;}' +
+    '#nxWlcLogoKutu .nx-logo-seal-glow{opacity:0.42!important;filter:saturate(0.75) brightness(0.9)!important;}' +
+    '.nx-welcome-holo-kart{background-image:radial-gradient(circle at 85% 22%,rgba(56,189,248,0.14),transparent 45%),radial-gradient(circle at 18% 82%,rgba(244,114,182,0.12),transparent 48%),repeating-linear-gradient(135deg,rgba(148,163,184,0.05) 0px,rgba(148,163,184,0.05) 1px,transparent 1px,transparent 18px)!important;}' +
+    '.nx-welcome-holo-kart .nx-sck-bg-logo{opacity:0.46!important;transform:scale(1.14) rotate(-4deg)!important;}';
+  document.head.appendChild(st);
+})();
