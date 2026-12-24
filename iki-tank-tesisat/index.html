@@ -115,19 +115,15 @@ function tooltipGizle() {
   aktifHedefBolge = null;
 }
 
-function atmosferKalibreEt(sym, hamFaz, atrUzaklik, rejim) {
+function atmosferKalibreEt(sym) {
   const s = String(sym || '').toUpperCase();
-  let katman = 'Standart Atmosfer (1.0x)';
-  let carpan = 1.0;
   if (/XAU|XAG|DE40|US30|NAS100|USTEC|OIL|BRENT|WTI/.test(s)) {
-    katman = 'Derin Deniz / Yüksek Basınç (0.88x)';
-    carpan = 0.88;
-  } else if (/BTC|ETH|SOL|XRP|JPY|NZD/.test(s)) {
-    katman = 'İnce Atmosfer / Filtreli (1.08x)';
-    carpan = 1.08;
+    return { katman: 'Derin Deniz (Tetik %100)', tetikPct: 100, hazirlikPct: 75, notrPct: 50 };
   }
-  const kalibrePct = Math.max(5, Math.min(100, Math.round(hamFaz * carpan)));
-  return { katman, kalibrePct };
+  if (/BTC|ETH|SOL|XRP|JPY|NZD/.test(s)) {
+    return { katman: 'İnce Atmosfer (Tetik %85)', tetikPct: 85, hazirlikPct: 65, notrPct: 45 };
+  }
+  return { katman: 'Standart Atmosfer (Tetik %92)', tetikPct: 92, hazirlikPct: 70, notrPct: 50 };
 }
 
 async function veriCek() {
@@ -151,7 +147,7 @@ async function veriCek() {
           const sym = String(m.sembol || m.broker_alias || 'VARLIK');
           const hamFaz = Number(m.faz_pct ?? m.konsensus_p ?? 35);
           const atrUzak = Number(m.ama400_uzaklik_atr ?? 0);
-          const kal = atmosferKalibreEt(sym, hamFaz, atrUzak, m.aktif_rejim);
+          const kal = atmosferKalibreEt(sym);
           const yonStr = String(m.yon || '').toUpperCase();
           const ivm = Number(m.en_iyi_carpan ? (atrUzak * (yonStr.includes('SAT') || yonStr.includes('SELL') ? -1 : 1)) : atrUzak);
           const mavi = yonStr.includes('AL') || yonStr.includes('BUY')
@@ -165,7 +161,7 @@ async function veriCek() {
             symbol: sym,
             mode: kal.katman,
             ivme_r: Number.isFinite(ivm) ? ivm : 0,
-            yakinlik_pct: acik ? 100 : kal.kalibrePct,
+            yakinlik_pct: acik ? 100 : Math.max(5, Math.min(100, Math.round(hamFaz))), tetik_pct: kal.tetikPct, hazirlik_pct: kal.hazirlikPct, notr_pct: kal.notrPct,
             mavi_pct: mavi,
             lot: acik ? lot : 0.05,
             open: acik,
@@ -187,8 +183,27 @@ async function veriCek() {
   }
 
   if (j && Array.isArray(j.assets) && j.assets.length > 0) {
-    veri = j;
-    if (seciliIdx >= veri.assets.length) seciliIdx = 0;
+    const seciliSym = (veri.assets[seciliIdx] || {}).symbol;
+    veri.assets = j.assets.map(item => {
+      const k = atmosferKalibreEt(item.symbol);
+      return Object.assign({}, item, {
+        mode: item.mode && item.mode.includes('Atmosfer') || (item.mode && item.mode.includes('Deniz')) ? item.mode : k.katman,
+        tetik_pct: item.tetik_pct || k.tetikPct,
+        hazirlik_pct: item.hazirlik_pct || k.hazirlikPct,
+        notr_pct: item.notr_pct || k.notrPct
+      });
+    }).sort((x, y) => {
+      if (Boolean(x.open) !== Boolean(y.open)) return x.open ? -1 : 1;
+      const rx = Number(x.yakinlik_pct || 0) / Number(x.tetik_pct || 100);
+      const ry = Number(y.yakinlik_pct || 0) / Number(y.tetik_pct || 100);
+      return ry - rx;
+    });
+    if (seciliSym) {
+      const ni = veri.assets.findIndex(x => x.symbol === seciliSym);
+      seciliIdx = ni >= 0 ? ni : 0;
+    } else {
+      seciliIdx = 0;
+    }
     const eBal = document.getElementById('k-bal'); if (eBal) eBal.textContent = '$' + Number(veri.balance || 0).toFixed(2);
     const eEq  = document.getElementById('k-eq');  if (eEq)  eEq.textContent  = '$' + Number(veri.equity || 0).toFixed(2);
     const eRsk = document.getElementById('k-rsk'); if (eRsk) eRsk.textContent = '$' + Number(veri.risk_usd || 0).toFixed(2);
@@ -321,7 +336,7 @@ function listeCiz() {
           '<div class="mini-bar"><div class="mini-dol" style="width:' + dolPct + '%;background:' + dolClr + ';"></div></div>' +
           '<span class="dik-cizgi dik-50" data-sinir="50"></span>' +
           '<span class="dik-cizgi dik-75" data-sinir="75"></span>' +
-          '<span class="dik-cizgi dik-100" data-sinir="100"></span>' +
+          '<span class="dik-cizgi dik-100" style="left:' + (a.tetik_pct || 100) + '%;right:auto;" data-sinir="100"></span>' +
         '</div>' +
       '</div>';
 
