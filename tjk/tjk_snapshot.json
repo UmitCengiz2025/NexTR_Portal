@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-24T15:40:41Z",
+  "guncelleme_utc": "2026-12-24T16:50:06Z",
   "canli_maclar": [
     {
       "mac_kodu": "Antalya-A1-K3",
@@ -36,7 +36,7 @@
     },
     {
       "mac_kodu": "Antalya-A3-K5",
-      "mac": "3. Ayak • #2 TREASURE ISLAND (Benter:%22.7 | AGF:%28), #4 THUNDER HORSE (Benter:%22.5 | AGF:%19), #1 KİNJAL (Benter:%20.9 | AGF:%22), #7 WHISPER OF VICTORY (Benter:%15.7 | AGF:%13)",
+      "mac": "3. Ayak • #4 THUNDER HORSE (Benter:%23.2 | AGF:%19), #2 TREASURE ISLAND (Benter:%22.6 | AGF:%28), #1 KİNJAL (Benter:%20.0 | AGF:%22), #7 WHISPER OF VICTORY (Benter:%16.1 | AGF:%13)",
       "brans": "Antalya",
       "turnuva": "2100m Sentetik",
       "canli_mi": true,
@@ -44,9 +44,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 22.7,
+      "konsensus_p": 22.6,
       "piyasa_p": 28.0,
-      "ev_pct": -5.3,
+      "ev_pct": -5.4,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
@@ -66,7 +66,7 @@
     },
     {
       "mac_kodu": "Antalya-A5-K7",
-      "mac": "5. Ayak • #6 SILVEN (Benter:%60.3 | AGF:%51)",
+      "mac": "5. Ayak • #6 SILVEN (Benter:%57.9 | AGF:%50)",
       "brans": "Antalya",
       "turnuva": "2100m Sentetik",
       "canli_mi": true,
@@ -74,14 +74,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 60.3,
-      "piyasa_p": 51.0,
-      "ev_pct": 9.3,
+      "konsensus_p": 57.9,
+      "piyasa_p": 50.0,
+      "ev_pct": 7.9,
       "karar": "BANKO (TEK)"
     },
     {
       "mac_kodu": "Antalya-A6-K8",
-      "mac": "6. Ayak • #2 UZUNKÖPRÜ (Benter:%37.8 | AGF:%34), #13 KEMİK KAPTAN (Benter:%9.7 | AGF:%13)",
+      "mac": "6. Ayak • #2 UZUNKÖPRÜ (Benter:%34.5 | AGF:%31), #7 HARŞİT BEYİ (Benter:%10.0 | AGF:%11)",
       "brans": "Antalya",
       "turnuva": "1400m Kum",
       "canli_mi": true,
@@ -89,9 +89,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "ÇİFTE BANKO (KİLİT)",
-      "konsensus_p": 37.8,
-      "piyasa_p": 34.0,
-      "ev_pct": 3.8,
+      "konsensus_p": 34.5,
+      "piyasa_p": 31.0,
+      "ev_pct": 3.5,
       "karar": "ÇİFTE BANKO (KİLİT)"
     }
   ],
