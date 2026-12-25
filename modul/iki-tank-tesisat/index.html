@@ -129,8 +129,8 @@ function atmosferKalibreEt(sym) {
 async function veriCek() {
   let j = null;
   const apiUrl = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-    ? '/api/mt5/public-hud-ozet'
-    : ('https://api.' + 'nextr.tr/api/mt5/public-hud-ozet');
+    ? '/api/iki-tank-durum'
+    : ('https://api.' + 'nextr.tr/api/iki-tank-durum');
   try {
     const r = await fetch(apiUrl, { cache: 'no-store' });
     if (r.ok) j = await r.json();
