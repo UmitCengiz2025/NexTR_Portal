@@ -743,7 +743,7 @@ animasyon();
 <script>
 async function nxSnap5PozEnjekte() {
   try {
-    var r = await fetch('../../mt5_snapshot.json?t=' + Date.now(), { cache: 'no-store' });
+    var r = await fetch('./tank_snapshot.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return;
     var s = await r.json();
     var bal = Number(s.balance || (s.hesap_detay && s.hesap_detay.bakiye_usd) || 0);
