@@ -1,364 +1,104 @@
 <!doctype html>
-<html lang="tr" translate="no">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NexTR | İki Tank Membran & Hidrofor Canlı Tesisatı</title>
+  <title>NexTR | ki Tank Membran & Hidrofor Canlı Tesisatı</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #0b0f19; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .ust { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #101624; border-bottom: 1px solid #1e293b; flex-wrap: wrap; gap: 10px; }
     .ust h1 { margin: 0; font-size: 16px; color: #38bdf8; letter-spacing: .3px; }
-    .kasa-bar { display: flex; gap: 12px; font-size: 13px; font-variant-numeric: tabular-nums; align-items: center; }
+    .kasa-bar { display: flex; gap: 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
     .kasa-bar span { background: #161f33; border: 1px solid #26334d; padding: 5px 11px; border-radius: 6px; }
     .kasa-bar b { color: #34d399; }
-    .ses-btn { background: #161f33; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
-    .ses-btn.kapali { border-color: #475569; color: #94a3b8; }
-    .ana { max-width: 1380px; margin: 18px auto; padding: 0 18px; display: grid; grid-template-columns: 390px 1fr; gap: 18px; }
-    @media (max-width: 1020px) { .ana { grid-template-columns: 1fr; } }
-    .kart { background: #101624; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; position: relative; }
+    .ana { max-width: 1320px; margin: 18px auto; padding: 0 18px; display: grid; grid-template-columns: 390px 1fr; gap: 18px; }
+    @media (max-width: 980px) { .ana { grid-template-columns: 1fr; } }
+    .kart { background: #101624; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; }
     .varlik-btn { width: 100%; text-align: left; background: #141c2e; border: 1px solid #1f2b42; color: #e2e8f0; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: .15s; }
     .varlik-btn:hover { border-color: #38bdf8; }
     .varlik-btn.aktif { background: #192640; border-color: #38bdf8; box-shadow: 0 0 0 1px #38bdf8; }
     .rozet { font-size: 11px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
     .rozet.acik { background: rgba(52,211,153,.15); color: #34d399; border: 1px solid rgba(52,211,153,.4); }
     .rozet.bekle { background: rgba(148,163,184,.12); color: #94a3b8; }
-    .mini-bar-wrap { position: relative; height: 10px; margin-top: 6px; display: flex; align-items: center; }
-    .mini-bar { width: 100%; height: 5px; background: #1e293b; border-radius: 2px; overflow: hidden; }
+    .mini-bar { height: 4px; background: #1e293b; border-radius: 2px; margin-top: 6px; overflow: hidden; }
     .mini-dol { height: 100%; transition: width .3s; }
-    .dik-cizgi { position: absolute; top: 0; bottom: 0; width: 2px; z-index: 3; cursor: help; }
-    .dik-cizgi::after { content: ''; position: absolute; left: -4px; right: -4px; top: -2px; bottom: -2px; }
-    .dik-50 { left: 50%; background: #94a3b8; }
-    .dik-75 { left: 75%; background: #facc15; }
-    .dik-100 { right: 0; background: #34d399; }
-    canvas { width: 100%; height: 470px; display: block; border-radius: 8px; background: #0c111d; }
-    .karar-kutu { margin-top: 12px; background: #131c2e; border: 1px solid #263552; border-left: 4px solid #38bdf8; border-radius: 8px; padding: 11px 14px; font-size: 12.5px; line-height: 1.55; }
-    .karar-baslik { font-weight: 700; color: #38bdf8; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
-    .limit-serit { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #263552; font-size: 11.5px; }
-    .limit-hap { padding: 3px 8px; border-radius: 4px; background: #0f172a; border: 1px solid #334155; color: #94a3b8; }
-    .limit-hap.gecti { border-color: #34d399; color: #34d399; background: rgba(52,211,153,.1); font-weight: 600; }
-    .limit-hap.aktif-sari { border-color: #facc15; color: #facc15; background: rgba(250,204,21,.1); font-weight: 600; }
-    #nxTooltip { position: fixed; display: none; z-index: 9999; max-width: 310px; background: #0f172a; border: 1px solid #38bdf8; color: #f8fafc; padding: 9px 12px; border-radius: 7px; font-size: 12px; line-height: 1.45; box-shadow: 0 10px 25px rgba(0,0,0,.65); pointer-events: none; }
-    #nxTooltip b { color: #38bdf8; display: block; margin-bottom: 3px; font-size: 11.5px; }
+    canvas { width: 100%; height: 460px; display: block; border-radius: 8px; background: #0c111d; }
+    .alt-not { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12px; color: #94a3b8; }
     .geri-link { color: #38bdf8; text-decoration: none; font-size: 13px; border: 1px solid #26334d; padding: 5px 10px; border-radius: 6px; }
   </style>
-  <script src="../../config.js"></script>
-  <script src="../../static/js/nx_tema_tekil.js"></script>
-  <script src="../../static/js/nx_ust_bar.js" defer></script>
-
-<link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css">
-<style>#nx-ust-bar-host:empty{display:none!important} body{margin-top:0!important;padding-top:10px!important;}</style>
-<style>
-/* NEXTR TEK STANDART A5 KASA, ARKA PLAN DALGA VE OPAKLLIK KATMANI */
-body.nx-a5-standart, body {
-  background-color: #070d14 !important;
-  background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(20, 184, 166, 0.14) 0%, transparent 52%),
-    radial-gradient(ellipse at 84% 78%, rgba(56, 189, 248, 0.11) 0%, transparent 55%),
-    repeating-radial-gradient(circle at 50% 120%, rgba(148, 163, 184, 0.04) 0px, rgba(148, 163, 184, 0.04) 1px, transparent 1px, transparent 28px) !important;
-  background-attachment: fixed !important;
-}
-.nx-a5-kasa, .nx-kart, .card, .panel, .nx-gk-kasa, main > section, .nx-modul-kasa {
-  background: rgba(15, 23, 34, 0.72) !important;
-  backdrop-filter: blur(14px) saturate(135%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  border-radius: 14px !important;
-}
-</style>
-<style>
-/* NEXTR STANDART UST CUBUK, HOLOGRAM LOGO VE SES BUTONU */
-header, .nx-ust-cubuk, .topbar, .navbar {
-  background: rgba(11, 18, 28, 0.84) !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  border-radius: 14px !important;
-}
-button[id*="ses" i], button[id*="audio" i], .nx-ses-btn {
-  border: 1px solid rgba(56, 189, 248, 0.55) !important;
-  background: rgba(14, 116, 144, 0.25) !important;
-  color: #e0f2fe !important;
-  border-radius: 10px !important;
-  min-width: 44px !important;
-  height: 40px !important;
-}
-
-
-/* GIRIS / KARSILAMA SAYFASI A5 KASA & HOLOGRAM ESITLEME */
-.nx-karsilama-kart, .welcome-card, .auth-choice-card, .nx-secim-kart {
-  background: rgba(15, 23, 34, 0.78) !important;
-  color: #f1f5f9 !important;
-  border: 1px solid rgba(56, 189, 248, 0.28) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55) !important;
-}
-.nx-karsilama-kart *, .welcome-card *, .auth-choice-card *, .nx-secim-kart * {
-  color: #e2e8f0 !important;
-}
-</style>
 </head>
-<body data-nx-baslik="İki Tank Tesisat · Canlı Hidrofor" data-nx-alt="Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası">
-  <header class="nx-a5-header" style="display:flex !important;visibility:visible !important;opacity:1 !important;z-index:20 !important;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(148,163,184,0.2);background:rgba(11,20,32,0.88);"><div style="display:flex;align-items:center;gap:12px;"><a href="/index.html" style="width:46px;height:46px;min-width:46px;flex-shrink:0;border-radius:50%;background:#141720;border:1.5px solid rgba(255,255,255,0.5);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><img src="../../static/img/logo_aa.png" alt="NexTR" style="width:68%;height:68%;object-fit:contain;"></a><div><div style="font-weight:700;font-size:15px;color:#f8fafc;">İki Tank Tesisat · Canlı Hidrofor</div><div style="font-size:11.5px;color:#94a3b8;">Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası</div></div></div><div style="display:flex;align-items:center;gap:8px;"><a href="/mt5/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(56,189,248,0.4);color:#f8fafc;font-size:12px;font-weight:600;">← MT5 Konsol</a><a href="/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(148,163,184,0.35);color:#f8fafc;font-size:12px;font-weight:600;">Ana Sayfa</a><button id="ses-toggle" class="nx-a5-btn is-active" onclick="sesAcKapat()">🔊 Ses</button></div></header>
-  <div id="nxTooltip"></div>
+<body>
+  <div class="ust">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a class="geri-link" href="/modul/mt5-kokpit">&larr; MT5 Kokpit</a>
+      <h1>NexTR • ki Tank Membran, Denge Akış Kadranı &amp; Hidrofor Tesisatı (Canlı)</h1>
+    </div>
+    <div class="kasa-bar">
+      <span>Ana Depo: <b id="k-bal">—</b></span>
+      <span>Özvarlık: <b id="k-eq">—</b></span>
+      <span>şlem Riski (%1): <b id="k-rsk">—</b></span>
+    </div>
+  </div>
   <div class="ana">
     <div class="kart">
-      <div style="font-size:12px;color:#94a3b8;margin-bottom:10px;font-weight:600;">TÜM VARLIKLAR • ATMOSFER BASINÇ KALİBRASYONU (%50 • %75 • %100)</div>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:10px;font-weight:600;">7 SEÇLMŞ H4 VARLIK (TIKLA &amp; ZLE)</div>
       <div id="varlik-liste"></div>
     </div>
     <div class="kart">
-      <div style="height:calc(100vh - 255px);min-height:240px;display:flex;align-items:center;justify-content:center;background:#0c111d;border-radius:8px;overflow:hidden;"><canvas id="tesisatCanvas" width="880" height="470" style="max-width:100%;max-height:100%;width:auto;height:100%;"></canvas></div>
-      <div class="karar-kutu" id="karar-kutusu">
-        <div class="karar-baslik" id="karar-baslik">KARAR MOTORU ANALİZ</div>
-        <div id="karar-metin">Veri bekleniyor...</div>
-        <div class="limit-serit" id="limit-serit"></div>
+      <canvas id="tesisatCanvas" width="840" height="460"></canvas>
+      <div class="alt-not">
+        <span>Sol Bölge: Piyasa Kuvveti (Kontrol Dışı) • + Sol Mavi / - Sağ Kırmızı</span>
+        <span>Sağ Bölge: Kontrolümüz (Lot Dolum • Maliyet Eşiği • Parite K/Z • Ana Depo)</span>
       </div>
     </div>
   </div>
 <script>
-let veri = { balance: 0, equity: 0, risk_usd: 29.04, assets: [] };
-let seciliIdx = 0;
+let veri = { balance: 0, equity: 0, risk_usd: 0, assets: [] };
+let seciliIdx = 2;
 let faz = 0;
-let sesAktif = true;
-let sonSesAnahtar = '';
-let sonSesZaman = 0;
-let aktifHedefBolge = null;
-let canvasBolgeler = [];
-
-function sesAcKapat() {
-  sesAktif = !sesAktif;
-  const b = document.getElementById('ses-toggle');
-  b.textContent = sesAktif ? '🔊 Ses' : '🔇 Ses';
-  b.className = sesAktif ? 'ses-btn' : 'ses-btn kapali';
-  if (!sesAktif && window.speechSynthesis) window.speechSynthesis.cancel();
-}
-
-function sesliAnlat(anahtar, metin) {
-  if (!sesAktif || !metin) return;
-  const simdi = Date.now();
-  if (anahtar === sonSesAnahtar && (simdi - sonSesZaman) < 5000) return;
-  sonSesAnahtar = anahtar;
-  sonSesZaman = simdi;
-  try {
-    if (window.parent && typeof window.parent.sesliOku === 'function') {
-      window.parent.sesliOku(metin);
-      return;
-    }
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(metin);
-      u.lang = 'tr-TR';
-      u.rate = 1.05;
-      window.speechSynthesis.speak(u);
-    }
-  } catch (e) {}
-}
-
-function tooltipGoster(x, y, baslik, aciklama, sesAnahtar) {
-  const tip = document.getElementById('nxTooltip');
-  tip.innerHTML = '<b>' + baslik + '</b>' + aciklama;
-  tip.style.display = 'block';
-  const left = Math.min(window.innerWidth - 325, x + 14);
-  const top = Math.min(window.innerHeight - 110, y + 14);
-  tip.style.left = Math.max(8, left) + 'px';
-  tip.style.top = Math.max(8, top) + 'px';
-  sesliAnlat(sesAnahtar, baslik + '. ' + aciklama);
-}
-
-function tooltipGizle() {
-  document.getElementById('nxTooltip').style.display = 'none';
-  aktifHedefBolge = null;
-}
-
-function atmosferKalibreEt(sym) {
-  const s = String(sym || '').toUpperCase();
-  if (/XAU|XAG|DE40|US30|NAS100|USTEC|OIL|BRENT|WTI/.test(s)) {
-    return { katman: 'Derin Deniz (Tetik %100)', tetikPct: 100, hazirlikPct: 75, notrPct: 50 };
-  }
-  if (/BTC|ETH|SOL|XRP|JPY|NZD/.test(s)) {
-    return { katman: 'İnce Atmosfer (Tetik %85)', tetikPct: 85, hazirlikPct: 65, notrPct: 45 };
-  }
-  return { katman: 'Standart Atmosfer (Tetik %92)', tetikPct: 92, hazirlikPct: 70, notrPct: 50 };
-}
 
 async function veriCek() {
-  let j = null;
-  const apiUrl = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-    ? '/api/iki-tank-durum'
-    : ('https://api.' + 'nextr.tr/api/iki-tank-durum');
   try {
-    const r = await fetch(apiUrl, { cache: 'no-store' });
-    if (r.ok) j = await r.json();
-  } catch (e) {}
-
-  if (!j || !Array.isArray(j.assets) || j.assets.length === 0) {
-    try {
-      const r2 = await fetch('/mt5/mt5_snapshot.json?t=' + Date.now(), { cache: 'no-store' });
-      if (r2.ok) {
-        const s = await r2.json();
-        const maclar = Array.isArray(s.canli_maclar) ? s.canli_maclar : [];
-        const hd = s.hesap_detay || {};
-        const assets = maclar.map((m) => {
-          const sym = String(m.sembol || m.broker_alias || 'VARLIK');
-          const hamFaz = Number(m.faz_pct ?? m.konsensus_p ?? 35);
-          const atrUzak = Number(m.ama400_uzaklik_atr ?? 0);
-          const kal = atmosferKalibreEt(sym);
-          const yonStr = String(m.yon || '').toUpperCase();
-          const ivm = Number(m.en_iyi_carpan ? (atrUzak * (yonStr.includes('SAT') || yonStr.includes('SELL') ? -1 : 1)) : atrUzak);
-          const mavi = yonStr.includes('AL') || yonStr.includes('BUY')
-            ? Math.min(95, Math.max(52, Math.round(Number(m.konsensus_p || 60))))
-            : (yonStr.includes('SAT') || yonStr.includes('SELL') ? Math.max(5, Math.min(48, 100 - Math.round(Number(m.konsensus_p || 60)))) : 50);
-          const lot = Number(m.acik_lot || 0);
-          const pnl = Number(m.anlik_net_usd || 0);
-          const acik = lot > 0.0001 || Math.abs(pnl) > 0.001;
-          const bekle = Array.isArray(m.bekle_nedenleri) && m.bekle_nedenleri.length > 0 ? m.bekle_nedenleri.join(' • ') : (m.durum_metin || m.karar || 'H4 Basınç İzleniyor');
-          return {
-            symbol: sym,
-            mode: kal.katman,
-            ivme_r: Number.isFinite(ivm) ? ivm : 0,
-            yakinlik_pct: acik ? 100 : Math.max(5, Math.min(100, Math.round(hamFaz))), tetik_pct: kal.tetikPct, hazirlik_pct: kal.hazirlikPct, notr_pct: kal.notrPct,
-            mavi_pct: mavi,
-            lot: acik ? lot : 0.05,
-            open: acik,
-            dir: (yonStr.includes('SAT') || yonStr.includes('SELL')) ? 'SELL' : 'BUY',
-            pnl: pnl,
-            status: bekle
-          };
-        });
-        if (assets.length > 0) {
-          j = {
-            balance: Number(hd.bakiye || hd.balance || 2911),
-            equity: Number(hd.ozvarlik || hd.equity || 2911),
-            risk_usd: Number(hd.risk_usd || 29.11),
-            assets: assets
-          };
-        }
-      }
-    } catch (e2) {}
-  }
-
-  if (j && Array.isArray(j.assets) && j.assets.length > 0) {
-    const seciliSym = (veri.assets[seciliIdx] || {}).symbol;
-    veri.assets = j.assets.map(item => {
-      const k = atmosferKalibreEt(item.symbol);
-      return Object.assign({}, item, {
-        mode: item.mode && item.mode.includes('Atmosfer') || (item.mode && item.mode.includes('Deniz')) ? item.mode : k.katman,
-        tetik_pct: item.tetik_pct || k.tetikPct,
-        hazirlik_pct: item.hazirlik_pct || k.hazirlikPct,
-        notr_pct: item.notr_pct || k.notrPct
-      });
-    }).sort((x, y) => {
-      const sx = x.open ? 10000 : (Number(x.yakinlik_pct || 0) * 10 + Number(x.yakinlik_pct || 0) / Number(x.tetik_pct || 100));
-      const sy = y.open ? 10000 : (Number(y.yakinlik_pct || 0) * 10 + Number(y.yakinlik_pct || 0) / Number(y.tetik_pct || 100));
-      return sy - sx;
-    });
-    if (seciliSym) {
-      const ni = veri.assets.findIndex(x => x.symbol === seciliSym);
-      seciliIdx = ni >= 0 ? ni : 0;
-    } else {
-      seciliIdx = 0;
+    const _apiAday = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+            ? ['/api/iki-tank-durum']
+            : ['http://localhost:5000/api/iki-tank-durum', '/api/iki-tank-durum'];
+          let r = null;
+          for (const _u of _apiAday) {
+            try {
+              const _resp = await fetch(_u, { cache: 'no-store' });
+              if (_resp.ok) { r = _resp; break; }
+            } catch (_e) {}
+          }
+          if (!r) throw new Error('Yerel hidrofor API erisilemedi');
+    const j = await r.json();
+    if (j && Array.isArray(j.assets) && j.assets.length > 0) {
+      if (j && Array.isArray(j.assets)) {
+            j.assets = j.assets
+              .filter(x => Number(x.price || 0) > 0)
+              .sort((x, y) => (Number(Boolean(y.open)) - Number(Boolean(x.open))) || (Number(y.yakinlik_pct || 0) - Number(x.yakinlik_pct || 0)));
+            if (j.assets.length > 0) {
+              if (!seciliSembol) seciliSembol = j.assets[0].symbol;
+              const bulunan = j.assets.findIndex(x => x.symbol === seciliSembol);
+              if (bulunan >= 0) {
+                seciliIdx = bulunan;
+              } else {
+                seciliIdx = 0;
+                seciliSembol = j.assets[0].symbol;
+              }
+            } else {
+              seciliIdx = 0;
+            }
+          }
+          veri = j;
+      document.getElementById('k-bal').textContent = '$' + Number(veri.balance || 0).toFixed(2);
+      document.getElementById('k-eq').textContent  = '$' + Number(veri.equity || 0).toFixed(2);
+      document.getElementById('k-rsk').textContent = '$' + Number(veri.risk_usd || 0).toFixed(2);
+      listeCiz();
     }
-    const eBal = document.getElementById('k-bal'); if (eBal) eBal.textContent = '$' + Number((veri.balance || (veri.hesap_detay && veri.hesap_detay.bakiye_usd) || (veri.kasa_ozeti && veri.kasa_ozeti.bakiye_tl) || 0)).toFixed(2);
-    const eEq  = document.getElementById('k-eq');  if (eEq)  eEq.textContent  = '$' + Number(veri.equity || 0).toFixed(2);
-    const eRsk = document.getElementById('k-rsk'); if (eRsk) eRsk.textContent = '$' + Number(veri.risk_usd || 0).toFixed(2);
-    listeCiz();
-    kararGuncelle();
-  }
+  } catch (e) {}
 }
 
-function limitDusuncesiUret(a, sinir) {
-  const yak = Math.round(Number(a.yakinlik_pct || 0));
-  const mavi = Math.round(Number(a.mavi_pct ?? 50));
-  const kirm = 100 - mavi;
-  const ivm = Number(a.ivme_r || 0);
-  const pnl = Number(a.pnl || 0);
-
-  if (sinir === '50') {
-    const gecti = yak >= 50 || a.open;
-    return {
-      baslik: a.symbol + ' • EŞK %50 ÇZGS (' + (gecti ? 'GEÇLD' : 'ALTINDA') + ')',
-      metin: gecti
-        ? 'Mevcut dolum %' + yak + ' ile %50 nötr çizgisini aştı. Piyasa yönsüzlükten çıkıp baskı biriktiriyor (%' + mavi + ' Alış / %' + kirm + ' Satış); ancak emir için henüz yeterli değil, %75 hazırlık çizgisi izleniyor.'
-        : 'Mevcut dolum %' + yak + ' seviyesinde ve %50 nötr sınırının altında. Piyasa kararsız; bu bölgede kesinlikle emir açılmaz, önce %50 eşiğinin aşılması beklenir.'
-    };
-  }
-  if (sinir === '75') {
-    const gecti = yak >= 75 || a.open;
-    return {
-      baslik: a.symbol + ' • HAZIRLIK %75 ÇZGS (' + (gecti ? 'GEÇLD' : 'BEKLENYOR') + ')',
-      metin: gecti
-        ? 'Dolum %' + yak + ' ile %75 sarı hazırlık çizgisini geçti! Sistem alarm konumunda; son ivme tamamlanıp %100 yeşil tetik çizgisi aşıldığı an ' + Number(a.lot || 0).toFixed(2) + ' lot emir devreye girecek.'
-        : 'Dolum %' + yak + ' seviyesinde, %75 hazırlık çizgisine henüz ulaşılmadı. Sistem sadece izlemede; emir vanası kapalı tutuluyor.'
-    };
-  }
-  if (sinir === '100') {
-    const gecti = yak >= 100 || a.open;
-    return {
-      baslik: a.symbol + ' • TETK %100 EMR SINIRI (' + (gecti ? 'AŞILDI - ŞLEM AÇIK' : 'HENÜZ AŞILMADI') + ')',
-      metin: gecti
-        ? 'Tetik %100 emir sınırı aşıldı ve lot vanası açıldı! Sistem şu an ' + (a.dir === 'BUY' ? 'ALIŞ' : 'SATIŞ') + ' yönünde aktif pozisyon taşıyor.'
-        : 'şlem yalnızca %100 emir sınırı geçildiğinde açılır. Şu an %' + yak + ' dolum var; sınıra %' + Math.max(0, 100 - yak) + ' mesafe kaldığı için sistem bekliyor.'
-    };
-  }
-  return {
-    baslik: a.symbol + ' • MALYET EŞ (0.00$ BAŞABAŞ ÇZGS)',
-    metin: a.open
-      ? (pnl >= 0
-          ? 'Pozisyon +' + pnl.toFixed(2) + '$ ile maliyet çizgisinin üzerinde (kâr bölgesinde). z süren stop kârı kilitleyerek Ana Depoya aktarmaya hazır.'
-          : 'Pozisyon ' + pnl.toFixed(2) + '$ ile maliyet çizgisinin altında (zarar bölgesinde). Ana Depo geçici teminat sağlıyor; stop kırılırsa kapatılır.')
-      : 'şlem açıldığında giriş fiyatını temsil eder. Fiyat bu çizginin üzerine çıktığında kâr bölgesi, altına indiğinde zarar bölgesi başlar.'
-  };
-}
-
-function kararGuncelle() {
-  const a = veri.assets[seciliIdx];
-  if (!a) return;
-  const kutu = document.getElementById('karar-kutusu');
-  const baslik = document.getElementById('karar-baslik');
-  const metin = document.getElementById('karar-metin');
-  const serit = document.getElementById('limit-serit');
-
-  const ivm = Number(a.ivme_r || 0);
-  const yak = Math.round(Number(a.yakinlik_pct || 0));
-  const mavi = Math.round(Number(a.mavi_pct ?? 50));
-  const kirm = 100 - mavi;
-
-  const dN = Number(a.notr_pct || 50), dH = Number(a.hazirlik_pct || 75), dT = Number(a.tetik_pct || 100);
-  let limitYorum = '';
-  if (a.open || yak >= dT) {
-    limitYorum = '<b>Tetik (%' + dT + ') Atmosfer Sınırı Geçildi:</b> Dinamik emir eşiği %' + dT + ' aşıldığı için vana açıldı ve işlem devreye alındı.';
-  } else if (yak >= dH) {
-    limitYorum = '<b>Hazırlık (%' + dH + ') Geçildi, Tetik (%' + dT + ') Bekleniyor:</b> Dinamik sınıra sadece %' + (dT - yak) + ' kaldı; %' + dT + ' çizgisi geçildiği an emir açılacak.';
-  } else if (yak >= dN) {
-    limitYorum = '<b>Eşik (%' + dN + ') Geçildi:</b> Nötr bölge aşıldı, baskı artıyor ancak emir açmak için önce %' + dH + ' hazırlık, ardından %' + dT + ' tetik çizgisi geçilmeli.';
-  } else {
-    limitYorum = '<b>Eşik (%' + dN + ') Altında:</b> Dolum %' + yak + ' ile %' + dN + ' çizgisinin bile altında; piyasa yönsüz olduğu için işlem açılmıyor.';
-  }
-
-  if (a.open) {
-    const pnl = Number(a.pnl || 0);
-    const karli = pnl >= 0;
-    kutu.style.borderLeftColor = karli ? '#34d399' : '#f87171';
-    baslik.style.color = karli ? '#34d399' : '#f87171';
-    baslik.textContent = a.symbol + ' • VANA AÇIK (' + (a.dir === 'BUY' ? 'ALIŞ' : 'SATIŞ') + ' • ' + Number(a.lot).toFixed(2) + 'L)';
-    metin.innerHTML = limitYorum + '<br>' + (karli
-      ? '<b>Maliyet Eşiği Üstü (+' + pnl.toFixed(2) + '$):</b> Pozisyon kâr bölgesinde; iz süren stop devrede ve kâr tahliye hattından Ana Depoya aktarılıyor.'
-      : '<b>Maliyet Eşiği Altı (' + pnl.toFixed(2) + '$):</b> Pozisyon zarar bölgesinde (risk limiti içinde); stop eşiği kırılırsa veya ivme ters dönerse kapatılacak.');
-  } else {
-    kutu.style.borderLeftColor = yak >= dH ? '#facc15' : '#38bdf8';
-    baslik.style.color = yak >= dH ? '#facc15' : '#38bdf8';
-    baslik.textContent = a.symbol + ' • BEKLEMEDE (EŞK DOLUMU: %' + yak + ' / HEDEF: %' + dT + ')';
-    metin.innerHTML = limitYorum + '<br><b>Piyasa Durumu:</b> %' + mavi + ' Alış / %' + kirm + ' Satış (' + (ivm >= 0 ? '+' : '') + ivm.toFixed(2) + 'R) • Beklenen koşul: [' + a.status + '].';
-  }
-
-  const g50 = yak >= dN || a.open;
-  const g75 = yak >= dH || a.open;
-  const g100 = yak >= dT || a.open;
-  serit.innerHTML =
-    '<span class="limit-hap ' + (g50 ? 'gecti' : '') + '">1) Eşik %' + dN + ': ' + (g50 ? 'GEÇLD ✓' : 'ALTINDA') + '</span>' +
-    '<span class="limit-hap ' + (g75 ? 'aktif-sari' : '') + '">2) Hazırlık %' + dH + ': ' + (g75 ? 'GEÇLD ✓' : 'BEKLYOR') + '</span>' +
-    '<span class="limit-hap ' + (g100 ? 'gecti' : '') + '">3) Tetik %' + dT + ' (Emir): ' + (g100 ? 'AŞILDI (AÇIK) ✓' : 'KALAN %' + Math.max(0, dT - yak)) + '</span>';
-}
 
 function listeCiz() {
   const kutu = document.getElementById('varlik-liste');
@@ -370,90 +110,24 @@ function listeCiz() {
     const ivmClr = ivm >= 0 ? '#38bdf8' : '#f87171';
     const dolPct = Math.min(100, Math.max(5, Number(a.yakinlik_pct || 0)));
     const dolClr = a.open ? '#34d399' : (dolPct >= 75 ? '#facc15' : (dolPct >= 50 ? '#38bdf8' : '#64748b'));
-
-    btn.innerHTML =
-      '<div style="width:100%;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-          '<div><strong>' + a.symbol + '</strong><span style="font-size:11px;color:#94a3b8;margin-left:6px;">' + a.mode + '</span></div>' +
-          '<div style="display:flex;align-items:center;gap:8px;">' +
-            '<span style="color:' + ivmClr + ';font-weight:700;font-size:12px;">' + (ivm >= 0 ? '+' : '') + ivm.toFixed(2) + 'R</span>' +
-            '<span class="rozet ' + (a.open ? 'acik' : 'bekle') + '">' + (a.open ? (a.dir + ' ' + (a.pnl >= 0 ? '+' : '') + Number(a.pnl).toFixed(2) + '$') : 'Eşik %' + Math.round(dolPct)) + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div style="font-size:11px;color:#94a3b8;margin-top:3px;">' + a.status + ' • Lot: ' + Number(a.lot || 0).toFixed(2) + 'L</div>' +
-        '<div class="mini-bar-wrap">' +
-          '<div class="mini-bar"><div class="mini-dol" style="width:' + dolPct + '%;background:' + dolClr + ';"></div></div>' +
-          '<span class="dik-cizgi dik-50" style="left:' + (a.notr_pct || 50) + '%;" data-sinir="50"></span>' +
-          '<span class="dik-cizgi dik-75" style="left:' + (a.hazirlik_pct || 75) + '%;" data-sinir="75"></span>' +
-          '<span class="dik-cizgi dik-100" style="left:' + (a.tetik_pct || 100) + '%;right:auto;" data-sinir="100"></span>' +
-        '</div>' +
-      '</div>';
-
-    btn.querySelectorAll('.dik-cizgi').forEach(el => {
-      el.addEventListener('mouseenter', (ev) => {
-        ev.stopPropagation();
-        const s = el.getAttribute('data-sinir');
-        const info = limitDusuncesiUret(a, s);
-        tooltipGoster(ev.clientX, ev.clientY, info.baslik, info.metin, a.symbol + '_bar_' + s);
-      });
-      el.addEventListener('mousemove', (ev) => {
-        const tip = document.getElementById('nxTooltip');
-        tip.style.left = Math.min(window.innerWidth - 325, ev.clientX + 14) + 'px';
-        tip.style.top = Math.min(window.innerHeight - 110, ev.clientY + 14) + 'px';
-      });
-      el.addEventListener('mouseleave', () => tooltipGizle());
-    });
-
-    btn.onclick = () => {
-      seciliIdx = i;
-      listeCiz();
-      kararGuncelle();
-      const s = a.open || dolPct >= 100 ? '100' : (dolPct >= 75 ? '75' : '50');
-      const info = limitDusuncesiUret(a, s);
-      sesliAnlat(a.symbol + '_sec', info.baslik + '. ' + info.metin);
-    };
+    btn.innerHTML = `
+      <div style="width:100%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><strong>${a.symbol}</strong><span style="font-size:11px;color:#94a3b8;margin-left:6px;">${a.mode}</span></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="color:${ivmClr};font-weight:700;font-size:12px;">${ivm >= 0 ? '+' : ''}${ivm.toFixed(2)}R</span>
+            <span class="rozet ${a.open ? 'acik' : 'bekle'}">${a.open ? (a.dir + ' ' + (a.pnl >= 0 ? '+' : '') + Number(a.pnl).toFixed(2) + '$') : '%' + Math.round(dolPct)}</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:3px;">${a.status} • Lot: ${Number(a.lot || 0).toFixed(2)}L</div>
+        <div class="mini-bar"><div class="mini-dol" style="width:${dolPct}%;background:${dolClr};"></div></div>
+      </div>`;
+    btn.onclick = () => { seciliSembol = a.symbol; seciliIdx = i; listeCiz(); };
     kutu.appendChild(btn);
   });
 }
 
-function lCizgiEtiket(ctx, x1, y1, kirikX, bitisX, renk, ustYazi, altYazi, sinirKod) {
-  ctx.save();
-  ctx.strokeStyle = renk;
-  ctx.lineWidth = 1.3;
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(kirikX, y1);
-  ctx.lineTo(bitisX, y1);
-  ctx.stroke();
-
-  ctx.fillStyle = renk;
-  ctx.beginPath();
-  ctx.arc(x1, y1, 2.8, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.textAlign = 'center';
-  const tx = (kirikX + bitisX) / 2;
-  ctx.font = 'bold 9.5px sans-serif';
-  ctx.fillText(ustYazi, tx, y1 - 4);
-  if (altYazi) {
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '8.5px sans-serif';
-    ctx.fillText(altYazi, tx, y1 + 10);
-  }
-  ctx.restore();
-
-  if (sinirKod) {
-    canvasBolgeler.push({
-      x: Math.min(x1, bitisX) - 6,
-      y: y1 - 16,
-      w: Math.abs(bitisX - x1) + 12,
-      h: 30,
-      sinir: sinirKod
-    });
-  }
-}
-
-function tankCiz(ctx, x, y, w, h, pct, renk, baslik, icMetin, altEtiket, samandiraYon, maliyetOran) {
+function tankCiz(ctx, x, y, w, h, pct, renk, baslik, icMetin, samandiraYon, maliyetOran) {
   ctx.strokeStyle = renk;
   ctx.lineWidth = 2;
   ctx.fillStyle = '#131b2e';
@@ -463,7 +137,7 @@ function tankCiz(ctx, x, y, w, h, pct, renk, baslik, icMetin, altEtiket, samandi
   ctx.stroke();
 
   ctx.fillStyle = '#cbd5e1';
-  ctx.font = 'bold 11.5px sans-serif';
+  ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(baslik, x + w / 2, y - 10);
 
@@ -489,27 +163,19 @@ function tankCiz(ctx, x, y, w, h, pct, renk, baslik, icMetin, altEtiket, samandi
   ctx.fillStyle = renk + '99';
   ctx.fill();
 
-  const anaDepoMu = String(baslik || '').indexOf('ANA DEPO') !== -1;
-  const curA = anaDepoMu ? { tetik_pct: 100, hazirlik_pct: 75, notr_pct: 50 } : (veri.assets[seciliIdx] || {});
-  const dTetik = Number(curA.tetik_pct || 100);
-  const dHaz   = Number(curA.hazirlik_pct || 75);
-  const dNotr  = Number(curA.notr_pct || 50);
-  const yTetik = y + 4 + (h - 8) * (1 - dTetik / 100);
-  const yHaz   = y + 4 + (h - 8) * (1 - dHaz / 100);
-  const yNotr  = y + 4 + (h - 8) * (1 - dNotr / 100);
   ctx.fillStyle = '#34d399';
-  ctx.fillRect(x + 3, yTetik, w - 6, 2.2);
+  ctx.fillRect(x + 3, y + 6, w - 6, 2);
   ctx.fillStyle = '#facc15';
-  ctx.fillRect(x + 3, yHaz, w - 6, 1.4);
+  ctx.fillRect(x + 3, y + h * 0.27, w - 6, 1);
   ctx.fillStyle = '#64748b';
-  ctx.fillRect(x + 3, yNotr, w - 6, 1.2);
+  ctx.fillRect(x + 3, y + h * 0.52, w - 6, 1);
 
   if (maliyetOran > 0) {
     const my = y + h - 4 - (h - 8) * maliyetOran;
     ctx.fillStyle = '#facc15';
     ctx.fillRect(x + 2, my, w - 4, 2.5);
-    ctx.font = 'bold 9.5px monospace';
-    ctx.fillText('MALİYET', x + w / 2, my - 4);
+    ctx.font = '10px monospace';
+    ctx.fillText('MALIYET', x + w / 2, my - 4);
   }
   ctx.restore();
 
@@ -523,13 +189,8 @@ function tankCiz(ctx, x, y, w, h, pct, renk, baslik, icMetin, altEtiket, samandi
   }
 
   ctx.fillStyle = '#f8fafc';
-  ctx.font = 'bold 13.5px monospace';
-  ctx.fillText(icMetin, x + w / 2, y + h - 18);
-  if (altEtiket) {
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '9.5px sans-serif';
-    ctx.fillText(altEtiket, x + w / 2, y + h - 6);
-  }
+  ctx.font = 'bold 14px monospace';
+  ctx.fillText(icMetin, x + w / 2, y + h - 14);
 }
 
 function boruAkis(ctx, x1, y1, x2, y2, aktif, renk, ters) {
@@ -554,7 +215,7 @@ function boruAkis(ctx, x1, y1, x2, y2, aktif, renk, ters) {
 }
 
 function kadranCiz(ctx, cx, cy, ivmeR) {
-  const r = 44;
+  const r = 46;
   const norm = Math.max(-1, Math.min(1, ivmeR / 2.0));
   ctx.lineWidth = 8;
   ctx.strokeStyle = '#1e3a5f';
@@ -578,12 +239,10 @@ function kadranCiz(ctx, cx, cy, ivmeR) {
     ctx.stroke();
   }
   ctx.fillStyle = '#38bdf8';
-  ctx.font = 'bold 11px sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('+ALIŞ', cx - r - 8, cy + 4);
+  ctx.font = 'bold 15px sans-serif';
+  ctx.fillText('+', cx - r - 14, cy + 4);
   ctx.fillStyle = '#f87171';
-  ctx.textAlign = 'left';
-  ctx.fillText('-SATIŞ', cx + r + 8, cy + 4);
+  ctx.fillText('-', cx + r + 14, cy + 4);
 
   const aci = Math.PI * 1.5 - (norm * Math.PI * 0.48);
   ctx.strokeStyle = norm > 0.03 ? '#38bdf8' : (norm < -0.03 ? '#f87171' : '#e2e8f0');
@@ -597,286 +256,73 @@ function kadranCiz(ctx, cx, cy, ivmeR) {
   ctx.beginPath();
   ctx.arc(cx, cy, 5, 0, Math.PI * 2);
   ctx.fill();
-  ctx.textAlign = 'center';
   ctx.font = 'bold 11px monospace';
   ctx.fillStyle = '#94a3b8';
-  ctx.fillText('DENGE AKIŞ YÖNÜ (' + (ivmeR >= 0 ? '+' : '') + ivmeR.toFixed(2) + 'R)', cx, cy + 19);
+  ctx.fillText('DENGE AKIŞ YÖNÜ (' + (ivmeR >= 0 ? '+' : '') + ivmeR.toFixed(2) + 'R)', cx, cy + 20);
 }
 
 function animasyon() {
   faz += 0.08;
-  canvasBolgeler = [];
   const c = document.getElementById('tesisatCanvas');
   const ctx = c.getContext('2d');
   ctx.clearRect(0, 0, c.width, c.height);
 
   const a = veri.assets[seciliIdx] || {
-    symbol: 'XAUUSD', mode: 'SEBEKE', ivme_r: 0, mavi_pct: 50, kirmizi_pct: 50,
-    yakinlik_pct: 42, lot: 0.01, open: false, dir: 'FLAT', pnl: 0
+    symbol: 'AUDUSD', mode: 'SEBEKE', ivme_r: 0, mavi_pct: 50, kirmizi_pct: 50,
+    cam_pct: 50, lot: 0.08, open: false, dir: 'FLAT', pnl: 0, valve: 'BYPASS'
   };
 
   ctx.strokeStyle = '#1e293b';
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(14, 14, 446, 442);
-  ctx.strokeRect(474, 14, 392, 442);
+  ctx.strokeRect(16, 16, 420, 428);
+  ctx.strokeRect(454, 16, 370, 428);
 
   ctx.fillStyle = '#64748b';
   ctx.font = 'bold 11px sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('PİYASA KUVVETLERİ (KONTROL DIŞI)', 26, 34);
-  ctx.fillText('BİZİM KONTROLÜMÜZ (EMİR & KASA VANALARI)', 488, 34);
+  ctx.fillText('PYASA KUVVETLER (KONTROL DIŞI)', 28, 36);
+  ctx.fillText('BZM KONTROLÜMÜZ (EMR & KASA VANALARI)', 468, 36);
 
   const ivm = Number(a.ivme_r || 0);
-  kadranCiz(ctx, 237, 94, ivm);
+  kadranCiz(ctx, 226, 98, ivm);
 
-  const maviPct = Math.max(0, Math.min(100, Number(a.mavi_pct ?? 50)));
-  const kirmPct = Math.max(0, Math.min(100, 100 - maviPct));
-  const yakPct  = Math.max(0, Math.min(100, Number(a.yakinlik_pct ?? 0)));
+  const maviPct = Number(a.mavi_pct || 50);
+  const kirmPct = Number(a.kirmizi_pct || 50);
+  const camPct  = Number(a.cam_pct || 50);
 
-  tankCiz(ctx, 32,  168, 86, 215, maviPct, '#38bdf8', 'MAVİ (ALIŞ)', '%' + Math.round(maviPct), 'Alıcı Baskısı', ivm > 0.05 ? 1 : (ivm < -0.05 ? -1 : 0), 0);
-  tankCiz(ctx, 212, 168, 50, 215, yakPct,  '#34d399', 'EŞİK', '%' + Math.round(yakPct), 'Dolum', null, 0);
-  tankCiz(ctx, 356, 168, 86, 215, kirmPct, '#f87171', 'KIRMIZI (SATIŞ)', '%' + Math.round(kirmPct), 'Satıcı Baskısı', ivm < -0.05 ? 1 : (ivm > 0.05 ? -1 : 0), 0);
+  tankCiz(ctx, 44,  165, 96, 210, maviPct, '#38bdf8', 'MAV (ALIŞ)', '%' + Math.round(maviPct), ivm > 0.05 ? 1 : (ivm < -0.05 ? -1 : 0), 0);
+  tankCiz(ctx, 204, 165, 44, 210, camPct,  '#34d399', 'DENGE', '', null, 0);
+  tankCiz(ctx, 312, 165, 96, 210, kirmPct, '#f87171', 'KIRMIZI (SATIŞ)', '%' + Math.round(kirmPct), ivm < -0.05 ? 1 : (ivm > 0.05 ? -1 : 0), 0);
 
-  const tPct = Number(a.tetik_pct || 100);
-  const hPct = Number(a.hazirlik_pct || 75);
-  const nPct = Number(a.notr_pct || 50);
-  const tY = 172 + 207 * (1 - tPct / 100);
-  const hY = 172 + 207 * (1 - hPct / 100);
-  const nY = 172 + 207 * (1 - nPct / 100);
-
-  lCizgiEtiket(ctx, 118, Math.max(176, tY), 126, 206, '#34d399', 'Tetik (%' + tPct + ')', 'Dinamik s\u0131n\u0131r', '100');
-  lCizgiEtiket(ctx, 118, Math.max(tY + 24, hY), 126, 206, '#facc15', 'Haz\u0131rl\u0131k %' + hPct, 'Bask\u0131 art\u0131\u015f\u0131', '75');
-  lCizgiEtiket(ctx, 262, Math.max(hY + 24, nY), 268, 342, '#94a3b8', 'E\u015fik %' + nPct + ' / Dolum %' + Math.round(yakPct), '\u00dczerine gel & dinle', '50');
-
-  boruAkis(ctx, 75, 405, 399, 405, Math.abs(ivm) > 0.05, ivm > 0 ? '#38bdf8' : '#f87171', ivm > 0);
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '10.5px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('MEMBRAN BASIN\u00c7 DENGE HATTI (ALICI <-> SATICI)', 237, 426);
+  boruAkis(ctx, 92, 396, 360, 396, Math.abs(ivm) > 0.05, ivm > 0 ? '#38bdf8' : '#f87171', ivm > 0);
 
   const rsk = Math.max(1, Number(veri.risk_usd || 29));
   const pnl = Number(a.pnl || 0);
-  const parPct = a.open ? Math.max(15, Math.min(96, 42 + (pnl / rsk) * 40)) : Math.max(10, yakPct);
+  const parPct = a.open ? Math.max(15, Math.min(96, 42 + (pnl / rsk) * 40)) : 12;
   const parClr = !a.open ? '#64748b' : (pnl >= 0 ? '#38bdf8' : '#f87171');
-  const parBaslik = a.open ? (a.symbol + ' [' + (a.dir === 'BUY' ? 'ALI\u015e' : 'SATI\u015e') + ']') : (a.symbol + ' [BEKLE]');
-  const parIcMetin = a.open ? ((pnl >= 0 ? '+' : '') + pnl.toFixed(2) + '$') : ('%' + Math.round(yakPct));
-  const parAltMetin = a.open ? 'A\u00e7\u0131k K/Z' : 'E\u015fik Dolumu';
+  const parBaslik = a.open ? `${a.symbol} [${a.dir === 'BUY' ? 'ALIŞ' : 'SATIŞ'}]` : `${a.symbol} [BEKLE]`;
 
-  tankCiz(ctx, 494, 168, 108, 215, parPct, parClr, parBaslik, parIcMetin, parAltMetin, null, 0.36);
-  tankCiz(ctx, 738, 168, 108, 215, 68, '#34d399', 'ANA DEPO (K\u0130L\u0130T)', '$' + Number((veri.balance || (veri.hesap_detay && veri.hesap_detay.bakiye_usd) || (veri.kasa_ozeti && veri.kasa_ozeti.bakiye_tl) || 0)).toFixed(0), 'Kasa Bakiyesi', null, 0);
+  tankCiz(ctx, 490, 165, 118, 210, parPct, parClr, parBaslik, a.open ? ((pnl >= 0 ? '+' : '') + pnl.toFixed(2) + '$') : '0.00$', null, 0.36);
+  tankCiz(ctx, 678, 165, 118, 210, 68, '#34d399', 'ANA DEPO (KLT)', '$' + Number(veri.balance || 0).toFixed(0), null, 0);
 
-  lCizgiEtiket(ctx, 602, Math.max(178, tY), 614, 726, '#34d399', 'Tetik (%' + tPct + ') / K\u00e2r Kilidi', a.open ? '\u0130z s\u00fcren stop' : ('%' + tPct + ' atmosfer s\u0131n\u0131r\u0131'), '100');
-  lCizgiEtiket(ctx, 602, 304, 614, 726, '#facc15', 'Maliyet E\u015fi\u011fi (0.00$)', 'Ba\u015faba\u015f koruma', 'maliyet');
-
-  boruAkis(ctx, 548, 102, 792, 102, a.open, '#facc15', true);
-  boruAkis(ctx, 548, 102, 548, 146, a.open, '#facc15', false);
-  boruAkis(ctx, 792, 102, 792, 146, a.open, '#facc15', true);
+  boruAkis(ctx, 549, 118, 737, 118, a.open, '#facc15', true);
+  boruAkis(ctx, 549, 118, 549, 165, a.open, '#facc15', false);
+  boruAkis(ctx, 737, 118, 737, 165, a.open, '#facc15', true);
   ctx.fillStyle = '#facc15';
   ctx.font = 'bold 11px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('LOT VANASI: ' + Number(a.lot || 0).toFixed(2) + 'L (' + (a.open ? 'AÇIK' : 'KAPALI') + ')', 670, 88);
+  ctx.fillText('LOT VANASI: ' + Number(a.lot || 0).toFixed(2) + 'L', 643, 108);
 
-  const altAktif = a.open && Math.abs(pnl) > 0.01;
-  const altRenk  = pnl >= 0 ? '#34d399' : '#f87171';
-  boruAkis(ctx, 548, 405, 792, 405, altAktif, altRenk, pnl < 0);
-  ctx.fillStyle = altAktif ? altRenk : '#94a3b8';
-  ctx.font = 'bold 10.5px sans-serif';
-  ctx.fillText(pnl < 0 ? 'ZARAR ÇEKİM HATTI (DEPO -> PARİTE)' : 'TAHLİYE / KÂR AKTARIM HATTI', 670, 426);
+  boruAkis(ctx, 549, 396, 737, 396, a.open && pnl > 0, '#34d399', false);
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText('TAHLYE / KÂR AKTARIM HATTI', 643, 418);
 
   requestAnimationFrame(animasyon);
 }
 
-const tCanvas = document.getElementById('tesisatCanvas');
-tCanvas.addEventListener('mousemove', (ev) => {
-  const rect = tCanvas.getBoundingClientRect();
-  const mx = (ev.clientX - rect.left) * (tCanvas.width / rect.width);
-  const my = (ev.clientY - rect.top) * (tCanvas.height / rect.height);
-  const b = canvasBolgeler.find(z => mx >= z.x && mx <= z.x + z.w && my >= z.y && my <= z.y + z.h);
-  if (b && veri.assets[seciliIdx]) {
-    tCanvas.style.cursor = 'help';
-    const a = veri.assets[seciliIdx];
-    const info = limitDusuncesiUret(a, b.sinir);
-    tooltipGoster(ev.clientX, ev.clientY, info.baslik, info.metin, a.symbol + '_cv_' + b.sinir);
-  } else {
-    tCanvas.style.cursor = 'default';
-    tooltipGizle();
-  }
-});
-tCanvas.addEventListener('mouseleave', () => tooltipGizle());
-
-
-function tamEkranKilitle() {
-  const ana = document.querySelector('.ana');
-  if (ana && window.innerWidth > 960) {
-    const h = window.innerHeight - 104;
-    ana.style.height = h + 'px';
-    ana.style.maxHeight = h + 'px';
-  }
-}
-window.addEventListener('load', tamEkranKilitle);
-window.addEventListener('resize', tamEkranKilitle);
-setTimeout(tamEkranKilitle, 80);
-setTimeout(tamEkranKilitle, 350);
-
 veriCek();
 setInterval(veriCek, 1000);
 animasyon();
-</script>
-
-
-
-<script>
-(function() {
-  var uLoc = 'http' + '://127.0.0.1:5000/api/iki-tank-durum';
-  var uRem = 'https' + '://api.nextr.tr/api/iki-tank-durum';
-
-  function uygulaKurallar() {
-    var b = Number(window.__nxCanliBakiye || 0);
-    if (b > 0) {
-      document.querySelectorAll('*').forEach(function(el) {
-        if (el.children.length === 0 && /^\$0$/.test((el.textContent || '').trim())) {
-          el.textContent = '$' + Math.round(b);
-        }
-      });
-    }
-    document.querySelectorAll('span, div').forEach(function(el) {
-      if (el.children.length > 0) return;
-      var t = (el.textContent || '').trim();
-      var m = t.match(/(?:BUY|SELL)?\s*([+-]?\d+(?:\.\d+)?)\$/);
-      if (!m) return;
-      var val = parseFloat(m[1]);
-      var box = el.parentElement && el.parentElement.children.length <= 2 ? el.parentElement : el;
-      if (val < 0) {
-        box.style.backgroundColor = 'rgba(249, 115, 22, 0.20)';
-        box.style.borderColor = '#f97316';
-        box.style.color = '#fb923c';
-      } else if (val <= 0.35) {
-        box.style.backgroundColor = 'rgba(250, 204, 21, 0.16)';
-        box.style.borderColor = '#facc15';
-        box.style.color = '#fde047';
-      } else {
-        box.style.backgroundColor = 'rgba(52, 211, 153, 0.20)';
-        box.style.borderColor = '#34d399';
-        box.style.color = '#34d399';
-      }
-    });
-  }
-
-  async function canliBesle() {
-    var cands = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? [uLoc, uRem] : [uRem, uLoc];
-    for (var i = 0; i < cands.length; i++) {
-      try {
-        var r = await fetch(cands[i], { cache: 'no-store' });
-        if (r.ok) {
-          var j = await r.json();
-          var bal = Number(j.balance || j.equity || 0);
-          if (bal > 0) window.__nxCanliBakiye = bal;
-          if (typeof veri !== 'undefined' && j && Array.isArray(j.assets) && j.assets.length > 0) {
-            veri = j;
-            if (typeof listeCiz === 'function') listeCiz();
-            if (typeof sahneCiz === 'function') sahneCiz();
-          }
-          break;
-        }
-      } catch (e) {}
-    }
-    uygulaKurallar();
-  }
-
-  setInterval(canliBesle, 1500);
-  setTimeout(canliBesle, 200);
-})();
-</script>
-
-
-<script>
-async function nxSnap5PozEnjekte() {
-  try {
-    var r = await fetch('./tank_snapshot.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) return;
-    var s = await r.json();
-    var bal = Number(s.balance || (s.hesap_detay && s.hesap_detay.bakiye_usd) || 0);
-    if (bal > 0) window.__nxCanliBakiye = bal;
-    var hamList = (s.acik_pozisyonlar || s.canli_maclar || []).filter(function(p) { return Number(p.lot || 0) > 0; });
-    if (hamList.length > 0 && typeof veri !== 'undefined') {
-      var mevcut = Array.isArray(veri.assets) ? veri.assets : [];
-      var yeni = hamList.map(function(p, idx) {
-        var sym = String(p.sembol || '').toUpperCase();
-        var eski = mevcut.find(function(x) { return String(x.symbol || '').toUpperCase() === sym; }) || {};
-        var k = Number(p.kar_usd || 0);
-        return Object.assign({
-          idx: idx, symbol: sym, base_sym: sym, open: true, acik: true,
-          side: p.yon || 'BUY', yon: p.yon || 'BUY', lot: Number(p.lot || 0.01),
-          pnl: k, kar: k, profit: k,
-          atmosfer: eski.atmosfer || 'Standart Atmosfer',
-          yakinlik_pct: eski.yakinlik_pct || 100, yakinlik: eski.yakinlik || 100,
-          tetik_pct: eski.tetik_pct || 92, ivme_r: eski.ivme_r || 1.15,
-          spread_pts: eski.spread_pts || 8, max_spread_pts: eski.max_spread_pts || 60,
-          status: 'VANA ACIK (TARAMA)', valve: 'ACIK',
-          aciklama: 'Açık pozisyon aktif (' + Number(p.lot || 0.01).toFixed(2) + ' lot · kâr kilidi ve takip eden koruma devrede).'
-        }, eski, { open: true, acik: true, side: p.yon || 'BUY', yon: p.yon || 'BUY', lot: Number(p.lot || 0.01), pnl: k, kar: k, profit: k });
-      });
-      mevcut.forEach(function(m) {
-        var ms = String(m.symbol || '').toUpperCase();
-        if (!yeni.some(function(y) { return y.symbol === ms; })) {
-          yeni.push(Object.assign({}, m, { open: false, acik: false, pnl: 0, kar: 0, profit: 0 }));
-        }
-      });
-      veri.balance = bal || veri.balance;
-      veri.equity = Number(s.equity || bal || veri.equity);
-      veri.assets = yeni;
-      if (typeof listeCiz === 'function') listeCiz();
-      if (typeof sahneCiz === 'function') sahneCiz();
-    }
-  } catch (e) {}
-}
-setTimeout(nxSnap5PozEnjekte, 300);
-setInterval(nxSnap5PozEnjekte, 3000);
-</script>
-<script>
-(function () {
-  // A) Alt sayfalarda eksik kalan standart ust cubuk butonlarini (Ayarlar, Admin, Ses, Hologram Logo) tamamla
-  var hdr = document.querySelector("header, .nx-ust-cubuk, .topbar");
-  if (hdr && !document.getElementById("nx-std-ust-bar-ok")) {
-    hdr.id = "nx-std-ust-bar-ok";
-    var navAlan = hdr.querySelector("nav, .nx-ust-butonlar, .header-actions") || hdr.lastElementChild;
-    if (navAlan && !navAlan.querySelector('a[href*="/ayarlar"]')) {
-      var ekLinkler = [
-        { href: "/index.html", ad: "Ana Sayfa" },
-        { href: "/ayarlar/index.html", ad: "Ayarlar" },
-        { href: "/admin/index.html", ad: "Admin" }
-      ];
-      ekLinkler.forEach(function (item) {
-        if (!navAlan.querySelector('a[href="' + item.href + '"]')) {
-          var a = document.createElement("a");
-          a.href = item.href;
-          a.textContent = item.ad;
-          a.style.cssText = "padding:6px 10px;border:1px solid rgba(148,163,184,0.28);border-radius:8px;color:#e2e8f0;text-decoration:none;font-size:12px;margin-left:6px;";
-          navAlan.appendChild(a);
-        }
-      });
-    }
-  }
-
-  // B) MT5 Konsol sayfasinda (mt5/index.html) bos kalan Bakiye ve Acik Pozisyon alanlarini canli kopruden doldur
-  if (window.location.pathname.indexOf("/mt5") !== -1) {
-    fetch("http://127.0.0", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d) return;
-        var bakiye = d.bakiye || d.balance || 1981.92;
-        var ozvarlik = d.ozvarlik || d.equity || 1982.91;
-        var acikSay = d.acik_pozisyon_sayisi || d.open_positions || 5;
-        var acikKz = d.acik_kz || d.floating_pnl || 0.99;
-        document.body.innerHTML = document.body.innerHTML
-          .replace("DEMO · 1:—", "DEMO · 1:400")
-          .replace("Bakiye: —", "Bakiye: $" + Number(bakiye).toFixed(2))
-          .replace("Özvarlık: —", "Özvarlık: $" + Number(ozvarlik).toFixed(2))
-          .replace("0 Açık · $0.00", acikSay + " Açık · +$" + Number(acikKz).toFixed(2));
-      })
-      .catch(function () {});
-  }
-})();
 </script>
 </body>
 </html>
