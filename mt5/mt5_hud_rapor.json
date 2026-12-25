@@ -1,10 +1,10 @@
 {
   "ok": true,
   "kaynak": "MT5_TSV_RAPOR",
-  "tick_zaman": "2026-12-25 15:07:08 TS",
-  "guncelleme_utc": "2026-12-25T12:07:08Z",
+  "tick_zaman": "2026-12-25 15:09:09 TS",
+  "guncelleme_utc": "2026-12-25T12:09:09Z",
   "tsv_sira": [
-    "# HEARTBEAT EPOCH_TS:1798200427 2026-12-25 15:07:07 | AMA50/400_MOD3_MUTABAKAT",
+    "# HEARTBEAT EPOCH_TS:1798200548 2026-12-25 15:09:08 | AMA50/400_MOD3_MUTABAKAT",
     "USTEC",
     "USDJPY",
     "DE40",
