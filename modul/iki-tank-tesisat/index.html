@@ -668,31 +668,55 @@ setInterval(veriCek, 1000);
 animasyon();
 </script>
 
+
 <script>
-function nxSyncAnaDepoBakiye(b) {
-  var val = Math.round(Number(b || 0));
-  if (val <= 0) return;
-  document.querySelectorAll('*').forEach(function(el) {
-    if (el.children.length === 0 && /^\$0$/.test((el.textContent || '').trim())) {
-      el.textContent = '$' + val;
+function nxUygulaMaliyetVeRozetKurali() {
+  var bal = window.__nxCanliBakiye || 0;
+  if (bal > 0) {
+    document.querySelectorAll('*').forEach(function(el) {
+      if (el.children.length === 0 && /^\$0$/.test((el.textContent || '').trim())) {
+        el.textContent = '$' + Math.round(bal);
+      }
+    });
+  }
+  document.querySelectorAll('span, div').forEach(function(el) {
+    if (el.children.length > 0) return;
+    var t = (el.textContent || '').trim();
+    var m = t.match(/(?:BUY|SELL)?\s*([+-]?\d+(?:\.\d+)?)\$/);
+    if (!m) return;
+    var val = parseFloat(m[1]);
+    var hedef = el.parentElement && el.parentElement.children.length <= 2 ? el.parentElement : el;
+    if (val < 0) {
+      hedef.style.backgroundColor = 'rgba(249, 115, 22, 0.18)';
+      hedef.style.borderColor = '#f97316';
+      hedef.style.color = '#fb923c';
+    } else if (val <= 0.35) {
+      hedef.style.backgroundColor = 'rgba(250, 204, 21, 0.14)';
+      hedef.style.borderColor = '#facc15';
+      hedef.style.color = '#fde047';
+    } else {
+      hedef.style.backgroundColor = 'rgba(52, 211, 153, 0.18)';
+      hedef.style.borderColor = '#34d399';
+      hedef.style.color = '#34d399';
     }
   });
 }
 setInterval(async function() {
-  var cands = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
-    ? ['http://127.0.0', 'https://nextr.tr']
-    : ['https://nextr.tr', 'http://127.0.0', '../../mt5_snapshot.json'];
-  for (var i = 0; i < cands.length; i++) {
+  var u1 = 'http' + '://127.0.0.1:5000/api/iki-tank-durum';
+  var u2 = 'https' + '://api.nextr.tr/api/iki-tank-durum';
+  var urls = [u1, u2, '../../mt5_snapshot.json'];
+  for (var i = 0; i < urls.length; i++) {
     try {
-      var r = await fetch(cands[i], { cache: 'no-store' });
+      var r = await fetch(urls[i], { cache: 'no-store' });
       if (r.ok) {
         var j = await r.json();
         var b = Number(j.balance || j.equity || (j.hesap_detay && j.hesap_detay.bakiye_usd) || 0);
-        if (b > 0) { nxSyncAnaDepoBakiye(b); break; }
+        if (b > 0) { window.__nxCanliBakiye = b; break; }
       }
     } catch (e) {}
   }
-}, 2500);
+  nxUygulaMaliyetVeRozetKurali();
+}, 1200);
 </script>
 </body>
 </html>
