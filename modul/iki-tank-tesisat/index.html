@@ -739,6 +739,7 @@ animasyon();
 })();
 </script>
 
+
 <script>
 async function nxSnap5PozEnjekte() {
   try {
@@ -747,21 +748,29 @@ async function nxSnap5PozEnjekte() {
     var s = await r.json();
     var bal = Number(s.balance || (s.hesap_detay && s.hesap_detay.bakiye_usd) || 0);
     if (bal > 0) window.__nxCanliBakiye = bal;
-    var list = s.acik_pozisyonlar || s.canli_maclar || [];
-    if (Array.isArray(list) && list.length > 0 && typeof veri !== 'undefined') {
+    var hamList = (s.acik_pozisyonlar || s.canli_maclar || []).filter(function(p) { return Number(p.lot || 0) > 0; });
+    if (hamList.length > 0 && typeof veri !== 'undefined') {
       var mevcut = Array.isArray(veri.assets) ? veri.assets : [];
-      var yeni = list.map(function(p, idx) {
-        var eski = mevcut.find(function(x) { return (x.symbol || '').toUpperCase() === (p.sembol || '').toUpperCase(); }) || {};
+      var yeni = hamList.map(function(p, idx) {
+        var sym = String(p.sembol || '').toUpperCase();
+        var eski = mevcut.find(function(x) { return String(x.symbol || '').toUpperCase() === sym; }) || {};
+        var k = Number(p.kar_usd || 0);
         return Object.assign({
-          idx: idx, symbol: p.sembol, base_sym: p.sembol, open: true,
-          side: p.yon, lot: p.lot, pnl: p.kar_usd, yakinlik_pct: eski.yakinlik_pct || 98,
-          tetik_pct: eski.tetik_pct || 92, ivme_r: eski.ivme_r || 1.25, spread_pts: eski.spread_pts || 8,
-          max_spread_pts: eski.max_spread_pts || 60, status: 'VANA ACIK (TARAMA)', valve: 'ACIK'
-        }, eski, { open: true, side: p.yon, lot: p.lot, pnl: p.kar_usd });
+          idx: idx, symbol: sym, base_sym: sym, open: true, acik: true,
+          side: p.yon || 'BUY', yon: p.yon || 'BUY', lot: Number(p.lot || 0.01),
+          pnl: k, kar: k, profit: k,
+          atmosfer: eski.atmosfer || 'Standart Atmosfer',
+          yakinlik_pct: eski.yakinlik_pct || 100, yakinlik: eski.yakinlik || 100,
+          tetik_pct: eski.tetik_pct || 92, ivme_r: eski.ivme_r || 1.15,
+          spread_pts: eski.spread_pts || 8, max_spread_pts: eski.max_spread_pts || 60,
+          status: 'VANA ACIK (TARAMA)', valve: 'ACIK',
+          aciklama: 'Açık pozisyon aktif (' + Number(p.lot || 0.01).toFixed(2) + ' lot · kâr kilidi ve takip eden koruma devrede).'
+        }, eski, { open: true, acik: true, side: p.yon || 'BUY', yon: p.yon || 'BUY', lot: Number(p.lot || 0.01), pnl: k, kar: k, profit: k });
       });
       mevcut.forEach(function(m) {
-        if (!yeni.some(function(y) { return (y.symbol || '').toUpperCase() === (m.symbol || '').toUpperCase(); })) {
-          yeni.push(Object.assign({}, m, { open: false, pnl: 0 }));
+        var ms = String(m.symbol || '').toUpperCase();
+        if (!yeni.some(function(y) { return y.symbol === ms; })) {
+          yeni.push(Object.assign({}, m, { open: false, acik: false, pnl: 0, kar: 0, profit: 0 }));
         }
       });
       veri.balance = bal || veri.balance;
@@ -772,7 +781,7 @@ async function nxSnap5PozEnjekte() {
     }
   } catch (e) {}
 }
-setTimeout(nxSnap5PozEnjekte, 400);
+setTimeout(nxSnap5PozEnjekte, 300);
 setInterval(nxSnap5PozEnjekte, 3000);
 </script>
 </body>
