@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-25T11:19:52Z",
+  "guncelleme_utc": "2026-12-25T11:25:42Z",
   "canli_maclar": [
     {
       "mac_kodu": "Bursa-A1-K3",
@@ -81,7 +81,7 @@
     },
     {
       "mac_kodu": "Bursa-A6-K8",
-      "mac": "6. Ayak • #9 LADY BRIDGERTON (Benter:%44.2 | AGF:%37)",
+      "mac": "6. Ayak • #9 LADY BRIDGERTON (Benter:%43.8 | AGF:%37)",
       "brans": "Bursa",
       "turnuva": "1200m Kum",
       "canli_mi": true,
@@ -89,9 +89,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 44.2,
+      "konsensus_p": 43.8,
       "piyasa_p": 37.0,
-      "ev_pct": 7.2,
+      "ev_pct": 6.8,
       "karar": "BANKO (TEK)"
     }
   ],
