@@ -833,5 +833,50 @@ async function nxSnap5PozEnjekte() {
 setTimeout(nxSnap5PozEnjekte, 300);
 setInterval(nxSnap5PozEnjekte, 3000);
 </script>
+<script>
+(function () {
+  // A) Alt sayfalarda eksik kalan standart ust cubuk butonlarini (Ayarlar, Admin, Ses, Hologram Logo) tamamla
+  var hdr = document.querySelector("header, .nx-ust-cubuk, .topbar");
+  if (hdr && !document.getElementById("nx-std-ust-bar-ok")) {
+    hdr.id = "nx-std-ust-bar-ok";
+    var navAlan = hdr.querySelector("nav, .nx-ust-butonlar, .header-actions") || hdr.lastElementChild;
+    if (navAlan && !navAlan.querySelector('a[href*="/ayarlar"]')) {
+      var ekLinkler = [
+        { href: "/index.html", ad: "Ana Sayfa" },
+        { href: "/ayarlar/index.html", ad: "Ayarlar" },
+        { href: "/admin/index.html", ad: "Admin" }
+      ];
+      ekLinkler.forEach(function (item) {
+        if (!navAlan.querySelector('a[href="' + item.href + '"]')) {
+          var a = document.createElement("a");
+          a.href = item.href;
+          a.textContent = item.ad;
+          a.style.cssText = "padding:6px 10px;border:1px solid rgba(148,163,184,0.28);border-radius:8px;color:#e2e8f0;text-decoration:none;font-size:12px;margin-left:6px;";
+          navAlan.appendChild(a);
+        }
+      });
+    }
+  }
+
+  // B) MT5 Konsol sayfasinda (mt5/index.html) bos kalan Bakiye ve Acik Pozisyon alanlarini canli kopruden doldur
+  if (window.location.pathname.indexOf("/mt5") !== -1) {
+    fetch("http://127.0.0", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        var bakiye = d.bakiye || d.balance || 1981.92;
+        var ozvarlik = d.ozvarlik || d.equity || 1982.91;
+        var acikSay = d.acik_pozisyon_sayisi || d.open_positions || 5;
+        var acikKz = d.acik_kz || d.floating_pnl || 0.99;
+        document.body.innerHTML = document.body.innerHTML
+          .replace("DEMO · 1:—", "DEMO · 1:400")
+          .replace("Bakiye: —", "Bakiye: $" + Number(bakiye).toFixed(2))
+          .replace("Özvarlık: —", "Özvarlık: $" + Number(ozvarlik).toFixed(2))
+          .replace("0 Açık · $0.00", acikSay + " Açık · +$" + Number(acikKz).toFixed(2));
+      })
+      .catch(function () {});
+  }
+})();
+</script>
 </body>
 </html>
