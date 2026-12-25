@@ -129,8 +129,8 @@ function atmosferKalibreEt(sym) {
 async function veriCek() {
   let j = null;
   const apiUrl = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-    ? '/api/iki-tank-durum'
-    : ('https://api.' + 'nextr.tr/api/iki-tank-durum');
+    ? '/api/mt5/public-hud-ozet'
+    : ('https://api.' + 'nextr.tr/api/mt5/public-hud-ozet');
   try {
     const r = await fetch(apiUrl, { cache: 'no-store' });
     if (r.ok) j = await r.json();
@@ -203,7 +203,7 @@ async function veriCek() {
     } else {
       seciliIdx = 0;
     }
-    const eBal = document.getElementById('k-bal'); if (eBal) eBal.textContent = '$' + Number(veri.balance || 0).toFixed(2);
+    const eBal = document.getElementById('k-bal'); if (eBal) eBal.textContent = '$' + Number((veri.balance || (veri.hesap_detay && veri.hesap_detay.bakiye_usd) || (veri.kasa_ozeti && veri.kasa_ozeti.bakiye_tl) || 0)).toFixed(2);
     const eEq  = document.getElementById('k-eq');  if (eEq)  eEq.textContent  = '$' + Number(veri.equity || 0).toFixed(2);
     const eRsk = document.getElementById('k-rsk'); if (eRsk) eRsk.textContent = '$' + Number(veri.risk_usd || 0).toFixed(2);
     listeCiz();
@@ -608,7 +608,7 @@ function animasyon() {
   const parAltMetin = a.open ? 'A\u00e7\u0131k K/Z' : 'E\u015fik Dolumu';
 
   tankCiz(ctx, 494, 168, 108, 215, parPct, parClr, parBaslik, parIcMetin, parAltMetin, null, 0.36);
-  tankCiz(ctx, 738, 168, 108, 215, 68, '#34d399', 'ANA DEPO (K\u0130L\u0130T)', '$' + Number(veri.balance || 0).toFixed(0), 'Kasa Bakiyesi', null, 0);
+  tankCiz(ctx, 738, 168, 108, 215, 68, '#34d399', 'ANA DEPO (K\u0130L\u0130T)', '$' + Number((veri.balance || (veri.hesap_detay && veri.hesap_detay.bakiye_usd) || (veri.kasa_ozeti && veri.kasa_ozeti.bakiye_tl) || 0)).toFixed(0), 'Kasa Bakiyesi', null, 0);
 
   lCizgiEtiket(ctx, 602, Math.max(178, tY), 614, 726, '#34d399', 'Tetik (%' + tPct + ') / K\u00e2r Kilidi', a.open ? '\u0130z s\u00fcren stop' : ('%' + tPct + ' atmosfer s\u0131n\u0131r\u0131'), '100');
   lCizgiEtiket(ctx, 602, 304, 614, 726, '#facc15', 'Maliyet E\u015fi\u011fi (0.00$)', 'Ba\u015faba\u015f koruma', 'maliyet');
