@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-25T11:52:52Z",
+  "guncelleme_utc": "2026-12-25T12:17:03Z",
   "canli_maclar": [
     {
       "mac_kodu": "Bursa-A1-K3",
@@ -21,7 +21,7 @@
     },
     {
       "mac_kodu": "Bursa-A2-K4",
-      "mac": "2. Ayak • #3 AHMOZE (Benter:%23.2 | AGF:%26), #2 ŞADİNİN GÜLÜ (Benter:%17.3 | AGF:%21), #1 KURUDUT (Benter:%17.1 | AGF:%16), #12 ZÜHAL YILDIZI (Benter:%14.4 | AGF:%15)",
+      "mac": "2. Ayak • #3 AHMOZE (Benter:%23.8 | AGF:%26), #1 KURUDUT (Benter:%17.7 | AGF:%16), #2 ŞADİNİN GÜLÜ (Benter:%16.0 | AGF:%21), #12 ZÜHAL YILDIZI (Benter:%14.6 | AGF:%15)",
       "brans": "Bursa",
       "turnuva": "1200m Kum",
       "canli_mi": true,
@@ -29,9 +29,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 23.2,
+      "konsensus_p": 23.8,
       "piyasa_p": 26.0,
-      "ev_pct": -2.8,
+      "ev_pct": -2.2,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
@@ -51,7 +51,7 @@
     },
     {
       "mac_kodu": "Bursa-A4-K6",
-      "mac": "4. Ayak • #8 ESDRAGON (Benter:%31.9 | AGF:%24), #7 ERAFŞAR (Benter:%21.1 | AGF:%21), #6 CANBULUT (Benter:%12.1 | AGF:%13)",
+      "mac": "4. Ayak • #8 ESDRAGON (Benter:%30.9 | AGF:%24), #7 ERAFŞAR (Benter:%20.7 | AGF:%21), #6 CANBULUT (Benter:%11.9 | AGF:%13)",
       "brans": "Bursa",
       "turnuva": "1200m Kum",
       "canli_mi": true,
@@ -59,14 +59,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 31.9,
+      "konsensus_p": 30.9,
       "piyasa_p": 24.0,
-      "ev_pct": 7.9,
+      "ev_pct": 6.9,
       "karar": "İKİLİ / GEÇİŞ"
     },
     {
       "mac_kodu": "Bursa-A5-K7",
-      "mac": "5. Ayak • #3 OLD GUARD (Benter:%65.6 | AGF:%57)",
+      "mac": "5. Ayak • #3 OLD GUARD (Benter:%66.2 | AGF:%57)",
       "brans": "Bursa",
       "turnuva": "1200m Kum",
       "canli_mi": true,
@@ -74,14 +74,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 65.6,
+      "konsensus_p": 66.2,
       "piyasa_p": 57.0,
-      "ev_pct": 8.6,
+      "ev_pct": 9.2,
       "karar": "BANKO (TEK)"
     },
     {
       "mac_kodu": "Bursa-A6-K8",
-      "mac": "6. Ayak • #9 LADY BRIDGERTON (Benter:%41.8 | AGF:%35)",
+      "mac": "6. Ayak • #9 LADY BRIDGERTON (Benter:%41.6 | AGF:%35)",
       "brans": "Bursa",
       "turnuva": "1200m Kum",
       "canli_mi": true,
@@ -89,9 +89,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 41.8,
+      "konsensus_p": 41.6,
       "piyasa_p": 35.0,
-      "ev_pct": 6.8,
+      "ev_pct": 6.6,
       "karar": "BANKO (TEK)"
     }
   ],
