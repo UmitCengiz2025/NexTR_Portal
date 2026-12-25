@@ -738,5 +738,42 @@ animasyon();
   setTimeout(canliBesle, 200);
 })();
 </script>
+
+<script>
+async function nxSnap5PozEnjekte() {
+  try {
+    var r = await fetch('../../mt5_snapshot.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    var s = await r.json();
+    var bal = Number(s.balance || (s.hesap_detay && s.hesap_detay.bakiye_usd) || 0);
+    if (bal > 0) window.__nxCanliBakiye = bal;
+    var list = s.acik_pozisyonlar || s.canli_maclar || [];
+    if (Array.isArray(list) && list.length > 0 && typeof veri !== 'undefined') {
+      var mevcut = Array.isArray(veri.assets) ? veri.assets : [];
+      var yeni = list.map(function(p, idx) {
+        var eski = mevcut.find(function(x) { return (x.symbol || '').toUpperCase() === (p.sembol || '').toUpperCase(); }) || {};
+        return Object.assign({
+          idx: idx, symbol: p.sembol, base_sym: p.sembol, open: true,
+          side: p.yon, lot: p.lot, pnl: p.kar_usd, yakinlik_pct: eski.yakinlik_pct || 98,
+          tetik_pct: eski.tetik_pct || 92, ivme_r: eski.ivme_r || 1.25, spread_pts: eski.spread_pts || 8,
+          max_spread_pts: eski.max_spread_pts || 60, status: 'VANA ACIK (TARAMA)', valve: 'ACIK'
+        }, eski, { open: true, side: p.yon, lot: p.lot, pnl: p.kar_usd });
+      });
+      mevcut.forEach(function(m) {
+        if (!yeni.some(function(y) { return (y.symbol || '').toUpperCase() === (m.symbol || '').toUpperCase(); })) {
+          yeni.push(Object.assign({}, m, { open: false, pnl: 0 }));
+        }
+      });
+      veri.balance = bal || veri.balance;
+      veri.equity = Number(s.equity || bal || veri.equity);
+      veri.assets = yeni;
+      if (typeof listeCiz === 'function') listeCiz();
+      if (typeof sahneCiz === 'function') sahneCiz();
+    }
+  } catch (e) {}
+}
+setTimeout(nxSnap5PozEnjekte, 400);
+setInterval(nxSnap5PozEnjekte, 3000);
+</script>
 </body>
 </html>
