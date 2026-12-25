@@ -145,7 +145,7 @@
           <span id="nxQrDurum" style="font-size:11.5px;color:var(--nx-muted);">Hazır</span>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-          <div id="nxQrSvgHost" style="min-width:120px;min-height:120px;border:1px solid var(--nx-border);border-radius:6px;padding:6px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555;">QR Hazır Değil</div>
+          <div id="nxQrSvgHost" style="min-width:120px;min-height:120px;border:1px solid var(--nx-border);border-radius:6px;padding:6px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555;"></div>
           <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;">
             <button type="button" class="nx-gk-bio-btn" id="nxQrUretBtn">Karekod Üret (60 sn)</button>
             <div style="display:flex;gap:6px;">
@@ -323,19 +323,7 @@
           } else {
             var qrText = d.onay_url || (window.location.origin + "/ayarlar/index.html?qr_approve=" + encodeURIComponent(d.challenge_id || ""));
             hEl.innerHTML = "";
-            if (!window.QRCode) {
-              await new Promise(function (res) {
-                var sc = document.createElement("script");
-                sc.src = "https://cloudflare.com";
-                sc.onload = res; sc.onerror = res;
-                document.head.appendChild(sc);
-              });
-            }
-            if (window.QRCode) {
-              new window.QRCode(hEl, { text: qrText, width: 112, height: 112 });
-            } else {
-              hEl.innerHTML = "<div style='font-size:10px;font-family:monospace;padding:6px;color:#0f172a;'>" + (d.challenge_id || "") + "</div>";
-            }
+            hEl.innerHTML = window.__nxCizInlineQrSvg(qrText);
           }
           document.getElementById("nxQrApproveKod").value = d.challenge_id || "";
           dEl.textContent = d.local_fallback ? "Hazır (60 sn · Yerel QR)" : "Hazır (60 sn)";
