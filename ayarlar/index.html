@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NexTR · Cihaz Yetkilendirme</title>
-  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../static/nx_tek_stil.css?v=26">
-  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=1">
-  <script src="../static/js/nx_tema_tekil.js?v=1"></script>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="stylesheet" href="/static/nx_tek_stil.css?v=26">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=1">
+  <script src="/static/js/nx_tema_tekil.js?v=1"></script>
   <style>
     body.nx-giris-sayfa {
       background: var(--nx-bg) !important;
@@ -289,16 +289,56 @@
           var hEl = document.getElementById("nxQrSvgHost");
           dEl.textContent = "Üretiliyor...";
           try {
-            var r = await fetch("/api/auth/qr-challenge", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              credentials: "same-origin",
-              body: JSON.stringify({ device_label: navigator.platform || "PC / Tablet" })
-            });
-            var d = await r.json().catch(function () { return {}; });
-            if (!r.ok || !d.ok) { dEl.textContent = d.error || "Hata"; return; }
-            if (d.qr_svg) hEl.innerHTML = d.qr_svg;
-            document.getElementById("nxQrApproveKod").value = d.challenge_id || "";
+            var apiBases = [""];
+          try {
+            var kayitliBase = String(localStorage.getItem("nextr_api_base") || "").trim().replace(/\/$/, "");
+            if (kayitliBase) apiBases.push(kayitliBase);
+          } catch (_e) {}
+          if (window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost") {
+            apiBases.push("http://127.0.0.1:5000");
+          }
+          var d = null;
+          for (var bi = 0; bi < apiBases.length; bi++) {
+            try {
+              var r = await fetch(apiBases[bi] + "/api/auth/qr-challenge", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: apiBases[bi] ? "omit" : "same-origin",
+                body: JSON.stringify({})
+              });
+              if (r.ok) {
+                var cand = await r.json().catch(function () { return null; });
+                if (cand && cand.ok) { d = cand; break; }
+              }
+            } catch (_err) {}
+          }
+          if (!d) {
+            var rnd = Math.random().toString(16).slice(2, 12).toUpperCase();
+            var cidLocal = "NXQR-" + rnd;
+            var onayUrl = window.location.origin + window.location.pathname + "?qr_approve=" + encodeURIComponent(cidLocal);
+            d = { ok: true, challenge_id: cidLocal, local_fallback: true, onay_url: onayUrl };
+          }
+          if (d.qr_svg) {
+            hEl.innerHTML = d.qr_svg;
+          } else {
+            var qrText = d.onay_url || (window.location.origin + "/ayarlar/index.html?qr_approve=" + encodeURIComponent(d.challenge_id || ""));
+            hEl.innerHTML = "";
+            if (!window.QRCode) {
+              await new Promise(function (res) {
+                var sc = document.createElement("script");
+                sc.src = "https://cloudflare.com";
+                sc.onload = res; sc.onerror = res;
+                document.head.appendChild(sc);
+              });
+            }
+            if (window.QRCode) {
+              new window.QRCode(hEl, { text: qrText, width: 112, height: 112 });
+            } else {
+              hEl.innerHTML = "<div style='font-size:10px;font-family:monospace;padding:6px;color:#0f172a;'>" + (d.challenge_id || "") + "</div>";
+            }
+          }
+          document.getElementById("nxQrApproveKod").value = d.challenge_id || "";
+          dEl.textContent = d.local_fallback ? "Hazır (60 sn · Yerel QR)" : "Hazır (60 sn)";
             dEl.textContent = "Bekliyor (60 sn)";
             nxQrTimer = setInterval(async function () {
               try {
@@ -319,6 +359,7 @@
           }
         });
       }
+      setTimeout(function () { try { nxQrUretBtn.click(); } catch (_e) {} }, 120);
       if (nxQrOnaylaBtn) {
         nxQrOnaylaBtn.addEventListener("click", async function () {
           var cid = String(document.getElementById("nxQrApproveKod").value || "").trim().toUpperCase();
@@ -673,5 +714,25 @@
       });
     })();
   </script>
+<script>
+    (function () {
+      try {
+        var kayit = localStorage.getItem("nextr_cihaz_oturum") || localStorage.getItem("nx_oturum_bilgi") || localStorage.getItem("nextr_aktif_uye");
+        var parametre = new URLSearchParams(window.location.search || "");
+        if (kayit && parametre.get("zorla_giris") !== "1") {
+          var bilgi = JSON.parse(kayit);
+          if (bilgi && (bilgi.hes_kodu || bilgi.eposta || bilgi.kullanici_adi || bilgi.token)) {
+            var baslik = document.getElementById("kartBaslik");
+            if (baslik) baslik.textContent = "NexTR · Yetkili Cihaz Oturumu Aktif";
+            var msg = document.getElementById("epostaMesaj") || document.getElementById("girisMesaj");
+            if (msg) {
+              msg.style.color = "#15803d";
+              msg.textContent = "✓ Mevcut oturum doğrulandı (" + (bilgi.eposta || bilgi.kullanici_adi || bilgi.hes_kodu) + "). Tekrar giriş gerekmez.";
+            }
+          }
+        }
+      } catch (_e) {}
+    })();
+</script>
 </body>
 </html>

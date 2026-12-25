@@ -2,9 +2,72 @@
   "ok": true,
   "modul": "iddaa",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-25T06:53:03Z",
+  "guncelleme_utc": "2026-12-25T07:34:28Z",
   "canli_maclar": [],
-  "aktif_kuponlar": [],
+  "aktif_kuponlar": [
+    {
+      "kupon_no": "OTONOM-1225-100417-1",
+      "olusturma_ts": 1798182257.1955335,
+      "tarih_str": "25.12.2026 10:04:17",
+      "kupon_tipi": "KADEME3_DENGELI",
+      "max_mbs": 2,
+      "mac_sayisi": 3,
+      "kopya_sayisi": 1,
+      "mbs_kural_ozeti": "3 Maç Kombine (MBS 2 Onaylı) • Tek Kupon Optimal Misli (₺50) • Tavan altında kupon çoğaltılmaz",
+      "toplam_oran": 2.59,
+      "birlesik_model_p": 0.1564,
+      "beklenen_ev_pct": -59.52,
+      "yatirilan_tl": 50.0,
+      "olasi_getiri_tl": 129.4,
+      "durum": "ACIK",
+      "net_kar_tl": 0.0,
+      "brier_skoru": null,
+      "cozum_zamani": null,
+      "sonuc_bildirildi": 0,
+      "secimler": [
+        {
+          "mac_kodu": "3478560",
+          "mac": "Kawkab Marrakech - FUS Rabat",
+          "turnuva": "Fas",
+          "brans": "Futbol",
+          "baslama_saati": "23:00",
+          "mbs": 2,
+          "market": "2.5 ALT",
+          "oran": 1.42,
+          "kalibre_p": 0.5372,
+          "durum": "ACIK",
+          "son_skor": ""
+        },
+        {
+          "mac_kodu": "3485760",
+          "mac": "AS Khroub - Beni Oulbane",
+          "turnuva": "Cezayir",
+          "brans": "Futbol",
+          "baslama_saati": "17:00",
+          "mbs": 2,
+          "market": "MS 1",
+          "oran": 1.35,
+          "kalibre_p": 0.5523,
+          "durum": "ACIK",
+          "son_skor": ""
+        },
+        {
+          "mac_kodu": "3452269",
+          "mac": "Al Shabab - Mjees",
+          "turnuva": "Umman",
+          "brans": "Futbol",
+          "baslama_saati": "15:45",
+          "mbs": 2,
+          "market": "2.5 ÜST",
+          "oran": 1.35,
+          "kalibre_p": 0.5272,
+          "durum": "ACIK",
+          "son_skor": ""
+        }
+      ],
+      "kupon_baslik": "İddaa · Futbol Kuponu"
+    }
+  ],
   "kupon_gecmisi": [
     {
       "kupon_no": "OTONOM-1224-153505-1",
@@ -1660,83 +1723,21 @@
         }
       ],
       "kupon_baslik": "İddaa · Futbol Kuponu"
-    },
-    {
-      "kupon_no": "OTONOM-1220-150620-1",
-      "olusturma_ts": 1797768380.9808297,
-      "tarih_str": "20.12.2026 15:06:20",
-      "kupon_tipi": "KADEME3_DENGELI",
-      "max_mbs": 3,
-      "mac_sayisi": 3,
-      "kopya_sayisi": 1,
-      "mbs_kural_ozeti": "3 Maç Kombine (MBS 3 Onaylı) • Tek Kupon Optimal Misli (₺50) • Tavan altında kupon çoğaltılmaz",
-      "toplam_oran": 5.48,
-      "birlesik_model_p": 0.1622,
-      "beklenen_ev_pct": -11.07,
-      "yatirilan_tl": 50.0,
-      "olasi_getiri_tl": 274.21,
-      "durum": "KAYBETTI",
-      "net_kar_tl": -50.0,
-      "brier_skoru": 0.2718,
-      "cozum_zamani": "20.12.2026 21:28",
-      "sonuc_bildirildi": 0,
-      "secimler": [
-        {
-          "mac_kodu": "3392608",
-          "mac": "Arsenal - Manchester United",
-          "turnuva": "Resmi İddaa • Futbol",
-          "brans": "Futbol",
-          "baslama_saati": "20.12 19:30",
-          "mbs": 1,
-          "market": "KG YOK",
-          "oran": 1.9,
-          "kalibre_p": 0.5213,
-          "durum": "KAYBETTI",
-          "son_skor": "3-2"
-        },
-        {
-          "mac_kodu": "3474656",
-          "mac": "Medeama SC - Bibiani Gold Stars FC",
-          "turnuva": "Resmi İddaa • Futbol",
-          "brans": "Futbol",
-          "baslama_saati": "20.12 18:00",
-          "mbs": 3,
-          "market": "2.5 ÜST",
-          "oran": 1.76,
-          "kalibre_p": 0.5444,
-          "durum": "ACIK",
-          "son_skor": ""
-        },
-        {
-          "mac_kodu": "3392287",
-          "mac": "Alaves - Elche",
-          "turnuva": "Resmi İddaa • Futbol",
-          "brans": "Futbol",
-          "baslama_saati": "20.12 20:30",
-          "mbs": 1,
-          "market": "MS 1",
-          "oran": 1.64,
-          "kalibre_p": 0.5714,
-          "durum": "ACIK",
-          "son_skor": ""
-        }
-      ],
-      "kupon_baslik": "İddaa · Futbol Kuponu"
     }
   ],
   "kasa_ozeti": {
     "hesap_sahibi": "NexTR.tr",
-    "bakiye_tl": 8110.19,
+    "bakiye_tl": 8060.19,
     "net_kar_tl": -1889.81,
-    "beklenen_kazanc_tl": 0,
-    "beklenen_getiri_tl": 0,
+    "beklenen_kazanc_tl": 79.4,
+    "beklenen_getiri_tl": 129.4,
     "sonuclanan_kazanc_tl": 428.79,
-    "sonuclanan_kayip_tl": -1000.0,
+    "sonuclanan_kayip_tl": -950.0,
     "sonuclanan_net_tl": -1889.81,
-    "acik_kupon_sayisi": 0,
-    "sonuclanan_sayisi": 30,
+    "acik_kupon_sayisi": 1,
+    "sonuclanan_sayisi": 29,
     "kazanan_sayisi": 8,
-    "kaybeden_sayisi": 20,
+    "kaybeden_sayisi": 19,
     "iade_sayisi": 2
   }
 }
