@@ -1,10 +1,10 @@
 {
   "ok": true,
   "kaynak": "MT5_TSV_RAPOR",
-  "tick_zaman": "2026-12-25 20:43:22 TS",
-  "guncelleme_utc": "2026-12-25T17:43:22Z",
+  "tick_zaman": "2026-12-25 20:45:12 TS",
+  "guncelleme_utc": "2026-12-25T17:45:12Z",
   "tsv_sira": [
-    "# HEARTBEAT EPOCH_TS:1798220589 2026-12-25 20:43:09 | AMA50/400_MOD3_MUTABAKAT",
+    "# HEARTBEAT EPOCH_TS:1798220710 2026-12-25 20:45:10 | AMA50/400_MOD3_MUTABAKAT",
     "USTEC",
     "USDJPY",
     "DE40",
@@ -190,7 +190,7 @@
       "karar": "ZIGZAG4H_BEKLE (BUY / EKSTREM_YOK) | SL:28706.14617 [PY:BEKLE|K:33.5|EV:+0.42|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
-        "Sinyal & Rejim (Ekstrem Dönüş): SELL · Dalga %1 henüz erken safhada (<%7); teyit için %7 eşiği beklenir. AMA400 uzaklığı 0.67× ATR (Eşik: 3.57×).",
+        "Sinyal & Rejim (Ekstrem Dönüş): SELL · Dalga %1 henüz erken safhada (<%7); teyit için %7 eşiği beklenir. AMA400 uzaklığı 3.84× ATR (Eşik: 3.78×).",
         "Getiri & Maliyet Kalkanı: EV=-51.3%; Spread/H4_ATR=%0.69 (Maks %5); 10G Swap/TP=%1.2 ($-0.08) (Maks %10); 5-katman geçidi bekliyor (SEANS_ENGEL_LIKIDITE_DISI (US100 | 02:17 TSI | Lon:23:17 NY:18:17)).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562, 12029231342, 12029231343, 12029232504)."
       ],
@@ -203,9 +203,9 @@
         "ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor)."
       ],
       "bekle_sesli_ozet": "USTEC şu an beklemede. Spread: 140.0 puan (Eşik: 550 puan — uygun). ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor).",
-      "ama400_son": 26822.126186,
-      "ama400_uzaklik_atr": 0.673,
-      "atr_esnek_carpan": 3.567,
+      "ama400_son": 27224.891315,
+      "ama400_uzaklik_atr": 3.844,
+      "atr_esnek_carpan": 3.783,
       "aktif_rejim": "EKSTREM_DONUS",
       "min_konsensus_pct": 7.0,
       "maks_faz_pct": 72.0,
@@ -247,7 +247,7 @@
       "karar": "BEKLE (Düşük Vol. Maden) | SL:0.0 [PY:BEKLE|K:2.0|EV:-0.50|REJ:FLAT (AMA50)|MIN:18|MAX:45]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
-        "Sinyal & Rejim (FLAT (AMA50)): BUY · Dalga %42 ile %18–%45 dinamik giriş bölgesinde. AMA400 uzaklığı 2.24× ATR (Eşik: 3.88×).",
+        "Sinyal & Rejim (FLAT (AMA50)): BUY · Dalga %42 ile %18–%45 dinamik giriş bölgesinde. AMA400 uzaklığı 1.01× ATR (Eşik: 3.63×).",
         "Getiri & Maliyet Kalkanı: EV=-21.2%; Spread/H4_ATR=%64.19 (Maks %5); 10G Swap/TP=%1.1 ($-1.01) (Maks %10); 5-katman geçidi bekliyor (SEANS_ENGEL_LIKIDITE_DISI (XAUUSD | 02:17 TSI | Lon:23:17 NY:18:17)).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562, 12029231342, 12029231343, 12029232504)."
       ],
@@ -259,9 +259,9 @@
         "Spread yüksek: 1644.0 puan (Eşik: 95 puan — giriş bekliyor)."
       ],
       "bekle_sesli_ozet": "XAUUSD şu an beklemede. Spread yüksek: 1644.0 puan (Eşik: 95 puan — giriş bekliyor).",
-      "ama400_son": 3687.759186,
-      "ama400_uzaklik_atr": 2.24,
-      "atr_esnek_carpan": 3.876,
+      "ama400_son": 3657.281027,
+      "ama400_uzaklik_atr": 1.011,
+      "atr_esnek_carpan": 3.628,
       "aktif_rejim": "FLAT (AMA50)",
       "min_konsensus_pct": 18.0,
       "maks_faz_pct": 45.0,
@@ -698,7 +698,7 @@
       "karar": "BEKLE (Negatif EV) | SL:7546.43 [PY:BEKLE|K:66.6|EV:-0.25|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
-        "Sinyal & Rejim (Ekstrem Dönüş): - · Dalga %1 henüz erken safhada (<%7); teyit için %7 eşiği beklenir. AMA400 uzaklığı 0.00× ATR (Eşik: 4.00×).",
+        "Sinyal & Rejim (Ekstrem Dönüş): - · Dalga %1 henüz erken safhada (<%7); teyit için %7 eşiği beklenir. AMA400 uzaklığı 6.93× ATR (Eşik: 3.83×).",
         "Getiri & Maliyet Kalkanı: EV=-74.3%; Spread/H4_ATR=%1.23 (Maks %5); 10G Swap/TP=%2.7 ($-0.03) (Maks %10); 5-katman geçidi bekliyor (Piyasa Takip Ediliyor).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562, 12029231342, 12029231343, 12029232504)."
       ],
@@ -711,9 +711,9 @@
         "ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor)."
       ],
       "bekle_sesli_ozet": "US500 şu an beklemede. Spread: 40.0 puan (Eşik: 70 puan — uygun). ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor).",
-      "ama400_son": 0.0,
-      "ama400_uzaklik_atr": 0.0,
-      "atr_esnek_carpan": 4.0,
+      "ama400_son": 7207.346297,
+      "ama400_uzaklik_atr": 6.926,
+      "atr_esnek_carpan": 3.825,
       "aktif_rejim": "EKSTREM_DONUS",
       "min_konsensus_pct": 7.0,
       "maks_faz_pct": 72.0,
@@ -869,7 +869,7 @@
       "karar": "BEKLE (Erken <%7) | SL:0.60609 [PY:BEKLE|K:6.0|EV:-0.27|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
-        "Sinyal & Rejim (Ekstrem Dönüş): - · Dalga %1 henüz erken safhada (<%7); teyit için %7 eşiği beklenir. AMA400 uzaklığı 0.00× ATR (Eşik: 4.00×).",
+        "Sinyal & Rejim (Ekstrem Dönüş): - · Dalga %1 henüz erken safhada (<%7); teyit için %7 eşiği beklenir. AMA400 uzaklığı 4.55× ATR (Eşik: 3.62×).",
         "Getiri & Maliyet Kalkanı: EV=-74.9%; Spread/H4_ATR=%24.94 (Maks %5); 10G Swap/TP=%0.0 ($+0.02) (Maks %10); 5-katman geçidi bekliyor (Piyasa Takip Ediliyor).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562, 12029231342, 12029231343, 12029232504)."
       ],
@@ -882,9 +882,9 @@
         "ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor)."
       ],
       "bekle_sesli_ozet": "CADCHF şu an beklemede. Spread: 33.0 puan (Eşik: 70 puan — uygun). ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor).",
-      "ama400_son": 0.0,
-      "ama400_uzaklik_atr": 0.0,
-      "atr_esnek_carpan": 4.0,
+      "ama400_son": 0.595444,
+      "ama400_uzaklik_atr": 4.547,
+      "atr_esnek_carpan": 3.618,
       "aktif_rejim": "EKSTREM_DONUS",
       "min_konsensus_pct": 7.0,
       "maks_faz_pct": 72.0,
@@ -926,7 +926,7 @@
       "karar": "BEKLE (Negatif EV) | SL:26707.71 [PY:BEKLE|K:61.0|EV:+0.01|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
-        "Sinyal & Rejim (Ekstrem Dönüş): BUY · Dalga %99 ilerlemiş (%72 üstü yorgun bölge); yeni giriş için düzeltme beklenir. AMA400 uzaklığı 1.41× ATR (Eşik: 4.01×).",
+        "Sinyal & Rejim (Ekstrem Dönüş): BUY · Dalga %99 ilerlemiş (%72 üstü yorgun bölge); yeni giriş için düzeltme beklenir. AMA400 uzaklığı 5.65× ATR (Eşik: 4.13×).",
         "Getiri & Maliyet Kalkanı: EV=-84.8%; Spread/H4_ATR=%0.99 (Maks %5); 10G Swap/TP=%1.5 ($-0.07) (Maks %10); 5-katman geçidi bekliyor (SEANS_ENGEL_LIKIDITE_DISI (DE40 | 02:17 TSI | Lon:23:17 NY:18:17)).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562, 12029231342, 12029231343, 12029232504)."
       ],
@@ -938,9 +938,9 @@
         "Spread: 120.0 puan (Eşik: 450 puan — uygun)."
       ],
       "bekle_sesli_ozet": "DE40 şu an beklemede. Spread: 120.0 puan (Eşik: 450 puan — uygun).",
-      "ama400_son": 25744.123828,
-      "ama400_uzaklik_atr": 1.409,
-      "atr_esnek_carpan": 4.011,
+      "ama400_son": 25599.311764,
+      "ama400_uzaklik_atr": 5.651,
+      "atr_esnek_carpan": 4.128,
       "aktif_rejim": "EKSTREM_DONUS",
       "min_konsensus_pct": 7.0,
       "maks_faz_pct": 72.0,
@@ -1324,7 +1324,7 @@
       "karar": "BEKLE (Erken <%18) | SL:0.0 [PY:BEKLE|K:5.6|EV:-0.40|REJ:FLAT (AMA400)|MIN:18|MAX:45]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
-        "Sinyal & Rejim (FLAT (AMA400)): - · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 0.00× ATR (Eşik: 4.00×).",
+        "Sinyal & Rejim (FLAT (AMA400)): - · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 2.81× ATR (Eşik: 3.63×).",
         "Getiri & Maliyet Kalkanı: EV=-80.9%; Spread/H4_ATR=%24.99 (Maks %5); 10G Swap/TP=%0.3 ($-0.02) (Maks %10); 5-katman geçidi bekliyor (Piyasa Takip Ediliyor).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562, 12029231342, 12029231343, 12029232504)."
       ],
@@ -1337,9 +1337,9 @@
         "ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor)."
       ],
       "bekle_sesli_ozet": "CHFJPY şu an beklemede. Spread yüksek: 97.0 puan (Eşik: 70 puan — giriş bekliyor). ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor).",
-      "ama400_son": 0.0,
-      "ama400_uzaklik_atr": 0.0,
-      "atr_esnek_carpan": 4.0,
+      "ama400_son": 188.724196,
+      "ama400_uzaklik_atr": 2.814,
+      "atr_esnek_carpan": 3.635,
       "aktif_rejim": "FLAT (AMA400)",
       "min_konsensus_pct": 18.0,
       "maks_faz_pct": 45.0,
@@ -1496,7 +1496,7 @@
       "karar": "BEKLE (Erken <%18) | SL:0.0 [PY:BEKLE|K:3.7|EV:-0.43|REJ:FLAT (AMA400)|MIN:18|MAX:45]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
-        "Sinyal & Rejim (FLAT (AMA400)): - · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 0.00× ATR (Eşik: 4.00×).",
+        "Sinyal & Rejim (FLAT (AMA400)): - · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 3.51× ATR (Eşik: 3.53×).",
         "Getiri & Maliyet Kalkanı: EV=-81.4%; Spread/H4_ATR=%4.56 (Maks %5); 10G Swap/TP=%1.1 ($-0.05) (Maks %10); 5-katman geçidi bekliyor (Piyasa Takip Ediliyor).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562, 12029231342, 12029231343, 12029232504)."
       ],
@@ -1509,9 +1509,9 @@
         "ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor)."
       ],
       "bekle_sesli_ozet": "CADJPY şu an beklemede. Spread: 10.0 puan (Eşik: 70 puan — uygun). ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor).",
-      "ama400_son": 0.0,
-      "ama400_uzaklik_atr": 0.0,
-      "atr_esnek_carpan": 4.0,
+      "ama400_son": 112.111686,
+      "ama400_uzaklik_atr": 3.508,
+      "atr_esnek_carpan": 3.53,
       "aktif_rejim": "FLAT (AMA400)",
       "min_konsensus_pct": 18.0,
       "maks_faz_pct": 45.0,
@@ -1896,7 +1896,7 @@
       "karar": "BEKLE (Erken <%18) | SL:0.0 [PY:BEKLE|K:1.0|EV:-0.46|REJ:FLAT (AMA50)|MIN:18|MAX:45]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
-        "Sinyal & Rejim (FLAT (AMA50)): - · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 0.00× ATR (Eşik: 4.00×).",
+        "Sinyal & Rejim (FLAT (AMA50)): - · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 1.42× ATR (Eşik: 4.09×).",
         "Getiri & Maliyet Kalkanı: EV=-81.4%; Spread/H4_ATR=%2.15 (Maks %5); 10G Swap/TP=%22.8 ($-0.41) (Maks %10); 5-katman geçidi bekliyor (Piyasa Takip Ediliyor).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12028638745, 12028764562, 12029231342, 12029231343, 12029232504)."
       ],
@@ -1909,9 +1909,9 @@
         "ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor)."
       ],
       "bekle_sesli_ozet": "UK100 şu an beklemede. Spread: 11.0 puan (Eşik: 70 puan — uygun). ZigZag 4H dalga başlangıcı: ilerleme %1.0 (<%12 eşiği altında teyit bekleniyor).",
-      "ama400_son": 0.0,
-      "ama400_uzaklik_atr": 0.0,
-      "atr_esnek_carpan": 4.0,
+      "ama400_son": 10307.59857,
+      "ama400_uzaklik_atr": 1.419,
+      "atr_esnek_carpan": 4.091,
       "aktif_rejim": "FLAT (AMA50)",
       "min_konsensus_pct": 18.0,
       "maks_faz_pct": 45.0,
