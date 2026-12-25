@@ -1,10 +1,10 @@
 {
   "ok": true,
   "kaynak": "MT5_TSV_RAPOR",
-  "tick_zaman": "2026-12-25 20:07:14 TS",
-  "guncelleme_utc": "2026-12-25T17:07:14Z",
+  "tick_zaman": "2026-12-25 20:37:30 TS",
+  "guncelleme_utc": "2026-12-25T17:37:30Z",
   "tsv_sira": [
-    "# HEARTBEAT EPOCH_TS:1798218432 2026-12-25 20:07:12 | AMA50/400_MOD3_MUTABAKAT",
+    "# HEARTBEAT EPOCH_TS:1798220245 2026-12-25 20:37:25 | AMA50/400_MOD3_MUTABAKAT",
     "USTEC",
     "USDJPY",
     "DE40",
@@ -40,7 +40,7 @@
     "GBPJPY"
   ],
   "makro_ozet": {
-    "takvim": "Kritik Takvim: 23.12 16:30 TSİ Kanada (CAD) GDP m/m (Beklenti: 0.2%) verisi izleniyor; veri saatinde ±30 dk otomatik koruma kalkanı devrede.",
+    "takvim": "🛡️ GECE & SWAP KALKANI AKTIF (20:30-01:30) - YENI ISLEM ACILISI DURDURULDU",
     "ai": "AI Piyasa Yorumu: Hafta boyunca CAD, JPY, USD paritelerinde yüksek oynaklık ve yön kırılımı bekleniyor; AMA(50/400) sinyallerinde spread kontrolü aktif."
   },
   "hesap_detay": {
