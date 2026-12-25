@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-25T12:54:31Z",
+  "guncelleme_utc": "2026-12-25T13:11:59Z",
   "canli_maclar": [
     {
       "mac_kodu": "Bursa-A1-K3",
@@ -51,7 +51,7 @@
     },
     {
       "mac_kodu": "Bursa-A4-K6",
-      "mac": "4. Ayak • #8 ESDRAGON (Benter:%31.5 | AGF:%24), #7 ERAFŞAR (Benter:%21.9 | AGF:%21), #6 CANBULUT (Benter:%12.7 | AGF:%13)",
+      "mac": "4. Ayak • #8 ESDRAGON (Benter:%33.2 | AGF:%24), #7 ERAFŞAR (Benter:%20.3 | AGF:%21), #6 CANBULUT (Benter:%11.7 | AGF:%13)",
       "brans": "Bursa",
       "turnuva": "1200m Kum",
       "canli_mi": true,
@@ -59,14 +59,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 31.5,
+      "konsensus_p": 33.2,
       "piyasa_p": 24.0,
-      "ev_pct": 7.5,
+      "ev_pct": 9.2,
       "karar": "İKİLİ / GEÇİŞ"
     },
     {
       "mac_kodu": "Bursa-A5-K7",
-      "mac": "5. Ayak • #3 OLD GUARD (Benter:%66.4 | AGF:%57)",
+      "mac": "5. Ayak • #3 OLD GUARD (Benter:%68.3 | AGF:%57)",
       "brans": "Bursa",
       "turnuva": "1200m Kum",
       "canli_mi": true,
@@ -74,14 +74,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 66.4,
+      "konsensus_p": 68.3,
       "piyasa_p": 57.0,
-      "ev_pct": 9.4,
+      "ev_pct": 11.3,
       "karar": "BANKO (TEK)"
     },
     {
       "mac_kodu": "Bursa-A6-K8",
-      "mac": "6. Ayak • #9 LADY BRIDGERTON (Benter:%39.6 | AGF:%35)",
+      "mac": "6. Ayak • #9 LADY BRIDGERTON (Benter:%42.0 | AGF:%35)",
       "brans": "Bursa",
       "turnuva": "1200m Kum",
       "canli_mi": true,
@@ -89,9 +89,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 39.6,
+      "konsensus_p": 42.0,
       "piyasa_p": 35.0,
-      "ev_pct": 4.6,
+      "ev_pct": 7.0,
       "karar": "BANKO (TEK)"
     }
   ],
