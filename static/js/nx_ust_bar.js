@@ -858,3 +858,17 @@ _altModulleriSiraliYukle();
   else syncSesBtn();
   setInterval(syncSesBtn, 1500);
 })(); /* nx-ses-btn-sync-v136 */
+
+
+;(function(){
+  function _nxBosCizgiGizle(){
+    document.querySelectorAll('#nxKonusanCizgi,.nx-konusan-cizgi,#nxSpeechLine,.nx-speech-line').forEach(function(el){
+      var t = (el.textContent || '').replace(/[|\s\u00a0]/g, '');
+      if (!t) { el.setAttribute('data-nx-konusan-cizgi', 'bos'); el.style.display = 'none'; }
+      else { el.removeAttribute('data-nx-konusan-cizgi'); el.style.display = ''; }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _nxBosCizgiGizle);
+  else _nxBosCizgiGizle();
+  setInterval(_nxBosCizgiGizle, 1200);
+})();
