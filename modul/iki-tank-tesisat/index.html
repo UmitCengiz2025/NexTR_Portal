@@ -667,5 +667,32 @@ veriCek();
 setInterval(veriCek, 1000);
 animasyon();
 </script>
+
+<script>
+function nxSyncAnaDepoBakiye(b) {
+  var val = Math.round(Number(b || 0));
+  if (val <= 0) return;
+  document.querySelectorAll('*').forEach(function(el) {
+    if (el.children.length === 0 && /^\$0$/.test((el.textContent || '').trim())) {
+      el.textContent = '$' + val;
+    }
+  });
+}
+setInterval(async function() {
+  var cands = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+    ? ['http://127.0.0', 'https://nextr.tr']
+    : ['https://nextr.tr', 'http://127.0.0', '../../mt5_snapshot.json'];
+  for (var i = 0; i < cands.length; i++) {
+    try {
+      var r = await fetch(cands[i], { cache: 'no-store' });
+      if (r.ok) {
+        var j = await r.json();
+        var b = Number(j.balance || j.equity || (j.hesap_detay && j.hesap_detay.bakiye_usd) || 0);
+        if (b > 0) { nxSyncAnaDepoBakiye(b); break; }
+      }
+    } catch (e) {}
+  }
+}, 2500);
+</script>
 </body>
 </html>
