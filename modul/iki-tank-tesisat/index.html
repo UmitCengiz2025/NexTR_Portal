@@ -42,9 +42,12 @@
     #nxTooltip b { color: #38bdf8; display: block; margin-bottom: 3px; font-size: 11.5px; }
     .geri-link { color: #38bdf8; text-decoration: none; font-size: 13px; border: 1px solid #26334d; padding: 5px 10px; border-radius: 6px; }
   </style>
+  <script src="../../config.js"></script>
+  <script src="../../static/js/nx_tema_tekil.js"></script>
+  <script src="../../static/js/nx_ust_bar.js" defer></script>
 </head>
 <body data-nx-baslik="İki Tank Tesisat · Canlı Hidrofor" data-nx-alt="Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası">
-  <header class="nx-a5-header" style="display:flex !important;visibility:visible !important;opacity:1 !important;z-index:20 !important;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(148,163,184,0.2);background:rgba(11,20,32,0.88);"><div style="display:flex;align-items:center;gap:12px;"><a href="/index.html" style="width:46px;height:46px;min-width:46px;flex-shrink:0;border-radius:50%;background:#141720;border:1.5px solid rgba(255,255,255,0.5);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><img src="/static/img/logo_aa.png" alt="NexTR" style="width:68%;height:68%;object-fit:contain;"></a><div><div style="font-weight:700;font-size:15px;color:#f8fafc;">İki Tank Tesisat · Canlı Hidrofor</div><div style="font-size:11.5px;color:#94a3b8;">Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası</div></div></div><div style="display:flex;align-items:center;gap:8px;"><a href="/mt5/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(56,189,248,0.4);color:#f8fafc;font-size:12px;font-weight:600;">← MT5 Konsol</a><a href="/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(148,163,184,0.35);color:#f8fafc;font-size:12px;font-weight:600;">Ana Sayfa</a><button id="ses-toggle" class="nx-a5-btn is-active" onclick="sesAcKapat()">🔊 Sesli Anlatım: AÇIK</button></div></header>
+  <header class="nx-a5-header" style="display:flex !important;visibility:visible !important;opacity:1 !important;z-index:20 !important;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(148,163,184,0.2);background:rgba(11,20,32,0.88);"><div style="display:flex;align-items:center;gap:12px;"><a href="/index.html" style="width:46px;height:46px;min-width:46px;flex-shrink:0;border-radius:50%;background:#141720;border:1.5px solid rgba(255,255,255,0.5);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><img src="../../static/img/logo_aa.png" alt="NexTR" style="width:68%;height:68%;object-fit:contain;"></a><div><div style="font-weight:700;font-size:15px;color:#f8fafc;">İki Tank Tesisat · Canlı Hidrofor</div><div style="font-size:11.5px;color:#94a3b8;">Tüm Broker &amp; 22 H4 Varlık · Membran Basınç &amp; Lot Vanası</div></div></div><div style="display:flex;align-items:center;gap:8px;"><a href="/mt5/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(56,189,248,0.4);color:#f8fafc;font-size:12px;font-weight:600;">← MT5 Konsol</a><a href="/index.html" style="text-decoration:none;padding:7px 12px;border-radius:8px;background:rgba(15,28,42,0.9);border:1px solid rgba(148,163,184,0.35);color:#f8fafc;font-size:12px;font-weight:600;">Ana Sayfa</a><button id="ses-toggle" class="nx-a5-btn is-active" onclick="sesAcKapat()">🔊 Ses</button></div></header>
   <div id="nxTooltip"></div>
   <div class="ana">
     <div class="kart">
@@ -73,7 +76,7 @@ let canvasBolgeler = [];
 function sesAcKapat() {
   sesAktif = !sesAktif;
   const b = document.getElementById('ses-toggle');
-  b.textContent = sesAktif ? '🔊 Sesli Anlatım: AÇIK' : '🔇 Sesli Anlatım: KAPALI';
+  b.textContent = sesAktif ? '🔊 Ses' : '🔇 Ses';
   b.className = sesAktif ? 'ses-btn' : 'ses-btn kapali';
   if (!sesAktif && window.speechSynthesis) window.speechSynthesis.cancel();
 }
@@ -669,54 +672,68 @@ animasyon();
 </script>
 
 
+
 <script>
-function nxUygulaMaliyetVeRozetKurali() {
-  var bal = window.__nxCanliBakiye || 0;
-  if (bal > 0) {
-    document.querySelectorAll('*').forEach(function(el) {
-      if (el.children.length === 0 && /^\$0$/.test((el.textContent || '').trim())) {
-        el.textContent = '$' + Math.round(bal);
+(function() {
+  var uLoc = 'http' + '://127.0.0.1:5000/api/iki-tank-durum';
+  var uRem = 'https' + '://api.nextr.tr/api/iki-tank-durum';
+
+  function uygulaKurallar() {
+    var b = Number(window.__nxCanliBakiye || 0);
+    if (b > 0) {
+      document.querySelectorAll('*').forEach(function(el) {
+        if (el.children.length === 0 && /^\$0$/.test((el.textContent || '').trim())) {
+          el.textContent = '$' + Math.round(b);
+        }
+      });
+    }
+    document.querySelectorAll('span, div').forEach(function(el) {
+      if (el.children.length > 0) return;
+      var t = (el.textContent || '').trim();
+      var m = t.match(/(?:BUY|SELL)?\s*([+-]?\d+(?:\.\d+)?)\$/);
+      if (!m) return;
+      var val = parseFloat(m[1]);
+      var box = el.parentElement && el.parentElement.children.length <= 2 ? el.parentElement : el;
+      if (val < 0) {
+        box.style.backgroundColor = 'rgba(249, 115, 22, 0.20)';
+        box.style.borderColor = '#f97316';
+        box.style.color = '#fb923c';
+      } else if (val <= 0.35) {
+        box.style.backgroundColor = 'rgba(250, 204, 21, 0.16)';
+        box.style.borderColor = '#facc15';
+        box.style.color = '#fde047';
+      } else {
+        box.style.backgroundColor = 'rgba(52, 211, 153, 0.20)';
+        box.style.borderColor = '#34d399';
+        box.style.color = '#34d399';
       }
     });
   }
-  document.querySelectorAll('span, div').forEach(function(el) {
-    if (el.children.length > 0) return;
-    var t = (el.textContent || '').trim();
-    var m = t.match(/(?:BUY|SELL)?\s*([+-]?\d+(?:\.\d+)?)\$/);
-    if (!m) return;
-    var val = parseFloat(m[1]);
-    var hedef = el.parentElement && el.parentElement.children.length <= 2 ? el.parentElement : el;
-    if (val < 0) {
-      hedef.style.backgroundColor = 'rgba(249, 115, 22, 0.18)';
-      hedef.style.borderColor = '#f97316';
-      hedef.style.color = '#fb923c';
-    } else if (val <= 0.35) {
-      hedef.style.backgroundColor = 'rgba(250, 204, 21, 0.14)';
-      hedef.style.borderColor = '#facc15';
-      hedef.style.color = '#fde047';
-    } else {
-      hedef.style.backgroundColor = 'rgba(52, 211, 153, 0.18)';
-      hedef.style.borderColor = '#34d399';
-      hedef.style.color = '#34d399';
+
+  async function canliBesle() {
+    var cands = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? [uLoc, uRem] : [uRem, uLoc];
+    for (var i = 0; i < cands.length; i++) {
+      try {
+        var r = await fetch(cands[i], { cache: 'no-store' });
+        if (r.ok) {
+          var j = await r.json();
+          var bal = Number(j.balance || j.equity || 0);
+          if (bal > 0) window.__nxCanliBakiye = bal;
+          if (typeof veri !== 'undefined' && j && Array.isArray(j.assets) && j.assets.length > 0) {
+            veri = j;
+            if (typeof listeCiz === 'function') listeCiz();
+            if (typeof sahneCiz === 'function') sahneCiz();
+          }
+          break;
+        }
+      } catch (e) {}
     }
-  });
-}
-setInterval(async function() {
-  var u1 = 'http' + '://127.0.0.1:5000/api/iki-tank-durum';
-  var u2 = 'https' + '://api.nextr.tr/api/iki-tank-durum';
-  var urls = [u1, u2, '../../mt5_snapshot.json'];
-  for (var i = 0; i < urls.length; i++) {
-    try {
-      var r = await fetch(urls[i], { cache: 'no-store' });
-      if (r.ok) {
-        var j = await r.json();
-        var b = Number(j.balance || j.equity || (j.hesap_detay && j.hesap_detay.bakiye_usd) || 0);
-        if (b > 0) { window.__nxCanliBakiye = b; break; }
-      }
-    } catch (e) {}
+    uygulaKurallar();
   }
-  nxUygulaMaliyetVeRozetKurali();
-}, 1200);
+
+  setInterval(canliBesle, 1500);
+  setTimeout(canliBesle, 200);
+})();
 </script>
 </body>
 </html>
