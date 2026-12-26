@@ -39,7 +39,7 @@
       <li><strong>Kendi WhatsApp Hesabınızda Tam Yalıtım:</strong> Lisans kiralayarak karekod ile bağladığınız WhatsApp hattı yalnızca size veya firmanıza özel izole kimlikle (<code>tenant_id</code>) çalışır. Kişisel ve kurumsal bilgileriniz başka hiçbir kişi veya firmayla paylaşılmaz.</li>
       <li><strong>Sunucuda Şifreli Saklama:</strong> Sistem kayıtları kişiye özel anahtarlarla şifrelenerek işlenir; sunucuya veya bilgisayara erişen üçüncü kişiler dahi verilerinizi okuyamaz.</li>
       <li><strong>WhatsApp Onay Kodu ile Erişim:</strong> Kasa raporları, hesap özeti ve hassas işlemlere erişimde yalnızca sizin WhatsApp hattınıza gönderilen <strong>6 haneli tek kullanımlık doğrulama kodu</strong> istenir.</li>
-      <li><strong>Aşamalı Veri Silme ("Beni Unut"):</strong> Sohbete yazılı olarak <code>HAFIZA SIFIRLA</code> veya <code>beni unut</code> yazdığınızda kayıtlı e-posta adresinize 6 haneli silme onay kodu gönderilir; kodu girdiğiniz anda tüm verileriniz kalıcı olarak silinir.</li>
+      <li><strong>Aşamalı Veri Silme ("Beni Unut"):</strong> Sohbete yazılı olarak <code>HAFIZA SIFIRLA</code> veya <code>beni unut</code> yazdığınızda kayıtlı WhatsApp numaranıza 6 haneli tek kullanımlık silme onay kodu gönderilir; kodu sohbete yazdığınız anda sohbet ve kişisel verileriniz kalıcı olarak silinir (yasal onay ve iptal kayıtları zaman damgalı ve Cihaz HES imzalı olarak saklanır).</li>
     </ul>
   </div>
 
@@ -94,6 +94,21 @@ function sekmeAc(i) {
   document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('aktif', idx === i));
   document.querySelectorAll('.panel').forEach((p, idx) => p.classList.toggle('aktif', idx === i));
 }
+
+function nxCihazHesUret() {
+  let h = localStorage.getItem('nx_cihaz_hes_v1');
+  if (!h) {
+    const rnd = Array.from(crypto.getRandomValues(new Uint8Array(6))).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    h = 'NXT-WEB-' + rnd.slice(0, 4) + '-' + rnd.slice(4, 8) + '-' + rnd.slice(8, 12);
+    localStorage.setItem('nx_cihaz_hes_v1', h);
+  }
+  return h;
+}
+async function nxMetinSha256(txt) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 async function apiPost(yol, body) {
   const kokler = ['', 'http://127.0.0.1:5000'];
   for (const k of kokler) {
@@ -111,7 +126,12 @@ async function lisansKur() {
     return;
   }
   out.textContent = 'zole şifreli hesap hazırlanıyor...';
+  const hesKodu = nxCihazHesUret();
+  const sozOzet = await nxMetinSha256(document.body.innerText.slice(0, 4000));
   const d = await apiPost('/api/wa/sekreter/self-servis-kayit', {
+    cihaz_hes_kodu: hesKodu,
+    zaman_damgasi_utc: new Date().toISOString(),
+    sozlesme_metin_sha256: sozOzet,
     kurum_adi: document.getElementById('kurum').value.trim(),
     yetkili_adi: document.getElementById('yetkili').value.trim(),
     telefon: document.getElementById('tel').value.trim(),
@@ -129,6 +149,8 @@ async function retIptalKodIste() {
 async function retIptalOnayla() {
   const out = document.getElementById('ret_sonuc');
   const d = await apiPost('/api/wa/sekreter/ret-iptal-onayla', {
+    cihaz_hes_kodu: nxCihazHesUret(),
+    zaman_damgasi_utc: new Date().toISOString(),
     telefon: document.getElementById('ret_tel').value.trim(),
     kod: document.getElementById('ret_kod').value.trim()
   });
