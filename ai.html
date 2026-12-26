@@ -257,6 +257,27 @@
       <button class="btn" style="background:#16a34a;" onclick="retIptalOnayla()">Kodu Doğrula ve RET Kaydını Kaldır</button>
       <div class="msg" id="ret_sonuc"></div>
     </div>
+    <h2 style="margin-top:20px;">stisna Listesi Yönetimi (Yetkili OTP &amp; Rehber Seçici)</h2>
+    <div class="kutu">
+      <p style="margin-top:0;">stisna listesine eklenen numaralara AI otomatik yanıt vermez, yalnızca size bildirim iletir (kişi mesaj başına <code>ai.</code> yazarsa yanıt alabilir). Gizlilik gereği liste yalnızca yetkili WhatsApp onay koduyla görüntülenir ve düzenlenir:</p>
+      <button class="btn" onclick="istisnaKodIste()">Yetkili WhatsApp Hattına 6 Haneli Yönetim Kodu Gönder</button>
+      <label style="margin-top:12px;">Yetkili WhatsApp Onay Kodu *</label>
+      <input id="ist_kod" inputmode="numeric" maxlength="6" placeholder="6 haneli onay kodu">
+      <button class="btn" style="background:#0f766e;" onclick="istisnaIslem('LISTELE')">Mevcut stisna Listesini Getir</button>
+
+      <label style="margin-top:14px;">Tek Numara Ekle veya Çıkar</label>
+      <input id="ist_tel" placeholder="Örn: 05551234567">
+      <input id="ist_ad" placeholder="Kişi Adı / Etiket (steğe Bağlı)" style="margin-top:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+        <button class="btn" style="background:#16a34a;" onclick="istisnaIslem('EKLE')">stisnaya Ekle</button>
+        <button class="btn" style="background:#dc2626;" onclick="istisnaIslem('SIL')">stisnadan Çıkar</button>
+      </div>
+
+      <label style="margin-top:16px;">Rehberden (.vcf) Seçerek Ekle (Sunucuya Yalnızca Seçilenler Gider)</label>
+      <input type="file" id="vcf_dosya" accept=".vcf,text/vcard" onchange="vcfOku(this)">
+      <div id="vcf_secim_alani" style="margin-top:8px;"></div>
+      <div class="msg" id="ist_sonuc"></div>
+    </div>
   </div>
 </div>
 <script>
@@ -326,6 +347,70 @@ async function retIptalOnayla() {
   });
   out.textContent = d.ok ? ('✓ ' + d.mesaj) : ('Uyarı: ' + (d.hata || 'Doğrulama başarısız.'));
 }
+
+let _vcfKisiler = [];
+function vcfOku(inp) {
+  const f = inp.files && inp.files[0];
+  const host = document.getElementById('vcf_secim_alani');
+  if (!f || !host) return;
+  const r = new FileReader();
+  r.onload = function() {
+    const kartlar = String(r.result || '').split(/BEGIN:VCARD/i).slice(1);
+    _vcfKisiler = [];
+    for (const k of kartlar) {
+      const fnM = k.match(/^FN[^:]*:(.+)$/im);
+      const telM = k.match(/^TEL[^:]*:(.+)$/im);
+      if (telM) {
+        const rakam = telM[1].replace(/\D/g, '').slice(-10);
+        if (rakam.length === 10) {
+          _vcfKisiler.push({ ad: (fnM ? fnM[1].trim() : 'Kişi'), telefon: '0' + rakam });
+        }
+      }
+    }
+    if (!_vcfKisiler.length) {
+      host.innerHTML = '<div class="msg">Dosyada geçerli telefon numarası bulunamadı.</div>';
+      return;
+    }
+    host.innerHTML = _vcfKisiler.slice(0, 120).map((x, idx) =>
+      '<label style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(148,163,184,.12);">' +
+      '<input type="checkbox" class="vcf-chk" value="' + idx + '"> <span><strong>' + x.ad.replace(/</g,'&lt;') + '</strong> (' + x.telefon + ')</span></label>'
+    ).join('') + '<button class="btn" style="background:#16a34a;" onclick="vcfSecilenleriEkle()">Seçilen Kişileri stisna Listesine Ekle</button>';
+  };
+  r.readAsText(f, 'utf-8');
+}
+async function istisnaKodIste() {
+  const out = document.getElementById('ist_sonuc');
+  out.textContent = 'Yetkili WhatsApp hattına 6 haneli kod gönderiliyor...';
+  const d = await apiPost('/api/wa/sekreter/istisna-kod', {});
+  out.textContent = d.ok ? '✓ 6 haneli yönetim kodu yetkili WhatsApp hattınıza gönderildi.' : ('Uyarı: ' + (d.hata || 'Kod gönderilemedi.'));
+}
+async function istisnaIslem(islem, topluKayitlar) {
+  const out = document.getElementById('ist_sonuc');
+  const d = await apiPost('/api/wa/sekreter/istisna-islem', {
+    islem: islem,
+    kod: document.getElementById('ist_kod').value.trim(),
+    telefon: document.getElementById('ist_tel').value.trim(),
+    ad_etiket: document.getElementById('ist_ad').value.trim(),
+    kayitlar: topluKayitlar || [],
+    cihaz_hes_kodu: nxCihazHesUret(),
+    zaman_damgasi_utc: new Date().toISOString()
+  });
+  if (!d.ok) {
+    out.textContent = 'Uyarı: ' + (d.hata || 'şlem başarısız.');
+    return;
+  }
+  const satirlar = (d.liste || []).map(x => '• ' + (x.ad ? x.ad + ' — ' : '') + x.telefon).join('\n');
+  out.textContent = '✓ ' + d.mesaj + (satirlar ? '\n\nKayıtlı stisna Listesi:\n' + satirlar : '\n(Liste şu an boş)');
+}
+function vcfSecilenleriEkle() {
+  const secili = Array.from(document.querySelectorAll('.vcf-chk:checked')).map(c => _vcfKisiler[Number(c.value)]).filter(Boolean);
+  if (!secili.length) {
+    document.getElementById('ist_sonuc').textContent = 'Lütfen rehberden en az bir kişi seçin.';
+    return;
+  }
+  istisnaIslem('EKLE', secili);
+}
+
 </script>
 </body>
 </html>
