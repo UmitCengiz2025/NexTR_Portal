@@ -5,32 +5,194 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NexTR AI Asistan · KVKK, Kullanım Kılavuzu, Lisans & RET İptal</title>
 <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
-<link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(ellipse at 18% 12%, rgba(20,184,166,.16), transparent 52%), #070d14; color: #f1f5f9; margin: 0; padding: 16px; line-height: 1.6; }
-  .wrap { max-width: 840px; margin: 0 auto; background: rgba(15,23,34,.82); backdrop-filter: blur(14px); border: 1px solid rgba(148,163,184,.2); border-radius: 16px; padding: 22px; }
-  .ust-logo { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid rgba(148,163,184,.18); }
-  .ust-logo img { width:40px; height:40px; border-radius:10px; }
-  .ust-logo a { color:#38bdf8; text-decoration:none; font-size:13px; font-weight:600; }
-  h1 { font-size: 20px; color: #38bdf8; margin: 0 0 12px 0; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 16px; }
-  .tab { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
-  .tab.aktif { background: #0284c7; color: #fff; border-color: #38bdf8; }
+  :root {
+    --nx-bg: #070d14;
+    --nx-card: rgba(15, 23, 34, 0.90);
+    --nx-sub: rgba(12, 20, 32, 0.95);
+    --nx-border: rgba(148, 163, 184, 0.18);
+    --nx-text: #f8fafc;
+    --nx-body: #e2e8f0;
+    --nx-accent: #38bdf8;
+    --nx-green: #22c55e;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html {
+    font-family: 'Roboto', 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background:
+      radial-gradient(ellipse at 15% 8%, rgba(20, 184, 166, 0.14) 0%, transparent 50%),
+      var(--nx-bg);
+    color: var(--nx-body);
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    font-size: clamp(15.5px, 0.4vw + 14.8px, 17px);
+    line-height: 1.68;
+    letter-spacing: -0.011em;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: max(12px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom)) 14px;
+  }
+  @media (min-width: 768px) {
+    body { padding: 20px 16px; }
+    .wrap {
+      background: var(--nx-card);
+      border: 1px solid var(--nx-border);
+      border-radius: 18px;
+      padding: 26px 28px;
+    }
+  }
+  .ust-logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--nx-border);
+  }
+  .ust-logo img { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; }
+  .ust-logo a {
+    color: var(--nx-accent);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  h1 {
+    font-size: clamp(19px, 0.8vw + 17.5px, 22px);
+    font-weight: 600;
+    color: var(--nx-accent);
+    margin: 0 0 14px 0;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--nx-border);
+  }
+  @media (min-width: 680px) {
+    .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .tab {
+    background: var(--nx-sub);
+    color: var(--nx-body);
+    border: 1px solid var(--nx-border);
+    min-height: 46px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .tab.aktif { background: #0284c7; color: #ffffff; border-color: var(--nx-accent); }
   .panel { display: none; }
   .panel.aktif { display: block; }
-  h2 { font-size: 16px; color: #22c55e; margin: 14px 0 8px 0; }
-  p, li { font-size: 14px; color: #cbd5e1; }
-  code { background: #0f172a; color: #fbbf24; padding: 2px 6px; border-radius: 5px; font-size: 13px; }
-  .kutu { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-top: 10px; }
-  label { display: block; font-size: 12.5px; color: #94a3b8; margin: 8px 0 4px 0; }
-  input { width: 100%; box-sizing: border-box; background: #1e293b; border: 1px solid #475569; color: #fff; padding: 9px 10px; border-radius: 8px; font-size: 13.5px; }
-  button.btn { margin-top: 12px; background: #0284c7; color: #fff; border: none; padding: 10px 15px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; }
-  .msg { margin-top: 10px; font-size: 13px; color: #38bdf8; white-space: pre-wrap; }
+  h2 {
+    font-size: clamp(17.5px, 0.5vw + 16.5px, 19.5px);
+    font-weight: 600;
+    color: var(--nx-green);
+    margin: 6px 0 12px 0;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li {
+    background: rgba(15, 23, 34, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  p, li {
+    font-size: clamp(15.5px, 0.4vw + 14.8px, 17px);
+    line-height: 1.68;
+    letter-spacing: -0.011em;
+    color: var(--nx-body);
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-wrap: pretty;
+  }
+  li strong { color: var(--nx-text); font-weight: 600; }
+  code {
+    background: #020617;
+    color: #fbbf24;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    hyphens: none;
+  }
+  .kutu {
+    background: var(--nx-sub);
+    border: 1px solid var(--nx-border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 8px;
+  }
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #cbd5e1;
+    margin: 12px 0 6px 0;
+    text-align: left;
+  }
+  input[type="text"], input[type="email"], input:not([type="checkbox"]) {
+    width: 100%;
+    min-height: 48px;
+    background: #0b1322;
+    border: 1px solid #475569;
+    color: #ffffff;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+  input[type="checkbox"] { width: 19px; height: 19px; vertical-align: middle; margin-right: 8px; }
+  button.btn {
+    margin-top: 14px;
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    min-height: 50px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 15.5px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+  }
+  .msg {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--nx-accent);
+    white-space: pre-wrap;
+    text-align: left;
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="ust-logo"><div style="display:flex;align-items:center;gap:12px;"><img src="/static/img/logo_aa.png" alt="NexTR Logo"><div><div style="font-weight:700;color:#f8fafc;font-size:15px;">NexTR · Dijital Ekosistem Platformu</div><div style="font-size:12px;color:#94a3b8;">Tek Standart Kasa A5 Mimari · Yapay Zekâ Asistanı</div></div></div><a href="/">← Ana Portal</a></div>
+  <div class="ust-logo"><div style="display:flex;align-items:center;gap:12px;"><img src="/static/img/logo_aa.png" alt="NexTR Logo"><div><div style="font-weight:700;color:#f8fafc;font-size:15px;">NexTR · Dijital Ekosistem Platformu</div><div style="font-size:12px;color:#94a3b8;">Tek Standart Kasa A5 Mimari · Yapay Zekâ Asistanı</div></div></div><a href="/">← Ana Sayfa</a></div>
   <h1>NexTR AI Asistan · Güvenlik, Kılavuz, Lisans & RET Yönetimi</h1>
   <div class="tabs">
     <button class="tab aktif" onclick="sekmeAc(0)">1. KVKK & Şifreli Güvenlik</button>
