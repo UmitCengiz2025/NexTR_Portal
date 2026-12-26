@@ -1,10 +1,10 @@
 {
   "ok": true,
   "kaynak": "MT5_TSV_RAPOR",
-  "tick_zaman": "2026-12-27 00:07:09 TS",
-  "guncelleme_utc": "2026-12-26T21:07:09Z",
+  "tick_zaman": "2026-12-27 00:09:06 TS",
+  "guncelleme_utc": "2026-12-26T21:09:06Z",
   "tsv_sira": [
-    "# HEARTBEAT EPOCH_TS:1798319228 2026-12-27 00:07:08 | AMA50/400_MOD3_MUTABAKAT",
+    "# HEARTBEAT EPOCH_TS:1798319346 2026-12-27 00:09:06 | AMA50/400_MOD3_MUTABAKAT",
     "USDJPY",
     "DE40",
     "USTEC",
@@ -131,7 +131,7 @@
       "anlik_net_usd": 0.0,
       "hayalet_sl": 0.0,
       "hayalet_tp": 0.0,
-      "karar": "CUMA_KAPANIS_3S_ENGEL (2026-12-26 16:07 ET) | SL:162.667 [PY:BEKLE|K:16.7|EV:+0.18|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
+      "karar": "CUMA_KAPANIS_3S_ENGEL (2026-12-26 16:09 ET) | SL:162.667 [PY:BEKLE|K:16.7|EV:+0.18|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
         "Sinyal & Rejim (Ekstrem Dönüş): BUY · Dalga %67 ile %7–%72 dinamik giriş bölgesinde. AMA400 uzaklığı 4.90× ATR (Eşik: 3.58×).",
