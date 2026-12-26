@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NexTR AI Asistan · KVKK, Kullanım Kılavuzu, Lisans & RET ptal</title>
+<title>NexTR AI Asistan · KVKK, Kullanım Kılavuzu, Lisans & RET İptal</title>
+<link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+<link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; background: #0b1120; color: #f1f5f9; margin: 0; padding: 16px; line-height: 1.6; }
-  .wrap { max-width: 820px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 20px; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(ellipse at 18% 12%, rgba(20,184,166,.16), transparent 52%), #070d14; color: #f1f5f9; margin: 0; padding: 16px; line-height: 1.6; }
+  .wrap { max-width: 840px; margin: 0 auto; background: rgba(15,23,34,.82); backdrop-filter: blur(14px); border: 1px solid rgba(148,163,184,.2); border-radius: 16px; padding: 22px; }
+  .ust-logo { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid rgba(148,163,184,.18); }
+  .ust-logo img { width:40px; height:40px; border-radius:10px; }
+  .ust-logo a { color:#38bdf8; text-decoration:none; font-size:13px; font-weight:600; }
   h1 { font-size: 20px; color: #38bdf8; margin: 0 0 12px 0; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 16px; }
   .tab { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
@@ -25,12 +30,13 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="ust-logo"><div style="display:flex;align-items:center;gap:12px;"><img src="/static/img/logo_aa.png" alt="NexTR Logo"><div><div style="font-weight:700;color:#f8fafc;font-size:15px;">NexTR · Dijital Ekosistem Platformu</div><div style="font-size:12px;color:#94a3b8;">Tek Standart Kasa A5 Mimari · Yapay Zekâ Asistanı</div></div></div><a href="/">← Ana Portal</a></div>
   <h1>NexTR AI Asistan · Güvenlik, Kılavuz, Lisans & RET Yönetimi</h1>
   <div class="tabs">
     <button class="tab aktif" onclick="sekmeAc(0)">1. KVKK & Şifreli Güvenlik</button>
     <button class="tab" onclick="sekmeAc(1)">2. Kullanım Kılavuzu & Komutlar</button>
     <button class="tab" onclick="sekmeAc(2)">3. Lisans Kiralama & QR Kurulum</button>
-    <button class="tab" onclick="sekmeAc(3)">4. RET & RET ptal Doğrulama</button>
+    <button class="tab" onclick="sekmeAc(3)">4. RET & RET İptal Doğrulama</button>
   </div>
 
   <div class="panel aktif" id="p0">
@@ -40,11 +46,13 @@
       <li><strong>Sunucuda Şifreli Saklama:</strong> Sistem kayıtları kişiye özel anahtarlarla şifrelenerek işlenir; sunucuya veya bilgisayara erişen üçüncü kişiler dahi verilerinizi okuyamaz.</li>
       <li><strong>WhatsApp Onay Kodu ile Erişim:</strong> Kasa raporları, hesap özeti ve hassas işlemlere erişimde yalnızca sizin WhatsApp hattınıza gönderilen <strong>6 haneli tek kullanımlık doğrulama kodu</strong> istenir.</li>
       <li><strong>Aşamalı Veri Silme ("Beni Unut"):</strong> Sohbete yazılı olarak <code>HAFIZA SIFIRLA</code> veya <code>beni unut</code> yazdığınızda kayıtlı WhatsApp numaranıza 6 haneli tek kullanımlık silme onay kodu gönderilir; kodu sohbete yazdığınız anda sohbet ve kişisel verileriniz kalıcı olarak silinir (yasal onay ve iptal kayıtları zaman damgalı ve Cihaz HES imzalı olarak saklanır).</li>
+      <li><strong>İmzalı Yasal Kanıt &amp; 5651 Uyumu:</strong> Sözleşme onayları, <code>RET</code> / <code>RET İptal</code> ve <code>HAFIZA SIFIRLA</code> işlemleri; Cihaz HES kodu, UTC/TSİ zaman damgası ve WhatsApp numarası ile HMAC zincirli olarak kaydedilir.</li>
+      <li><strong>Güvenlik &amp; Kötüye Kullanım Sınırı:</strong> Hakaret, tehdit veya yanıltıcı itham içeren mesajlarda görüşme otomatik sonlandırılır ve yasal ispat kaydı korunur.</li>
     </ul>
   </div>
 
   <div class="panel" id="p1">
-    <h2>Yetenekler, şlevler & Basit Komut Rehberi</h2>
+    <h2>Yetenekler, İşlevler & Basit Komut Rehberi</h2>
     <ul>
       <li><strong>Akıllı Sekreter & Randevu:</strong> Sesli veya yazılı randevu taleplerini anlar, geçmiş saatleri eler, takvime kaydeder ve e-posta adresinize 15 dk önceden sesli alarmlı <code>.ics</code> takvim davetiyesi gönderir.</li>
       <li><strong>Satış & Müşteri Danışmanı:</strong> Firmanızın ürün ve hizmet bilgilerine göre müşterilerinize öneri ve teklif sunar; bilmediği konularda uydurmadan yetkiliye aktarır.</li>
@@ -64,24 +72,24 @@
       <input id="yetkili" placeholder="Adınız Soyadınız">
       <label>WhatsApp Telefon Numarası *</label>
       <input id="tel" placeholder="Örn: 05551234567">
-      <label>E-posta Adresi (Takvim .ics & KVKK Silme Onayları çin) *</label>
+      <label>E-posta Adresi (Takvim .ics & KVKK Silme Onayları İçin) *</label>
       <input id="eposta" type="email" placeholder="ornek@gmail.com">
-      <label>Web Siteniz (steğe Bağlı — Asistan Otomatik Öğrenir)</label>
+      <label>Web Siteniz (İsteğe Bağlı — Asistan Otomatik Öğrenir)</label>
       <input id="weburl" placeholder="https://siteniz.com">
       <label><input type="checkbox" id="onay1" style="width:auto;margin-right:6px;"> KVKK Aydınlatma Metnini ve verilerimin şifreli izole tutulmasını onaylıyorum.</label>
       <label><input type="checkbox" id="onay2" style="width:auto;margin-right:6px;"> Kullanım Koşullarını ve bağlayıcı işlemlerde yetkili onayı kuralını kabul ediyorum.</label>
-      <button class="btn" onclick="lisansKur()">zole Asistan Oluştur & Karekod Bağlantısını Aç</button>
+      <button class="btn" onclick="lisansKur()">İzole Asistan Oluştur & Karekod Bağlantısını Aç</button>
       <div class="msg" id="lisans_sonuc"></div>
     </div>
   </div>
 
   <div class="panel" id="p3">
-    <h2>Bildirim ptali (RET) & RET ptal Doğrulama</h2>
+    <h2>Bildirim İptali (RET) & RET İptal Doğrulama</h2>
     <div class="kutu">
       <p style="margin-top:0;">Otomatik mesajları durdurmak için sohbete <code>RET</code> yazmanız yeterlidir. Daha sonra fikrinizi değiştirip asistanı yeniden açmak için WhatsApp numaranıza 6 haneli doğrulama kodu isteyebilirsiniz:</p>
       <label>WhatsApp Telefon Numaranız *</label>
       <input id="ret_tel" placeholder="Örn: 05551234567">
-      <button class="btn" onclick="retIptalKodIste()">WhatsApp Hattıma RET ptal Onay Kodu Gönder</button>
+      <button class="btn" onclick="retIptalKodIste()">WhatsApp Hattıma RET İptal Onay Kodu Gönder</button>
       <label style="margin-top:12px;">WhatsApp'a Gelen 6 Haneli Onay Kodu</label>
       <input id="ret_kod" placeholder="6 haneli kodu girin">
       <button class="btn" style="background:#16a34a;" onclick="retIptalOnayla()">Kodu Doğrula ve RET Kaydını Kaldır</button>
@@ -125,7 +133,7 @@ async function lisansKur() {
     out.textContent = 'Lütfen her iki KVKK ve Kullanım Koşulları onay kutusunu işaretleyin.';
     return;
   }
-  out.textContent = 'zole şifreli hesap hazırlanıyor...';
+  out.textContent = 'İzole şifreli hesap hazırlanıyor...';
   const hesKodu = nxCihazHesUret();
   const sozOzet = await nxMetinSha256(document.body.innerText.slice(0, 4000));
   const d = await apiPost('/api/wa/sekreter/self-servis-kayit', {
@@ -138,7 +146,7 @@ async function lisansKur() {
     eposta: document.getElementById('eposta').value.trim(),
     web_url: document.getElementById('weburl').value.trim()
   });
-  out.textContent = d.ok ? ('✓ ' + d.mesaj + '\nşletme Kodu: ' + d.tenant_id + '\nWhatsApp Karekod Ekranı: ' + d.qr_url) : ('Uyarı: ' + (d.hata || 'Hata oluştu.'));
+  out.textContent = d.ok ? ('✓ ' + d.mesaj + '\nİşletme Kodu: ' + d.tenant_id + '\nWhatsApp Karekod Ekranı: ' + d.qr_url) : ('Uyarı: ' + (d.hata || 'Hata oluştu.'));
 }
 async function retIptalKodIste() {
   const out = document.getElementById('ret_sonuc');
