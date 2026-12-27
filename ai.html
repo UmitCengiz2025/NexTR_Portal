@@ -130,7 +130,7 @@
   </div>
 </div>
 <div class="tabs">
-  <button class="tab aktif" onclick="sekmeAc(0)">1. Hızlı Tercih &amp; Canlı AI</button>
+  <button class="tab" onclick="sekmeAc(0)">1. Hızlı Tercih &amp; Canlı AI</button>
   <button class="tab" onclick="sekmeAc(1)">2. KVKK &amp; Güvenlik</button>
   <button class="tab" onclick="sekmeAc(2)">3. Yetenek &amp; Sağlık</button>
   <button class="tab" onclick="sekmeAc(3)">4. Lisans &amp; QR Kur</button>
@@ -285,27 +285,7 @@
 </div>
 
     <div class="panel" id="p5">
-      <h2>Hologramlı Akıllı Dijital Kartvizit &amp; Rehber Kartı</h2>
-      <div class="nx-biz-card-stage">
-        <div class="nx-biz-card" id="nxBizCard">
-          <div class="nx-biz-sheen" id="nxBizSheen"></div>
-          <div class="nx-biz-filigran" id="kartFiligran">NexTR</div>
-          <div class="nx-biz-grid">
-            <div style="flex:1;min-width:210px;">
-              <div style="font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--nx-accent);text-transform:uppercase;">NexTR Akıllı Dijital Kartvizit</div>
-              <div id="kartAd" style="font-size:19px;font-weight:700;color:var(--nx-text);margin-top:3px;">NexTR AI Asistan</div>
-              <div id="kartUnvan" style="font-size:13.5px;color:#94a3b8;margin-top:2px;">7/24 Sesli &amp; Yazılı Yapay Zekâ Asistanı</div>
-              <div id="kartDinamikSatirlar" style="margin-top:6px;"></div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-                <button type="button" class="ikon-btn" style="background:#0284c7;color:#fff;border-color:#7dd3fc;" onclick="kartVcfIndir()">📇 Rehbere Kaydet (.vcf)</button>
-                <button type="button" class="ikon-btn" onclick="kartLinkPaylas()">🔗 Paylaş</button>
-              </div>
-            </div>
-            <div class="nx-qr-kutu"><img id="kartQrImg" alt="Kartvizit QR"></div>
-          </div>
-        </div>
-      </div>
-
+      <h2>Hologramlı Akıllı Dijital Kartvizit Stüdyosu</h2>
       <div class="kutu" id="kartEditKilitUyari">
         <p style="margin:0;">Kartvizit üzerindeki bilgileri düzenlemek, sıra taşımak veya renk/filigran değiştirmek için önce <strong>5. Yönetim &amp; Raporlar</strong> sekmesinden WhatsApp doğrulama kodunuzla giriş yapın.</p>
       </div>
@@ -339,6 +319,12 @@
           <input id="keYeniDeger" placeholder="Bilgi yazın...">
           <button type="button" class="kart-mini-btn" style="background:#16a34a;color:#fff;white-space:nowrap;" onclick="kartSatirEkle()">+ Ekle</button>
         </div>
+        
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer;">
+          <input type="checkbox" id="chkAcilisKartGoster" checked onchange="acilisKartGorunumToggle(this.checked)">
+          <span><strong>Açılışta Dijital Kartviziti Göster:</strong> Sayfa açılır açılmaz kartvizit vitrinde görünsün</span>
+        </label>
+
         <button type="button" class="btn" style="background:#16a34a;" onclick="kartTasarimKaydet()">Kartviziti Kaydet</button>
         <div class="msg" id="keKayitMsg"></div>
       </div>
@@ -351,8 +337,20 @@ let AKTIF_ETKINLIK_ID = 0;
 let YONETIM_TOKEN = '';
 
 function sekmeAc(i) {
-  document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('aktif', idx === i));
-  document.querySelectorAll('.panel').forEach((p, idx) => p.classList.toggle('aktif', idx === i));
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  const zatenAktif = tabs[i] && tabs[i].classList.contains('aktif');
+  tabs.forEach((t, idx) => t.classList.toggle('aktif', !zatenAktif && idx === i));
+  panels.forEach((p, idx) => p.classList.toggle('aktif', !zatenAktif && idx === i));
+}
+function acilisKartGorunumToggle(goster) {
+  const alan = document.getElementById('acilisKartAlani');
+  if (alan) alan.style.display = goster ? 'block' : 'none';
+  localStorage.setItem('nx_acilis_kart_goster', goster ? '1' : '0');
+}
+if (localStorage.getItem('nx_acilis_kart_goster') === '0') {
+  const alan = document.getElementById('acilisKartAlani');
+  if (alan) alan.style.display = 'none';
 }
 
 function nxCihazHesUret() {
@@ -499,6 +497,7 @@ async function vitrinYukle() {
       if (document.getElementById('keUnvan')) document.getElementById('keUnvan').value = ka.unvan || d.alt_baslik || '';
       if (document.getElementById('keFiligran')) document.getElementById('keFiligran').value = ka.filigran || 'NexTR';
       if (document.getElementById('keKartTema') && ka.kart_tema) document.getElementById('keKartTema').value = ka.kart_tema;
+      if (typeof ka.acilista_goster === 'boolean') { acilisKartGorunumToggle(ka.acilista_goster); if (document.getElementById('chkAcilisKartGoster')) document.getElementById('chkAcilisKartGoster').checked = ka.acilista_goster; }
       _kartSatirlar = [];
       if (ka.wa_etiket) _kartSatirlar.push({ tip: 'WhatsApp', deger: ka.wa_etiket });
       if (ka.eposta) _kartSatirlar.push({ tip: 'E-posta', deger: ka.eposta });
@@ -950,7 +949,8 @@ async function kartTasarimKaydet() {
     eposta: ep, adres: adr, wa_etiket: waEt,
     renk: _kartRenk,
     filigran: document.getElementById('keFiligran').value.trim(),
-    kart_tema: document.getElementById('keKartTema').value
+    kart_tema: document.getElementById('keKartTema').value,
+    acilista_goster: document.getElementById('chkAcilisKartGoster') ? document.getElementById('chkAcilisKartGoster').checked : true
   });
   if (out) out.textContent = d.ok ? ('✓ ' + d.mesaj) : ('Uyarı: ' + (d.hata || 'Kaydedilemedi.'));
 }
