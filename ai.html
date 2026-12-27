@@ -24,7 +24,7 @@
   body.nx-light .ust-linkler a, body.nx-light .ikon-btn { background:rgba(255,255,255,.92); color:#0284c7; }
   h2 { font-size:clamp(17.5px,.5vw + 16.5px,19.5px); font-weight:600; color:var(--nx-green); margin:8px 0 10px 0; line-height:1.4; }
   .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid rgba(148,163,184,.18); }
-  @media (min-width:720px) { .tabs { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+  @media (min-width:720px) { .tabs { grid-template-columns:repeat(6,minmax(0,1fr)); } }
   .tab { background:var(--nx-glass-sub); color:var(--nx-body); border:1px solid rgba(148,163,184,.24); min-height:46px; padding:8px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600; text-align:center; }
   .tab.aktif { background:linear-gradient(135deg,#0284c7,#0d9488); color:#fff; border-color:#7dd3fc; }
   .panel { display:none; } .panel.aktif { display:block; }
@@ -70,6 +70,15 @@
   }
   .nx-qr-kutu img { width: 90px; height: 90px; display: block; }
 
+
+  .nx-biz-card.kart-light { background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(224,242,254,.9) 55%,rgba(240,253,250,.96))!important; color:#0f172a!important; }
+  .nx-biz-card.kart-light #kartAd { color:#0f172a!important; }
+  .nx-biz-card.kart-light #kartUnvan,.nx-biz-card.kart-light .kart-ek-satir { color:#334155!important; }
+  .nx-biz-filigran { position:absolute; right:14px; bottom:8px; font-size:34px; font-weight:800; letter-spacing:.12em; opacity:.10; pointer-events:none; text-transform:uppercase; color:var(--nx-accent); }
+  .kart-ek-satir { font-size:13px; color:#cbd5e1; margin-top:3px; display:flex; align-items:center; gap:6px; }
+  .kart-satir-yon { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:6px 8px; border-radius:8px; background:rgba(15,23,42,.55); margin-top:6px; font-size:13px; }
+  .kart-mini-btn { background:rgba(56,189,248,.18); border:1px solid rgba(56,189,248,.4); color:#e0f2fe; border-radius:6px; padding:4px 8px; font-size:12px; font-weight:700; cursor:pointer; }
+
 </style>
 </head>
 <body>
@@ -98,6 +107,7 @@
   <button class="tab" onclick="sekmeAc(2)">3. Yetenek &amp; Sağlık</button>
   <button class="tab" onclick="sekmeAc(3)">4. Lisans &amp; QR Kur</button>
   <button class="tab" onclick="sekmeAc(4)">5. Yönetim &amp; Raporlar</button>
+  <button class="tab" onclick="sekmeAc(5)">6. Dijital Kartvizit</button>
 </div>
 <div class="panel" id="p1">
       <h2>KVKK Aydınlatma &amp; Zero-Knowledge Şifreli Yalıtım</h2>
@@ -245,6 +255,67 @@
     </div>
   </div>
 </div>
+
+    <div class="panel" id="p5">
+      <h2>Hologramlı Akıllı Dijital Kartvizit &amp; Rehber Kartı</h2>
+      <div class="nx-biz-card-stage">
+        <div class="nx-biz-card" id="nxBizCard">
+          <div class="nx-biz-sheen" id="nxBizSheen"></div>
+          <div class="nx-biz-filigran" id="kartFiligran">NexTR</div>
+          <div class="nx-biz-grid">
+            <div style="flex:1;min-width:210px;">
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--nx-accent);text-transform:uppercase;">NexTR Akıllı Dijital Kartvizit</div>
+              <div id="kartAd" style="font-size:19px;font-weight:700;color:var(--nx-text);margin-top:3px;">NexTR AI Asistan</div>
+              <div id="kartUnvan" style="font-size:13.5px;color:#94a3b8;margin-top:2px;">7/24 Sesli &amp; Yazılı Yapay Zekâ Asistanı</div>
+              <div id="kartDinamikSatirlar" style="margin-top:6px;"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button type="button" class="ikon-btn" style="background:#0284c7;color:#fff;border-color:#7dd3fc;" onclick="kartVcfIndir()">📇 Rehbere Kaydet (.vcf)</button>
+                <button type="button" class="ikon-btn" onclick="kartLinkPaylas()">🔗 Paylaş</button>
+              </div>
+            </div>
+            <div class="nx-qr-kutu"><img id="kartQrImg" alt="Kartvizit QR"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kutu" id="kartEditKilitUyari">
+        <p style="margin:0;">Kartvizit üzerindeki bilgileri düzenlemek, sıra taşımak veya renk/filigran değiştirmek için önce <strong>5. Yönetim &amp; Raporlar</strong> sekmesinden WhatsApp doğrulama kodunuzla giriş yapın.</p>
+      </div>
+
+      <div class="kutu" id="kartEditBar" style="display:none;">
+        <h2 style="margin-top:0;">Kart Üzerinde Düzenle · Taşı · Ekle · Sil</h2>
+        <input id="keMarkaAd" placeholder="Ad / Marka Adı" oninput="kartCanliOnizle()">
+        <input id="keUnvan" placeholder="Unvan / Slogan" style="margin-top:8px;" oninput="kartCanliOnizle()">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <input id="keFiligran" placeholder="Filigran (Örn: VIP / NexTR)" oninput="kartCanliOnizle()">
+          <select id="keKartTema" onchange="kartCanliOnizle()">
+            <option value="dark">Kart Teması: Koyu Cam</option>
+            <option value="light">Kart Teması: Aydınlık</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="kart-mini-btn" style="background:#38bdf8;color:#0f172a;" onclick="kartRenkSec('#38bdf8')">Turkuaz</button>
+          <button type="button" class="kart-mini-btn" style="background:#fbbf24;color:#0f172a;" onclick="kartRenkSec('#fbbf24')">Altın</button>
+          <button type="button" class="kart-mini-btn" style="background:#34d399;color:#0f172a;" onclick="kartRenkSec('#34d399')">Zümrüt</button>
+          <button type="button" class="kart-mini-btn" style="background:#c084fc;color:#0f172a;" onclick="kartRenkSec('#c084fc')">Mor</button>
+          <button type="button" class="kart-mini-btn" style="background:#fb7185;color:#0f172a;" onclick="kartRenkSec('#fb7185')">Mercan</button>
+        </div>
+        <div id="keSatirListesi" style="margin-top:8px;"></div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <select id="keYeniTip" style="max-width:135px;">
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="E-posta">E-posta</option>
+            <option value="Adres">Adres</option>
+            <option value="Not">Özel Not</option>
+          </select>
+          <input id="keYeniDeger" placeholder="Bilgi yazın...">
+          <button type="button" class="kart-mini-btn" style="background:#16a34a;color:#fff;white-space:nowrap;" onclick="kartSatirEkle()">+ Ekle</button>
+        </div>
+        <button type="button" class="btn" style="background:#16a34a;" onclick="kartTasarimKaydet()">Kartviziti Kaydet</button>
+        <div class="msg" id="keKayitMsg"></div>
+      </div>
+    </div>
+
 <script>
 const URL_PARAMS = new URLSearchParams(window.location.search);
 const AKTIF_TENANT = (URL_PARAMS.get('t') || URL_PARAMS.get('k') || 'DEMO_ISLETME').trim();
@@ -392,6 +463,21 @@ async function vitrinYukle() {
       document.getElementById('etkinlikBaslik').textContent = d.etkinlik.baslik;
       document.getElementById('etkinlikDetay').textContent = (d.etkinlik.tarih_saat || '') + (d.etkinlik.konum ? ' · ' + d.etkinlik.konum : '');
     }
+    
+    if (d.kart_ayar && typeof d.kart_ayar === 'object') {
+      const ka = d.kart_ayar;
+      if (ka.renk) _kartRenk = ka.renk;
+      if (document.getElementById('keMarkaAd')) document.getElementById('keMarkaAd').value = ka.marka_ad || d.baslik || '';
+      if (document.getElementById('keUnvan')) document.getElementById('keUnvan').value = ka.unvan || d.alt_baslik || '';
+      if (document.getElementById('keFiligran')) document.getElementById('keFiligran').value = ka.filigran || 'NexTR';
+      if (document.getElementById('keKartTema') && ka.kart_tema) document.getElementById('keKartTema').value = ka.kart_tema;
+      _kartSatirlar = [];
+      if (ka.wa_etiket) _kartSatirlar.push({ tip: 'WhatsApp', deger: ka.wa_etiket });
+      if (ka.eposta) _kartSatirlar.push({ tip: 'E-posta', deger: ka.eposta });
+      if (ka.adres) _kartSatirlar.push({ tip: 'Adres', deger: ka.adres });
+      kartCanliOnizle();
+    }
+
     document.getElementById('tercihButonHost').innerHTML = (d.butonlar || []).map(b =>
       `<button type="button" class="tercih-btn" onclick="tercihGonder('${b.etiket.replace(/'/g,"")}','${b.deger}')">▸ ${b.etiket}</button>`
     ).join('');
@@ -469,6 +555,9 @@ async function ymDogrula() {
   YONETIM_TOKEN = d.token;
   document.getElementById('yonetimKilitKutu').style.display = 'none';
   document.getElementById('yonetimAcikAlan').style.display = 'block';
+  if (document.getElementById('kartEditBar')) document.getElementById('kartEditBar').style.display = 'block';
+  if (document.getElementById('kartEditKilitUyari')) document.getElementById('kartEditKilitUyari').style.display = 'none';
+  kartSatirListesiCiz();
   ymOzetCek(); yetenekSaglikYukle();
   swVeBildirimDurumGuncelle();
 }
@@ -737,6 +826,8 @@ function kartVcfIndir() {
     'BEGIN:VCARD', 'VERSION:3.0',
     'FN:' + ad, 'ORG:' + ad, 'TITLE:' + unvan,
     'URL:' + kartUrl, 'URL;TYPE=WORK:' + web,
+    ((_kartSatirlar.find(x => x.tip === 'E-posta') || {}).deger ? 'EMAIL:' + _kartSatirlar.find(x => x.tip === 'E-posta').deger : ''),
+    ((_kartSatirlar.find(x => x.tip === 'Adres') || {}).deger ? 'ADR:;;' + _kartSatirlar.find(x => x.tip === 'Adres').deger : ''),
     'NOTE:NexTR AI Asistan Dijital Kartvizit (' + kartUrl + ')',
     'END:VCARD'
   ].join('\r\n');
@@ -754,6 +845,86 @@ async function kartLinkPaylas() {
     try { await navigator.share({ title: ad + ' · Dijital Kartvizit', text: ad + ' AI Asistan & Dijital Kartvizit:', url: kartUrl }); return; } catch (_) {}
   }
   try { await navigator.clipboard.writeText(kartUrl); alert('Kartvizit bağlantısı kopyalandı:\n' + kartUrl); } catch (_) { prompt('Kartvizit Bağlantısı:', kartUrl); }
+}
+
+
+let _kartRenk = '#38bdf8';
+let _kartSatirlar = [];
+
+function kartRenkSec(hex) { _kartRenk = hex; kartCanliOnizle(); }
+
+function kartSatirEkle() {
+  const tip = document.getElementById('keYeniTip').value;
+  const val = document.getElementById('keYeniDeger').value.trim();
+  if (!val) return;
+  _kartSatirlar.push({ tip: tip, deger: val });
+  document.getElementById('keYeniDeger').value = '';
+  kartSatirListesiCiz();
+  kartCanliOnizle();
+}
+
+function kartSatirTasi(idx, yon) {
+  const h = idx + yon;
+  if (h < 0 || h >= _kartSatirlar.length) return;
+  const t = _kartSatirlar[idx]; _kartSatirlar[idx] = _kartSatirlar[h]; _kartSatirlar[h] = t;
+  kartSatirListesiCiz();
+  kartCanliOnizle();
+}
+
+function kartSatirSil(idx) {
+  _kartSatirlar.splice(idx, 1);
+  kartSatirListesiCiz();
+  kartCanliOnizle();
+}
+
+function kartSatirListesiCiz() {
+  const host = document.getElementById('keSatirListesi');
+  if (!host) return;
+  host.innerHTML = _kartSatirlar.map((s, i) =>
+    `<div class="kart-satir-yon"><span><strong>${s.tip}:</strong> ${s.deger}</span>` +
+    `<span style="display:flex;gap:4px;"><button type="button" class="kart-mini-btn" onclick="kartSatirTasi(${i},-1)">▲</button>` +
+    `<button type="button" class="kart-mini-btn" onclick="kartSatirTasi(${i},1)">▼</button>` +
+    `<button type="button" class="kart-mini-btn" style="background:rgba(239,68,68,.25);color:#fecaca;" onclick="kartSatirSil(${i})">✕</button></span></div>`
+  ).join('');
+}
+
+function kartCanliOnizle() {
+  const card = document.getElementById('nxBizCard');
+  const ad = document.getElementById('keMarkaAd')?.value.trim() || document.getElementById('kartAd')?.textContent || 'NexTR AI Asistan';
+  const unv = document.getElementById('keUnvan')?.value.trim() || document.getElementById('kartUnvan')?.textContent || '';
+  const flg = document.getElementById('keFiligran')?.value.trim() || 'NexTR';
+  const tema = document.getElementById('keKartTema')?.value || 'dark';
+  if (document.getElementById('kartAd')) document.getElementById('kartAd').textContent = ad;
+  if (document.getElementById('kartUnvan')) document.getElementById('kartUnvan').textContent = unv;
+  if (document.getElementById('kartFiligran')) {
+    document.getElementById('kartFiligran').textContent = flg;
+    document.getElementById('kartFiligran').style.color = _kartRenk;
+  }
+  if (card) {
+    card.style.borderColor = _kartRenk;
+    card.classList.toggle('kart-light', tema === 'light');
+  }
+  const dHost = document.getElementById('kartDinamikSatirlar');
+  if (dHost) {
+    dHost.innerHTML = _kartSatirlar.map(s => `<div class="kart-ek-satir"><strong style="color:${_kartRenk};">${s.tip}:</strong> <span>${s.deger}</span></div>`).join('');
+  }
+}
+
+async function kartTasarimKaydet() {
+  const out = document.getElementById('keKayitMsg');
+  const ep = (_kartSatirlar.find(x => x.tip === 'E-posta') || {}).deger || '';
+  const adr = (_kartSatirlar.find(x => x.tip === 'Adres') || {}).deger || '';
+  const waEt = (_kartSatirlar.find(x => x.tip === 'WhatsApp') || {}).deger || '';
+  const d = await apiReq('/api/wa/sekreter/yonetim-panel', {
+    token: YONETIM_TOKEN, aksiyon: 'KART_KAYDET',
+    marka_ad: document.getElementById('keMarkaAd').value.trim(),
+    unvan: document.getElementById('keUnvan').value.trim(),
+    eposta: ep, adres: adr, wa_etiket: waEt,
+    renk: _kartRenk,
+    filigran: document.getElementById('keFiligran').value.trim(),
+    kart_tema: document.getElementById('keKartTema').value
+  });
+  if (out) out.textContent = d.ok ? ('✓ ' + d.mesaj) : ('Uyarı: ' + (d.hata || 'Kaydedilemedi.'));
 }
 
 vitrinYukle();
