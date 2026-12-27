@@ -44,6 +44,32 @@
   .tercih-btn { background:rgba(14,116,144,.34); border:1px solid rgba(56,189,248,.48); color:#f0f9ff; min-height:48px; padding:10px 14px; border-radius:11px; font-size:14.5px; font-weight:600; cursor:pointer; text-align:left; }
   body.nx-light .tercih-btn { background:rgba(2,132,199,.12); color:#0c4a6e; }
   .msg { margin-top:10px; font-size:14.5px; line-height:1.55; color:var(--nx-accent); white-space:pre-wrap; text-align:left; }
+
+  .nx-biz-card-stage { perspective: 1000px; margin-bottom: 16px; }
+  .nx-biz-card {
+    position: relative; border-radius: 18px; padding: 18px; overflow: hidden;
+    background: linear-gradient(135deg, rgba(15,23,42,0.88), rgba(14,116,144,0.42) 55%, rgba(15,23,42,0.92));
+    border: 1.5px solid rgba(56, 189, 248, 0.52);
+    box-shadow: 0 18px 38px rgba(2, 6, 23, 0.65), inset 0 0 24px rgba(56, 189, 248, 0.18);
+    transform-style: preserve-3d; transition: transform 0.14s ease-out; cursor: pointer;
+  }
+  body.nx-light .nx-biz-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(224,242,254,0.88) 55%, rgba(240,253,250,0.94));
+    border-color: rgba(2, 132, 199, 0.55);
+  }
+  .nx-biz-sheen {
+    position: absolute; inset: -60%; pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.32) 50%, transparent 62%);
+    transform: translateX(-60%) rotate(18deg); transition: transform 0.14s ease-out;
+  }
+  .nx-biz-grid { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .nx-qr-kutu {
+    background: #ffffff; padding: 7px; border-radius: 12px; width: 104px; height: 104px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .nx-qr-kutu img { width: 90px; height: 90px; display: block; }
+
 </style>
 </head>
 <body>
@@ -355,7 +381,9 @@ async function vitrinYukle() {
   const d = await apiReq('/api/wa/sekreter/vitrin-bilgi?t=' + encodeURIComponent(AKTIF_TENANT));
   if (d && d.ok) {
     document.getElementById('vitBaslik').textContent = d.baslik || 'NexTR AI Asistan';
+    if (document.getElementById('kartAd')) document.getElementById('kartAd').textContent = d.baslik || 'NexTR AI Asistan';
     document.getElementById('vitAltBaslik').textContent = d.alt_baslik || '';
+    if (document.getElementById('kartUnvan')) document.getElementById('kartUnvan').textContent = d.alt_baslik || '';
     if (d.logo_url) document.getElementById('vitLogoImg').src = d.logo_url;
     if (d.web_url) document.getElementById('vitWebLink').href = d.web_url;
     if (d.etkinlik) {
@@ -678,6 +706,56 @@ async function yetenekSaglikYukle() {
 }
 
 yetenekSaglikYukle();
+
+(function initBizCardHolo() {
+  const c = document.getElementById('nxBizCard'), s = document.getElementById('nxBizSheen');
+  if (!c) return;
+  function eg(rx, ry) {
+    c.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+    if (s) s.style.transform = `translateX(${(ry * 2.2).toFixed(1)}%) rotate(18deg)`;
+  }
+  c.addEventListener('pointermove', e => {
+    const b = c.getBoundingClientRect();
+    eg(-((e.clientY - b.top) / b.height - 0.5) * 18, ((e.clientX - b.left) / b.width - 0.5) * 18);
+  });
+  c.addEventListener('pointerleave', () => eg(0, 0));
+  window.addEventListener('deviceorientation', e => {
+    if (e.beta == null || e.gamma == null) return;
+    eg(Math.max(-14, Math.min(14, (e.beta - 45) * 0.32)), Math.max(-14, Math.min(14, e.gamma * 0.40)));
+  });
+  const kartUrl = window.location.origin + '/ai?t=' + encodeURIComponent(AKTIF_TENANT);
+  const qrImg = document.getElementById('kartQrImg');
+  if (qrImg) qrImg.src = 'https://qrserver.com' + encodeURIComponent(kartUrl);
+})();
+
+function kartVcfIndir() {
+  const ad = (document.getElementById('kartAd')?.textContent || 'NexTR AI Asistan').trim();
+  const unvan = (document.getElementById('kartUnvan')?.textContent || 'Akıllı AI Asistan').trim();
+  const web = document.getElementById('vitWebLink')?.href || 'https://nextr.tr';
+  const kartUrl = window.location.origin + '/ai?t=' + encodeURIComponent(AKTIF_TENANT);
+  const vcf = [
+    'BEGIN:VCARD', 'VERSION:3.0',
+    'FN:' + ad, 'ORG:' + ad, 'TITLE:' + unvan,
+    'URL:' + kartUrl, 'URL;TYPE=WORK:' + web,
+    'NOTE:NexTR AI Asistan Dijital Kartvizit (' + kartUrl + ')',
+    'END:VCARD'
+  ].join('\r\n');
+  const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = ad.replace(/[^a-zA-Z0-9_-]/g, '_') + '_Kartvizit.vcf';
+  a.click();
+}
+
+async function kartLinkPaylas() {
+  const ad = (document.getElementById('kartAd')?.textContent || 'NexTR AI').trim();
+  const kartUrl = window.location.origin + '/ai?t=' + encodeURIComponent(AKTIF_TENANT);
+  if (navigator.share) {
+    try { await navigator.share({ title: ad + ' · Dijital Kartvizit', text: ad + ' AI Asistan & Dijital Kartvizit:', url: kartUrl }); return; } catch (_) {}
+  }
+  try { await navigator.clipboard.writeText(kartUrl); alert('Kartvizit bağlantısı kopyalandı:\n' + kartUrl); } catch (_) { prompt('Kartvizit Bağlantısı:', kartUrl); }
+}
+
 vitrinYukle();
 }
 
