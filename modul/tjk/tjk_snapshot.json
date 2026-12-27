@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-27T17:53:36Z",
+  "guncelleme_utc": "2026-12-27T17:58:20Z",
   "canli_maclar": [
     {
       "mac_kodu": "Adana-A1-K3",
@@ -66,7 +66,7 @@
     },
     {
       "mac_kodu": "Adana-A5-K7",
-      "mac": "5. Ayak • #1 SING SCAT (Benter:%27.6 | AGF:%24), #5 LOLAN BEAUTY (Benter:%22.9 | AGF:%23), #8 SON OF KEREM (Benter:%16.5 | AGF:%16), #11 VİNİ JR (Benter:%13.3 | AGF:%11)",
+      "mac": "5. Ayak • #1 SING SCAT (Benter:%26.8 | AGF:%24), #5 LOLAN BEAUTY (Benter:%22.5 | AGF:%23), #8 SON OF KEREM (Benter:%16.2 | AGF:%16), #11 VİNİ JR (Benter:%14.5 | AGF:%11)",
       "brans": "Adana",
       "turnuva": "1400m Sentetik",
       "canli_mi": true,
@@ -74,9 +74,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 27.6,
+      "konsensus_p": 26.8,
       "piyasa_p": 24.0,
-      "ev_pct": 3.6,
+      "ev_pct": 2.8,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
