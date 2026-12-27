@@ -107,6 +107,18 @@
   animation: nxHoloIsikAkis 3.4s ease-in-out infinite;
 }
 
+
+.holo-wrap {
+  position:relative !important; width:58px !important; height:58px !important; border-radius:50% !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  background:radial-gradient(circle at 32% 28%,#ddd6fe 0%,#93c5fd 38%,#67e8f9 68%,#312e81 100%) !important;
+  border:1.5px solid rgba(255,255,255,.85) !important; box-shadow:none !important; padding:0 !important;
+}
+.holo-wrap img { width:42px !important; height:42px !important; object-fit:contain !important; position:relative; z-index:2; }
+.tab, .ikon-btn, button.btn, .tercih-btn { font-weight:500 !important; }
+p, li { font-size:clamp(15px,.35vw + 14.2px,16.5px); line-height:1.65; letter-spacing:-0.011em; text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto; text-wrap:pretty; }
+h2 { text-wrap:balance; }
+
 </style>
 </head>
 <body>
@@ -130,12 +142,12 @@
   </div>
 </div>
 <div class="tabs">
-  <button class="tab" onclick="sekmeAc(0)">1. Hızlı Tercih &amp; Canlı AI</button>
-  <button class="tab" onclick="sekmeAc(1)">2. KVKK &amp; Güvenlik</button>
-  <button class="tab" onclick="sekmeAc(2)">3. Yetenek &amp; Sağlık</button>
-  <button class="tab" onclick="sekmeAc(3)">4. Lisans &amp; QR Kur</button>
-  <button class="tab" onclick="sekmeAc(4)">5. Yönetim &amp; Raporlar</button>
-  <button class="tab" onclick="sekmeAc(5)">6. Dijital Kartvizit</button>
+  <button class="tab" onclick="sekmeAc(0)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg> Tercih &amp; AI</button>
+  <button class="tab" onclick="sekmeAc(1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> KVKK</button>
+  <button class="tab" onclick="sekmeAc(2)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Yetenekler</button>
+  <button class="tab" onclick="sekmeAc(3)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg> Lisans &amp; QR</button>
+  <button class="tab" onclick="sekmeAc(4)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Yönetim</button>
+  <button class="tab" onclick="sekmeAc(5)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M14 9h4M14 13h4M6 16c0-1.5 4-1.5 4 0"/></svg> Kartvizit</button>
 </div>
 <div class="panel" id="p1">
       <h2>KVKK Aydınlatma &amp; Zero-Knowledge Şifreli Yalıtım</h2>
