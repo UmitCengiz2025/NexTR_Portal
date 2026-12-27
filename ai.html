@@ -69,7 +69,7 @@
 <div class="tabs">
   <button class="tab aktif" onclick="sekmeAc(0)">1. Hızlı Tercih &amp; Canlı AI</button>
   <button class="tab" onclick="sekmeAc(1)">2. KVKK &amp; Güvenlik</button>
-  <button class="tab" onclick="sekmeAc(2)">3. Kullanım &amp; Komutlar</button>
+  <button class="tab" onclick="sekmeAc(2)">3. Yetenek &amp; Sağlık</button>
   <button class="tab" onclick="sekmeAc(3)">4. Lisans &amp; QR Kur</button>
   <button class="tab" onclick="sekmeAc(4)">5. Yönetim &amp; Raporlar</button>
 </div>
@@ -83,7 +83,16 @@
     </div>
 
     <div class="panel" id="p2">
-      <h2>Yetenekler &amp; Hızlı Sohbet Komutları</h2>
+      <div class="kutu" style="border-color:rgba(56,189,248,.38);margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;">Canlı Yetenek &amp; Sistem Sağlık Durumu</h2>
+          <button type="button" class="ikon-btn" onclick="yetenekSaglikYukle()">↻ Yenile</button>
+        </div>
+        <div id="canliLimitSatir" class="msg" style="margin-top:8px;font-weight:600;"></div>
+        <div id="canliYetenekListesi" style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;"></div>
+      </div>
+
+      <h2>Hızlı Sohbet Komutları</h2>
       <ul>
         <li><strong>Sekreter, Satış &amp; Ön Muhasebe:</strong> Sesli ve yazılı randevu oluşturur, ürün/hizmet önerir, gelir-gider kasası tutar ve <code>.ics</code> takvim davetiyesi gönderir.</li>
         <li><strong>Kendine Mesaj Sesli Uyarı Köprüsü:</strong> WhatsApp'ın kendine gönderilen mesajlarda sesli bildirim çalmama eksiği, tarayıcı &amp; arka plan sesli uyarı kanalıyla tamamlanır.</li>
@@ -130,6 +139,12 @@
           </label>
           <div class="msg" id="bildirimDurumMetin"></div>
           <button type="button" class="btn" style="background:#334155;" onclick="yerelSesliBildirim('NexTR AI Test Uyarısı', 'WhatsApp kendinize mesaj bildirimi aktif!')">Test Bildirimi &amp; Ses Çal</button>
+        </div>
+
+        
+        <div class="kutu" id="ymIstatistikKutu" style="border-color:rgba(45,212,191,.42);">
+          <h2 style="margin-top:0;">Kullanım İstatistikleri &amp; Aktif Limitleriniz</h2>
+          <div id="ymIstatistikGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;"></div>
         </div>
 
         <div class="kutu">
@@ -426,7 +441,7 @@ async function ymDogrula() {
   YONETIM_TOKEN = d.token;
   document.getElementById('yonetimKilitKutu').style.display = 'none';
   document.getElementById('yonetimAcikAlan').style.display = 'block';
-  ymOzetCek();
+  ymOzetCek(); yetenekSaglikYukle();
   swVeBildirimDurumGuncelle();
 }
 
@@ -624,6 +639,45 @@ async function sesliKomutUygula(cumle) {
   else if (out2) out2.textContent = ozet;
 }
 
+
+async function yetenekSaglikYukle() {
+  const d = await apiReq('/api/wa/sekreter/yetenek-saglik', { tenant_id: AKTIF_TENANT, token: YONETIM_TOKEN });
+  if (!d || !d.ok) return;
+  const lim = d.limit || {};
+  const limStr = lim.byok
+    ? 'Kota & Limit: Sınırsız (Kendi API Anahtarınız · BYOK Aktif)'
+    : `Günlük Ücretsiz Kota: ${lim.kullanilan || 0} / ${lim.gunluk_limit || 30} kullanıldı (Kalan: ${lim.kalan ?? 30})`;
+  const lEl = document.getElementById('canliLimitSatir');
+  if (lEl) lEl.textContent = limStr;
+
+  const host = document.getElementById('canliYetenekListesi');
+  if (host) {
+    host.innerHTML = (d.yetenekler || []).map(y =>
+      `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.18);">` +
+      `<div><div style="font-weight:600;color:var(--nx-text);font-size:14.5px;">${y.ad}</div><div style="font-size:12.5px;color:#94a3b8;">${y.detay || ''}</div></div>` +
+      `<span style="padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:${y.aktif ? 'rgba(34,197,94,.18)' : 'rgba(239,68,68,.18)'};color:${y.aktif ? '#4ade80' : '#f87171'};">${y.aktif ? '● AKTİF' : '● PASİF'}</span></div>`
+    ).join('');
+  }
+
+  const ig = document.getElementById('ymIstatistikGrid');
+  if (ig && d.oturum_acik && d.istatistik) {
+    const st = d.istatistik;
+    const kartlar = [
+      ['Kalan Günlük Limit', lim.byok ? 'Sınırsız (BYOK)' : `${lim.kalan} / ${lim.gunluk_limit}`],
+      ['Toplam Mesaj Trafiği', `${st.toplam_mesaj} mesaj`],
+      ['Kayıtlı Randevular', `${st.randevu_sayisi} randevu`],
+      ['Etkinlik Katılımları', `${st.etkinlik_katilim} tercih`],
+      ['Ön Muhasebe Kasa', `${st.kasa_islem} işlem`],
+      ['Memnuniyet Puanı', st.puan_sayisi ? `${st.ortalama_yildiz} ★ (${st.puan_sayisi} oy)` : 'Henüz oy yok'],
+    ];
+    ig.innerHTML = kartlar.map(k =>
+      `<div style="padding:10px;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.18);">` +
+      `<div style="font-size:12px;color:#94a3b8;">${k[0]}</div><div style="font-size:15.5px;font-weight:700;color:var(--nx-accent);margin-top:2px;">${k[1]}</div></div>`
+    ).join('');
+  }
+}
+
+yetenekSaglikYukle();
 vitrinYukle();
 }
 
