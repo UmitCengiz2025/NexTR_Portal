@@ -63,6 +63,20 @@
           <button type="button" class="btn" style="margin-top:0;background:#0f766e;" onclick="ymOzetCek()">Raporları Yenile</button>
           <div class="msg" id="ymRaporOzet"></div>
         </div>
+        
+        <div class="kutu">
+          <h2 style="margin-top:0;">Kendi AI Anahtarın (BYOK) &amp; Numara Gizliliği</h2>
+          <p style="margin-top:0;">Ücretsiz <a href="https://google.com" target="_blank" rel="noopener" style="color:var(--nx-accent);">Google Gemini API anahtarınızı</a> girerseniz 6 ay boyunca kendi kotanızla sınırsız kullanırsınız (anahtar girilmezse günlük 30 yanıt deneme kotası uygulanır):</p>
+          <input id="byokGemini" type="password" placeholder="Google Gemini API Key (AIza...)">
+          <input id="byokOpenai" type="password" placeholder="OpenAI API Key (steğe Bağlı — sk-...)" style="margin-top:8px;">
+          <input id="byokGroq" type="password" placeholder="Groq API Key (steğe Bağlı — gsk_...)" style="margin-top:8px;">
+          <label style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+            <input type="checkbox" id="chkNumaraGizli">
+            <span><strong>WhatsApp Numara Gizliliği:</strong> Karşıya numara yerine yalnızca profil / kurum etiketim görünsün</span>
+          </label>
+          <button type="button" class="btn" style="background:#0284c7;" onclick="ymByokGizlilikKaydet()">API Anahtarı &amp; Gizlilik Ayarını Kaydet</button>
+        </div>
+
         <div class="kutu">
           <h2 style="margin-top:0;">Açılış Vitrini &amp; Tercih Butonları Editörü</h2>
           <input id="vitEditBaslik" placeholder="Vitrin Başlığı (Firma / Kişi Adı)">
@@ -422,6 +436,36 @@ async function ymZamanliEkle() {
     sablon: document.getElementById('zmSablon').value
   });
   document.getElementById('ymIslemMsg').textContent = d.ok ? ('✓ ' + d.mesaj) : ('Uyarı: ' + (d.hata || 'Tarih ve alıcı bilgilerini kontrol edin.'));
+}
+
+
+let _deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _deferredPrompt = e; });
+async function uygulamaIndir() {
+  if (_deferredPrompt) {
+    _deferredPrompt.prompt();
+    await _deferredPrompt.userChoice;
+    _deferredPrompt = null;
+    return;
+  }
+  alert('Uygulama Olarak Yükle:\n• Android / Chrome: Sağ üst menü (⋮) -> "Ana ekrana ekle / Uygulamayı yükle"\n• iPhone / Safari: Paylaş simgesi -> "Ana Ekrana Ekle"');
+}
+function temaDegistir() {
+  const acik = document.body.classList.toggle('nx-light');
+  localStorage.setItem('nx_ai_tema', acik ? 'light' : 'dark');
+}
+if (localStorage.getItem('nx_ai_tema') === 'light') document.body.classList.add('nx-light');
+document.addEventListener('pointerdown', () => { try { _audioHazirla(); } catch (_) {} }, { once: true });
+
+async function ymByokGizlilikKaydet() {
+  const d = await apiReq('/api/wa/sekreter/yonetim-panel', {
+    token: YONETIM_TOKEN, aksiyon: 'BYOK_GIZLILIK_KAYDET',
+    gemini_key: document.getElementById('byokGemini').value.trim(),
+    openai_key: document.getElementById('byokOpenai').value.trim(),
+    groq_key: document.getElementById('byokGroq').value.trim(),
+    numara_gizli: document.getElementById('chkNumaraGizli').checked
+  });
+  document.getElementById('ymIslemMsg').textContent = d.ok ? ('✓ ' + d.mesaj) : ('Uyarı: ' + (d.hata || 'Hata'));
 }
 
 vitrinYukle();
