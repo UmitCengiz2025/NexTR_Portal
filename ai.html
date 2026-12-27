@@ -59,6 +59,7 @@
     </div>
   </div>
   <div class="ust-linkler">
+    <button type="button" class="ikon-btn" id="btnSesliKumanda" style="border-color:#2dd4bf;color:#5eead4;" onclick="sesliKumandaDinle()" title="Konuşarak Form Doldur &amp; Ayar Yap">🎙 Sesli Kumanda</button>
     <button type="button" class="ikon-btn" onclick="uygulamaIndir()">Uygulama ndir</button>
     <button type="button" class="ikon-btn" onclick="temaDegistir()" title="Aydınlık / Koyu Tema">☀/☾</button>
     <a id="vitWebLink" href="https://nextr.tr" target="_blank" rel="noopener">Web Sitesi ↗</a>
@@ -117,7 +118,7 @@
         <div class="msg" id="ymKilitMsg"></div>
       </div>
 
-      <div id="yonetimAcikAlan" style="display:none;">
+      <div id="yonetimAcikAlan" style="display:none;"><div class="msg" id="ymSesliDurum" style="margin-bottom:8px;"></div>
         <div class="kutu" id="bildirimDurumKutu" style="border-color:rgba(56,189,248,.45);">
           <h2 style="margin-top:0;">Cihaz Bildirim &amp; Sesli Uyarı Durumu</h2>
           <div id="bildirimHatirlatma" style="display:none;background:rgba(234,179,8,.18);border:1px solid #eab308;color:#fef08a;padding:10px;border-radius:10px;margin-bottom:10px;font-size:14px;">
@@ -539,6 +540,88 @@ async function ymByokGizlilikKaydet() {
     numara_gizli: document.getElementById('chkNumaraGizli').checked
   });
   document.getElementById('ymIslemMsg').textContent = d.ok ? ('✓ ' + d.mesaj) : ('Uyarı: ' + (d.hata || 'Hata'));
+}
+
+
+async function sesliKumandaDinle() {
+  const btn = document.getElementById('btnSesliKumanda');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    const manuel = prompt('Tarayıcı ses tanıma desteklemiyor; komutunuzu yazın (Örn: Telefon 05551234567, bildirimleri aç):');
+    if (manuel) await sesliKomutUygula(manuel);
+    return;
+  }
+  try {
+    _audioHazirla();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    _audioCtx.createMediaStreamSource(stream).connect(_analyser);
+    _sesAktif = true;
+  } catch (_) {}
+
+  const rec = new SR();
+  rec.lang = 'tr-TR';
+  if (btn) btn.textContent = '🎙 Dinliyorum...';
+  rec.onresult = async ev => {
+    const cumle = ev.results[0][0].transcript;
+    await sesliKomutUygula(cumle);
+  };
+  rec.onend = () => { if (btn) btn.textContent = '🎙 Sesli Kumanda'; };
+  rec.start();
+}
+
+function _alanDoldur(idler, deger) {
+  if (!deger) return;
+  for (const id of idler) {
+    const el = document.getElementById(id);
+    if (el) el.value = deger;
+  }
+}
+
+async function sesliKomutUygula(cumle) {
+  const d = await apiReq('/api/wa/sekreter/sesli-komut-coz', { token: YONETIM_TOKEN, cumle: cumle });
+  if (!d.ok || !d.komut) return;
+  const k = d.komut;
+  const a = k.alanlar || {};
+  const t = k.tikler || {};
+
+  // Herkese acik misafir & kurulum alanlari
+  _alanDoldur(['misafirAd', 'yetkili'], a.ad_soyad);
+  _alanDoldur(['misafirTel', 'tel'], a.telefon);
+  _alanDoldur(['eposta'], a.eposta);
+  _alanDoldur(['weburl'], a.web_url);
+
+  if (k.tema === 'light') { document.body.classList.add('nx-light'); localStorage.setItem('nx_ai_tema', 'light'); }
+  if (k.tema === 'dark') { document.body.classList.remove('nx-light'); localStorage.setItem('nx_ai_tema', 'dark'); }
+  if (typeof k.sekme === 'number' && k.sekme >= 0 && k.sekme <= 4) sekmeAc(k.sekme);
+
+  // OTP dogrulanmis yonetim paneli alanlari, tikleri ve butonlari
+  if (d.panel_acik && YONETIM_TOKEN) {
+    _alanDoldur(['istTel'], a.telefon);
+    _alanDoldur(['istAd', 'vitEditBaslik'], a.baslik || a.ad_soyad);
+    _alanDoldur(['vitEditWeb'], a.web_url);
+    _alanDoldur(['etkBaslik'], a.etkinlik_baslik);
+    _alanDoldur(['etkTarih'], a.etkinlik_tarih);
+    _alanDoldur(['etkKonum'], a.adres);
+
+    if (typeof t.bildirim === 'boolean') {
+      const cb = document.getElementById('chkCihazBildirim');
+      if (cb) { cb.checked = t.bildirim; await cihazBildirimToggle(t.bildirim); }
+    }
+    if (typeof t.numara_gizli === 'boolean') {
+      const ng = document.getElementById('chkNumaraGizli');
+      if (ng) { ng.checked = t.numara_gizli; await ymByokGizlilikKaydet(); }
+    }
+    if (k.buton === 'VITRIN_KAYDET') await ymVitrinKaydet();
+    if (k.buton === 'ETKINLIK_YAYINLA') await ymEtkinlikAc();
+    if (k.buton === 'RAPOR_YENILE') await ymOzetCek();
+    if (k.buton === 'TEST_SES') sesDalgasiTest();
+  }
+
+  const ozet = `🎙 "${cumle}" -> ${k.ozet || 'Uygulandı.'}` + (!d.panel_acik && (t.bildirim !== null || t.numara_gizli !== null || k.buton) ? ' (Yönetim ayarları için 5. sekmeden WhatsApp OTP doğrulaması yapın.)' : '');
+  const out1 = document.getElementById('ymSesliDurum');
+  const out2 = document.getElementById('tercihSonuc');
+  if (out1 && d.panel_acik) out1.textContent = ozet;
+  else if (out2) out2.textContent = ozet;
 }
 
 vitrinYukle();
