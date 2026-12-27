@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-27T17:58:20Z",
+  "guncelleme_utc": "2026-12-27T18:09:55Z",
   "canli_maclar": [
     {
       "mac_kodu": "Adana-A1-K3",
@@ -336,7 +336,7 @@
       "yatirilan_tl": 36.0,
       "kupon_tutma_pct": 20.5,
       "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 1,
       "durum": "ACIK",
       "ikramiye_tl": 0.0,
       "net_kar_tl": 0.0,
@@ -355,8 +355,8 @@
             "#3 BABA OCAĞI (Benter:%11.9 | AGF:%15)"
           ],
           "benter_p": 0.7907,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAYBETTI",
+          "kazanan_at": "#4 LAMBERHURST (Gny:1.05)"
         },
         {
           "ayak_no": 2,
@@ -480,7 +480,7 @@
       "yatirilan_tl": 10.0,
       "kupon_tutma_pct": 59.33,
       "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 1,
       "durum": "ACIK",
       "ikramiye_tl": 0.0,
       "net_kar_tl": 0.0,
@@ -499,8 +499,8 @@
             "#3 BABA OCAĞI (Benter:%11.9 | AGF:%15)"
           ],
           "benter_p": 0.7907,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAYBETTI",
+          "kazanan_at": "#4 LAMBERHURST (Gny:1.05)"
         },
         {
           "ayak_no": 2,
