@@ -3,8 +3,8 @@
       <h2>KVKK Aydınlatma &amp; Zero-Knowledge Şifreli Yalıtım</h2>
       <ul>
         <li><strong>Kişisel &amp; Kurumsal zolasyon:</strong> Her WhatsApp hattı kendine özel izole kimlikle çalışır; verileriniz başka kullanıcılarla paylaşılmaz.</li>
-        <li><strong>WhatsApp OTP Doğrulama:</strong> Hassas raporlar, ayar değişiklikleri, <code>RET ptal</code> ve <code>HAFIZA SIFIRLA</code> işlemleri yalnızca kayıtlı WhatsApp numaranıza giden 6 haneli tek kullanımlık kodla onaylanır.</li>
-        <li><strong>mzalı Kanıt &amp; 5651 Uyumu:</strong> Sözleşme, onay ve iptal işlemleri Cihaz HES kodu ve zaman damgasıyla zincirleme imzalanarak korunur; kötüye kullanımda görüşme sonlandırılır.</li>
+        <li><strong>WhatsApp OTP Doğrulama:</strong> Hassas raporlar, ayar değişiklikleri, <code>RET İptal</code> ve <code>HAFIZA SIFIRLA</code> işlemleri yalnızca kayıtlı WhatsApp numaranıza giden 6 haneli tek kullanımlık kodla onaylanır.</li>
+        <li><strong>İmzalı Kanıt &amp; 5651 Uyumu:</strong> Sözleşme, onay ve iptal işlemleri Cihaz HES kodu ve zaman damgasıyla zincirleme imzalanarak korunur; kötüye kullanımda görüşme sonlandırılır.</li>
       </ul>
     </div>
 
@@ -12,7 +12,7 @@
       <h2>Yetenekler &amp; Hızlı Sohbet Komutları</h2>
       <ul>
         <li><strong>Sekreter, Satış &amp; Ön Muhasebe:</strong> Sesli ve yazılı randevu oluşturur, ürün/hizmet önerir, gelir-gider kasası tutar ve <code>.ics</code> takvim davetiyesi gönderir.</li>
-        <li><strong>Kendine Mesaj Sesli Uyarı Köprüsü:</strong> WhatsApp'ın kendine gönderilen mesajlarda sesli bildirim çalmama eksiği, eşzamanlı Telegram ve tarayıcı sesli uyarı kanalıyla tamamlanır.</li>
+        <li><strong>Kendine Mesaj Sesli Uyarı Köprüsü:</strong> WhatsApp'ın kendine gönderilen mesajlarda sesli bildirim çalmama eksiği, tarayıcı &amp; arka plan sesli uyarı kanalıyla tamamlanır.</li>
         <li><strong>Sohbet Komutları:</strong> <code>yaz</code> (yazılı mod), <code>sesli</code> (sesli mod), <code>ai.</code> (doğrudan AI yanıtı ister), <code>ai-</code> / <code>ai+</code> (hat sahibinin sohbette AI'yı 30 dakika geçici devreden çıkarıp yeniden açma komutu), <code>RET</code> (bildirim durdurma), <code>HAFIZA SIFIRLA</code> (WhatsApp OTP onaylı kalıcı veri silme).</li>
       </ul>
     </div>
@@ -80,19 +80,35 @@
           <button type="button" class="btn" style="background:#0d9488;" onclick="ymEtkinlikAc()">Etkinliği Yayınla</button>
         </div>
         <div class="kutu">
-          <h2 style="margin-top:0;">Sıfır-çerik-Saklamalı Sıralı Gönderim</h2>
+          <h2 style="margin-top:0;">Sıfır-İçerik-Saklamalı Sıralı Gönderim</h2>
           <p style="margin-top:0;">Her satıra <code>05551234567, Ahmet Bey</code> yazın. Mesajlar sırayla gönderilir ve teslim sonrası içerik saklanmaz:</p>
           <textarea id="sgAlicilar" rows="3" placeholder="05551234567, Ahmet Bey"></textarea>
           <textarea id="sgSablon" rows="3" placeholder="Merhaba {{ad}}, {{tarih}} tarihli davetimiz için tercihinizi buradan seçebilirsiniz: https://nextr.tr" style="margin-top:8px;"></textarea>
           <button type="button" class="btn" style="background:#0284c7;" onclick="ymSiraliGonder()">Sıralı Gönderimi Başlat</button>
         </div>
+        
         <div class="kutu">
-          <h2 style="margin-top:0;">stisna Listesi Yönetimi</h2>
+          <h2 style="margin-top:0;">İleri Tarihli &amp; Bayram / Doğum Günü Zamanlayıcı</h2>
+          <label>Gönderim Tarihi ve Saati *</label>
+          <input id="zmTarih" type="datetime-local">
+          <label>Tekrar Kuralı</label>
+          <select id="zmTekrar" style="width:100%;min-height:46px;background:rgba(7,13,24,.85);border:1px solid #475569;color:#fff;padding:10px 12px;border-radius:10px;font-size:16px;">
+            <option value="TEK">Tek Seferlik (İleri Tarih)</option>
+            <option value="YILLIK">Her Yıl Tekrarla (Doğum Günü / Yıl Dönümü)</option>
+            <option value="BAYRAM">Bayram &amp; Özel Gün Tebriği</option>
+          </select>
+          <textarea id="zmAlicilar" rows="2" placeholder="05551234567, Ahmet Bey" style="margin-top:8px;"></textarea>
+          <textarea id="zmSablon" rows="2" placeholder="Nice mutlu yıllara {{ad}}! Sağlıklı ve güzel bir yıl dileriz." style="margin-top:8px;"></textarea>
+          <button type="button" class="btn" style="background:#0f766e;" onclick="ymZamanliEkle()">Zamanlanmış Gönderimi Planla</button>
+        </div>
+
+        <div class="kutu">
+          <h2 style="margin-top:0;">İstisna Listesi Yönetimi</h2>
           <input id="istTel" placeholder="Telefon (05551234567)">
           <input id="istAd" placeholder="Kişi Adı / Etiket" style="margin-top:8px;">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button type="button" class="btn" style="background:#16a34a;" onclick="ymIstisna('EKLE')">stisnaya Ekle</button>
-            <button type="button" class="btn" style="background:#dc2626;" onclick="ymIstisna('SIL')">stisnadan Çıkar</button>
+            <button type="button" class="btn" style="background:#16a34a;" onclick="ymIstisna('EKLE')">İstisnaya Ekle</button>
+            <button type="button" class="btn" style="background:#dc2626;" onclick="ymIstisna('SIL')">İstisnadan Çıkar</button>
           </div>
           <div class="msg" id="ymIslemMsg"></div>
         </div>
@@ -332,7 +348,8 @@ async function ymOzetCek() {
   const kat = (d.katilimlar || []).map(x => `• ${x.ad} (${x.tel}): ${x.secim} [${x.kisi} kişi] — ${x.zaman}`).join('\n') || 'Henüz tercih kaydı yok.';
   const kas = (d.kasa || []).map(x => `• ${x.tur}: ${x.tutar} TL (${x.aciklama})`).join('\n') || 'Kasa kaydı yok.';
   const rnd = (d.randevular || []).map(x => `• ${x.ad} — ${x.tarih} (${x.konu})`).join('\n') || 'Randevu kaydı yok.';
-  document.getElementById('ymRaporOzet').textContent = `şletme Kodu: ${d.tenant_id}\n\n[Katılım & Tercihler]\n${kat}\n\n[Son Kasa Hareketleri]\n${kas}\n\n[Randevular]\n${rnd}`;
+  const gb = (d.geri_bildirimler || []).map(x => `• ${x.yildiz}★ [${x.tur}] ${x.ad}: ${x.mesaj} (${x.zaman})`).join('\n') || 'Henüz puan/geri bildirim yok.';
+  document.getElementById('ymRaporOzet').textContent = `şletme Kodu: ${d.tenant_id}\n\n[Katılım & Tercihler]\n${kat}\n\n[Son Kasa Hareketleri]\n${kas}\n\n[Randevular]\n${rnd}\n\n[Yıldız Puanları & Öneri/Şikayet]\n${gb}`;
 }
 
 async function ymVitrinKaydet() {
@@ -375,6 +392,38 @@ async function cihazBildirimToggle(istenen) {
 }
 
 swVeBildirimDurumGuncelle();
+
+let _secilenYildiz = 5;
+function yildizSec(p) {
+  _secilenYildiz = p;
+  document.querySelectorAll('#yildizBar button').forEach((b, i) => {
+    b.style.background = (i + 1 === p) ? '#0284c7' : 'rgba(14, 116, 144, 0.34)';
+  });
+}
+async function geriBildirimGonder() {
+  const out = document.getElementById('gbSonuc');
+  out.textContent = 'Değerlendirmeniz iletiliyor...';
+  const d = await apiReq('/api/wa/sekreter/geri-bildirim', {
+    tenant_id: AKTIF_TENANT, yildiz: _secilenYildiz,
+    tur: document.getElementById('gbTur').value,
+    ad_soyad: document.getElementById('misafirAd').value.trim(),
+    telefon: document.getElementById('misafirTel').value.trim(),
+    mesaj: document.getElementById('gbMesaj').value.trim(),
+    cihaz_hes_kodu: nxCihazHesUret(), zaman_damgasi_utc: new Date().toISOString()
+  });
+  out.textContent = d.ok ? ('✓ ' + d.mesaj + ' (Kayıt: ' + d.imza + ')') : ('Uyarı: ' + (d.hata || 'Hata'));
+}
+async function ymZamanliEkle() {
+  const d = await apiReq('/api/wa/sekreter/yonetim-panel', {
+    token: YONETIM_TOKEN, aksiyon: 'ZAMANLI_EKLE',
+    hedef_zaman: document.getElementById('zmTarih').value,
+    tekrar_tipi: document.getElementById('zmTekrar').value,
+    alicilar: document.getElementById('zmAlicilar').value,
+    sablon: document.getElementById('zmSablon').value
+  });
+  document.getElementById('ymIslemMsg').textContent = d.ok ? ('✓ ' + d.mesaj) : ('Uyarı: ' + (d.hata || 'Tarih ve alıcı bilgilerini kontrol edin.'));
+}
+
 vitrinYukle();
 }
 
