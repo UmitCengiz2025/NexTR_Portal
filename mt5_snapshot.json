@@ -1,10 +1,10 @@
 {
   "ok": true,
   "kaynak": "MT5_TSV_RAPOR",
-  "tick_zaman": "2026-12-27 08:45:06 TS",
-  "guncelleme_utc": "2026-12-27T05:45:06Z",
+  "tick_zaman": "2026-12-27 08:47:06 TS",
+  "guncelleme_utc": "2026-12-27T05:47:06Z",
   "tsv_sira": [
-    "# HEARTBEAT EPOCH_TS:1798350305 2026-12-27 08:45:05 | AMA50/400_MOD3_MUTABAKAT",
+    "# HEARTBEAT EPOCH_TS:1798350425 2026-12-27 08:47:05 | AMA50/400_MOD3_MUTABAKAT",
     "USTEC",
     "USDJPY",
     "DE40",
@@ -40,8 +40,8 @@
     "GBPJPY"
   ],
   "makro_ozet": {
-    "takvim": "Kritik Takvim: 23.12 16:30 TSİ Kanada (CAD) GDP m/m (Beklenti: 0.2%) verisi izleniyor; veri saatinde ±30 dk otomatik koruma kalkanı devrede.",
-    "ai": "AI Piyasa Yorumu: Hafta boyunca CAD, JPY, USD paritelerinde yüksek oynaklık ve yön kırılımı bekleniyor; AMA(50/400) sinyallerinde spread kontrolü aktif."
+    "takvim": "Kritik Takvim: 30.12 22:00 TSİ ABD (USD) FOMC Meeting Minutes verisi izleniyor; veri saatinde ±30 dk otomatik koruma kalkanı devrede.",
+    "ai": "AI Piyasa Yorumu: Hafta boyunca USD paritelerinde yüksek oynaklık ve yön kırılımı bekleniyor; AMA(50/400) sinyallerinde spread kontrolü aktif."
   },
   "hesap_detay": {
     "bakiye_usd": 1981.92,
@@ -243,7 +243,7 @@
       "anlik_net_usd": 0.0,
       "hayalet_sl": 0.0,
       "hayalet_tp": 0.0,
-      "karar": "CUMA_KAPANIS_3S_ENGEL (2026-12-27 00:45 ET) | SL:28706.15 [PY:BEKLE|K:33.5|EV:+0.35|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
+      "karar": "CUMA_KAPANIS_3S_ENGEL (2026-12-27 00:47 ET) | SL:28706.15 [PY:BEKLE|K:33.5|EV:+0.35|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
         "Sinyal & Rejim (Ekstrem Dönüş): SELL · Dalga %1 henüz erken safhada (<%7); teyit için %7 eşiği beklenir. AMA400 uzaklığı 3.84× ATR (Eşik: 3.78×).",
