@@ -149,12 +149,80 @@ h2 { text-wrap:balance; }
   <button class="tab" onclick="sekmeAc(4)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Yönetim</button>
   <button class="tab" onclick="sekmeAc(5)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M14 9h4M14 13h4M6 16c0-1.5 4-1.5 4 0"/></svg> Kartvizit</button>
 </div>
+
+<div id="acilisKartAlani" class="nx-biz-card-stage" style="margin-top:4px;margin-bottom:10px;">
+  <div class="nx-biz-card" id="nxBizCard">
+    <div class="nx-biz-sheen" id="nxBizSheen"></div>
+    <div class="nx-biz-filigran" id="kartFiligran">NexTR</div>
+    <div class="nx-biz-grid">
+      <div style="flex:1;min-width:210px;">
+        <div style="font-size:11.5px;font-weight:500;letter-spacing:.05em;color:var(--nx-accent);text-transform:uppercase;">NexTR Akıllı Dijital Kartvizit</div>
+        <div id="kartAd" style="font-size:19px;font-weight:600;color:var(--nx-text);margin-top:3px;">NexTR AI Asistan</div>
+        <div id="kartUnvan" style="font-size:13.5px;color:#94a3b8;margin-top:2px;">7/24 Sesli &amp; Yazılı Yapay Zekâ Asistanı</div>
+        <div id="kartDinamikSatirlar" style="margin-top:6px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" class="ikon-btn" style="background:#0284c7;color:#fff;border-color:#7dd3fc;" onclick="kartVcfIndir()">Rehbere Kaydet (.vcf)</button>
+          <button type="button" class="ikon-btn" onclick="kartLinkPaylas()">Paylaş</button>
+          <button type="button" class="ikon-btn" onclick="sekmeAc(5)">Kartı Özelleştir</button>
+        </div>
+      </div>
+      <div class="nx-qr-kutu"><img id="kartQrImg" alt="Kartvizit QR"></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="p0">
+  <div id="etkinlikKart" class="kutu" style="display:none;border-color:rgba(45,212,191,.45);">
+    <h2 id="etkinlikBaslik" style="margin-top:0;">Aktif Etkinlik / Davet</h2>
+    <p id="etkinlikDetay" style="margin:0;"></p>
+  </div>
+  <h2>Tek Dokunuşla Tercih Bildirin (Yazmanıza Gerek Yok)</h2>
+  <div class="kutu">
+    <p style="margin-top:0;">WhatsApp hattınıza teyit ve takvim davetiyesi iletilmesi için numaranızı girip aşağıdaki seçeneklerden birine dokunun:</p>
+    <input id="misafirAd" placeholder="Adınız Soyadınız (İsteğe Bağlı)">
+    <input id="misafirTel" type="tel" inputmode="tel" placeholder="WhatsApp Telefon Numaranız * (Örn: 05551234567)" style="margin-top:8px;">
+    <div class="tercih-grid" id="tercihButonHost"></div>
+    <div class="msg" id="tercihSonuc"></div>
+  </div>
+  <h2 style="margin-top:16px;">Canlı Sesli &amp; Yazılı AI Asistan</h2>
+  <div class="kutu">
+    <p style="margin-top:0;">Mikrofonla konuşun veya sorunuzu yazın; konuşma sırasında arka plandaki iki canlı dalga gerçek ses çıkışını ve mikrofonu dinler:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button type="button" class="btn" id="micBtn" style="background:#0d9488;margin-top:0;" onclick="canliMikrofonBaslat()">Mikrofonla Konuş</button>
+      <button type="button" class="btn" style="background:#334155;margin-top:0;" onclick="sesDalgasiTest()">Ses Dalgalarını Etkinleştir</button>
+    </div>
+    <input id="canliSoru" placeholder="Sorunuzu yazın (Örn: Randevu saatleri nedir?)" style="margin-top:10px;">
+    <button type="button" class="btn" onclick="canliAiSor()">Asistana Sor (Sesli + Yazılı Yanıt)</button>
+    <div class="msg" id="canliYanit"></div>
+  </div>
+  <h2 style="margin-top:16px;">Hizmet Puanla (1–5 ★) &amp; Öneri / Şikayet / Talep</h2>
+  <div class="kutu">
+    <p style="margin-top:0;">Deneyiminizi 1–5 yıldız ile puanlayın; öneri, şikayet veya özel talebinizi doğrudan iletin:</p>
+    <div id="yildizBar" style="display:flex;gap:8px;margin:8px 0;">
+      <button type="button" class="tercih-btn" style="text-align:center;" onclick="yildizSec(1)">1 ★</button>
+      <button type="button" class="tercih-btn" style="text-align:center;" onclick="yildizSec(2)">2 ★</button>
+      <button type="button" class="tercih-btn" style="text-align:center;" onclick="yildizSec(3)">3 ★</button>
+      <button type="button" class="tercih-btn" style="text-align:center;" onclick="yildizSec(4)">4 ★</button>
+      <button type="button" class="tercih-btn" style="text-align:center;background:#0284c7;" onclick="yildizSec(5)">5 ★</button>
+    </div>
+    <select id="gbTur">
+      <option value="ONERI">Öneri</option>
+      <option value="TALEP">Hizmet / Ürün Talebi</option>
+      <option value="TESEKKUR">Teşekkür &amp; Memnuniyet</option>
+      <option value="SIKAYET">Şikayet (Öncelikli Yetkili Bildirimi)</option>
+    </select>
+    <textarea id="gbMesaj" rows="3" placeholder="Mesajınızı, önerinizi veya talebinizi yazın..." style="margin-top:8px;"></textarea>
+    <button type="button" class="btn" style="background:#0d9488;" onclick="geriBildirimGonder()">Puanı &amp; Bildirimi Gönder</button>
+    <div class="msg" id="gbSonuc"></div>
+  </div>
+</div>
+
 <div class="panel" id="p1">
       <h2>KVKK Aydınlatma &amp; Zero-Knowledge Şifreli Yalıtım</h2>
       <ul>
-        <li><strong>Kişisel &amp; Kurumsal zolasyon:</strong> Her WhatsApp hattı kendine özel izole kimlikle çalışır; verileriniz başka kullanıcılarla paylaşılmaz.</li>
+        <li><strong>Kişisel &amp; Kurumsal İzolasyon:</strong> Her WhatsApp hattı kendine özel izole kimlikle çalışır; verileriniz başka kullanıcılarla paylaşılmaz.</li>
         <li><strong>WhatsApp OTP Doğrulama:</strong> Hassas raporlar, ayar değişiklikleri, <code>RET İptal</code> ve <code>HAFIZA SIFIRLA</code> işlemleri yalnızca kayıtlı WhatsApp numaranıza giden 6 haneli tek kullanımlık kodla onaylanır.</li>
-        <li><strong>İİmzalı Kanıt &amp; 5651 Uyumu:</strong> Sözleşme, onay ve iptal işlemleri Cihaz HES kodu ve zaman damgasıyla zincirleme imzalanarak korunur; kötüye kullanımda görüşme sonlandırılır.</li>
+        <li><strong>İİİmzalı Kanıt &amp; 5651 Uyumu:</strong> Sözleşme, onay ve iptal işlemleri Cihaz HES kodu ve zaman damgasıyla zincirleme imzalanarak korunur; kötüye kullanımda görüşme sonlandırılır.</li>
       </ul>
     </div>
 
@@ -183,7 +251,7 @@ h2 { text-wrap:balance; }
         <input id="kurum" placeholder="Firma veya Ad Soyad *">
         <input id="yetkili" placeholder="Yetkili Ad Soyad *" style="margin-top:8px;">
         <input id="tel" type="tel" placeholder="WhatsApp Telefon Numarası * (05551234567)" style="margin-top:8px;">
-        <input id="eposta" type="email" placeholder="E-posta Adresi (İsteğe Bağlı — Takvim .ics çin)" style="margin-top:8px;">
+        <input id="eposta" type="email" placeholder="E-posta Adresi (İsteğe Bağlı — Takvim .ics İçin)" style="margin-top:8px;">
         <input id="weburl" placeholder="Web Siteniz (İsteğe Bağlı)" style="margin-top:8px;">
         <label><input type="checkbox" id="onay1"> KVKK Aydınlatma Metnini onaylıyorum.</label>
         <label><input type="checkbox" id="onay2"> Kullanım Koşullarını kabul ediyorum.</label>
@@ -293,8 +361,6 @@ h2 { text-wrap:balance; }
         </div>
       </div>
     </div>
-  </div>
-</div>
 
     <div class="panel" id="p5">
       <h2>Hologramlı Akıllı Dijital Kartvizit Stüdyosu</h2>
@@ -341,6 +407,8 @@ h2 { text-wrap:balance; }
         <div class="msg" id="keKayitMsg"></div>
       </div>
     </div>
+  </div>
+</div>
 
 <script>
 const URL_PARAMS = new URLSearchParams(window.location.search);
@@ -533,7 +601,7 @@ async function tercihGonder(etiket, deger) {
     ad_soyad: document.getElementById('misafirAd').value.trim(),
     etiket: etiket, deger: deger, cihaz_hes_kodu: nxCihazHesUret(), zaman_damgasi_utc: new Date().toISOString()
   });
-  out.textContent = d.ok ? ('✓ ' + d.mesaj + ' (mza: ' + d.imza + ')') : ('Uyarı: ' + (d.hata || 'Hata oluştu.'));
+  out.textContent = d.ok ? ('✓ ' + d.mesaj + ' (İmza: ' + d.imza + ')') : ('Uyarı: ' + (d.hata || 'Hata oluştu.'));
   if (d.ok) yerelSesliBildirim('WhatsApp Teyit Gönderildi', 'Kendinize / hattınıza mesaj iletildi: ' + etiket);
 }
 
@@ -608,7 +676,7 @@ async function ymOzetCek() {
   const kas = (d.kasa || []).map(x => `• ${x.tur}: ${x.tutar} TL (${x.aciklama})`).join('\n') || 'Kasa kaydı yok.';
   const rnd = (d.randevular || []).map(x => `• ${x.ad} — ${x.tarih} (${x.konu})`).join('\n') || 'Randevu kaydı yok.';
   const gb = (d.geri_bildirimler || []).map(x => `• ${x.yildiz}★ [${x.tur}] ${x.ad}: ${x.mesaj} (${x.zaman})`).join('\n') || 'Henüz puan/geri bildirim yok.';
-  document.getElementById('ymRaporOzet').textContent = `şletme Kodu: ${d.tenant_id}\n\n[Katılım & Tercihler]\n${kat}\n\n[Son Kasa Hareketleri]\n${kas}\n\n[Randevular]\n${rnd}\n\n[Yıldız Puanları & Öneri/Şikayet]\n${gb}`;
+  document.getElementById('ymRaporOzet').textContent = `İşletme Kodu: ${d.tenant_id}\n\n[Katılım & Tercihler]\n${kat}\n\n[Son Kasa Hareketleri]\n${kas}\n\n[Randevular]\n${rnd}\n\n[Yıldız Puanları & Öneri/Şikayet]\n${gb}`;
 }
 
 async function ymVitrinKaydet() {
@@ -621,7 +689,9 @@ async function ymVitrinKaydet() {
     buton_metinleri: document.getElementById('vitEditButonlar').value
   });
   document.getElementById('ymIslemMsg').textContent = d.ok ? '✓ Vitrin ve tercih butonları güncellendi.' : (d.hata || 'Hata');
-  
+  vitrinYukle();
+}
+
 async function swVeBildirimDurumGuncelle() {
   const hes = nxCihazHesUret();
   const chk = document.getElementById('chkCihazBildirim');
@@ -968,7 +1038,6 @@ async function kartTasarimKaydet() {
 }
 
 vitrinYukle();
-}
 
 async function ymEtkinlikAc() {
   const d = await apiReq('/api/wa/sekreter/yonetim-panel', {
