@@ -45,6 +45,19 @@
       </div>
 
       <div id="yonetimAcikAlan" style="display:none;">
+        <div class="kutu" id="bildirimDurumKutu" style="border-color:rgba(56,189,248,.45);">
+          <h2 style="margin-top:0;">Cihaz Bildirim &amp; Sesli Uyarı Durumu</h2>
+          <div id="bildirimHatirlatma" style="display:none;background:rgba(234,179,8,.18);border:1px solid #eab308;color:#fef08a;padding:10px;border-radius:10px;margin-bottom:10px;font-size:14px;">
+            ⚠ Bu cihazda tarayıcı bildirimleri kapalı! WhatsApp'ta kendinize gelen mesajların sesli çalması için aşağıdaki kutuyu onaylayın.
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="chkCihazBildirim" onchange="cihazBildirimToggle(this.checked)">
+            <span><strong>Tarayıcı &amp; Arka Plan Sesli Bildirimlerini Aç</strong> (Sayfa kapalı olsa bile çalışır)</span>
+          </label>
+          <div class="msg" id="bildirimDurumMetin"></div>
+          <button type="button" class="btn" style="background:#334155;" onclick="yerelSesliBildirim('NexTR AI Test Uyarısı', 'WhatsApp kendinize mesaj bildirimi aktif!')">Test Bildirimi &amp; Ses Çal</button>
+        </div>
+
         <div class="kutu">
           <h2 style="margin-top:0;">Canlı Katılım (RSVP), Kasa &amp; Randevu Raporu</h2>
           <button type="button" class="btn" style="margin-top:0;background:#0f766e;" onclick="ymOzetCek()">Raporları Yenile</button>
@@ -310,6 +323,7 @@ async function ymDogrula() {
   document.getElementById('yonetimKilitKutu').style.display = 'none';
   document.getElementById('yonetimAcikAlan').style.display = 'block';
   ymOzetCek();
+  swVeBildirimDurumGuncelle();
 }
 
 async function ymOzetCek() {
@@ -331,7 +345,37 @@ async function ymVitrinKaydet() {
     buton_metinleri: document.getElementById('vitEditButonlar').value
   });
   document.getElementById('ymIslemMsg').textContent = d.ok ? '✓ Vitrin ve tercih butonları güncellendi.' : (d.hata || 'Hata');
-  vitrinYukle();
+  
+async function swVeBildirimDurumGuncelle() {
+  const hes = nxCihazHesUret();
+  const chk = document.getElementById('chkCihazBildirim');
+  const uyari = document.getElementById('bildirimHatirlatma');
+  const metin = document.getElementById('bildirimDurumMetin');
+  if ('serviceWorker' in navigator) {
+    try { await navigator.serviceWorker.register('/sw.js'); } catch (_) {}
+  }
+  const izin = ('Notification' in window) ? Notification.permission : 'unsupported';
+  const acik = (izin === 'granted');
+  if (chk) chk.checked = acik;
+  if (uyari) uyari.style.display = acik ? 'none' : 'block';
+  if (metin) metin.textContent = `Cihaz HES: ${hes} · Durum: ${acik ? 'AÇIK (Arka Plan Aktif)' : 'KAPALI (Onay Bekliyor)'}`;
+}
+
+async function cihazBildirimToggle(istenen) {
+  const hes = nxCihazHesUret();
+  if (istenen && 'Notification' in window && Notification.permission !== 'granted') {
+    await Notification.requestPermission();
+  }
+  const acik = Boolean(istenen && 'Notification' in window && Notification.permission === 'granted');
+  await apiReq('/api/wa/sekreter/push-abone', {
+    token: YONETIM_TOKEN, cihaz_hes_kodu: hes, aktif: acik, subscription: { sw: true, ts: Date.now() }
+  });
+  await swVeBildirimDurumGuncelle();
+  if (acik) yerelSesliBildirim('Bildirimler Açıldı', 'Cihaz HES (' + hes + ') arka plan bildirimlerine bağlandı.');
+}
+
+swVeBildirimDurumGuncelle();
+vitrinYukle();
 }
 
 async function ymEtkinlikAc() {
