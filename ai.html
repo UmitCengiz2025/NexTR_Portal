@@ -1130,5 +1130,81 @@ async function ymIstisna(islem) {
 
 vitrinYukle();
 </script>
+
+<div id="nxKartRandevuSlotKutu" style="margin-top:12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(56,189,248,.28);background:rgba(15,23,42,.36)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <span style="font-size:.9rem;font-weight:500">Hızlı Randevu Slotu Seçin (<span id="nxSlotTarih">Bugün</span>)</span>
+    <span id="nxKartAnalitikRozet" style="font-size:.82rem;opacity:.82">Görüntülenme: — · .vcf: —</span>
+  </div>
+  <div id="nxSlotBtnGrup" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>
+  <div id="nxSlotOnaySatir" style="display:none;gap:6px;margin-top:8px;flex-wrap:wrap">
+    <input id="nxSlotTel" type="tel" placeholder="WhatsApp Tel (05XX...)" style="flex:1;min-width:160px;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.6);color:inherit">
+    <button type="button" id="nxSlotGonderBtn" style="padding:8px 14px;border-radius:10px;border:1px solid #38bdf8;background:rgba(56,189,248,.22);color:inherit;font-weight:500;cursor:pointer">Randevuyu Onayla</button>
+  </div>
+  <div id="nxSlotSonuc" style="font-size:.85rem;margin-top:6px;opacity:.9"></div>
+</div>
+<script>
+(function(){
+  const API_BASE = (location.hostname === "127.0.0.1" || location.hostname === "localhost") ? "http://127.0.0.1:5000" : "https://nextr.tr";
+  const tid = new URLSearchParams(location.search).get("t") || "DEMO_ISLETME";
+  let secilenSaat = "";
+  async function kartAnalitikYukle(olay){
+    try{
+      const r = await fetch(API_BASE + "/api/wa/sekreter/kart-analitik", {
+        method: olay ? "POST" : "GET",
+        headers: {"Content-Type":"application/json"},
+        body: olay ? JSON.stringify({tenant_id: tid, olay: olay}) : undefined
+      });
+      const d = await r.json();
+      if(!d || !d.ok) return;
+      const rz = document.getElementById("nxKartAnalitikRozet");
+      if(rz) rz.textContent = "Görüntülenme: " + d.goruntulenme + " · .vcf: " + d.vcf_indirme;
+      const tr = document.getElementById("nxSlotTarih");
+      if(tr && d.tarih) tr.textContent = d.tarih;
+      const grp = document.getElementById("nxSlotBtnGrup");
+      if(grp && Array.isArray(d.musait_slotlar)){
+        grp.innerHTML = "";
+        d.musait_slotlar.forEach(saat => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = saat;
+          b.style.cssText = "padding:6px 11px;border-radius:9px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:inherit;font-weight:500;cursor:pointer";
+          b.onclick = () => {
+            secilenSaat = saat;
+            document.getElementById("nxSlotOnaySatir").style.display = "flex";
+            document.getElementById("nxSlotSonuc").textContent = "Seçilen saat: " + saat + " — WhatsApp numaranızı girip onaylayın.";
+          };
+          grp.appendChild(b);
+        });
+      }
+    }catch(_){}
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target && e.target.closest("button,a");
+    if(t && (t.textContent || "").includes(".vcf")) kartAnalitikYukle("VCF");
+  });
+  const btnOnay = document.getElementById("nxSlotGonderBtn");
+  if(btnOnay){
+    btnOnay.onclick = async () => {
+      const tel = (document.getElementById("nxSlotTel").value || "").trim();
+      const out = document.getElementById("nxSlotSonuc");
+      if(!secilenSaat || tel.replace(/\D/g,"").length < 10){ out.textContent = "Lütfen saat seçip geçerli numara girin."; return; }
+      out.textContent = "Randevu işleniyor...";
+      try{
+        const r = await fetch(API_BASE + "/api/wa/sekreter/tercih-sec", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({tenant_id: tid, telefon: tel, etiket: "Randevu (" + secilenSaat + ")", deger: "RANDEVU_" + secilenSaat})
+        });
+        const d = await r.json();
+        out.textContent = d.mesaj || d.hata || "Tamamlandı.";
+        if(d.ok) kartAnalitikYukle("RANDEVU");
+      }catch(_){ out.textContent = "Bağlantı hatası."; }
+    };
+  }
+  kartAnalitikYukle("GORUNTULE");
+})();
+</script>
+
 </body>
 </html>
