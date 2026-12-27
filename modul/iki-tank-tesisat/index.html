@@ -65,8 +65,8 @@ let faz = 0;
 async function veriCek() {
   try {
     const _apiAday = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-            ? ['/api/iki-tank-durum']
-            : ['http://localhost:5000/api/iki-tank-durum', '/api/iki-tank-durum'];
+            ? ['https://nextr.tr', '/api/iki-tank-durum']
+            : ['http://127.0.0', 'https://nextr.tr', '/api/iki-tank-durum'];
           let r = null;
           for (const _u of _apiAday) {
             try {

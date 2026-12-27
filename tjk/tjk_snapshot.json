@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-27T17:24:29Z",
+  "guncelleme_utc": "2026-12-27T17:31:55Z",
   "canli_maclar": [
     {
       "mac_kodu": "Adana-A1-K3",
@@ -51,7 +51,7 @@
     },
     {
       "mac_kodu": "Adana-A4-K6",
-      "mac": "4. Ayak • #4 LAMBERHURST (Benter:%50.2 | AGF:%54)",
+      "mac": "4. Ayak • #4 LAMBERHURST (Benter:%52.9 | AGF:%54)",
       "brans": "Adana",
       "turnuva": "1400m Kum",
       "canli_mi": true,
@@ -59,14 +59,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "BANKO (TEK)",
-      "konsensus_p": 50.2,
+      "konsensus_p": 52.9,
       "piyasa_p": 54.0,
-      "ev_pct": -3.8,
+      "ev_pct": -1.1,
       "karar": "BANKO (TEK)"
     },
     {
       "mac_kodu": "Adana-A5-K7",
-      "mac": "5. Ayak • #1 SING SCAT (Benter:%27.6 | AGF:%24), #5 LOLAN BEAUTY (Benter:%22.9 | AGF:%23), #8 SON OF KEREM (Benter:%16.5 | AGF:%16), #11 VİNİ JR (Benter:%13.3 | AGF:%11)",
+      "mac": "5. Ayak • #1 SING SCAT (Benter:%27.2 | AGF:%24), #5 LOLAN BEAUTY (Benter:%22.7 | AGF:%23), #8 SON OF KEREM (Benter:%16.3 | AGF:%16), #11 VİNİ JR (Benter:%13.9 | AGF:%11)",
       "brans": "Adana",
       "turnuva": "1400m Sentetik",
       "canli_mi": true,
@@ -74,14 +74,14 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "GENİŞ KAPSAMA (%85+)",
-      "konsensus_p": 27.6,
+      "konsensus_p": 27.2,
       "piyasa_p": 24.0,
-      "ev_pct": 3.6,
+      "ev_pct": 3.2,
       "karar": "GENİŞ KAPSAMA (%85+)"
     },
     {
       "mac_kodu": "Adana-A6-K8",
-      "mac": "6. Ayak • #3 VEKOMA LIGHT (Benter:%33.2 | AGF:%44), #1 SUBE LA MAREA (Benter:%13.9 | AGF:%14), #2 TALVERA (Benter:%8.8 | AGF:%9)",
+      "mac": "6. Ayak • #3 VEKOMA LIGHT (Benter:%33.4 | AGF:%44), #1 SUBE LA MAREA (Benter:%14.2 | AGF:%14), #2 TALVERA (Benter:%8.9 | AGF:%9)",
       "brans": "Adana",
       "turnuva": "1300m Kum",
       "canli_mi": true,
@@ -89,9 +89,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 33.2,
+      "konsensus_p": 33.4,
       "piyasa_p": 44.0,
-      "ev_pct": -10.8,
+      "ev_pct": -10.6,
       "karar": "İKİLİ / GEÇİŞ"
     }
   ],
