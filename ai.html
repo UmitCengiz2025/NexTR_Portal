@@ -79,6 +79,34 @@
   .kart-satir-yon { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:6px 8px; border-radius:8px; background:rgba(15,23,42,.55); margin-top:6px; font-size:13px; }
   .kart-mini-btn { background:rgba(56,189,248,.18); border:1px solid rgba(56,189,248,.4); color:#e0f2fe; border-radius:6px; padding:4px 8px; font-size:12px; font-weight:700; cursor:pointer; }
 
+
+/* NexTR Standart Altin Yildiz Hologram + Akan Isik */
+@keyframes nxHoloIsikAkis {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  55% { transform: translateX(160%) skewX(-22deg); }
+  100% { transform: translateX(160%) skewX(-22deg); }
+}
+.nx-isik-akis-kapsul {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+}
+.nx-isik-akis-kapsul::after {
+  content: ""; position: absolute; inset: -30%; pointer-events: none;
+  background: linear-gradient(112deg, transparent 30%, rgba(255, 250, 225, 0.78) 50%, transparent 70%);
+  animation: nxHoloIsikAkis 3.4s ease-in-out infinite;
+}
+.holo-wrap {
+  position: relative; width: 54px; height: 54px; border-radius: 0 !important;
+  border: none !important; box-shadow: none !important; background: transparent !important;
+  perspective: 600px; flex-shrink: 0; cursor: pointer; overflow: hidden;
+  filter: drop-shadow(0 4px 14px rgba(245, 196, 81, 0.45));
+}
+.holo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 0 !important; display: block; }
+.holo-wrap::after {
+  content: ""; position: absolute; inset: -25%; pointer-events: none;
+  background: linear-gradient(112deg, transparent 30%, rgba(255, 250, 225, 0.78) 50%, transparent 70%);
+  animation: nxHoloIsikAkis 3.4s ease-in-out infinite;
+}
+
 </style>
 </head>
 <body>
@@ -95,7 +123,7 @@
   </div>
   <div class="ust-linkler">
     <button type="button" class="ikon-btn" id="btnSesliKumanda" style="border-color:#2dd4bf;color:#5eead4;" onclick="sesliKumandaDinle()" title="Konuşarak Form Doldur &amp; Ayar Yap">🎙 Sesli Kumanda</button>
-    <button type="button" class="ikon-btn" onclick="uygulamaIndir()">Uygulama ndir</button>
+    <button type="button" class="ikon-btn" onclick="uygulamaIndir()">Uygulama İndir</button>
     <button type="button" class="ikon-btn" onclick="temaDegistir()" title="Aydınlık / Koyu Tema">☀/☾</button>
     <a id="vitWebLink" href="https://nextr.tr" target="_blank" rel="noopener">Web Sitesi ↗</a>
     <a href="/">← Ana Sayfa</a>
