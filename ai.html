@@ -119,6 +119,20 @@
 p, li { font-size:clamp(15px,.35vw + 14.2px,16.5px); line-height:1.65; letter-spacing:-0.011em; text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto; text-wrap:pretty; }
 h2 { text-wrap:balance; }
 
+
+.holo-wrap {
+  position:relative !important; width:58px !important; height:58px !important; border-radius:16px !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  background:radial-gradient(circle at 32% 28%,#ddd6fe 0%,#93c5fd 38%,#67e8f9 68%,#312e81 100%) !important;
+  border:1.5px solid rgba(255,255,255,.85) !important; box-shadow:0 8px 20px rgba(2,6,23,.45) !important;
+  padding:0 !important; overflow:hidden !important;
+}
+.holo-wrap img { width:42px !important; height:42px !important; object-fit:contain !important; position:relative; z-index:2; border-radius:8px !important; }
+.nx-kart-logo-filigran {
+  position:absolute; right:116px; bottom:8px; width:86px; height:86px; object-fit:contain;
+  opacity:0.13; pointer-events:none; user-select:none; z-index:0; filter:drop-shadow(0 2px 8px rgba(255,255,255,.2));
+}
+
 </style>
 </head>
 <body>
@@ -153,6 +167,7 @@ h2 { text-wrap:balance; }
 <div id="acilisKartAlani" class="nx-biz-card-stage" style="margin-top:4px;margin-bottom:10px;">
   <div class="nx-biz-card" id="nxBizCard">
     <div class="nx-biz-sheen" id="nxBizSheen"></div>
+    <img id="kartLogoFiligran" class="nx-kart-logo-filigran" src="https://nextr.tr" alt="">
     <div class="nx-biz-filigran" id="kartFiligran">NexTR</div>
     <div class="nx-biz-grid">
       <div style="flex:1;min-width:210px;">
@@ -163,7 +178,7 @@ h2 { text-wrap:balance; }
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
           <button type="button" class="ikon-btn" style="background:#0284c7;color:#fff;border-color:#7dd3fc;" onclick="kartVcfIndir()">Rehbere Kaydet (.vcf)</button>
           <button type="button" class="ikon-btn" onclick="kartLinkPaylas()">Paylaş</button>
-          <button type="button" class="ikon-btn" onclick="sekmeAc(5)">Kartı Özelleştir</button>
+          <button type="button" class="ikon-btn" onclick="kartOzellestirAc()">Kartı Özelleştir</button>
         </div>
       </div>
       <div class="nx-qr-kutu"><img id="kartQrImg" alt="Kartvizit QR"></div>
@@ -372,6 +387,14 @@ h2 { text-wrap:balance; }
         <h2 style="margin-top:0;">Kart Üzerinde Düzenle · Taşı · Ekle · Sil</h2>
         <input id="keMarkaAd" placeholder="Ad / Marka Adı" oninput="kartCanliOnizle()">
         <input id="keUnvan" placeholder="Unvan / Slogan" style="margin-top:8px;" oninput="kartCanliOnizle()">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <input id="keLogoUrl" placeholder="Özel Logo URL (https://...)" oninput="kartCanliOnizle()">
+          <label style="margin:0;display:flex;align-items:center;justify-content:center;min-height:46px;border:1px dashed #38bdf8;border-radius:10px;cursor:pointer;font-size:13px;padding:6px 10px;">
+            <span>📁 Cihazdan Logo Seç</span>
+            <input type="file" accept="image/*" style="display:none;" onchange="kartLogoDosyaSec(this)">
+          </label>
+        </div>
+
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
           <input id="keFiligran" placeholder="Filigran (Örn: VIP / NexTR)" oninput="kartCanliOnizle()">
           <select id="keKartTema" onchange="kartCanliOnizle()">
@@ -960,6 +983,33 @@ async function kartLinkPaylas() {
 let _kartRenk = '#38bdf8';
 let _kartSatirlar = [];
 
+
+function kartOzellestirAc() {
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach((t, idx) => t.classList.toggle('aktif', idx === 5));
+  panels.forEach((p, idx) => p.classList.toggle('aktif', idx === 5));
+  const bar = document.getElementById('kartEditBar');
+  const uyr = document.getElementById('kartEditKilitUyari');
+  if (bar) bar.style.display = 'block';
+  if (uyr) uyr.style.display = YONETIM_TOKEN ? 'none' : 'block';
+  kartSatirListesiCiz();
+  if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function kartLogoDosyaSec(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const dataUrl = String(r.result || '');
+    if (document.getElementById('keLogoUrl')) document.getElementById('keLogoUrl').value = dataUrl.slice(0, 240);
+    if (document.getElementById('kartLogoFiligran')) document.getElementById('kartLogoFiligran').src = dataUrl;
+    if (document.getElementById('vitLogoImg')) document.getElementById('vitLogoImg').src = dataUrl;
+  };
+  r.readAsDataURL(f);
+}
+
 function kartRenkSec(hex) { _kartRenk = hex; kartCanliOnizle(); }
 
 function kartSatirEkle() {
@@ -1005,6 +1055,8 @@ function kartCanliOnizle() {
   const tema = document.getElementById('keKartTema')?.value || 'dark';
   if (document.getElementById('kartAd')) document.getElementById('kartAd').textContent = ad;
   if (document.getElementById('kartUnvan')) document.getElementById('kartUnvan').textContent = unv;
+  const lUrl = document.getElementById('keLogoUrl')?.value.trim();
+  if (lUrl && lUrl.startsWith('http')) { if (document.getElementById('kartLogoFiligran')) document.getElementById('kartLogoFiligran').src = lUrl; if (document.getElementById('vitLogoImg')) document.getElementById('vitLogoImg').src = lUrl; }
   if (document.getElementById('kartFiligran')) {
     document.getElementById('kartFiligran').textContent = flg;
     document.getElementById('kartFiligran').style.color = _kartRenk;
@@ -1021,6 +1073,7 @@ function kartCanliOnizle() {
 
 async function kartTasarimKaydet() {
   const out = document.getElementById('keKayitMsg');
+  if (!YONETIM_TOKEN) { if (out) out.textContent = 'Canlı önizleme uygulandı! Kalıcı kaydetmek için 5. Yönetim sekmesinden WhatsApp doğrulama kodunuzla giriş yapın.'; return; }
   const ep = (_kartSatirlar.find(x => x.tip === 'E-posta') || {}).deger || '';
   const adr = (_kartSatirlar.find(x => x.tip === 'Adres') || {}).deger || '';
   const waEt = (_kartSatirlar.find(x => x.tip === 'WhatsApp') || {}).deger || '';
