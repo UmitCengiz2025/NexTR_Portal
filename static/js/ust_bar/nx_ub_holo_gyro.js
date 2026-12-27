@@ -793,7 +793,7 @@
   st.textContent =
     '.nx-welcome-overlay{background:rgba(6,13,22,0.46)!important;}' +
     '.nx-welcome-card{background:rgba(11,20,32,0.40)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;border:1px solid rgba(255,255,255,0.16)!important;}' +
-    '#nxWlcLogoKutu .nx-logo-seal-glow{opacity:0.42!important;filter:saturate(0.75) brightness(0.9)!important;}' +
+    
     '.nx-welcome-holo-kart{background-image:radial-gradient(circle at 85% 22%,rgba(56,189,248,0.14),transparent 45%),radial-gradient(circle at 18% 82%,rgba(244,114,182,0.12),transparent 48%),repeating-linear-gradient(135deg,rgba(148,163,184,0.05) 0px,rgba(148,163,184,0.05) 1px,transparent 1px,transparent 18px)!important;}' +
     '.nx-welcome-holo-kart .nx-sck-bg-logo{opacity:0.46!important;transform:scale(1.14) rotate(-4deg)!important;}';
   document.head.appendChild(st);
@@ -822,3 +822,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', altSayfaDalgaKur);
   else altSayfaDalgaKur();
 })(); /* nx-global-dalga-v149 */
+
+
+;(function () {
+  if (document.getElementById("nxBilesenGirisStil")) return;
+  var st = document.createElement("style");
+  st.id = "nxBilesenGirisStil";
+  st.textContent =
+    "@keyframes nxSeritIsikAkis{0%{background-position:0% 50%}100%{background-position:250% 50%}}" +
+    "@keyframes nxSeritParlama{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}" +
+    "@keyframes nxHoloIsikTarama{0%{transform:translateX(-150%) skewX(-22deg)}55%{transform:translateX(170%) skewX(-22deg)}100%{transform:translateX(170%) skewX(-22deg)}}" +
+    "#nxWlcLogoKutu,.nx-sck-holo-pul{background:radial-gradient(circle at 32% 28%,#ddd6fe 0%,#93c5fd 38%,#67e8f9 68%,#312e81 100%)!important;filter:hue-rotate(var(--nx-holo-hue,180deg)) saturate(1.24) brightness(1.06)!important;border:1.5px solid rgba(255,255,255,0.88)!important;box-shadow:none!important;overflow:hidden!important;}" +
+    "#nxWlcLogoKutu::after,.nx-sck-holo-pul::after{content:''!important;position:absolute!important;inset:-35%!important;pointer-events:none!important;z-index:4!important;background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,0.86) 50%,transparent 72%)!important;animation:nxHoloIsikTarama 3.2s ease-in-out infinite!important;}" +
+    "#nxWlcLogoKutu img,.nx-sck-holo-pul img{position:relative!important;z-index:3!important;opacity:1!important;filter:none!important;}" +
+    ".nx-welcome-holo-kart .nx-sck-ust-serit,.nx-welcome-holo-kart .nx-sck-holo-ust{height:4px!important;overflow:hidden!important;background:linear-gradient(90deg,#f472b6,#facc15,#34d399,#38bdf8,#a78bfa,#f472b6)!important;background-size:250% 100%!important;animation:nxSeritIsikAkis 3.0s linear infinite!important;filter:hue-rotate(var(--nx-holo-hue,180deg)) brightness(1.2)!important;}" +
+    ".nx-welcome-holo-kart .nx-sck-ust-serit::after,.nx-welcome-holo-kart .nx-sck-holo-ust::after{content:''!important;position:absolute!important;top:0;bottom:0;width:32%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.92),transparent);animation:nxSeritParlama 2.6s ease-in-out infinite;}";
+  document.head.appendChild(st);
+})();
