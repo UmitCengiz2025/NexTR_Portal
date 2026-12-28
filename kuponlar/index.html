@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexTR  Kupon & şlem Merkezi</title><style>
+:root{--bg:#0b1120;--card:#111827;--bdr:#1e293b;--txt:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8}
+body{margin:0;padding:clamp(12px,2vw,24px);font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+.ust,.kartlar,.ana{max-width:1380px;margin:0 auto 18px}
+.ust{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:clamp(20px,2.3vw,26px)}.sub{color:var(--mut);font-size:13px}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.kart{background:var(--card);border:2px solid var(--bdr);border-radius:14px;padding:16px;cursor:pointer;transition:.16s}
+.kart:hover,.kart.aktif{border-color:var(--acc);transform:translateY(-2px)}
+.k-b{display:flex;justify-content:space-between;font-weight:700}.k-s{font-size:23px;font-weight:800;margin:8px 0 4px}
+.ana{display:grid;grid-template-columns:1fr 365px;gap:18px;align-items:start}
+@media(max-width:960px){.ana{grid-template-columns:1fr}}
+.kutu{background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden}
+.flt{padding:11px 14px;border-bottom:1px solid var(--bdr);display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:#1e293b;color:var(--txt);border:1px solid #334155;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px;text-decoration:none}
+.btn.sec{background:var(--acc);color:#0b1120;font-weight:700;border-color:var(--acc)}
+.sar{overflow-x:auto;max-height:72vh}table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{position:sticky;top:0;background:#0f172a;color:var(--mut);text-align:left;padding:10px 12px;border-bottom:1px solid var(--bdr)}
+td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer}
+tr.kazandi{background:rgba(16,185,129,.15)}tr.kazandi:hover{background:rgba(16,185,129,.25)}
+tr.kaybetti{background:rgba(239,68,68,.15)}tr.kaybetti:hover{background:rgba(239,68,68,.25)}
+tr.acik{background:rgba(245,158,11,.10)}tr.acik:hover{background:rgba(245,158,11,.20)}
+.rz{padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.r-ok{background:#065f46;color:#6ee7b7}.r-no{background:#7f1d1d;color:#fca5a5}.r-w{background:#78350f;color:#fde68a}
+.fis{position:sticky;top:14px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px;text-align:center}
+.fis img{width:100%;max-width:335px;border-radius:10px;border:1px solid #334155;background:#f8fafc}
+.aks{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+</style></head><body>
+<div class="ust"><div><h1>NexTR  Kupon & şlem Merkezi</h1>
+<div class="sub">Satır üzerine gelin veya dokunun; açılış ve kapanış tek satırda, canlı fiş sağda açılır.</div></div>
+<div><button class="btn" onclick="yukle()">Yenile</button> <a class="btn" href="/">Ana Sayfa</a></div></div>
+<div class="kartlar" id="kartlar"></div>
+<div class="ana"><div class="kutu"><div class="flt" id="flt">
+<button class="btn sec" data-d="HEPSI" onclick="dSec(this)">Tümü</button>
+<button class="btn" data-d="ACIK" onclick="dSec(this)">Aktif</button>
+<button class="btn" data-d="KAZANDI" onclick="dSec(this)">Tuttu / Kârlı</button>
+<button class="btn" data-d="KAYBETTI" onclick="dSec(this)">Tutmadı / Zarar</button></div>
+<div class="sar"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></div>
+<div class="fis"><div id="fBas" style="font-weight:700;margin-bottom:8px">Canlı Fiş Önizleme</div>
+<img id="fImg" alt="Satır üzerine gelin"><div class="aks">
+<a id="bInd" class="btn" download="NexTR_Fis.png">PNG ndir</a>
+<button class="btn sec" onclick="waPaylas()">WhatsApp Paylaş</button></div>
+<div id="waB" class="sub" style="margin-top:8px"></div></div></div><script>
+let V={iddaa:[],tjk:[],mt5:[]},AKT="iddaa",DRM="HEPSI",SEC=null;
+const qs=new URLSearchParams(location.search);if(["iddaa","tjk","mt5"].includes(qs.get("tab")))AKT=qs.get("tab");
+function dS(d){d=String(d||"").toUpperCase();return d==="KAZANDI"?["kazandi","r-ok","TUTTU / KÂR"]:(d==="KAYBETTI"?["kaybetti","r-no","TUTMADI / ZARAR"]:["acik","r-w","AKTF"]);}
+function kCiz(){const m=[{k:"iddaa",a:"ddaa Kuponları",l:V.iddaa,b:"",f:x=>+x.net_kar_tl||0},{k:"tjk",a:"TJK Ganyan",l:V.tjk,b:"",f:x=>+x.net_kar_tl||0},{k:"mt5",a:"MT5 şlemleri",l:V.mt5,b:"$",f:x=>+x.net_kz_usd||0}];
+document.getElementById("kartlar").innerHTML=m.map(o=>{const t=o.l.filter(x=>x.durum==="KAZANDI").length,k=o.l.filter(x=>x.durum==="KAYBETTI").length,n=o.l.reduce((s,x)=>s+o.f(x),0);
+return `<div class="kart ${AKT===o.k?"aktif":""}" onclick="sSec('${o.k}')"><div class="k-b"><span>${o.a}</span><span>${o.l.length}</span></div><div class="k-s">${n>=0?"+":""}${n.toFixed(2)} ${o.b}</div><div class="sub">Tuttu:${t}  Tutmadı:${k}  Aktif:${o.l.length-t-k}</div></div>`;}).join("");}
+function sSec(k){AKT=k;history.replaceState(null,"","?tab="+k);kCiz();tCiz();}
+function dSec(b){DRM=b.dataset.d;document.querySelectorAll("#flt .btn").forEach(x=>x.classList.remove("sec"));b.classList.add("sec");tCiz();}
+function fGos(t,id,et){SEC={t,id};const u=t==="iddaa"?`${location.hostname.includes("github.io")?"https://nextr.tr":""}/api/iddaa/kupon-fis/${id}.png`:(t==="tjk"?`${location.hostname.includes("github.io")?"https://nextr.tr":""}/api/tjk/kupon-fis/${id}.png`:`${location.hostname.includes("github.io")?"https://nextr.tr":""}/api/mt5/islem-fis/${id}.png`);
+document.getElementById("fBas").textContent=et;document.getElementById("fImg").src=u+"?t="+Date.now();document.getElementById("bInd").href=u;document.getElementById("bInd").download=`NexTR_${t}_${id}.png`;}
+function tCiz(){const th=document.getElementById("th"),tb=document.getElementById("tb"),L=(V[AKT]||[]).filter(x=>DRM==="HEPSI"||String(x.durum||"ACIK").toUpperCase()===DRM);
+if(AKT==="iddaa"){th.innerHTML="<tr><th>Kupon</th><th>Tip</th><th>Oran</th><th>Misli/Olası</th><th>Net</th><th>Durum</th></tr>";
+tb.innerHTML=L.map(x=>{const[c,r,e]=dS(x.durum);return `<tr class="${c}" onmouseenter="fGos('iddaa','${x.kupon_no}','ddaa  ${x.kupon_no}')" onclick="fGos('iddaa','${x.kupon_no}','ddaa  ${x.kupon_no}')"><td><b>${x.kupon_no}</b><br><small>${x.tarih_str||""}</small></td><td>${x.kupon_tipi||"-"} (${x.mac_sayisi||0})</td><td>@${(+x.toplam_oran||0).toFixed(2)}</td><td>${(+x.yatirilan_tl||0).toFixed(0)}/${(+x.olasi_getiri_tl||0).toFixed(0)}</td><td><b>${(+x.net_kar_tl||0)>=0?"+":""}${(+x.net_kar_tl||0).toFixed(2)} </b></td><td><span class="rz ${r}">${e}</span></td></tr>`;}).join("");if(L[0])fGos("iddaa",L[0].kupon_no,"ddaa  "+L[0].kupon_no);}
+else if(AKT==="tjk"){th.innerHTML="<tr><th>Kupon</th><th>Hipodrom/Oyun</th><th>Komb</th><th>Tutar</th><th>Net</th><th>Durum</th></tr>";
+tb.innerHTML=L.map(x=>{const[c,r,e]=dS(x.durum);return `<tr class="${c}" onmouseenter="fGos('tjk','${x.kupon_no}','TJK  ${x.kupon_no}')" onclick="fGos('tjk','${x.kupon_no}','TJK  ${x.kupon_no}')"><td><b>${x.kupon_no}</b><br><small>${x.tarih_str||""}</small></td><td>${x.hipodrom||"-"}  ${x.oyun_turu||""}</td><td>${x.kombinasyon_sayisi||0}</td><td>${(+x.yatirilan_tl||0).toFixed(2)}</td><td><b>${(+x.net_kar_tl||0)>=0?"+":""}${(+x.net_kar_tl||0).toFixed(2)} </b></td><td><span class="rz ${r}">${e}</span></td></tr>`;}).join("");if(L[0])fGos("tjk",L[0].kupon_no,"TJK  "+L[0].kupon_no);}
+else{th.innerHTML="<tr><th>Pozisyon</th><th>Sembol</th><th>Lot</th><th>AçılışKapanış</th><th>Net USD</th><th>Durum</th></tr>";
+tb.innerHTML=L.map(x=>{const[c,r,e]=dS(x.durum);const kp=x.kapanis_fiyat?(""+x.kapanis_fiyat):" (Açık)";return `<tr class="${c}" onmouseenter="fGos('mt5','${x.position_id}','MT5  ${x.sembol} #${x.position_id}')" onclick="fGos('mt5','${x.position_id}','MT5  ${x.sembol} #${x.position_id}')"><td><b>#${x.position_id}</b><br><small>${x.zaman||""}</small></td><td><b>${x.sembol}</b> (${x.yon})</td><td>${x.lot}</td><td>${x.acilis_fiyat||"-"}${kp}</td><td><b>${(+x.net_kz_usd||0)>=0?"+":""}${(+x.net_kz_usd||0).toFixed(2)} $</b></td><td><span class="rz ${r}">${e}</span></td></tr>`;}).join("");if(L[0])fGos("mt5",L[0].position_id,"MT5  "+L[0].sembol+" #"+L[0].position_id);}}
+async function waPaylas(){if(!SEC)return;const wb=document.getElementById("waB");const u=SEC.t==="iddaa"?`${location.hostname.includes("github.io")?"https://nextr.tr":""}/api/iddaa/kupon-wa-gonder/${SEC.id}`:(SEC.t==="tjk"?`${location.hostname.includes("github.io")?"https://nextr.tr":""}/api/tjk/kupon-wa-gonder/${SEC.id}`:"");if(!u){wb.textContent="MT5 fişini PNG ndir ile kaydedebilirsiniz.";return;}wb.textContent="Gönderiliyor...";const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({hedef_tel:"5413863819"})});const j=await r.json();wb.textContent=j.ok?"WhatsApp numarana gönderildi.":"Hata: "+(j.hata||"");}
+async function yukle(){const r=await fetch((location.hostname.includes("github.io")?"https://nextr.tr":"")+"/api/kupon-vitrin/liste");const j=await r.json();if(j.ok){V=j;kCiz();tCiz();}}yukle();
+</script></body></html>
