@@ -671,6 +671,7 @@ navGizle(qs(S_A, n), portalKokSayfasiMi() ? !(((ev && ev.detail && Number(ev.det
 }
 if (!pwa && tamBar) {
 var teb = btnYap("nxBarTamEkranBtn", "Tam Ekran", IKONLAR.tamEkran, "Tam Ekran Aç / Kapat", teTetikle);
+    var kupBtn = btnYap("nxBarKuponBtn", "Kuponlar", IKONLAR.liste || IKONLAR.tamEkran, "Kupon & şlem Merkezi", function () { window.location.href = "/kuponlar"; });
 var inb = btnYap("nxBarIndirBtn", "İndir", IKONLAR.indir, "Uygulamayı Kur / Ayarları İndir", indirTetikle);
 _sonrakiEkle(nav, qs(S_A, nav) || ti || tg, inb); nav.insertBefore(teb, inb);
 on(doc, "fullscreenchange", function () { teBtnGuncelle(); });
