@@ -1,5 +1,4 @@
 /* NexTR v116 — MT5 Kokpit Doğruluk, US100->USTEC Eşitlemesi, Hızlı Filtreler & Sembol Detay Çekmecesi */
-(
 function _nxDedupeVeSirala33(liste) {
   if (!Array.isArray(liste)) return [];
   const harita = new Map();
@@ -25,7 +24,7 @@ function _nxDedupeVeSirala33(liste) {
   return Array.from(harita.values()).sort((a, b) => a.hud_sira - b.hud_sira).slice(0, 33);
 }
 
-function () {
+(function () {
   if (window.__nxMt5UnchainedKokpitV116) return;
   window.__nxMt5UnchainedKokpitV116 = true;
 
