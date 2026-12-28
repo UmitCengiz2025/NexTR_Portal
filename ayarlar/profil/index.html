@@ -1,290 +1,127 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-  <title>Klinisyen & Akademik Profil · nextr.tr</title>
-  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=202612251529">
-  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-meter-track{height:8px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);border-radius:999px;overflow:hidden;} .nx-meter-fill{height:100%;width:0%;background:var(--nx-accent);transition:width 0.08s linear;}</style>
-  <script src="../../config.js"></script>
-  <script src="../../static/js/nx_tema_tekil.js?v=202612251529"></script>
-  <script src="../../static/js/nx_tactile_cihaz.js?v=202612251529"></script>
-  <script src="../../static/js/nx_ikon_yonetici.js?v=202612251529"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=202612251529" defer></script>
+  <title>NexTR · Dijital Ekosistem Ana Portalı</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="stylesheet" href="/static/nx_tek_stil.css?v=20261330">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261330">
+  <script src="/static/js/nx_tema_tekil.js?v=20261330"></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261330"></script>
+  <script src="/static/js/nx_simge_secici.js?v=20261330"></script>
+  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261330"></script>
+  <script src="/static/js/nx_giris_dalga_gorsellestirici.js?v=20261330" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261330" defer></script>
+  <script src="/static/js/nx_svg_ikonlar.js?v=20261330" defer></script>
+  <style>
+    .nx-ana-kat-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 12px;margin-bottom:10px;border-bottom:1px solid rgba(74,222,128,0.18);}
+    .nx-ana-kat-grup{display:flex;flex-wrap:wrap;gap:6px;}
+    .nx-ana-kat-btn{appearance:none;background:rgba(255,255,255,0.03);color:#e2e8f0;border:1px solid rgba(255,255,255,0.14);border-radius:6px;padding:5px 11px;font-size:12.5px;cursor:pointer;}
+    .nx-ana-kat-btn:hover,.nx-ana-kat-btn.is-active{border-color:#4ade80;background:rgba(74,222,128,0.12);color:#ffffff;}
+    .nx-ana-kat-sayac{font-size:12px;color:#94a3b8;}
+  </style>
 <style>
-/* NEXTR TEK STANDART A5 KASA, ARKA PLAN DALGA VE OPAKLLIK KATMANI */
-body.nx-a5-standart, body {
-  background-color: #070d14 !important;
-  background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(20, 184, 166, 0.14) 0%, transparent 52%),
-    radial-gradient(ellipse at 84% 78%, rgba(56, 189, 248, 0.11) 0%, transparent 55%),
-    repeating-radial-gradient(circle at 50% 120%, rgba(148, 163, 184, 0.04) 0px, rgba(148, 163, 184, 0.04) 1px, transparent 1px, transparent 28px) !important;
-  background-attachment: fixed !important;
+/* === NEXTR GLOBAL MODERN TIPOGRAFI & MOBIL UYUM (AUTO-PATCH) === */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
 }
-.nx-a5-kasa, .nx-kart, .card, .panel, .nx-gk-kasa, main > section, .nx-modul-kasa {
-  background: rgba(15, 23, 34, 0.72) !important;
-  backdrop-filter: blur(14px) saturate(135%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  border-radius: 14px !important;
+body {
+    font-size: clamp(14.5px, 0.28vw + 13.8px, 16px);
+    line-height: 1.65;
+    letter-spacing: -0.011em;
+    overflow-x: hidden;
+    max-width: 100vw;
 }
+p, li, td, th, dd, .metin-govde, .yasal-metin {
+    font-size: clamp(14.5px, 0.25vw + 13.8px, 16px);
+    line-height: 1.65;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+}
+h1, h2, h3, h4, .baslik, .madde-baslik {
+    text-wrap: balance;
+    line-height: 1.32;
+}
+h1 { font-size: clamp(1.35rem, 1.2vw + 1.05rem, 1.85rem); }
+h2 { font-size: clamp(1.18rem, 0.8vw + 0.98rem, 1.5rem); }
+h3, .madde-baslik { font-size: clamp(1.06rem, 0.4vw + 0.96rem, 1.2rem); font-weight: 600; }
+table, pre, code, img, svg, canvas {
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    .kart, .panel, .card, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+/* === /NEXTR GLOBAL MODERN TIPOGRAFI & MOBIL UYUM === */
 </style>
-<style>
-/* NEXTR STANDART UST CUBUK, HOLOGRAM LOGO VE SES BUTONU */
-header, .nx-ust-cubuk, .topbar, .navbar {
-  background: rgba(11, 18, 28, 0.84) !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  border-radius: 14px !important;
-}
-button[id*="ses" i], button[id*="audio" i], .nx-ses-btn {
-  border: 1px solid rgba(56, 189, 248, 0.55) !important;
-  background: rgba(14, 116, 144, 0.25) !important;
-  color: #e0f2fe !important;
-  border-radius: 10px !important;
-  min-width: 44px !important;
-  height: 40px !important;
-}
-
-
-/* GIRIS / KARSILAMA SAYFASI A5 KASA & HOLOGRAM ESITLEME */
-.nx-karsilama-kart, .welcome-card, .auth-choice-card, .nx-secim-kart {
-  background: rgba(15, 23, 34, 0.78) !important;
-  color: #f1f5f9 !important;
-  border: 1px solid rgba(56, 189, 248, 0.28) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55) !important;
-}
-.nx-karsilama-kart *, .welcome-card *, .auth-choice-card *, .nx-secim-kart * {
-  color: #e2e8f0 !important;
-}
-</style>
-  <link rel="stylesheet" href="../../static/css/nx_ekosistem_kabuk.css?v=202612251529">
 <style id="nx-modern-tipografi-v2">html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}body,p,li,td,dd{font-size:clamp(15px,0.3vw + 14.5px,17px);line-height:1.65;letter-spacing:-0.011em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;text-wrap:pretty}h1,h2,h3,.madde-baslik{text-wrap:balance;letter-spacing:-0.015em}h1{font-size:clamp(21px,1.2vw + 18px,30px)}h2{font-size:clamp(18.5px,0.8vw + 16px,24px)}h3,.madde-baslik{font-size:clamp(16.5px,0.4vw + 15.5px,18.5px)}@media(max-width:768px){body,main,.container,.nx-a5-sec,.yl-card{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}ul,ol{padding-left:1.1rem}input,select,textarea{font-size:max(16px,1rem)}}</style>
 </head>
 <body>
-  <main class="nx-a5-wrap">
+  <div class="nx-a5-wrap">
     <header class="nx-a5-bar">
       <div class="nx-a5-bar-sol">
-        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
-        <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">Kullanıcı Profili</span>
-          <span class="nx-a5-subtitle">Statü, unvan, kurum kimliği ve mezuniyet geçişi</span>
-        </div>
-      </div>
-      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-          <span>Ana Sayfa</span>
+        <a href="/?ana=1" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit;">
+          <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="NexTR Logo">
+          <div class="nx-a5-title-group">
+            <span class="nx-a5-brand">nextr.tr</span>
+            <span class="nx-a5-subtitle">NexTR Dijital Ekosistem Ana Portalı</span>
+          </div>
         </a>
-      </nav>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Portal Gezinme"></nav>
     </header>
-
-    <section class="nx-a5-sec" aria-labelledby="ayar-profil-h1">
-      <div class="nx-a5-sec-head">
-        <h1 id="ayar-profil-h1">Kullanıcı, Klinisyen &amp; Akademik Profil</h1>
-      </div>
-
-      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px;">
-        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
-          <div class="nx-ac-ctrl-ust"><span>Kullanıcı Statüsü</span><strong id="lblStatu">Öğrenci</strong></div>
-          <div class="nx-opt-ico-grid" id="grpStatu" role="group" aria-label="Kullanıcı Statüsü">
-            <button type="button" class="nx-opt-ico-btn is-active" data-val="ogrenci" data-label="Öğrenci" aria-pressed="true" title="Odyoloji Öğrencisi">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-              <span>Öğrenci</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-val="mezun" data-label="Uzman" aria-pressed="false" title="Mezun / Uzman">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18v-2a3 3 0 0 1 6 0v2"/><circle cx="12" cy="9" r="3.5"/><path d="M5 11a7 7 0 0 1 14 0"/></svg></span>
-              <span>Uzman</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-val="akademisyen" data-label="Akademi" aria-pressed="false" title="Akademisyen">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L3 9l9 5 9-5-9-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
-              <span>Akademi</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-val="yonetici" data-label="Yönetici" aria-pressed="false" title="Sistem Yöneticisi">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></span>
-              <span>Yönetici</span>
-            </button>
-          </div>
+    <section class="nx-a5-sec" aria-labelledby="nx-ana-baslik">
+      <div class="nx-a5-sec-head"><h1 id="nx-ana-baslik">NexTR · Dijital Ekosistem &amp; Modül Merkezi</h1></div>
+      <div class="nx-ana-kat-bar" id="nxAnaKatBar">
+        <div class="nx-ana-kat-grup">
+          <button type="button" class="nx-ana-kat-btn is-active" data-kat="tumu">Tümü</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="odyoloji">Sudeloji Odyoloji</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="finans">Finans &amp; MT5</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="spor">Spor &amp; Kripto</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="akustik">Akustik 3B</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="saha">Saha &amp; ESP</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="sistem">Sistem &amp; Üyelik</button>
         </div>
-
-        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
-          <div class="nx-ac-ctrl-ust"><span>Üst Profil Rozeti</span><strong id="lblRozetGoster">Gizli</strong></div>
-          <div class="nx-opt-ico-grid" id="grpRozetGoster" role="group" aria-label="Üst Rozet Gösterimi">
-            <button type="button" class="nx-opt-ico-btn is-active" data-val="0" data-label="Gizli" aria-pressed="true" title="Üst Rozet Gizli">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.1-5.9"/><path d="M1 1l22 22"/></svg></span>
-              <span>Gizli</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-val="1" data-label="Göster" aria-pressed="false" title="Üst Rozet Göster">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
-              <span>Göster</span>
-            </button>
-          </div>
-        </div>
+        <span class="nx-ana-kat-sayac" id="nxAnaKatSayac">— modül</span>
       </div>
-
-      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="pUnvan">Unvan</label>
-          <input type="text" id="pUnvan" class="nx-a5-input" value="Ody. Öğr.">
-        </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="pAd">Ad Soyad</label>
-          <input type="text" id="pAd" class="nx-a5-input" value="Sude CENĞİZ">
-        </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="pNo">Kurum / Öğrenci No</label>
-          <input type="text" id="pNo" class="nx-a5-input" value="22395057">
-        </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="pDonem">Akademik / Çalışma Dönemi</label>
-          <input type="text" id="pDonem" class="nx-a5-input" value="2026–2027 Akademik Dönemi">
-        </div>
-      </div>
-      <div class="nx-a5-field" style="margin-bottom:8px;">
-        <label class="nx-a5-label" for="pRozet">Görev / Rozet Açıklaması</label>
-        <input type="text" id="pRozet" class="nx-a5-input" value="Odyoloji Son Sınıf Öğrencisi · Klinik Stajyer">
-      </div>
-
-      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
-        <button type="button" class="nx-dev-act-btn is-primary" id="btnGradPreset" title="Mezuniyet / Uzman Şablonu Doldur">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L3 9l9 5 9-5-9-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
-          <span>Uzman Şablon</span>
-        </button>
-        <button type="button" class="nx-dev-act-btn" id="btnProfilSifirla" title="Varsayılan Profil">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
-          <span>Sıfırla</span>
-        </button>
-        <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
-          <span>Ayarlar</span>
-        </a>
-      </div>
-
-      <div class="nx-a5-result" id="profilDurum">Klinisyen ve akademik profil yerel tarayıcıda saklanır.</div>
-
-      <div class="nx-a5-footer">
-        <span>nextr.tr · Kimlik & Profil Tercihleri</span>
-      </div>
+      <div id="yerelSimgeHost"></div>
+      <div class="nx-a5-footer"><span>NexTR OS • nextr.tr — Tek Standart Kasa A5 Mimari</span><span>Tüm Ekosistem Modülleri</span></div>
     </section>
-  </main>
+  </div>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-
-      function icoGrupBagla(grupId, lblId, basVal, onSec) {
-        var grp = document.getElementById(grupId);
-        var lbl = lblId ? document.getElementById(lblId) : null;
-        if (!grp) return function () {};
-        function ciz(val) {
-          var btns = grp.querySelectorAll(".nx-opt-ico-btn[data-val]");
-          for (var i = 0; i < btns.length; i++) {
-            var aktif = btns[i].getAttribute("data-val") === String(val);
-            btns[i].classList.toggle("is-active", aktif);
-            btns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
-            if (aktif && lbl) {
-              lbl.textContent = btns[i].getAttribute("data-label") || (btns[i].querySelector("span:last-child") ? btns[i].querySelector("span:last-child").textContent.trim() : "");
-            }
-          }
-          grp.setAttribute("data-value", String(val));
-        }
-        grp.addEventListener("click", function (ev) {
-          var btn = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-val]") : null;
-          if (!btn || !grp.contains(btn)) return;
-          var nv = btn.getAttribute("data-val");
-          ciz(nv);
-          if (window.NexTRTactile && typeof window.NexTRTactile.tick === "function") {
-            try { window.NexTRTactile.tick(0, 0.8); } catch (_) {}
-          }
-          if (typeof onSec === "function") onSec(nv);
-        });
-        ciz(basVal);
-        return ciz;
+      try { if (!localStorage.getItem("nx_tema")) { localStorage.setItem("nx_tema", "dark"); document.documentElement.setAttribute("data-theme", "dark"); } } catch (_) {}
+      var MODULLER = [
+        { id: "sudeloji-portal", kat: "odyoloji", kisa: "Sudeloji", baslik: "Sudeloji Klinik Odyoloji Platformu", alt: "27 Klinik Cihaz • odyoloji.nextr.tr", aciklama: "Klinik odyoloji cihazları, işitme testleri, vaka arşivi ve akademi portalı", href: "https://odyoloji.nextr.tr", svg: '<path d="M12 4a6 6 0 0 1 6 6c0 3-2 4.5-2 7.5a2.5 2.5 0 0 1-5 0"/><circle cx="12" cy="10" r="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "akustik-mercek", kat: "akustik", kisa: "Akustik 3B", baslik: "Pasif Akustik Mercek 3B Stüdyo", alt: "TÜRKPATENT 2026/018596", aciklama: "Binaural odyogram kalibrasyonu ve 3B yazdırılabilir STL kulak kalıbı üretimi", href: "/modul/akustik-mercek", svg: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', viewBox: "0 0 24 24" },
+        { id: "mt5", kat: "finans", kisa: "MT5 Konsol", baslik: "MT5 H4 M2 Kaskad · 33 Varlık", alt: "SEPET_4 • %1.25 Risk", aciklama: "Canlı MT5 köprüsü, risk kalkanları ve algoritmik trend izleme", href: "/modul/mt5-kokpit", svg: '<path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>', viewBox: "0 0 24 24" },
+        { id: "izci", kat: "finans", kisa: "zci V1", baslik: "zci V1 Makro zin Matrisi", alt: "OPT_3_DENGELI", aciklama: "TGA, SOFR, ABD Tahvil ve CFTC COT makro yön ve lot çarpanı", href: "/modul/izci", svg: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', viewBox: "0 0 24 24" },
+        { id: "kasa", kat: "finans", kisa: "Kasa Defteri", baslik: "Çoklu Döviz Kasa & Mahsuplaşma", alt: "TRY • USD • EUR • Altın", aciklama: "RSA-2048 QR lisanslı mobil/web kasa ve cari mahsuplaşma defteri", href: "/modul/kasa", svg: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>', viewBox: "0 0 24 24" },
+        { id: "iddaa-radar", kat: "spor", kisa: "ddaa Radar", baslik: "ddaa Canlı & Altın Pencere", alt: "Poisson & +EV", aciklama: "Canlı oran tarayıcısı, Shin De-Vig ve otonom kupon fişleri", href: "/modul/iddaa-radar", svg: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', viewBox: "0 0 24 24" },
+        { id: "tjk-radar", kat: "spor", kisa: "TJK 6'lı", baslik: "TJK 6'lı Ganyan (Bill Benter)", alt: "Lojit & Knapsack", aciklama: "Multinomial Logit Benter modeli, SB marj kalkanı ve kupon planı", href: "/modul/tjk-radar", svg: '<path d="M4 17c3-5 7-8 13-10-1 4-4 8-8 10z"/><path d="M4 20h16"/>', viewBox: "0 0 24 24" },
+        { id: "kripto", kat: "spor", kisa: "Kripto L2", baslik: "Kripto L2 & Net Makas Radarı", alt: "Binance TR / BtcTurk", aciklama: "100-kademe emir defteri dengesizliği ve komisyon sonrası net makas", href: "/modul/kripto", svg: '<circle cx="12" cy="12" r="8"/><path d="M12 7v10"/>', viewBox: "0 0 24 24" },
+        { id: "esp-merkezi", kat: "saha", kisa: "ESP Harita", baslik: "ESP Harita & 2FA Kapalı Grup", alt: "3 Yıl WORM SHA-256", aciklama: "Leaflet coğrafi kümeler, 2FA onaylı WA/TG gönderimi ve WORM arşiv", href: "/modul/esp-merkezi", svg: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "adas-yolar", kat: "saha", kisa: "YolAR Kopilot", baslik: "ADAS YolAR Sürüş Kopilotu", alt: "Çift Kamera & TTC", aciklama: "Şerit/takip mesafesi analizi, kabin akustiği ve sesli sürüş uyarıları", href: "/modul/adas-yolar", svg: '<path d="M4 19L9 5h6l5 14"/>', viewBox: "0 0 24 24" },
+        { id: "filo-takip", kat: "saha", kisa: "Filo Takip", baslik: "Sıfır Donanımlı Filo & Puantaj", alt: "HES & GPS", aciklama: "Tarayıcı GPS filo haritası ve Wi-Fi BSSID personel puantaj sistemi", href: "/modul/filo-takip", svg: '<rect x="2" y="7" width="14" height="9" rx="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "formul", kat: "sistem", kisa: "Formüller", baslik: "TÜBTAK BGG & 4.474 Formül", alt: "Konsensüs Merkezi", aciklama: "Bilimsel formül kataloğu, konsensüs ağırlıkları ve sunum merkezi", href: "/modul/formul-merkezi", svg: '<path d="M4 6h16"/><path d="M8 6l5 6-5 6"/><path d="M4 18h16"/>', viewBox: "0 0 24 24" },
+        { id: "uyelik", kat: "sistem", kisa: "Üyelik & HES", baslik: "Üye Profili, Sözleşme & Ayarlar", alt: "NX-LEG-2026/V21", aciklama: "Cihaz HES yetkilendirme, 21 maddelik mühürlü sözleşme ve sistem ayarları", href: "/modul/uye-hesabim", svg: '<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>', viewBox: "0 0 24 24" }
+      ];
+      function renderKat(kat) {
+        var liste = MODULLER.filter(function (m) { return kat === "tumu" || m.kat === kat; });
+        var host = document.getElementById("yerelSimgeHost");
+        if (host) host.innerHTML = "";
+        if (window.NexTRSimgeSecici) window.NexTRSimgeSecici.bagla("yerelSimgeHost", liste);
+        var sy = document.getElementById("nxAnaKatSayac");
+        if (sy) sy.textContent = liste.length + " modül";
+        document.querySelectorAll("#nxAnaKatBar [data-kat]").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-kat") === kat); });
       }
-
-      var durEl = document.getElementById("profilDurum");
-      function durum(m) { if (durEl) durEl.textContent = m; }
-      var VARSAYILAN = {
-        statu: "ogrenci",
-        unvan: "Ody. Öğr.",
-        ad: "Sude CENĞİZ",
-        no: "22395057",
-        rozet: "Odyoloji Son Sınıf Öğrencisi · Klinik Stajyer",
-        donem: "2026–2027 Akademik Dönemi",
-        rozetGoster: false
-      };
-      function oku() {
-        var s = JSON.parse(JSON.stringify(VARSAYILAN));
-        try {
-          var r = localStorage.getItem("nx_profil_cfg") || localStorage.getItem("sudeloji_profil_v1");
-          if (r) {
-            var p = JSON.parse(r);
-            if (p && typeof p === "object") {
-              for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) s[k] = p[k];
-            }
-          }
-          var rb = localStorage.getItem("sudeloji_show_profile_badge");
-          if (rb === "1" || rb === "true") s.rozetGoster = true;
-        } catch (_) {}
-        return s;
-      }
-      var st = oku();
-      var iUnv = document.getElementById("pUnvan"), iAd = document.getElementById("pAd"), iNo = document.getElementById("pNo"), iRoz = document.getElementById("pRozet"), iDon = document.getElementById("pDonem");
-
-      function formDoldur() {
-        iUnv.value = st.unvan || "";
-        iAd.value = st.ad || "";
-        iNo.value = st.no || "";
-        iRoz.value = st.rozet || "";
-        iDon.value = st.donem || "";
-      }
-      function yaz() {
-        st.unvan = iUnv.value.trim();
-        st.ad = iAd.value.trim();
-        st.no = iNo.value.trim();
-        st.rozet = iRoz.value.trim();
-        st.donem = iDon.value.trim();
-        try {
-          var j = JSON.stringify(st);
-          localStorage.setItem("nx_profil_cfg", j);
-          localStorage.setItem("sudeloji_profil_v1", j);
-          localStorage.setItem("sudeloji_show_profile_badge", st.rozetGoster ? "1" : "0");
-        } catch (_) {}
-      }
-      formDoldur();
-      var statuCiz = icoGrupBagla("grpStatu", "lblStatu", st.statu || "ogrenci", function (nv) { st.statu = nv; yaz(); durum("Anında kaydedildi · Statü: " + nv); });
-      var rozetCiz = icoGrupBagla("grpRozetGoster", "lblRozetGoster", st.rozetGoster ? "1" : "0", function (nv) { st.rozetGoster = (nv === "1"); yaz(); durum("Anında kaydedildi · Üst rozet: " + (st.rozetGoster ? "Görünür" : "Gizli")); });
-
-      [iUnv, iAd, iNo, iRoz, iDon].forEach(function (inpEl) {
-        inpEl.addEventListener("input", function () {
-          yaz();
-          durum("Anında kaydedildi · " + (st.unvan ? st.unvan + " " : "") + st.ad);
-        });
-        inpEl.addEventListener("change", function () {
-          yaz();
-          durum("Anında kaydedildi · " + (st.unvan ? st.unvan + " " : "") + st.ad);
-        });
-      });
-      document.getElementById("btnGradPreset").addEventListener("click", function () {
-        st.statu = "mezun";
-        st.unvan = "Odyolog";
-        st.rozet = "Odyolog · Başkent Üniversitesi Odyoloji Mezunu";
-        st.donem = "Klinik Odyoloji Portalı";
-        statuCiz("mezun");
-        formDoldur();
-        yaz();
-        durum("Uzman / Mezun şablonu dolduruldu ve kaydedildi.");
-      });
-      document.getElementById("btnProfilSifirla").addEventListener("click", function () {
-        st = JSON.parse(JSON.stringify(VARSAYILAN));
-        statuCiz(st.statu); rozetCiz("0");
-        formDoldur(); yaz();
-        durum("Profil varsayılan değerlere döndürüldü.");
-      });
+      document.querySelectorAll("#nxAnaKatBar [data-kat]").forEach(function (b) { b.addEventListener("click", function () { renderKat(b.getAttribute("data-kat")); }); });
+      renderKat("tumu");
     });
   </script>
 </body>

@@ -1,140 +1,128 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NexTR AI Asistan · KVKK, Kullanım Kılavuzu, Lisans & RET ptal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NexTR · Dijital Ekosistem Ana Portalı</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="stylesheet" href="/static/nx_tek_stil.css?v=20261330">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261330">
+  <script src="/static/js/nx_tema_tekil.js?v=20261330"></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261330"></script>
+  <script src="/static/js/nx_simge_secici.js?v=20261330"></script>
+  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261330"></script>
+  <script src="/static/js/nx_giris_dalga_gorsellestirici.js?v=20261330" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261330" defer></script>
+  <script src="/static/js/nx_svg_ikonlar.js?v=20261330" defer></script>
+  <style>
+    .nx-ana-kat-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 12px;margin-bottom:10px;border-bottom:1px solid rgba(74,222,128,0.18);}
+    .nx-ana-kat-grup{display:flex;flex-wrap:wrap;gap:6px;}
+    .nx-ana-kat-btn{appearance:none;background:rgba(255,255,255,0.03);color:#e2e8f0;border:1px solid rgba(255,255,255,0.14);border-radius:6px;padding:5px 11px;font-size:12.5px;cursor:pointer;}
+    .nx-ana-kat-btn:hover,.nx-ana-kat-btn.is-active{border-color:#4ade80;background:rgba(74,222,128,0.12);color:#ffffff;}
+    .nx-ana-kat-sayac{font-size:12px;color:#94a3b8;}
+  </style>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; background: #0b1120; color: #f1f5f9; margin: 0; padding: 16px; line-height: 1.6; }
-  .wrap { max-width: 820px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 20px; }
-  h1 { font-size: 20px; color: #38bdf8; margin: 0 0 12px 0; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 16px; }
-  .tab { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
-  .tab.aktif { background: #0284c7; color: #fff; border-color: #38bdf8; }
-  .panel { display: none; }
-  .panel.aktif { display: block; }
-  h2 { font-size: 16px; color: #22c55e; margin: 14px 0 8px 0; }
-  p, li { font-size: 14px; color: #cbd5e1; }
-  code { background: #0f172a; color: #fbbf24; padding: 2px 6px; border-radius: 5px; font-size: 13px; }
-  .kutu { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-top: 10px; }
-  label { display: block; font-size: 12.5px; color: #94a3b8; margin: 8px 0 4px 0; }
-  input { width: 100%; box-sizing: border-box; background: #1e293b; border: 1px solid #475569; color: #fff; padding: 9px 10px; border-radius: 8px; font-size: 13.5px; }
-  button.btn { margin-top: 12px; background: #0284c7; color: #fff; border: none; padding: 10px 15px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; }
-  .msg { margin-top: 10px; font-size: 13px; color: #38bdf8; white-space: pre-wrap; }
+/* === NEXTR GLOBAL MODERN TIPOGRAFI & MOBIL UYUM (AUTO-PATCH) === */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+}
+body {
+    font-size: clamp(14.5px, 0.28vw + 13.8px, 16px);
+    line-height: 1.65;
+    letter-spacing: -0.011em;
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+p, li, td, th, dd, .metin-govde, .yasal-metin {
+    font-size: clamp(14.5px, 0.25vw + 13.8px, 16px);
+    line-height: 1.65;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+}
+h1, h2, h3, h4, .baslik, .madde-baslik {
+    text-wrap: balance;
+    line-height: 1.32;
+}
+h1 { font-size: clamp(1.35rem, 1.2vw + 1.05rem, 1.85rem); }
+h2 { font-size: clamp(1.18rem, 0.8vw + 0.98rem, 1.5rem); }
+h3, .madde-baslik { font-size: clamp(1.06rem, 0.4vw + 0.96rem, 1.2rem); font-weight: 600; }
+table, pre, code, img, svg, canvas {
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    .kart, .panel, .card, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+/* === /NEXTR GLOBAL MODERN TIPOGRAFI & MOBIL UYUM === */
 </style>
 <style id="nx-modern-tipografi-v2">html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}body,p,li,td,dd{font-size:clamp(15px,0.3vw + 14.5px,17px);line-height:1.65;letter-spacing:-0.011em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;text-wrap:pretty}h1,h2,h3,.madde-baslik{text-wrap:balance;letter-spacing:-0.015em}h1{font-size:clamp(21px,1.2vw + 18px,30px)}h2{font-size:clamp(18.5px,0.8vw + 16px,24px)}h3,.madde-baslik{font-size:clamp(16.5px,0.4vw + 15.5px,18.5px)}@media(max-width:768px){body,main,.container,.nx-a5-sec,.yl-card{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}ul,ol{padding-left:1.1rem}input,select,textarea{font-size:max(16px,1rem)}}</style>
 </head>
 <body>
-<div class="wrap">
-  <h1>NexTR AI Asistan · Güvenlik, Kılavuz, Lisans & RET Yönetimi</h1>
-  <div class="tabs">
-    <button class="tab aktif" onclick="sekmeAc(0)">1. KVKK & Şifreli Güvenlik</button>
-    <button class="tab" onclick="sekmeAc(1)">2. Kullanım Kılavuzu & Komutlar</button>
-    <button class="tab" onclick="sekmeAc(2)">3. Lisans Kiralama & QR Kurulum</button>
-    <button class="tab" onclick="sekmeAc(3)">4. RET & RET ptal Doğrulama</button>
+  <div class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <a href="/?ana=1" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit;">
+          <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="NexTR Logo">
+          <div class="nx-a5-title-group">
+            <span class="nx-a5-brand">nextr.tr</span>
+            <span class="nx-a5-subtitle">NexTR Dijital Ekosistem Ana Portalı</span>
+          </div>
+        </a>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Portal Gezinme"></nav>
+    </header>
+    <section class="nx-a5-sec" aria-labelledby="nx-ana-baslik">
+      <div class="nx-a5-sec-head"><h1 id="nx-ana-baslik">NexTR · Dijital Ekosistem &amp; Modül Merkezi</h1></div>
+      <div class="nx-ana-kat-bar" id="nxAnaKatBar">
+        <div class="nx-ana-kat-grup">
+          <button type="button" class="nx-ana-kat-btn is-active" data-kat="tumu">Tümü</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="odyoloji">Sudeloji Odyoloji</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="finans">Finans &amp; MT5</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="spor">Spor &amp; Kripto</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="akustik">Akustik 3B</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="saha">Saha &amp; ESP</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="sistem">Sistem &amp; Üyelik</button>
+        </div>
+        <span class="nx-ana-kat-sayac" id="nxAnaKatSayac">— modül</span>
+      </div>
+      <div id="yerelSimgeHost"></div>
+      <div class="nx-a5-footer"><span>NexTR OS • nextr.tr — Tek Standart Kasa A5 Mimari</span><span>Tüm Ekosistem Modülleri</span></div>
+    </section>
   </div>
-
-  <div class="panel aktif" id="p0">
-    <h2>KVKK Aydınlatma & Zero-Knowledge Şifreli Yalıtım</h2>
-    <ul>
-      <li><strong>Kendi WhatsApp Hesabınızda Tam Yalıtım:</strong> Lisans kiralayarak karekod ile bağladığınız WhatsApp hattı yalnızca size veya firmanıza özel izole kimlikle (<code>tenant_id</code>) çalışır. Kişisel ve kurumsal bilgileriniz başka hiçbir kişi veya firmayla paylaşılmaz.</li>
-      <li><strong>Sunucuda Şifreli Saklama:</strong> Sistem kayıtları kişiye özel anahtarlarla şifrelenerek işlenir; sunucuya veya bilgisayara erişen üçüncü kişiler dahi verilerinizi okuyamaz.</li>
-      <li><strong>WhatsApp Onay Kodu ile Erişim:</strong> Kasa raporları, hesap özeti ve hassas işlemlere erişimde yalnızca sizin WhatsApp hattınıza gönderilen <strong>6 haneli tek kullanımlık doğrulama kodu</strong> istenir.</li>
-      <li><strong>Aşamalı Veri Silme ("Beni Unut"):</strong> Sohbete yazılı olarak <code>HAFIZA SIFIRLA</code> veya <code>beni unut</code> yazdığınızda kayıtlı e-posta adresinize 6 haneli silme onay kodu gönderilir; kodu girdiğiniz anda tüm verileriniz kalıcı olarak silinir.</li>
-    </ul>
-  </div>
-
-  <div class="panel" id="p1">
-    <h2>Yetenekler, şlevler & Basit Komut Rehberi</h2>
-    <ul>
-      <li><strong>Akıllı Sekreter & Randevu:</strong> Sesli veya yazılı randevu taleplerini anlar, geçmiş saatleri eler, takvime kaydeder ve e-posta adresinize 15 dk önceden sesli alarmlı <code>.ics</code> takvim davetiyesi gönderir.</li>
-      <li><strong>Satış & Müşteri Danışmanı:</strong> Firmanızın ürün ve hizmet bilgilerine göre müşterilerinize öneri ve teklif sunar; bilmediği konularda uydurmadan yetkiliye aktarır.</li>
-      <li><strong>Bireysel & Kurumsal Ön Muhasebe (Kasa):</strong> Hem bireyler hem firmalar kendi lisanslı hattından sesli veya yazılı olarak <em>"Bugün 2.500 TL gelir yaz"</em> veya <em>"600 TL fatura gideri işle"</em> diyerek günlük kasa tutabilir ve rapor alabilir.</li>
-      <li><strong>Web Sitesinden Otomatik Öğrenme:</strong> Yetkili hattınızdan <code>SITE OGREN https://siteniz.com</code> yazarak web sayfanızdaki bilgileri asistanınıza öğretebilirsiniz.</li>
-      <li><strong>Hızlı Sohbet Komutları:</strong> <code>yaz</code> (kalıcı yazılı moda geçer), <code>sesli</code> (sesli moda döner), <code>ornek@gmail.com</code> (takvim ve KVKK e-postasını kaydeder), <code>YETENEK ONAYLA</code> (asistanın önerdiği yeni yeteneği onaylar).</li>
-    </ul>
-  </div>
-
-  <div class="panel" id="p2">
-    <h2>Lisans Kiralama & Kendi WhatsApp Hattınızı Karekodla Bağlama</h2>
-    <div class="kutu">
-      <p style="margin-top:0;">Bireysel veya kurumsal kullanım için izole AI hesabınızı oluşturup kendi WhatsApp numaranızı karekodla bağlayın (14 Gün Ücretsiz Deneme):</p>
-      <label>Firma veya Ad Soyad *</label>
-      <input id="kurum" placeholder="Örn: Yıldız Danışmanlık / Ahmet Yılmaz">
-      <label>Yetkili Ad Soyad *</label>
-      <input id="yetkili" placeholder="Adınız Soyadınız">
-      <label>WhatsApp Telefon Numarası *</label>
-      <input id="tel" placeholder="Örn: 05551234567">
-      <label>E-posta Adresi (Takvim .ics & KVKK Silme Onayları çin) *</label>
-      <input id="eposta" type="email" placeholder="ornek@gmail.com">
-      <label>Web Siteniz (steğe Bağlı — Asistan Otomatik Öğrenir)</label>
-      <input id="weburl" placeholder="https://siteniz.com">
-      <label><input type="checkbox" id="onay1" style="width:auto;margin-right:6px;"> KVKK Aydınlatma Metnini ve verilerimin şifreli izole tutulmasını onaylıyorum.</label>
-      <label><input type="checkbox" id="onay2" style="width:auto;margin-right:6px;"> Kullanım Koşullarını ve bağlayıcı işlemlerde yetkili onayı kuralını kabul ediyorum.</label>
-      <button class="btn" onclick="lisansKur()">zole Asistan Oluştur & Karekod Bağlantısını Aç</button>
-      <div class="msg" id="lisans_sonuc"></div>
-    </div>
-  </div>
-
-  <div class="panel" id="p3">
-    <h2>Bildirim ptali (RET) & RET ptal Doğrulama</h2>
-    <div class="kutu">
-      <p style="margin-top:0;">Otomatik mesajları durdurmak için sohbete <code>RET</code> yazmanız yeterlidir. Daha sonra fikrinizi değiştirip asistanı yeniden açmak için WhatsApp numaranıza 6 haneli doğrulama kodu isteyebilirsiniz:</p>
-      <label>WhatsApp Telefon Numaranız *</label>
-      <input id="ret_tel" placeholder="Örn: 05551234567">
-      <button class="btn" onclick="retIptalKodIste()">WhatsApp Hattıma RET ptal Onay Kodu Gönder</button>
-      <label style="margin-top:12px;">WhatsApp'a Gelen 6 Haneli Onay Kodu</label>
-      <input id="ret_kod" placeholder="6 haneli kodu girin">
-      <button class="btn" style="background:#16a34a;" onclick="retIptalOnayla()">Kodu Doğrula ve RET Kaydını Kaldır</button>
-      <div class="msg" id="ret_sonuc"></div>
-    </div>
-  </div>
-</div>
-<script>
-function sekmeAc(i) {
-  document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('aktif', idx === i));
-  document.querySelectorAll('.panel').forEach((p, idx) => p.classList.toggle('aktif', idx === i));
-}
-async function apiPost(yol, body) {
-  const kokler = ['', 'http://127.0.0.1:5000'];
-  for (const k of kokler) {
-    try {
-      const r = await fetch(k + yol, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      return await r.json();
-    } catch (_) {}
-  }
-  return { ok: false, hata: 'Sunucuya erişilemedi.' };
-}
-async function lisansKur() {
-  const out = document.getElementById('lisans_sonuc');
-  if (!document.getElementById('onay1').checked || !document.getElementById('onay2').checked) {
-    out.textContent = 'Lütfen her iki KVKK ve Kullanım Koşulları onay kutusunu işaretleyin.';
-    return;
-  }
-  out.textContent = 'zole şifreli hesap hazırlanıyor...';
-  const d = await apiPost('/api/wa/sekreter/self-servis-kayit', {
-    kurum_adi: document.getElementById('kurum').value.trim(),
-    yetkili_adi: document.getElementById('yetkili').value.trim(),
-    telefon: document.getElementById('tel').value.trim(),
-    eposta: document.getElementById('eposta').value.trim(),
-    web_url: document.getElementById('weburl').value.trim()
-  });
-  out.textContent = d.ok ? ('✓ ' + d.mesaj + '\nşletme Kodu: ' + d.tenant_id + '\nWhatsApp Karekod Ekranı: ' + d.qr_url) : ('Uyarı: ' + (d.hata || 'Hata oluştu.'));
-}
-async function retIptalKodIste() {
-  const out = document.getElementById('ret_sonuc');
-  out.textContent = 'WhatsApp hattınıza 6 haneli onay kodu gönderiliyor...';
-  const d = await apiPost('/api/wa/sekreter/ret-iptal-kod', { telefon: document.getElementById('ret_tel').value.trim() });
-  out.textContent = d.ok ? '✓ 6 haneli doğrulama kodu WhatsApp hattınıza gönderildi.' : ('Uyarı: ' + (d.hata || 'Kod gönderilemedi.'));
-}
-async function retIptalOnayla() {
-  const out = document.getElementById('ret_sonuc');
-  const d = await apiPost('/api/wa/sekreter/ret-iptal-onayla', {
-    telefon: document.getElementById('ret_tel').value.trim(),
-    kod: document.getElementById('ret_kod').value.trim()
-  });
-  out.textContent = d.ok ? ('✓ ' + d.mesaj) : ('Uyarı: ' + (d.hata || 'Doğrulama başarısız.'));
-}
-</script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      try { if (!localStorage.getItem("nx_tema")) { localStorage.setItem("nx_tema", "dark"); document.documentElement.setAttribute("data-theme", "dark"); } } catch (_) {}
+      var MODULLER = [
+        { id: "sudeloji-portal", kat: "odyoloji", kisa: "Sudeloji", baslik: "Sudeloji Klinik Odyoloji Platformu", alt: "27 Klinik Cihaz • odyoloji.nextr.tr", aciklama: "Klinik odyoloji cihazları, işitme testleri, vaka arşivi ve akademi portalı", href: "https://odyoloji.nextr.tr", svg: '<path d="M12 4a6 6 0 0 1 6 6c0 3-2 4.5-2 7.5a2.5 2.5 0 0 1-5 0"/><circle cx="12" cy="10" r="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "akustik-mercek", kat: "akustik", kisa: "Akustik 3B", baslik: "Pasif Akustik Mercek 3B Stüdyo", alt: "TÜRKPATENT 2026/018596", aciklama: "Binaural odyogram kalibrasyonu ve 3B yazdırılabilir STL kulak kalıbı üretimi", href: "/modul/akustik-mercek", svg: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', viewBox: "0 0 24 24" },
+        { id: "mt5", kat: "finans", kisa: "MT5 Konsol", baslik: "MT5 H4 M2 Kaskad · 33 Varlık", alt: "SEPET_4 • %1.25 Risk", aciklama: "Canlı MT5 köprüsü, risk kalkanları ve algoritmik trend izleme", href: "/modul/mt5-kokpit", svg: '<path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>', viewBox: "0 0 24 24" },
+        { id: "izci", kat: "finans", kisa: "zci V1", baslik: "zci V1 Makro zin Matrisi", alt: "OPT_3_DENGELI", aciklama: "TGA, SOFR, ABD Tahvil ve CFTC COT makro yön ve lot çarpanı", href: "/modul/izci", svg: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', viewBox: "0 0 24 24" },
+        { id: "kasa", kat: "finans", kisa: "Kasa Defteri", baslik: "Çoklu Döviz Kasa & Mahsuplaşma", alt: "TRY • USD • EUR • Altın", aciklama: "RSA-2048 QR lisanslı mobil/web kasa ve cari mahsuplaşma defteri", href: "/modul/kasa", svg: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>', viewBox: "0 0 24 24" },
+        { id: "iddaa-radar", kat: "spor", kisa: "ddaa Radar", baslik: "ddaa Canlı & Altın Pencere", alt: "Poisson & +EV", aciklama: "Canlı oran tarayıcısı, Shin De-Vig ve otonom kupon fişleri", href: "/modul/iddaa-radar", svg: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', viewBox: "0 0 24 24" },
+        { id: "tjk-radar", kat: "spor", kisa: "TJK 6'lı", baslik: "TJK 6'lı Ganyan (Bill Benter)", alt: "Lojit & Knapsack", aciklama: "Multinomial Logit Benter modeli, SB marj kalkanı ve kupon planı", href: "/modul/tjk-radar", svg: '<path d="M4 17c3-5 7-8 13-10-1 4-4 8-8 10z"/><path d="M4 20h16"/>', viewBox: "0 0 24 24" },
+        { id: "kripto", kat: "spor", kisa: "Kripto L2", baslik: "Kripto L2 & Net Makas Radarı", alt: "Binance TR / BtcTurk", aciklama: "100-kademe emir defteri dengesizliği ve komisyon sonrası net makas", href: "/modul/kripto", svg: '<circle cx="12" cy="12" r="8"/><path d="M12 7v10"/>', viewBox: "0 0 24 24" },
+        { id: "esp-merkezi", kat: "saha", kisa: "ESP Harita", baslik: "ESP Harita & 2FA Kapalı Grup", alt: "3 Yıl WORM SHA-256", aciklama: "Leaflet coğrafi kümeler, 2FA onaylı WA/TG gönderimi ve WORM arşiv", href: "/modul/esp-merkezi", svg: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "adas-yolar", kat: "saha", kisa: "YolAR Kopilot", baslik: "ADAS YolAR Sürüş Kopilotu", alt: "Çift Kamera & TTC", aciklama: "Şerit/takip mesafesi analizi, kabin akustiği ve sesli sürüş uyarıları", href: "/modul/adas-yolar", svg: '<path d="M4 19L9 5h6l5 14"/>', viewBox: "0 0 24 24" },
+        { id: "filo-takip", kat: "saha", kisa: "Filo Takip", baslik: "Sıfır Donanımlı Filo & Puantaj", alt: "HES & GPS", aciklama: "Tarayıcı GPS filo haritası ve Wi-Fi BSSID personel puantaj sistemi", href: "/modul/filo-takip", svg: '<rect x="2" y="7" width="14" height="9" rx="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "formul", kat: "sistem", kisa: "Formüller", baslik: "TÜBTAK BGG & 4.474 Formül", alt: "Konsensüs Merkezi", aciklama: "Bilimsel formül kataloğu, konsensüs ağırlıkları ve sunum merkezi", href: "/modul/formul-merkezi", svg: '<path d="M4 6h16"/><path d="M8 6l5 6-5 6"/><path d="M4 18h16"/>', viewBox: "0 0 24 24" },
+        { id: "uyelik", kat: "sistem", kisa: "Üyelik & HES", baslik: "Üye Profili, Sözleşme & Ayarlar", alt: "NX-LEG-2026/V21", aciklama: "Cihaz HES yetkilendirme, 21 maddelik mühürlü sözleşme ve sistem ayarları", href: "/modul/uye-hesabim", svg: '<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>', viewBox: "0 0 24 24" }
+      ];
+      function renderKat(kat) {
+        var liste = MODULLER.filter(function (m) { return kat === "tumu" || m.kat === kat; });
+        var host = document.getElementById("yerelSimgeHost");
+        if (host) host.innerHTML = "";
+        if (window.NexTRSimgeSecici) window.NexTRSimgeSecici.bagla("yerelSimgeHost", liste);
+        var sy = document.getElementById("nxAnaKatSayac");
+        if (sy) sy.textContent = liste.length + " modül";
+        document.querySelectorAll("#nxAnaKatBar [data-kat]").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-kat") === kat); });
+      }
+      document.querySelectorAll("#nxAnaKatBar [data-kat]").forEach(function (b) { b.addEventListener("click", function () { renderKat(b.getAttribute("data-kat")); }); });
+      renderKat("tumu");
+    });
+  </script>
 </body>
 </html>

@@ -1,695 +1,128 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr" data-theme="dark">
 <head>
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Toplu Bildirim &amp; AI Sekreter · nextr.tr</title>
-  <link rel="icon" type="image/png" href="../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../static/css/nx_a5_tek_standart.css?v=202612251529">
-  <link rel="stylesheet" href="../static/css/nx_glass_select.css?v=202612251529">
+  <title>NexTR · Dijital Ekosistem Ana Portalı</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="stylesheet" href="/static/nx_tek_stil.css?v=20261330">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261330">
+  <script src="/static/js/nx_tema_tekil.js?v=20261330"></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261330"></script>
+  <script src="/static/js/nx_simge_secici.js?v=20261330"></script>
+  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261330"></script>
+  <script src="/static/js/nx_giris_dalga_gorsellestirici.js?v=20261330" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261330" defer></script>
+  <script src="/static/js/nx_svg_ikonlar.js?v=20261330" defer></script>
   <style>
-    .nx-a5-wrap{padding:10px 16px 20px;}
-    .nx-a5-bar{margin-bottom:10px;padding:6px 0 8px;}
-    .nx-a5-sec{padding:14px 16px;margin-bottom:12px;}
-    .nx-a5-sec-head{padding-bottom:8px;margin-bottom:10px;}
-    .nx-tb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px;}
-    .nx-tb-kart{border:1px solid var(--nx-line,#cbd5e1);border-radius:10px;padding:12px;background:var(--nx-card,rgba(255,255,255,.65));display:flex;flex-direction:column;gap:8px;min-width:0;box-sizing:border-box;}
-    .nx-tb-kart input,.nx-tb-kart textarea,.nx-tb-kart select{min-width:0;width:100%;box-sizing:border-box;}
-    .nx-tb-baslik{font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
-    .nx-tb-durum{font-size:12px;min-height:18px;word-break:break-word;}
-    .nx-tb-durum.is-ok{color:#047857;font-weight:600;}
-    .nx-tb-durum.is-err{color:#b91c1c;font-weight:600;}
-    .nx-tb-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;}
-    .nx-tb-pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--nx-muted);padding-top:4px;}
-    .nx-tb-size.is-active{border-color:var(--nx-accent,#1d4ed8);background:rgba(29,78,216,.12);color:var(--nx-accent,#1d4ed8);font-weight:700;}
-    .nx-a5-table-wrap{width:100%;overflow-x:auto;}
-    .nx-a5-table th,.nx-a5-table td{padding:5px 6px;font-size:11.5px;word-break:break-word;}
-    @media (min-width:1100px){.nx-tb-grid{grid-template-columns:1.28fr 1fr 1fr;}}
+    .nx-ana-kat-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 12px;margin-bottom:10px;border-bottom:1px solid rgba(74,222,128,0.18);}
+    .nx-ana-kat-grup{display:flex;flex-wrap:wrap;gap:6px;}
+    .nx-ana-kat-btn{appearance:none;background:rgba(255,255,255,0.03);color:#e2e8f0;border:1px solid rgba(255,255,255,0.14);border-radius:6px;padding:5px 11px;font-size:12.5px;cursor:pointer;}
+    .nx-ana-kat-btn:hover,.nx-ana-kat-btn.is-active{border-color:#4ade80;background:rgba(74,222,128,0.12);color:#ffffff;}
+    .nx-ana-kat-sayac{font-size:12px;color:#94a3b8;}
   </style>
-  <script src="../config.js"></script>
-  <script src="../static/js/nx_tema_tekil.js?v=202612251529"></script>
-  <script src="../static/js/nx_ikon_yonetici.js?v=202612251529"></script>
-  <script src="../static/js/nx_ses_gorsellestirici.js?v=202612251529"></script>
-  <script src="../static/js/nx_ust_bar.js?v=202612251529" defer></script>
 <style>
-/* NEXTR TEK STANDART A5 KASA, ARKA PLAN DALGA VE OPAKLLIK KATMANI */
-body.nx-a5-standart, body {
-  background-color: #070d14 !important;
-  background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(20, 184, 166, 0.14) 0%, transparent 52%),
-    radial-gradient(ellipse at 84% 78%, rgba(56, 189, 248, 0.11) 0%, transparent 55%),
-    repeating-radial-gradient(circle at 50% 120%, rgba(148, 163, 184, 0.04) 0px, rgba(148, 163, 184, 0.04) 1px, transparent 1px, transparent 28px) !important;
-  background-attachment: fixed !important;
+/* === NEXTR GLOBAL MODERN TIPOGRAFI & MOBIL UYUM (AUTO-PATCH) === */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
 }
-.nx-a5-kasa, .nx-kart, .card, .panel, .nx-gk-kasa, main > section, .nx-modul-kasa {
-  background: rgba(15, 23, 34, 0.72) !important;
-  backdrop-filter: blur(14px) saturate(135%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  border-radius: 14px !important;
+body {
+    font-size: clamp(14.5px, 0.28vw + 13.8px, 16px);
+    line-height: 1.65;
+    letter-spacing: -0.011em;
+    overflow-x: hidden;
+    max-width: 100vw;
 }
+p, li, td, th, dd, .metin-govde, .yasal-metin {
+    font-size: clamp(14.5px, 0.25vw + 13.8px, 16px);
+    line-height: 1.65;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+}
+h1, h2, h3, h4, .baslik, .madde-baslik {
+    text-wrap: balance;
+    line-height: 1.32;
+}
+h1 { font-size: clamp(1.35rem, 1.2vw + 1.05rem, 1.85rem); }
+h2 { font-size: clamp(1.18rem, 0.8vw + 0.98rem, 1.5rem); }
+h3, .madde-baslik { font-size: clamp(1.06rem, 0.4vw + 0.96rem, 1.2rem); font-weight: 600; }
+table, pre, code, img, svg, canvas {
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    .kart, .panel, .card, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+/* === /NEXTR GLOBAL MODERN TIPOGRAFI & MOBIL UYUM === */
 </style>
-<style>
-/* NEXTR STANDART UST CUBUK, HOLOGRAM LOGO VE SES BUTONU */
-header, .nx-ust-cubuk, .topbar, .navbar {
-  background: rgba(11, 18, 28, 0.84) !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  border-radius: 14px !important;
-}
-button[id*="ses" i], button[id*="audio" i], .nx-ses-btn {
-  border: 1px solid rgba(56, 189, 248, 0.55) !important;
-  background: rgba(14, 116, 144, 0.25) !important;
-  color: #e0f2fe !important;
-  border-radius: 10px !important;
-  min-width: 44px !important;
-  height: 40px !important;
-}
-
-
-/* GIRIS / KARSILAMA SAYFASI A5 KASA & HOLOGRAM ESITLEME */
-.nx-karsilama-kart, .welcome-card, .auth-choice-card, .nx-secim-kart {
-  background: rgba(15, 23, 34, 0.78) !important;
-  color: #f1f5f9 !important;
-  border: 1px solid rgba(56, 189, 248, 0.28) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55) !important;
-}
-.nx-karsilama-kart *, .welcome-card *, .auth-choice-card *, .nx-secim-kart * {
-  color: #e2e8f0 !important;
-}
-</style>
-  <link rel="stylesheet" href="../static/css/nx_ekosistem_kabuk.css?v=202612251529">
 <style id="nx-modern-tipografi-v2">html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}body,p,li,td,dd{font-size:clamp(15px,0.3vw + 14.5px,17px);line-height:1.65;letter-spacing:-0.011em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;text-wrap:pretty}h1,h2,h3,.madde-baslik{text-wrap:balance;letter-spacing:-0.015em}h1{font-size:clamp(21px,1.2vw + 18px,30px)}h2{font-size:clamp(18.5px,0.8vw + 16px,24px)}h3,.madde-baslik{font-size:clamp(16.5px,0.4vw + 15.5px,18.5px)}@media(max-width:768px){body,main,.container,.nx-a5-sec,.yl-card{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}ul,ol{padding-left:1.1rem}input,select,textarea{font-size:max(16px,1rem)}}</style>
 </head>
 <body>
-  <main class="nx-a5-wrap">
+  <div class="nx-a5-wrap">
     <header class="nx-a5-bar">
       <div class="nx-a5-bar-sol">
-        <img class="nx-a5-logo" src="../static/img/logo_aa.png" alt="NexTR Logo">
-        <div class="nx-a5-title-group">
-          <h1 id="tb-h1" class="nx-a5-brand" style="margin:0;font-size:17px;">Toplu Bildirim &amp; AI Sekreter</h1>
-          <span class="nx-a5-subtitle">CSV alıcı seçimi · WhatsApp · Telegram · E-Posta · Kurumsal AI Sekreter</span>
-        </div>
+        <a href="/?ana=1" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit;">
+          <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="NexTR Logo">
+          <div class="nx-a5-title-group">
+            <span class="nx-a5-brand">nextr.tr</span>
+            <span class="nx-a5-subtitle">NexTR Dijital Ekosistem Ana Portalı</span>
+          </div>
+        </a>
       </div>
-      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-        <a class="nx-a5-nav-link" href="../whatsapp-ai/index.html">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          <span>Geri</span>
-        </a>
-        <a class="nx-a5-nav-link" href="../index.html">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-          <span>Ana Sayfa</span>
-        </a>
-      </nav>
+      <nav class="nx-a5-bar-sag" aria-label="Portal Gezinme"></nav>
     </header>
-
-    <section class="nx-a5-sec" aria-labelledby="tb-h1">
-      <div class="nx-a5-actions" style="flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center;">
-        <label for="tbApiUrl" style="font-size:12px;font-weight:600;">Sunucu API Adresi:</label>
-        <input type="text" id="tbApiUrl" class="nx-a5-input" value="https://api.nextr.tr" style="flex:1 1 220px;max-width:340px;padding:6px 8px;">
-        <button type="button" id="tbApiTestBtn" class="nx-a5-btn">Bağlantıyı Test Et</button>
-        <span class="nx-a5-badge" id="tbApiDurumRozet">Bağlantı Bekleniyor</span>
+    <section class="nx-a5-sec" aria-labelledby="nx-ana-baslik">
+      <div class="nx-a5-sec-head"><h1 id="nx-ana-baslik">NexTR · Dijital Ekosistem &amp; Modül Merkezi</h1></div>
+      <div class="nx-ana-kat-bar" id="nxAnaKatBar">
+        <div class="nx-ana-kat-grup">
+          <button type="button" class="nx-ana-kat-btn is-active" data-kat="tumu">Tümü</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="odyoloji">Sudeloji Odyoloji</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="finans">Finans &amp; MT5</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="spor">Spor &amp; Kripto</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="akustik">Akustik 3B</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="saha">Saha &amp; ESP</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="sistem">Sistem &amp; Üyelik</button>
+        </div>
+        <span class="nx-ana-kat-sayac" id="nxAnaKatSayac">— modül</span>
       </div>
-
-      <div class="nx-tb-grid">
-        <!-- 1. MERKEZI REHBER ALICI SECIMI -->
-        <div class="nx-tb-kart">
-          <div class="nx-tb-baslik">
-            <span>1. Merkezi Rehber &amp; Grup Seçimi</span>
-            <span class="nx-a5-badge" id="tbSeciliRozet">0 / 0 Seçili</span>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <select id="tbGrupSec" class="nx-a5-input" style="flex:1 1 150px;padding:5px 7px;font-size:12px;" aria-label="Mesaj Grubu Seç">
-              <option value="">Tüm Rehber Grupları</option>
-              <option value="iddaa">İddaa Otonom Radar</option>
-              <option value="mt5">MT5 / ZZ200</option>
-              <option value="kripto">Kripto 100ms</option>
-              <option value="tjk">TJK SİB</option>
-              <option value="sudeloji">Sudeloji Klinik</option>
-              <option value="genel">Genel Duyuru</option>
-            </select>
-            <a class="nx-a5-btn nx-a5-btn-primary" href="../rehber/index.html">Merkezi Rehberde Yönet</a>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <button type="button" id="tbTumuSecBtn" class="nx-a5-btn">Tümünü Seç</button>
-            <button type="button" id="tbSecimTemizleBtn" class="nx-a5-btn">Seçimi Temizle</button>
-            <button type="button" id="tbRehberYenileBtn" class="nx-a5-btn">Rehberi Yenile</button>
-          </div>
-          <div class="nx-tb-toolbar">
-            <input type="search" id="tbAliciAra" class="nx-a5-input" placeholder="Bul (ad, tel, e-posta...)" style="flex:1 1 130px;padding:4px 7px;font-size:11.5px;">
-            <select id="tbAliciFiltre" class="nx-a5-input" style="width:auto;flex:0 1 auto;padding:4px 6px;font-size:11.5px;" aria-label="Alıcı Filtre">
-              <option value="tumu">Tümü</option>
-              <option value="secili">Seçili</option>
-              <option value="pasif">Seçili Değil</option>
-            </select>
-            <select id="tbAliciSira" class="nx-a5-input" style="width:auto;flex:0 1 auto;padding:4px 6px;font-size:11.5px;" aria-label="Alıcı Sırala">
-              <option value="ad_asc">Ad A-Z</option>
-              <option value="ad_desc">Ad Z-A</option>
-              <option value="yeni">Son Eklenen</option>
-            </select>
-          </div>
-          <div class="nx-a5-table-wrap" style="max-height:240px;overflow-y:auto;">
-            <table class="nx-a5-table">
-              <thead>
-                <tr><th>Seç</th><th>Ad Soyad</th><th>Telefon</th><th>E-Posta</th><th>Gruplar</th></tr>
-              </thead>
-              <tbody id="tbAliciBody"></tbody>
-            </table>
-          </div>
-          <div class="nx-tb-pager" id="tbAliciPager"></div>
-        </div>
-
-        <!-- 2. COK KANALLI TOPLU GONDERIM -->
-        <div class="nx-tb-kart">
-          <div class="nx-tb-baslik">
-            <span>2. Çok Kanallı Toplu Gönderim</span>
-            <span style="font-size:11px;color:var(--nx-muted);">@Nextr.tr · API / wa.me</span>
-          </div>
-          <input type="text" id="tbKonu" class="nx-a5-input" placeholder="E-posta Konusu / Bildirim Başlığı" value="NexTR Ekosistem Duyurusu">
-          <input type="text" id="tbTgIdler" class="nx-a5-input" placeholder="Telegram Chat ID listesi (virgülle)" value="">
-          <textarea id="tbMesaj" class="nx-a5-input" rows="4" placeholder="Seçili alıcılara veya Telegram gruplarına gönderilecek duyuru / kupon / bilgilendirme metni..."></textarea>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" id="tbBtnWa" class="nx-a5-btn nx-a5-btn-primary" style="flex:1 1 120px;">Toplu WhatsApp</button>
-            <button type="button" id="tbBtnWaKuyruk" class="nx-a5-btn" style="flex:1 1 120px;">wa.me Sıralı Kuyruk</button>
-            <button type="button" id="tbBtnTg" class="nx-a5-btn" style="flex:1 1 110px;">Toplu Telegram</button>
-            <button type="button" id="tbBtnEp" class="nx-a5-btn" style="flex:1 1 120px;">Toplu E-Posta</button>
-          </div>
-          <div id="tbGonderSonuc" class="nx-tb-durum" role="status"></div>
-          <div id="tbWaKuyrukHost" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
-        </div>
-
-        <!-- 3. KURUMSAL AI SEKRETER -->
-        <div class="nx-tb-kart">
-          <div class="nx-tb-baslik">
-            <span>3. Kurumsal AI Sekreter Profili</span>
-            <span style="font-size:11px;color:var(--nx-muted);">WhatsApp &amp; Ses Yanıtı</span>
-          </div>
-          <input type="text" id="tbSekFirma" class="nx-a5-input" placeholder="Firma / Kurum Adı" value="NexTR Ekosistem &amp; Teknoloji">
-          <input type="text" id="tbSekAd" class="nx-a5-input" placeholder="AI Sekreter Adı" value="Sude · Kurumsal AI Sekreter">
-          <textarea id="tbSekKb" class="nx-a5-input" rows="3" placeholder="Firma hizmetleri, çalışma saatleri ve fiyat bilgi bankası..."></textarea>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <input type="text" id="tbSekSoru" class="nx-a5-input" placeholder="Müşteri mesajı test et (ör. Fiyatlar nedir?)" style="flex:1 1 180px;">
-            <button type="button" id="tbSekTestBtn" class="nx-a5-btn nx-a5-btn-primary" style="flex:0 0 auto;">Kaydet &amp; Yanıtla</button>
-          </div>
-          <div id="tbSekSonuc" class="nx-tb-durum" role="status">Canlı sunucu bağlantısı ile mesaj yanıtı test edilmeye hazır.</div>
-        </div>
-      </div>
-
-      <!-- 4. SON GONDERIM KAYITLARI -->
-      <div class="nx-tb-kart">
-        <div class="nx-tb-baslik">
-          <span>4. Son Toplu Gönderim Kayıtları</span>
-          <button type="button" id="tbOzetYenileBtn" class="nx-a5-btn" style="padding:3px 10px;font-size:11.5px;">Yenile</button>
-        </div>
-        <div class="nx-tb-toolbar" style="margin-bottom:4px;">
-          <input type="search" id="tbGecmisAra" class="nx-a5-input" placeholder="Kayıtlarda bul (kanal, özet...)" style="flex:1 1 180px;max-width:280px;padding:4px 8px;font-size:11.5px;">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <select id="tbGecmisFiltre" class="nx-a5-input" style="width:auto;padding:4px 8px;font-size:11.5px;" aria-label="Gönderim Kanal Filtre">
-              <option value="tumu">Tüm Kanallar</option>
-              <option value="WHATSAPP">WhatsApp</option>
-              <option value="TELEGRAM">Telegram</option>
-              <option value="EPOSTA">E-Posta</option>
-            </select>
-            <select id="tbGecmisSira" class="nx-a5-input" style="width:auto;padding:4px 8px;font-size:11.5px;" aria-label="Gönderim Sırala">
-              <option value="yeni">En Yeni</option>
-              <option value="eski">En Eski</option>
-              <option value="basarili_desc">Başarılı ↓</option>
-            </select>
-          </div>
-        </div>
-        <div class="nx-a5-table-wrap">
-          <table class="nx-a5-table">
-            <thead>
-              <tr><th>Zaman</th><th>Kanal</th><th>Hedef</th><th>Başarılı</th><th>Özet / Durum</th></tr>
-            </thead>
-            <tbody id="tbGecmisBody">
-              <tr><td colspan="5" style="color:var(--nx-muted);">Kayıtları yüklemek için sunucu bağlantısını test edin veya gönderim yapın.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="nx-tb-pager" id="tbGecmisPager"></div>
-      </div>
-
-      <div class="nx-a5-footer">
-        <span>nextr.tr · Toplu Bildirim &amp; Kurumsal AI Sekreter Merkezi</span>
-        <a href="../index.html">Ana Portal</a>
-      </div>
+      <div id="yerelSimgeHost"></div>
+      <div class="nx-a5-footer"><span>NexTR OS • nextr.tr — Tek Standart Kasa A5 Mimari</span><span>Tüm Ekosistem Modülleri</span></div>
     </section>
-  </main>
-
+  </div>
   <script>
-    (function () {
-      var STORE_ALICI = "nx_toplu_alicilar_v1";
-      var STORE_API = "nx_toplu_api_base_v1";
-
-      function esc(s) {
-        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-        });
+    document.addEventListener("DOMContentLoaded", function () {
+      try { if (!localStorage.getItem("nx_tema")) { localStorage.setItem("nx_tema", "dark"); document.documentElement.setAttribute("data-theme", "dark"); } } catch (_) {}
+      var MODULLER = [
+        { id: "sudeloji-portal", kat: "odyoloji", kisa: "Sudeloji", baslik: "Sudeloji Klinik Odyoloji Platformu", alt: "27 Klinik Cihaz • odyoloji.nextr.tr", aciklama: "Klinik odyoloji cihazları, işitme testleri, vaka arşivi ve akademi portalı", href: "https://odyoloji.nextr.tr", svg: '<path d="M12 4a6 6 0 0 1 6 6c0 3-2 4.5-2 7.5a2.5 2.5 0 0 1-5 0"/><circle cx="12" cy="10" r="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "akustik-mercek", kat: "akustik", kisa: "Akustik 3B", baslik: "Pasif Akustik Mercek 3B Stüdyo", alt: "TÜRKPATENT 2026/018596", aciklama: "Binaural odyogram kalibrasyonu ve 3B yazdırılabilir STL kulak kalıbı üretimi", href: "/modul/akustik-mercek", svg: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', viewBox: "0 0 24 24" },
+        { id: "mt5", kat: "finans", kisa: "MT5 Konsol", baslik: "MT5 H4 M2 Kaskad · 33 Varlık", alt: "SEPET_4 • %1.25 Risk", aciklama: "Canlı MT5 köprüsü, risk kalkanları ve algoritmik trend izleme", href: "/modul/mt5-kokpit", svg: '<path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>', viewBox: "0 0 24 24" },
+        { id: "izci", kat: "finans", kisa: "zci V1", baslik: "zci V1 Makro zin Matrisi", alt: "OPT_3_DENGELI", aciklama: "TGA, SOFR, ABD Tahvil ve CFTC COT makro yön ve lot çarpanı", href: "/modul/izci", svg: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', viewBox: "0 0 24 24" },
+        { id: "kasa", kat: "finans", kisa: "Kasa Defteri", baslik: "Çoklu Döviz Kasa & Mahsuplaşma", alt: "TRY • USD • EUR • Altın", aciklama: "RSA-2048 QR lisanslı mobil/web kasa ve cari mahsuplaşma defteri", href: "/modul/kasa", svg: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>', viewBox: "0 0 24 24" },
+        { id: "iddaa-radar", kat: "spor", kisa: "ddaa Radar", baslik: "ddaa Canlı & Altın Pencere", alt: "Poisson & +EV", aciklama: "Canlı oran tarayıcısı, Shin De-Vig ve otonom kupon fişleri", href: "/modul/iddaa-radar", svg: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', viewBox: "0 0 24 24" },
+        { id: "tjk-radar", kat: "spor", kisa: "TJK 6'lı", baslik: "TJK 6'lı Ganyan (Bill Benter)", alt: "Lojit & Knapsack", aciklama: "Multinomial Logit Benter modeli, SB marj kalkanı ve kupon planı", href: "/modul/tjk-radar", svg: '<path d="M4 17c3-5 7-8 13-10-1 4-4 8-8 10z"/><path d="M4 20h16"/>', viewBox: "0 0 24 24" },
+        { id: "kripto", kat: "spor", kisa: "Kripto L2", baslik: "Kripto L2 & Net Makas Radarı", alt: "Binance TR / BtcTurk", aciklama: "100-kademe emir defteri dengesizliği ve komisyon sonrası net makas", href: "/modul/kripto", svg: '<circle cx="12" cy="12" r="8"/><path d="M12 7v10"/>', viewBox: "0 0 24 24" },
+        { id: "esp-merkezi", kat: "saha", kisa: "ESP Harita", baslik: "ESP Harita & 2FA Kapalı Grup", alt: "3 Yıl WORM SHA-256", aciklama: "Leaflet coğrafi kümeler, 2FA onaylı WA/TG gönderimi ve WORM arşiv", href: "/modul/esp-merkezi", svg: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "adas-yolar", kat: "saha", kisa: "YolAR Kopilot", baslik: "ADAS YolAR Sürüş Kopilotu", alt: "Çift Kamera & TTC", aciklama: "Şerit/takip mesafesi analizi, kabin akustiği ve sesli sürüş uyarıları", href: "/modul/adas-yolar", svg: '<path d="M4 19L9 5h6l5 14"/>', viewBox: "0 0 24 24" },
+        { id: "filo-takip", kat: "saha", kisa: "Filo Takip", baslik: "Sıfır Donanımlı Filo & Puantaj", alt: "HES & GPS", aciklama: "Tarayıcı GPS filo haritası ve Wi-Fi BSSID personel puantaj sistemi", href: "/modul/filo-takip", svg: '<rect x="2" y="7" width="14" height="9" rx="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "formul", kat: "sistem", kisa: "Formüller", baslik: "TÜBTAK BGG & 4.474 Formül", alt: "Konsensüs Merkezi", aciklama: "Bilimsel formül kataloğu, konsensüs ağırlıkları ve sunum merkezi", href: "/modul/formul-merkezi", svg: '<path d="M4 6h16"/><path d="M8 6l5 6-5 6"/><path d="M4 18h16"/>', viewBox: "0 0 24 24" },
+        { id: "uyelik", kat: "sistem", kisa: "Üyelik & HES", baslik: "Üye Profili, Sözleşme & Ayarlar", alt: "NX-LEG-2026/V21", aciklama: "Cihaz HES yetkilendirme, 21 maddelik mühürlü sözleşme ve sistem ayarları", href: "/modul/uye-hesabim", svg: '<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>', viewBox: "0 0 24 24" }
+      ];
+      function renderKat(kat) {
+        var liste = MODULLER.filter(function (m) { return kat === "tumu" || m.kat === kat; });
+        var host = document.getElementById("yerelSimgeHost");
+        if (host) host.innerHTML = "";
+        if (window.NexTRSimgeSecici) window.NexTRSimgeSecici.bagla("yerelSimgeHost", liste);
+        var sy = document.getElementById("nxAnaKatSayac");
+        if (sy) sy.textContent = liste.length + " modül";
+        document.querySelectorAll("#nxAnaKatBar [data-kat]").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-kat") === kat); });
       }
-
-      function varsayilanApiBase() {
-        if (window.NexTRApiRouter && typeof window.NexTRApiRouter.getBase === "function") {
-          return window.NexTRApiRouter.getBase();
-        }
-        var h = String((window.location && window.location.hostname) || "").toLowerCase();
-        return (h === "127.0.0.1" || h === "localhost") ? "http://127.0.0.1:5000" : "https://api.nextr.tr";
-      }
-
-      function apiBaseAl() {
-        var inp = document.getElementById("tbApiUrl");
-        var v = String(inp ? inp.value : "").trim().replace(/\/+$/, "");
-        if (v) {
-          try { localStorage.setItem(STORE_API, v); } catch (_) {}
-          return v;
-        }
-        return varsayilanApiBase();
-      }
-
-      var _tbSunucuAlicilar = null;
-      var _tbSecimMap = {};
-
-      function aliciOku() {
-        var ham = [];
-        if (Array.isArray(_tbSunucuAlicilar)) {
-          ham = _tbSunucuAlicilar;
-        } else {
-          try {
-            for (var i = 0; i < localStorage.length; i++) {
-              var k = localStorage.key(i) || "";
-              if (k.indexOf("nx_rehber_v1_") === 0 && k.indexOf("_mig") === -1) {
-                var arr = JSON.parse(localStorage.getItem(k) || "[]");
-                if (Array.isArray(arr) && arr.length) { ham = ham.concat(arr); }
-              }
-            }
-          } catch (_) {}
-          if (!ham.length) {
-            try {
-              var legacy = JSON.parse(localStorage.getItem(STORE_ALICI) || "[]");
-              if (Array.isArray(legacy)) ham = legacy;
-            } catch (_) {}
-          }
-        }
-        return ham.map(function (r, idx) {
-          var key = String(r.id || r.telefon || r.tel || r.eposta || idx);
-          var sec = (_tbSecimMap.hasOwnProperty(key)) ? _tbSecimMap[key] : (r.secili !== undefined ? r.secili !== false : r.aktif !== false);
-          return {
-            _key: key,
-            id: r.id || key,
-            ad: r.ad_soyad || r.ad || "-",
-            tel: r.telefon || r.tel || "",
-            eposta: r.eposta || "",
-            moduller: Array.isArray(r.moduller) ? r.moduller : ["genel"],
-            secili: Boolean(sec)
-          };
-        });
-      }
-
-      function aliciYaz(arr) {
-        (arr || []).forEach(function (r) {
-          if (r && r._key) _tbSecimMap[r._key] = Boolean(r.secili);
-        });
-        try { localStorage.setItem(STORE_ALICI, JSON.stringify((arr || []).map(function (r) { return { ad: r.ad, tel: r.tel, eposta: r.eposta, secili: r.secili }; }))); } catch (_) {}
-      }
-
-      var alState = { ara: "", filtre: "tumu", grup: "", sira: "ad_asc", sayfa: 1, boyut: 20 };
-      var gecState = { ara: "", filtre: "tumu", sira: "yeni", sayfa: 1, boyut: 20, kayitlar: [] };
-
-      function hdrsGetir(ek) {
-        var h = Object.assign({}, ek || {});
-        try {
-          var hes = localStorage.getItem("nx_cihaz_hes_v1") || localStorage.getItem("sud_hes_v1") || "";
-          if (hes) h["X-Device-HES"] = hes;
-        } catch (_) {}
-        return h;
-      }
-
-      function telTemizle(raw) {
-        var d = String(raw || "").replace(/\D/g, "");
-        if (!d) return "";
-        if (d.indexOf("00") === 0) d = d.slice(2);
-        if (d.length === 10 && d[0] === "5") d = "90" + d;
-        else if (d.length === 11 && d.indexOf("05") === 0) d = "9" + d;
-        return d;
-      }
-
-      function sayfala(arr, sayfa, boyut) {
-        var b = [20, 50, 100].indexOf(Number(boyut)) !== -1 ? Number(boyut) : 20;
-        var top = arr.length;
-        var topSyf = Math.max(1, Math.ceil(top / b));
-        var s = Math.max(1, Math.min(topSyf, Number(sayfa) || 1));
-        var bas = (s - 1) * b;
-        var parca = arr.slice(bas, bas + b);
-        return { parca: parca, sayfa: s, boyut: b, toplamSayfa: topSyf, bas: top ? bas + 1 : 0, bit: bas + parca.length, toplam: top };
-      }
-
-      function pagerKur(hostId, st, cizFn) {
-        var el = document.getElementById(hostId);
-        if (!el) return;
-        var btns = [20, 50, 100].map(function (sz) {
-          return '<button type="button" class="nx-a5-btn nx-tb-size' + (st._pg.boyut === sz ? " is-active" : "") + '" data-psz="' + sz + '" style="padding:2px 7px;font-size:11px;">' + sz + "</button>";
-        }).join("");
-        el.innerHTML = '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;"><span>Satır:</span>' + btns + '<span>· <strong>' + st._pg.bas + "–" + st._pg.bit + "</strong> / " + st._pg.toplam + "</span></div>" +
-          '<div style="display:flex;gap:5px;align-items:center;">' +
-          '<button type="button" class="nx-a5-btn" data-pnav="prev"' + (st._pg.sayfa <= 1 ? " disabled" : "") + ' style="padding:2px 8px;font-size:11px;">Önceki</button>' +
-          "<span>Sayfa <strong>" + st._pg.sayfa + "</strong> / " + st._pg.toplamSayfa + "</span>" +
-          '<button type="button" class="nx-a5-btn" data-pnav="next"' + (st._pg.sayfa >= st._pg.toplamSayfa ? " disabled" : "") + ' style="padding:2px 8px;font-size:11px;">Sonraki</button>' +
-          "</div>";
-        el.querySelectorAll("[data-psz]").forEach(function (b) {
-          b.addEventListener("click", function () { st.boyut = Number(b.getAttribute("data-psz")) || 20; st.sayfa = 1; cizFn(); });
-        });
-        el.querySelectorAll("[data-pnav]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            st.sayfa = Math.max(1, st.sayfa + (b.getAttribute("data-pnav") === "next" ? 1 : -1));
-            cizFn();
-          });
-        });
-      }
-
-      function alicilariCiz() {
-        var liste = aliciOku().map(function (r, idx) { return { r: r, idx: idx }; });
-        var body = document.getElementById("tbAliciBody");
-        var rozet = document.getElementById("tbSeciliRozet");
-        var seciliSayi = liste.filter(function (x) { return x.r && x.r.secili !== false; }).length;
-        if (rozet) rozet.textContent = seciliSayi + " / " + liste.length + " Seçili";
-        if (!body) return;
-        var q = alState.ara.toLocaleLowerCase("tr-TR");
-        var suz = liste.filter(function (item) {
-          var r = item.r || {};
-          var sec = r.secili !== false;
-          if (alState.grup && (r.moduller || []).indexOf(alState.grup) === -1) return false;
-          if (alState.filtre === "secili" && !sec) return false;
-          if (alState.filtre === "pasif" && sec) return false;
-          if (q) {
-            var hay = ((r.ad || "") + " " + (r.tel || "") + " " + (r.eposta || "") + " " + (r.moduller || []).join(" ")).toLocaleLowerCase("tr-TR");
-            if (hay.indexOf(q) === -1) return false;
-          }
-          return true;
-        });
-        suz.sort(function (a, b) {
-          if (alState.sira === "ad_desc") return String((b.r && b.r.ad) || "").localeCompare(String((a.r && a.r.ad) || ""), "tr");
-          if (alState.sira === "yeni") return b.idx - a.idx;
-          return String((a.r && a.r.ad) || "").localeCompare(String((b.r && b.r.ad) || ""), "tr");
-        });
-        var pg = sayfala(suz, alState.sayfa, alState.boyut);
-        alState.sayfa = pg.sayfa;
-        alState._pg = pg;
-        if (!pg.parca.length) {
-          body.innerHTML = '<tr><td colspan="5" style="color:var(--nx-muted);">Kayıt bulunamadı; <a href="../rehber/index.html" style="text-decoration:underline;">Merkezi Rehber</a> üzerinden kişi veya CSV/Excel ekleyin.</td></tr>';
-        } else {
-          body.innerHTML = pg.parca.map(function (item) {
-            var r = item.r;
-            return '<tr>' +
-              '<td><input type="checkbox" class="tb-chk" data-key="' + esc(r._key) + '"' + (r.secili !== false ? ' checked' : '') + ' aria-label="Alıcı seç"></td>' +
-              '<td>' + esc(r.ad || "-") + '</td>' +
-              '<td>' + esc(r.tel || "-") + '</td>' +
-              '<td>' + esc(r.eposta || "-") + '</td>' +
-              '<td>' + esc((r.moduller || []).join(", ") || "genel") + '</td>' +
-            '</tr>';
-          }).join("");
-        }
-        pagerKur("tbAliciPager", alState, alicilariCiz);
-
-        body.querySelectorAll(".tb-chk").forEach(function (chk) {
-          chk.addEventListener("change", function () {
-            var key = chk.getAttribute("data-key");
-            _tbSecimMap[key] = Boolean(chk.checked);
-            alicilariCiz();
-          });
-        });
-      }
-
-      function durumYaz(elId, metin, hataMi) {
-        var el = document.getElementById(elId);
-        if (!el) return;
-        el.textContent = metin;
-        el.className = "nx-tb-durum " + (hataMi ? "is-err" : "is-ok");
-      }
-
-      function gecmisTabloCiz() {
-        var gb = document.getElementById("tbGecmisBody");
-        if (!gb) return;
-        var q = gecState.ara.toLocaleLowerCase("tr-TR");
-        var suz = gecState.kayitlar.map(function (g, i) { return { g: g, i: i }; }).filter(function (item) {
-          var g = item.g || {};
-          var kn = String(g.kanal || "").toUpperCase();
-          if (gecState.filtre !== "tumu" && kn.indexOf(gecState.filtre) === -1) return false;
-          if (q) {
-            var hay = (kn + " " + (g.zaman || "") + " " + (g.mesaj_ozeti || "")).toLocaleLowerCase("tr-TR");
-            if (hay.indexOf(q) === -1) return false;
-          }
-          return true;
-        });
-        suz.sort(function (a, b) {
-          if (gecState.sira === "eski") return b.i - a.i;
-          if (gecState.sira === "basarili_desc") return (Number(b.g.basarili_sayisi) || 0) - (Number(a.g.basarili_sayisi) || 0);
-          return a.i - b.i;
-        });
-        var pg = sayfala(suz, gecState.sayfa, gecState.boyut);
-        gecState.sayfa = pg.sayfa;
-        gecState._pg = pg;
-        if (!pg.parca.length) {
-          gb.innerHTML = '<tr><td colspan="5" style="color:var(--nx-muted);">Kayıt bulunamadı; sunucu bağlantısını test edin veya gönderim yapın.</td></tr>';
-        } else {
-          gb.innerHTML = pg.parca.map(function (item) {
-            var g = item.g;
-            return "<tr><td>" + esc(g.zaman || "") + "</td><td><strong>" + esc(g.kanal || "") + "</strong></td><td>" + esc(g.hedef_sayisi || 0) + "</td><td>" + esc(g.basarili_sayisi || 0) + "</td><td>" + esc(g.mesaj_ozeti || "") + "</td></tr>";
-          }).join("");
-        }
-        pagerKur("tbGecmisPager", gecState, gecmisTabloCiz);
-      }
-
-      function gecmisSatirEkle(zaman, kanal, hedef, basarili, ozet) {
-        gecState.kayitlar.unshift({ zaman: zaman, kanal: kanal, hedef_sayisi: hedef, basarili_sayisi: basarili, mesaj_ozeti: ozet });
-        gecState.sayfa = 1;
-        gecmisTabloCiz();
-      }
-
-      async function apiOzetYukle() {
-        var base = apiBaseAl();
-        var rozet = document.getElementById("tbApiDurumRozet");
-        try {
-          var r = await fetch(base + "/api/faz56/ozet", { cache: "no-store", credentials: "include", headers: hdrsGetir() });
-          if (r.status === 401 || r.status === 403) {
-            var hr = await fetch(base + "/api/v2/health", { cache: "no-store", credentials: "include", headers: hdrsGetir() }).catch(function () { return null; });
-            if (hr && hr.ok) {
-              if (rozet) rozet.innerHTML = 'Sunucu Aktif (:5000) · <a href="' + esc(base + "/giris") + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Oturum Gerekli</a>';
-              durumYaz("tbGonderSonuc", "Yerel sunucu (:5000) aktif; API gönderimi için :5000 oturumu açın veya 'wa.me Sıralı Kuyruk' kullanın.", true);
-              return false;
-            }
-          }
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          var d = await r.json();
-          if (rozet) rozet.textContent = "Sunucu Aktif";
-          if (d && d.sekreter) {
-            if (d.sekreter.firma_adi) document.getElementById("tbSekFirma").value = d.sekreter.firma_adi;
-            if (d.sekreter.sekreter_adi) document.getElementById("tbSekAd").value = d.sekreter.sekreter_adi;
-            if (d.sekreter.bilgi_bankasi) document.getElementById("tbSekKb").value = d.sekreter.bilgi_bankasi;
-          }
-          gecState.kayitlar = (d && Array.isArray(d.bildirimler)) ? d.bildirimler.slice() : [];
-          gecmisTabloCiz();
-          return true;
-        } catch (err) {
-          try {
-            var hr2 = await fetch(base + "/api/v2/health", { cache: "no-store", credentials: "include" });
-            if (hr2.ok) {
-              if (rozet) rozet.innerHTML = 'Sunucu Aktif (:5000) · <a href="' + esc(base + "/giris") + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Oturum Gerekli</a>';
-              return false;
-            }
-          } catch (_) {}
-          if (rozet) rozet.textContent = "Sunucu Erişilemiyor";
-          return false;
-        }
-      }
-
-      async function topluGonder(kanal) {
-        var base = apiBaseAl();
-        var mesaj = String(document.getElementById("tbMesaj").value || "").trim();
-        var konu = String(document.getElementById("tbKonu").value || "").trim() || "NexTR Ekosistem Duyurusu";
-        var tgRaw = String(document.getElementById("tbTgIdler").value || "").trim();
-        var secilenler = aliciOku().filter(function (x) { return x && x.secili !== false; });
-
-        if (!mesaj) {
-          durumYaz("tbGonderSonuc", "Gönderilecek mesaj metnini girin.", true);
-          return;
-        }
-
-        var uc = "";
-        var payload = { mesaj: mesaj };
-        var hedefSayi = 0;
-
-        if (kanal === "whatsapp") {
-          var nolar = secilenler.map(function (x) { return String(x.tel || "").trim(); }).filter(Boolean);
-          if (!nolar.length) {
-            durumYaz("tbGonderSonuc", "Seçili alıcılar arasında WhatsApp numarası yok.", true);
-            return;
-          }
-          uc = "/api/faz56/toplu_whatsapp";
-          payload = { alicilar: nolar.join(","), mesaj: mesaj };
-          hedefSayi = nolar.length;
-        } else if (kanal === "eposta") {
-          var mailler = secilenler.map(function (x) { return String(x.eposta || "").trim(); }).filter(Boolean);
-          if (!mailler.length) {
-            durumYaz("tbGonderSonuc", "Seçili alıcılar arasında e-posta adresi yok.", true);
-            return;
-          }
-          uc = "/api/faz56/toplu_eposta";
-          payload = { alicilar: mailler.join(","), konu: konu, icerik: mesaj };
-          hedefSayi = mailler.length;
-        } else if (kanal === "telegram") {
-          if (!tgRaw) {
-            durumYaz("tbGonderSonuc", "Telegram Chat ID alanını doldurun.", true);
-            return;
-          }
-          uc = "/api/faz56/toplu_telegram";
-          payload = { alicilar: tgRaw, mesaj: mesaj };
-          hedefSayi = tgRaw.split(/[,\n]+/).filter(function (s) { return s.trim(); }).length;
-        }
-
-        durumYaz("tbGonderSonuc", "Sunucuya iletiliyor...", false);
-        try {
-          var r = await fetch(base + uc, {
-            method: "POST",
-            credentials: "include",
-            headers: hdrsGetir({ "Content-Type": "application/json" }),
-            body: JSON.stringify(payload)
-          });
-          if (r.status === 401 || r.status === 403) {
-            durumYaz("tbGonderSonuc", "Bu işlem için :5000 üzerinde Admin oturumu gerekir; 'wa.me Sıralı Kuyruk' ile tarayıcıdan tek tek gönderebilirsiniz.", true);
-            return;
-          }
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          var d = await r.json();
-          var basarili = Number(d && d.basarili) || 0;
-          var toplam = Number(d && d.toplam) || hedefSayi;
-          var ozet = kanal.toUpperCase() + " gönderimi: " + basarili + "/" + toplam + " başarılı.";
-          durumYaz("tbGonderSonuc", ozet, false);
-          gecmisSatirEkle(new Date().toLocaleTimeString("tr-TR"), kanal.toUpperCase(), toplam, basarili, mesaj.slice(0, 60));
-        } catch (err) {
-          durumYaz("tbGonderSonuc", "Sunucu (" + base + uc + ") erişilemiyor: " + (err && err.message ? err.message : "Ağ hatası"), true);
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        try {
-          var isLoc = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
-          var savedApi = localStorage.getItem(STORE_API);
-          if (savedApi && (isLoc || savedApi.indexOf("https://") === 0)) {
-            document.getElementById("tbApiUrl").value = savedApi;
-          } else {
-            document.getElementById("tbApiUrl").value = varsayilanApiBase();
-          }
-        } catch (_) {}
-
-        async function rehberSunucuCek() {
-          try {
-            var rr = await fetch(apiBaseAl() + "/api/rehber", { cache: "no-store", credentials: "include", headers: hdrsGetir() });
-            if (rr.ok) {
-              var rd = await rr.json();
-              if (rd && Array.isArray(rd.alicilar)) {
-                _tbSunucuAlicilar = rd.alicilar;
-                alicilariCiz();
-              }
-            }
-          } catch (_) {}
-        }
-
-        alicilariCiz();
-        gecmisTabloCiz();
-        apiOzetYukle();
-        rehberSunucuCek();
-
-        document.getElementById("tbGrupSec").addEventListener("change", function (e) { alState.grup = e.target.value || ""; alState.sayfa = 1; alicilariCiz(); });
-        document.getElementById("tbRehberYenileBtn").addEventListener("click", rehberSunucuCek);
-        document.getElementById("tbAliciAra").addEventListener("input", function (e) { alState.ara = e.target.value || ""; alState.sayfa = 1; alicilariCiz(); });
-        document.getElementById("tbAliciFiltre").addEventListener("change", function (e) { alState.filtre = e.target.value || "tumu"; alState.sayfa = 1; alicilariCiz(); });
-        document.getElementById("tbAliciSira").addEventListener("change", function (e) { alState.sira = e.target.value || "ad_asc"; alState.sayfa = 1; alicilariCiz(); });
-        document.getElementById("tbGecmisAra").addEventListener("input", function (e) { gecState.ara = e.target.value || ""; gecState.sayfa = 1; gecmisTabloCiz(); });
-        document.getElementById("tbGecmisFiltre").addEventListener("change", function (e) { gecState.filtre = e.target.value || "tumu"; gecState.sayfa = 1; gecmisTabloCiz(); });
-        document.getElementById("tbGecmisSira").addEventListener("change", function (e) { gecState.sira = e.target.value || "yeni"; gecState.sayfa = 1; gecmisTabloCiz(); });
-
-        document.getElementById("tbBtnWaKuyruk").addEventListener("click", function () {
-          var hostK = document.getElementById("tbWaKuyrukHost");
-          var mesaj = String(document.getElementById("tbMesaj").value || "").trim();
-          var sec = aliciOku().filter(function (x) {
-            return x && x.secili !== false && (!alState.grup || (x.moduller || []).indexOf(alState.grup) !== -1) && telTemizle(x.tel);
-          });
-          if (!mesaj || !sec.length) {
-            durumYaz("tbGonderSonuc", "Sıralı kuyruk için mesaj yazın ve WhatsApp numaralı en az bir alıcı seçin.", true);
-            return;
-          }
-          hostK.innerHTML = sec.map(function (x, idx) {
-            var d = telTemizle(x.tel);
-            return '<a class="nx-a5-btn" href="https://wa.me/' + esc(d) + '?text=' + encodeURIComponent("@Nextr.tr\n" + mesaj) + '" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;">' + (idx + 1) + ". " + esc(x.ad || d) + "</a>";
-          }).join("");
-          durumYaz("tbGonderSonuc", sec.length + " alıcı için @Nextr.tr imzalı sıralı wa.me kuyruğu hazırlandı.", false);
-        });
-
-        document.getElementById("tbApiTestBtn").addEventListener("click", async function () {
-          var ok = await apiOzetYukle();
-          await rehberSunucuCek();
-          if (ok) durumYaz("tbGonderSonuc", "Canlı sunucu bağlantısı ve oturum doğrulandı.", false);
-        });
-
-        document.getElementById("tbOzetYenileBtn").addEventListener("click", apiOzetYukle);
-
-        document.getElementById("tbTumuSecBtn").addEventListener("click", function () {
-          var arr = aliciOku().map(function (r) {
-            if (!alState.grup || (r.moduller || []).indexOf(alState.grup) !== -1) r.secili = true;
-            return r;
-          });
-          aliciYaz(arr);
-          alicilariCiz();
-        });
-
-        document.getElementById("tbSecimTemizleBtn").addEventListener("click", function () {
-          var arr = aliciOku().map(function (r) { r.secili = false; return r; });
-          aliciYaz(arr);
-          alicilariCiz();
-        });
-
-        document.getElementById("tbBtnWa").addEventListener("click", function () { topluGonder("whatsapp"); });
-        document.getElementById("tbBtnTg").addEventListener("click", function () { topluGonder("telegram"); });
-        document.getElementById("tbBtnEp").addEventListener("click", function () { topluGonder("eposta"); });
-
-        document.getElementById("tbSekTestBtn").addEventListener("click", async function () {
-          var base = apiBaseAl();
-          var firma = String(document.getElementById("tbSekFirma").value || "").trim();
-          var sekAd = String(document.getElementById("tbSekAd").value || "").trim();
-          var kb = String(document.getElementById("tbSekKb").value || "").trim();
-          var soru = String(document.getElementById("tbSekSoru").value || "").trim() || "Paket fiyatlarınız hakkında bilgi alabilir miyim?";
-          durumYaz("tbSekSonuc", "AI Sekreter yanıtı bekleniyor...", false);
-          try {
-            await fetch(base + "/api/faz56/sekreter_kaydet", {
-              method: "POST",
-              credentials: "include",
-              headers: hdrsGetir({ "Content-Type": "application/json" }),
-              body: JSON.stringify({ firma_adi: firma, sekreter_adi: sekAd, bilgi_bankasi: kb })
-            });
-            var r = await fetch(base + "/api/faz56/sekreter_yanit", {
-              method: "POST",
-              credentials: "include",
-              headers: hdrsGetir({ "Content-Type": "application/json" }),
-              body: JSON.stringify({ mesaj: soru })
-            });
-            if (r.status === 401 || r.status === 403) {
-              durumYaz("tbSekSonuc", "AI Sekreter API testi için :5000 oturumu gerekir.", true);
-              return;
-            }
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            var d = await r.json();
-            durumYaz("tbSekSonuc", (d.sekreter || sekAd) + ": " + (d.yanit || "Yanıt üretildi."), false);
-          } catch (err) {
-            durumYaz("tbSekSonuc", "AI Sekreter sunucusu (" + base + ") erişilemiyor: " + (err && err.message ? err.message : "Ağ hatası"), true);
-          }
-        });
-      });
-    })();
+      document.querySelectorAll("#nxAnaKatBar [data-kat]").forEach(function (b) { b.addEventListener("click", function () { renderKat(b.getAttribute("data-kat")); }); });
+      renderKat("tumu");
+    });
   </script>
 </body>
 </html>

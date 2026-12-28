@@ -1,374 +1,127 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-  <title>Donanım, Kamera & Ses Aygıtları · nextr.tr</title>
-  <link rel="icon" type="image/png" href="../../static/img/logo_aa.png">
-  <link rel="stylesheet" href="../../static/css/nx_a5_tek_standart.css?v=202612251529">
-  <style>.nx-a5-wrap{padding:8px 14px 14px;} .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-ac-ctrl-kutu{padding:7px 9px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-meter-track{height:8px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);border-radius:999px;overflow:hidden;} .nx-meter-fill{height:100%;width:0%;background:var(--nx-accent);transition:width 0.08s linear;}</style>
-  <script src="../../config.js"></script>
-  <script src="../../static/js/nx_tema_tekil.js?v=202612251529"></script>
-  <script src="../../static/js/nx_tactile_cihaz.js?v=202612251529"></script>
-  <script src="../../static/js/nx_ikon_yonetici.js?v=202612251529"></script>
-  <script src="../../static/js/nx_ust_bar.js?v=202612251529" defer></script>
+  <title>NexTR · Dijital Ekosistem Ana Portalı</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="stylesheet" href="/static/nx_tek_stil.css?v=20261330">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261330">
+  <script src="/static/js/nx_tema_tekil.js?v=20261330"></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261330"></script>
+  <script src="/static/js/nx_simge_secici.js?v=20261330"></script>
+  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261330"></script>
+  <script src="/static/js/nx_giris_dalga_gorsellestirici.js?v=20261330" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261330" defer></script>
+  <script src="/static/js/nx_svg_ikonlar.js?v=20261330" defer></script>
+  <style>
+    .nx-ana-kat-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 12px;margin-bottom:10px;border-bottom:1px solid rgba(74,222,128,0.18);}
+    .nx-ana-kat-grup{display:flex;flex-wrap:wrap;gap:6px;}
+    .nx-ana-kat-btn{appearance:none;background:rgba(255,255,255,0.03);color:#e2e8f0;border:1px solid rgba(255,255,255,0.14);border-radius:6px;padding:5px 11px;font-size:12.5px;cursor:pointer;}
+    .nx-ana-kat-btn:hover,.nx-ana-kat-btn.is-active{border-color:#4ade80;background:rgba(74,222,128,0.12);color:#ffffff;}
+    .nx-ana-kat-sayac{font-size:12px;color:#94a3b8;}
+  </style>
 <style>
-/* NEXTR TEK STANDART A5 KASA, ARKA PLAN DALGA VE OPAKLLIK KATMANI */
-body.nx-a5-standart, body {
-  background-color: #070d14 !important;
-  background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(20, 184, 166, 0.14) 0%, transparent 52%),
-    radial-gradient(ellipse at 84% 78%, rgba(56, 189, 248, 0.11) 0%, transparent 55%),
-    repeating-radial-gradient(circle at 50% 120%, rgba(148, 163, 184, 0.04) 0px, rgba(148, 163, 184, 0.04) 1px, transparent 1px, transparent 28px) !important;
-  background-attachment: fixed !important;
+/* === NEXTR GLOBAL MODERN TIPOGRAFI & MOBIL UYUM (AUTO-PATCH) === */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
 }
-.nx-a5-kasa, .nx-kart, .card, .panel, .nx-gk-kasa, main > section, .nx-modul-kasa {
-  background: rgba(15, 23, 34, 0.72) !important;
-  backdrop-filter: blur(14px) saturate(135%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  border-radius: 14px !important;
+body {
+    font-size: clamp(14.5px, 0.28vw + 13.8px, 16px);
+    line-height: 1.65;
+    letter-spacing: -0.011em;
+    overflow-x: hidden;
+    max-width: 100vw;
 }
+p, li, td, th, dd, .metin-govde, .yasal-metin {
+    font-size: clamp(14.5px, 0.25vw + 13.8px, 16px);
+    line-height: 1.65;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+}
+h1, h2, h3, h4, .baslik, .madde-baslik {
+    text-wrap: balance;
+    line-height: 1.32;
+}
+h1 { font-size: clamp(1.35rem, 1.2vw + 1.05rem, 1.85rem); }
+h2 { font-size: clamp(1.18rem, 0.8vw + 0.98rem, 1.5rem); }
+h3, .madde-baslik { font-size: clamp(1.06rem, 0.4vw + 0.96rem, 1.2rem); font-weight: 600; }
+table, pre, code, img, svg, canvas {
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    .kart, .panel, .card, section { padding-left: 12px !important; padding-right: 12px !important; }
+}
+/* === /NEXTR GLOBAL MODERN TIPOGRAFI & MOBIL UYUM === */
 </style>
-<style>
-/* NEXTR STANDART UST CUBUK, HOLOGRAM LOGO VE SES BUTONU */
-header, .nx-ust-cubuk, .topbar, .navbar {
-  background: rgba(11, 18, 28, 0.84) !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  border-radius: 14px !important;
-}
-button[id*="ses" i], button[id*="audio" i], .nx-ses-btn {
-  border: 1px solid rgba(56, 189, 248, 0.55) !important;
-  background: rgba(14, 116, 144, 0.25) !important;
-  color: #e0f2fe !important;
-  border-radius: 10px !important;
-  min-width: 44px !important;
-  height: 40px !important;
-}
-
-
-/* GIRIS / KARSILAMA SAYFASI A5 KASA & HOLOGRAM ESITLEME */
-.nx-karsilama-kart, .welcome-card, .auth-choice-card, .nx-secim-kart {
-  background: rgba(15, 23, 34, 0.78) !important;
-  color: #f1f5f9 !important;
-  border: 1px solid rgba(56, 189, 248, 0.28) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55) !important;
-}
-.nx-karsilama-kart *, .welcome-card *, .auth-choice-card *, .nx-secim-kart * {
-  color: #e2e8f0 !important;
-}
-</style>
-  <link rel="stylesheet" href="../../static/css/nx_ekosistem_kabuk.css?v=202612251529">
 <style id="nx-modern-tipografi-v2">html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}body,p,li,td,dd{font-size:clamp(15px,0.3vw + 14.5px,17px);line-height:1.65;letter-spacing:-0.011em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;text-wrap:pretty}h1,h2,h3,.madde-baslik{text-wrap:balance;letter-spacing:-0.015em}h1{font-size:clamp(21px,1.2vw + 18px,30px)}h2{font-size:clamp(18.5px,0.8vw + 16px,24px)}h3,.madde-baslik{font-size:clamp(16.5px,0.4vw + 15.5px,18.5px)}@media(max-width:768px){body,main,.container,.nx-a5-sec,.yl-card{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}ul,ol{padding-left:1.1rem}input,select,textarea{font-size:max(16px,1rem)}}</style>
 </head>
 <body>
-  <main class="nx-a5-wrap">
+  <div class="nx-a5-wrap">
     <header class="nx-a5-bar">
       <div class="nx-a5-bar-sol">
-        <img class="nx-a5-logo" src="../../static/img/logo_aa.png" alt="NexTR Logo">
-        <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">Donanım & Kamera</span>
-          <span class="nx-a5-subtitle">Kamera, mikrofon, hoparlör ve hitap tercihleri</span>
-        </div>
-      </div>
-      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-        <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-          <span>Ana Sayfa</span>
+        <a href="/?ana=1" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit;">
+          <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="NexTR Logo">
+          <div class="nx-a5-title-group">
+            <span class="nx-a5-brand">nextr.tr</span>
+            <span class="nx-a5-subtitle">NexTR Dijital Ekosistem Ana Portalı</span>
+          </div>
         </a>
-      </nav>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Portal Gezinme"></nav>
     </header>
-
-    <section class="nx-a5-sec" aria-labelledby="ayar-donanim-h1">
-      <div class="nx-a5-sec-head">
-        <h1 id="ayar-donanim-h1">Donanım, Kamera &amp; Ses Aygıtları</h1>
-      </div>
-
-      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px;">
-        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
-          <div class="nx-ac-ctrl-ust">
-            <span>Hitap Tercihi</span>
-            <strong id="lblHitap">Standart</strong>
-          </div>
-          <div class="nx-opt-ico-grid" id="grpHitap" role="group" aria-label="Hitap Tercihi">
-            <button type="button" class="nx-opt-ico-btn is-active" data-val="0" data-label="Standart" aria-pressed="true" title="Standart Klinik Hitap">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
-              <span>Standart</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-val="1" data-label="Çocuk İsimle" aria-pressed="false" title="Çocuğa İsimle Hitap Et">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M9.5 8.5h.01M14.5 8.5h.01"/><path d="M10 11a2.5 2.5 0 0 0 4 0"/><path d="M6 20a6 6 0 0 1 12 0"/></svg></span>
-              <span>Çocuk</span>
-            </button>
-          </div>
+    <section class="nx-a5-sec" aria-labelledby="nx-ana-baslik">
+      <div class="nx-a5-sec-head"><h1 id="nx-ana-baslik">NexTR · Dijital Ekosistem &amp; Modül Merkezi</h1></div>
+      <div class="nx-ana-kat-bar" id="nxAnaKatBar">
+        <div class="nx-ana-kat-grup">
+          <button type="button" class="nx-ana-kat-btn is-active" data-kat="tumu">Tümü</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="odyoloji">Sudeloji Odyoloji</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="finans">Finans &amp; MT5</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="spor">Spor &amp; Kripto</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="akustik">Akustik 3B</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="saha">Saha &amp; ESP</button>
+          <button type="button" class="nx-ana-kat-btn" data-kat="sistem">Sistem &amp; Üyelik</button>
         </div>
-
-        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
-          <div class="nx-ac-ctrl-ust">
-            <span>Kamera Seçimi</span>
-            <strong id="lblCam">Varsayılan</strong>
-          </div>
-          <div class="nx-opt-ico-grid" id="grpCam" role="group" aria-label="Kamera Aygıtları">
-            <button type="button" class="nx-opt-ico-btn is-active" data-val="" data-label="Varsayılan" aria-pressed="true" title="Varsayılan Kamera">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-              <span>Varsayılan</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
-          <div class="nx-ac-ctrl-ust">
-            <span>Mikrofon Seçimi</span>
-            <strong id="lblMic">Varsayılan</strong>
-          </div>
-          <div class="nx-opt-ico-grid" id="grpMic" role="group" aria-label="Mikrofon Aygıtları">
-            <button type="button" class="nx-opt-ico-btn is-active" data-val="" data-label="Varsayılan" aria-pressed="true" title="Varsayılan Mikrofon">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span>
-              <span>Varsayılan</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
-          <div class="nx-ac-ctrl-ust">
-            <span>Ses Çıkışı / Hoparlör</span>
-            <strong id="lblOut">Varsayılan</strong>
-          </div>
-          <div class="nx-opt-ico-grid" id="grpOut" role="group" aria-label="Ses Çıkış Aygıtları">
-            <button type="button" class="nx-opt-ico-btn is-active" data-val="" data-label="Varsayılan" aria-pressed="true" title="Varsayılan Ses Çıkışı">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>
-              <span>Varsayılan</span>
-            </button>
-          </div>
-        </div>
+        <span class="nx-ana-kat-sayac" id="nxAnaKatSayac">— modül</span>
       </div>
-
-      <video id="donCamVideo" autoplay playsinline muted style="display:none;width:100%;max-height:190px;object-fit:cover;border:1px solid var(--nx-border);border-radius:8px;margin-bottom:8px;background:#0f172a;"></video>
-
-      <div class="nx-dev-act-grid" style="margin-bottom:8px;">
-        <button type="button" class="nx-dev-act-btn" id="btnCamIzin" title="Kamera İzni Al ve Aygıtları Tara">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-          <span>Kamera İzin</span>
-        </button>
-        <button type="button" class="nx-dev-act-btn" id="btnCamOnizle" title="Canlı Kamera Önizleme Aç / Kapat">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 5 18 12 6 19 6 5"/></svg></span>
-          <span>Önizleme</span>
-        </button>
-        <button type="button" class="nx-dev-act-btn" id="btnMicIzin" title="Mikrofon İzni Al ve Aygıtları Tara">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></span>
-          <span>Mik İzin</span>
-        </button>
-        <button type="button" class="nx-dev-act-btn" id="btnOutTest" title="Hoparlör Ses Testi">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span>
-          <span>Ses Test</span>
-        </button>
-        <a class="nx-dev-act-btn" href="../index.html" title="Genel Ayarlar">
-          <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
-          <span>Ayarlar</span>
-        </a>
-      </div>
-
-      <div class="nx-a5-result" id="donDurum">Donanım aygıtları taranmaya hazır.</div>
-
-      <div class="nx-a5-footer">
-        <span>nextr.tr · Donanım & Aygıt Yönetimi</span>
-      </div>
+      <div id="yerelSimgeHost"></div>
+      <div class="nx-a5-footer"><span>NexTR OS • nextr.tr — Tek Standart Kasa A5 Mimari</span><span>Tüm Ekosistem Modülleri</span></div>
     </section>
-  </main>
+  </div>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-
-      function icoGrupBagla(grupId, lblId, basVal, onSec) {
-        var grp = document.getElementById(grupId);
-        var lbl = lblId ? document.getElementById(lblId) : null;
-        if (!grp) return function () {};
-        function ciz(val) {
-          var btns = grp.querySelectorAll(".nx-opt-ico-btn[data-val]");
-          for (var i = 0; i < btns.length; i++) {
-            var aktif = btns[i].getAttribute("data-val") === String(val);
-            btns[i].classList.toggle("is-active", aktif);
-            btns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
-            if (aktif && lbl) {
-              lbl.textContent = btns[i].getAttribute("data-label") || (btns[i].querySelector("span:last-child") ? btns[i].querySelector("span:last-child").textContent.trim() : "");
-            }
-          }
-          grp.setAttribute("data-value", String(val));
-        }
-        grp.addEventListener("click", function (ev) {
-          var btn = ev.target && ev.target.closest ? ev.target.closest(".nx-opt-ico-btn[data-val]") : null;
-          if (!btn || !grp.contains(btn)) return;
-          var nv = btn.getAttribute("data-val");
-          ciz(nv);
-          if (window.NexTRTactile && typeof window.NexTRTactile.tick === "function") {
-            try { window.NexTRTactile.tick(0, 0.8); } catch (_) {}
-          }
-          if (typeof onSec === "function") onSec(nv);
-        });
-        ciz(basVal);
-        return ciz;
+      try { if (!localStorage.getItem("nx_tema")) { localStorage.setItem("nx_tema", "dark"); document.documentElement.setAttribute("data-theme", "dark"); } } catch (_) {}
+      var MODULLER = [
+        { id: "sudeloji-portal", kat: "odyoloji", kisa: "Sudeloji", baslik: "Sudeloji Klinik Odyoloji Platformu", alt: "27 Klinik Cihaz • odyoloji.nextr.tr", aciklama: "Klinik odyoloji cihazları, işitme testleri, vaka arşivi ve akademi portalı", href: "https://odyoloji.nextr.tr", svg: '<path d="M12 4a6 6 0 0 1 6 6c0 3-2 4.5-2 7.5a2.5 2.5 0 0 1-5 0"/><circle cx="12" cy="10" r="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "akustik-mercek", kat: "akustik", kisa: "Akustik 3B", baslik: "Pasif Akustik Mercek 3B Stüdyo", alt: "TÜRKPATENT 2026/018596", aciklama: "Binaural odyogram kalibrasyonu ve 3B yazdırılabilir STL kulak kalıbı üretimi", href: "/modul/akustik-mercek", svg: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', viewBox: "0 0 24 24" },
+        { id: "mt5", kat: "finans", kisa: "MT5 Konsol", baslik: "MT5 H4 M2 Kaskad · 33 Varlık", alt: "SEPET_4 • %1.25 Risk", aciklama: "Canlı MT5 köprüsü, risk kalkanları ve algoritmik trend izleme", href: "/modul/mt5-kokpit", svg: '<path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>', viewBox: "0 0 24 24" },
+        { id: "izci", kat: "finans", kisa: "zci V1", baslik: "zci V1 Makro zin Matrisi", alt: "OPT_3_DENGELI", aciklama: "TGA, SOFR, ABD Tahvil ve CFTC COT makro yön ve lot çarpanı", href: "/modul/izci", svg: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', viewBox: "0 0 24 24" },
+        { id: "kasa", kat: "finans", kisa: "Kasa Defteri", baslik: "Çoklu Döviz Kasa & Mahsuplaşma", alt: "TRY • USD • EUR • Altın", aciklama: "RSA-2048 QR lisanslı mobil/web kasa ve cari mahsuplaşma defteri", href: "/modul/kasa", svg: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>', viewBox: "0 0 24 24" },
+        { id: "iddaa-radar", kat: "spor", kisa: "ddaa Radar", baslik: "ddaa Canlı & Altın Pencere", alt: "Poisson & +EV", aciklama: "Canlı oran tarayıcısı, Shin De-Vig ve otonom kupon fişleri", href: "/modul/iddaa-radar", svg: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', viewBox: "0 0 24 24" },
+        { id: "tjk-radar", kat: "spor", kisa: "TJK 6'lı", baslik: "TJK 6'lı Ganyan (Bill Benter)", alt: "Lojit & Knapsack", aciklama: "Multinomial Logit Benter modeli, SB marj kalkanı ve kupon planı", href: "/modul/tjk-radar", svg: '<path d="M4 17c3-5 7-8 13-10-1 4-4 8-8 10z"/><path d="M4 20h16"/>', viewBox: "0 0 24 24" },
+        { id: "kripto", kat: "spor", kisa: "Kripto L2", baslik: "Kripto L2 & Net Makas Radarı", alt: "Binance TR / BtcTurk", aciklama: "100-kademe emir defteri dengesizliği ve komisyon sonrası net makas", href: "/modul/kripto", svg: '<circle cx="12" cy="12" r="8"/><path d="M12 7v10"/>', viewBox: "0 0 24 24" },
+        { id: "esp-merkezi", kat: "saha", kisa: "ESP Harita", baslik: "ESP Harita & 2FA Kapalı Grup", alt: "3 Yıl WORM SHA-256", aciklama: "Leaflet coğrafi kümeler, 2FA onaylı WA/TG gönderimi ve WORM arşiv", href: "/modul/esp-merkezi", svg: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "adas-yolar", kat: "saha", kisa: "YolAR Kopilot", baslik: "ADAS YolAR Sürüş Kopilotu", alt: "Çift Kamera & TTC", aciklama: "Şerit/takip mesafesi analizi, kabin akustiği ve sesli sürüş uyarıları", href: "/modul/adas-yolar", svg: '<path d="M4 19L9 5h6l5 14"/>', viewBox: "0 0 24 24" },
+        { id: "filo-takip", kat: "saha", kisa: "Filo Takip", baslik: "Sıfır Donanımlı Filo & Puantaj", alt: "HES & GPS", aciklama: "Tarayıcı GPS filo haritası ve Wi-Fi BSSID personel puantaj sistemi", href: "/modul/filo-takip", svg: '<rect x="2" y="7" width="14" height="9" rx="1.5"/>', viewBox: "0 0 24 24" },
+        { id: "formul", kat: "sistem", kisa: "Formüller", baslik: "TÜBTAK BGG & 4.474 Formül", alt: "Konsensüs Merkezi", aciklama: "Bilimsel formül kataloğu, konsensüs ağırlıkları ve sunum merkezi", href: "/modul/formul-merkezi", svg: '<path d="M4 6h16"/><path d="M8 6l5 6-5 6"/><path d="M4 18h16"/>', viewBox: "0 0 24 24" },
+        { id: "uyelik", kat: "sistem", kisa: "Üyelik & HES", baslik: "Üye Profili, Sözleşme & Ayarlar", alt: "NX-LEG-2026/V21", aciklama: "Cihaz HES yetkilendirme, 21 maddelik mühürlü sözleşme ve sistem ayarları", href: "/modul/uye-hesabim", svg: '<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>', viewBox: "0 0 24 24" }
+      ];
+      function renderKat(kat) {
+        var liste = MODULLER.filter(function (m) { return kat === "tumu" || m.kat === kat; });
+        var host = document.getElementById("yerelSimgeHost");
+        if (host) host.innerHTML = "";
+        if (window.NexTRSimgeSecici) window.NexTRSimgeSecici.bagla("yerelSimgeHost", liste);
+        var sy = document.getElementById("nxAnaKatSayac");
+        if (sy) sy.textContent = liste.length + " modül";
+        document.querySelectorAll("#nxAnaKatBar [data-kat]").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-kat") === kat); });
       }
-
-      var durEl = document.getElementById("donDurum");
-      function durum(m) { if (durEl) durEl.textContent = m; }
-
-      function okuCfg() {
-        var s = { camId: "", micId: "", outId: "", childHitap: false };
-        try {
-          var r = localStorage.getItem("nx_donanim_cfg") || localStorage.getItem("sudeloji_donanim_v1");
-          if (r) {
-            var p = JSON.parse(r);
-            if (p && typeof p === "object") {
-              s.camId = p.camId || "";
-              s.micId = p.micId || "";
-              s.outId = p.outId || "";
-              s.childHitap = Boolean(p.childHitap);
-            }
-          }
-        } catch (_) {}
-        return s;
-      }
-
-      function yazCfg(cfg) {
-        try {
-          var str = JSON.stringify(cfg);
-          localStorage.setItem("nx_donanim_cfg", str);
-          localStorage.setItem("sudeloji_donanim_v1", str);
-        } catch (_) {}
-      }
-
-      var cfg = okuCfg();
-      var camStream = null;
-
-      var hitapCiz = icoGrupBagla("grpHitap", "lblHitap", cfg.childHitap ? "1" : "0", function (nv) {
-        cfg.childHitap = (nv === "1");
-        yazCfg(cfg);
-        durum("Hitap tercihi güncellendi: " + (cfg.childHitap ? "Çocuk İsimle" : "Standart"));
-      });
-
-      var camCiz = icoGrupBagla("grpCam", "lblCam", cfg.camId, function (nv) {
-        cfg.camId = nv;
-        yazCfg(cfg);
-        durum("Kamera seçimi güncellendi.");
-      });
-
-      var micCiz = icoGrupBagla("grpMic", "lblMic", cfg.micId, function (nv) {
-        cfg.micId = nv;
-        yazCfg(cfg);
-        durum("Mikrofon seçimi güncellendi.");
-      });
-
-      var outCiz = icoGrupBagla("grpOut", "lblOut", cfg.outId, function (nv) {
-        cfg.outId = nv;
-        yazCfg(cfg);
-        durum("Ses çıkışı güncellendi.");
-      });
-
-      function cihazButonlariCiz(grupId, lblId, seciliId, cihazlar, varsayilanAd, svgIco, onCiz) {
-        var grp = document.getElementById(grupId);
-        if (!grp) return;
-        var html = '<button type="button" class="nx-opt-ico-btn" data-val="" data-label="Varsayılan" aria-pressed="false" title="Varsayılan">' +
-          '<span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true">' + svgIco + '</svg></span>' +
-          '<span>Varsayılan</span></button>';
-        for (var i = 0; i < cihazlar.length && i < 5; i++) {
-          var d = cihazlar[i];
-          var did = d.deviceId || "";
-          if (!did) continue;
-          var tamAd = d.label || (varsayilanAd + " " + (i + 1));
-          var kisaAd = tamAd.length > 10 ? (tamAd.slice(0, 9) + "…") : tamAd;
-          html += '<button type="button" class="nx-opt-ico-btn" data-val="' + did.replace(/"/g, "&quot;") + '" data-label="' + tamAd.replace(/"/g, "&quot;") + '" aria-pressed="false" title="' + tamAd.replace(/"/g, "&quot;") + '">' +
-            '<span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true">' + svgIco + '</svg></span>' +
-            '<span>' + kisaAd + '</span></button>';
-        }
-        grp.innerHTML = html;
-        onCiz(seciliId || "");
-      }
-
-      function aygitlariTara() {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
-          durum("Tarayıcı medya aygıtı taramasını desteklemiyor; varsayılan cihazlar aktif.");
-          return;
-        }
-        navigator.mediaDevices.enumerateDevices().then(function (list) {
-          var cams = [], mics = [], outs = [];
-          for (var i = 0; i < list.length; i++) {
-            if (list[i].kind === "videoinput") cams.push(list[i]);
-            else if (list[i].kind === "audioinput") mics.push(list[i]);
-            else if (list[i].kind === "audiooutput") outs.push(list[i]);
-          }
-          cihazButonlariCiz("grpCam", "lblCam", cfg.camId, cams, "Kamera", '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>', camCiz);
-          cihazButonlariCiz("grpMic", "lblMic", cfg.micId, mics, "Mikrofon", '<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/>', micCiz);
-          cihazButonlariCiz("grpOut", "lblOut", cfg.outId, outs, "Hoparlör", '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>', outCiz);
-          var etiketli = cams.concat(mics).some(function (x) { return Boolean(x.label); });
-          durum("Taranan aygıtlar: " + cams.length + " kamera, " + mics.length + " mikrofon, " + outs.length + " çıkış." + (etiketli ? "" : " Aygıt adları için izin düğmesine basın."));
-        }).catch(function () {
-          durum("Aygıt taraması yapılamadı.");
-        });
-      }
-
-      aygitlariTara();
-
-      document.getElementById("btnCamIzin").addEventListener("click", function () {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { durum("Kamera API kullanılamıyor."); return; }
-        navigator.mediaDevices.getUserMedia({ video: true }).then(function (st) {
-          st.getTracks().forEach(function (t) { t.stop(); });
-          aygitlariTara();
-          durum("Kamera izni onaylandı.");
-        }).catch(function (e) { durum("Kamera izni reddedildi: " + (e && e.message ? e.message : "izin yok")); });
-      });
-
-      document.getElementById("btnMicIzin").addEventListener("click", function () {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { durum("Mikrofon API kullanılamıyor."); return; }
-        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
-          st.getTracks().forEach(function (t) { t.stop(); });
-          aygitlariTara();
-          durum("Mikrofon izni onaylandı.");
-        }).catch(function (e) { durum("Mikrofon izni reddedildi: " + (e && e.message ? e.message : "izin yok")); });
-      });
-
-      document.getElementById("btnCamOnizle").addEventListener("click", function () {
-        var vid = document.getElementById("donCamVideo");
-        var btn = this;
-        if (camStream) {
-          camStream.getTracks().forEach(function (t) { t.stop(); });
-          camStream = null;
-          if (vid) { vid.srcObject = null; vid.style.display = "none"; }
-          btn.classList.remove("is-primary");
-          durum("Kamera önizleme kapatıldı.");
-          return;
-        }
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { durum("Kamera API yok."); return; }
-        var cons = cfg.camId ? { video: { deviceId: { exact: cfg.camId } } } : { video: true };
-        navigator.mediaDevices.getUserMedia(cons).then(function (st) {
-          camStream = st;
-          if (vid) { vid.srcObject = st; vid.style.display = "block"; }
-          btn.classList.add("is-primary");
-          durum("Canlı kamera önizleme aktif.");
-        }).catch(function (e) { durum("Kamera başlatılamadı: " + (e && e.message ? e.message : "hata")); });
-      });
-
-      document.getElementById("btnOutTest").addEventListener("click", function () {
-        try {
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) { durum("Ses motoru desteklenmiyor."); return; }
-          var ctx = new AC();
-          var osc = ctx.createOscillator();
-          var gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = 520;
-          gain.gain.setValueAtTime(0.08, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.36);
-          durum("Ses çıkışı test tonu (520 Hz) çalındı.");
-        } catch (_) { durum("Ses testi başarısız."); }
-      });
+      document.querySelectorAll("#nxAnaKatBar [data-kat]").forEach(function (b) { b.addEventListener("click", function () { renderKat(b.getAttribute("data-kat")); }); });
+      renderKat("tumu");
     });
   </script>
 </body>
