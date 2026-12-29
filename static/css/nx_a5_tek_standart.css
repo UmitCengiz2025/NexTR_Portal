@@ -3835,17 +3835,37 @@ body:not([data-nx-tema="light"]) {
   filter: none !important;
   text-shadow: none !important;
 }
-.nx-ana-kart, .nx-ana-kart-link, .kart, .nx-fis-kart, .nx-gk-kart, .yl-card, .nx-a5-card, .mk-card, .mk-sum-card {
+.nx-ana-kart, .nx-ana-kart-link, .kart, .nx-fis-kart, .nx-gk-kart, .yl-card, .nx-a5-card {
   box-shadow: none !important;
   filter: none !important;
   border: 1.5px solid var(--nx-border, #334155) !important;
   border-radius: 12px !important;
+  transition: border-color 0.14s ease, transform 0.12s ease !important;
 }
-.nx-ana-kart:hover, .nx-ana-kart-link:hover, .kart:hover, .mk-card:hover {
+.nx-ana-kart:hover, .nx-ana-kart-link:hover, .kart:hover, .nx-fis-kart:hover {
   border-color: var(--nx-accent, #38bdf8) !important;
   box-shadow: none !important;
 }
 .nx-gk-nokta, [class*="led"], [class*="status-dot"], svg, .nx-a5-ico {
   box-shadow: none !important;
   filter: none !important;
+}
+
+/* === NEXTR TIPOGRAFI VE MOBIL ALAN ANAYASASI === */
+html[lang="tr"] body {
+    font-size: clamp(15px, 0.3vw + 14.5px, 17px);
+    line-height: 1.65;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.011em;
+}
+html[lang="tr"] p { text-wrap: pretty; }
+html[lang="tr"] h1, html[lang="tr"] h2, html[lang="tr"] h3 { text-wrap: balance; }
+html[lang="tr"] h1 { font-size: clamp(21px, 1.2vw + 18px, 30px); }
+html[lang="tr"] h2, html[lang="tr"] h3 { font-size: clamp(16.5px, 0.4vw + 15.5px, 18.5px); }
+@media (max-width: 768px) {
+    html[lang="tr"] ul, html[lang="tr"] ol { padding-left: 0; margin-left: 0; }
+    html[lang="tr"] button, html[lang="tr"] a, html[lang="tr"] select { min-height: 44px; min-width: 44px; }
+    html[lang="tr"] input, html[lang="tr"] textarea, html[lang="tr"] select { font-size: 16px; }
 }
