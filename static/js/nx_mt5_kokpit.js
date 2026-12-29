@@ -432,7 +432,7 @@ function _nxDedupeVeSirala33(liste) {
   }
 
   async function tumunuYenile() {
-  var _nxApiBase = (location.hostname.indexOf('nextr.tr') >= 0 && location.hostname !== 'api.nextr.tr') ? 'https://nextr.tr' : '';
+  var _nxApiBase = (location.hostname.indexOf('nextr.tr') >= 0 && location.hostname !== 'api.nextr.tr') ? 'https://api.nextr.tr' : '';
     await Promise.allSettled([
       fetch(_nxApiBase + "/api/mt5/kokpit-paket", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) cizPaket(d); }),
       fetch(_nxApiBase + "/api/mt5/canli-denetim", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) cizDenetim(d); }),
