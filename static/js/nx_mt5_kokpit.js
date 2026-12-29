@@ -209,7 +209,8 @@ function _nxDedupeVeSirala33(liste) {
     setTxt("mk-sistem-durum-ana", d.sistem_durum_ozet || "Sistem Aktif");
     var ik = d.ileri_kantitatif_ozet || {};
     var ikNot = ik.ornek_sayisi ? (" · Mutabakat: %" + fmtNum(ik.mutabakat_orani_pct || 100, 0) + " (" + fmtNum(ik.ort_uygulama_sapmasi_bps || 0, 1) + " bps)") : "";
-    setTxt("mk-sistem-durum-alt", "Güncelleme: " + (d.tick_zaman || d.guncelleme_utc || "Anlık") + " · Kısmi Hasat: +$" + fmtNum(h.kismi_hasat_esik_usd || 150, 0) + ikNot);
+    var _bilTxt = " · Lot Ölçek: " + fmtNum(h.bilesik_lot_carpan || 1.0, 2) + "x" + (h.only_buy_aktif ? " · ONLY-BUY" : "") + (h.equity_floor_aktif ? " · KASA KLTL" : "");
+    setTxt("mk-sistem-durum-alt", "Güncelleme: " + (d.tick_zaman || d.guncelleme_utc || "Anlık") + " · Dinamik Hasat Adımı: +$" + fmtNum(h.kismi_hasat_esik_usd || 8.3, 2) + "/kademe" + _bilTxt + ikNot);
 
     var gm = Array.isArray(d.gecit_matris) ? d.gecit_matris : [];
     var hazirSay = gm.filter(function (x) { return x.karar_tip === "HAZIR"; }).length;
@@ -786,4 +787,39 @@ window.__nxHudGetir = function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bagla); else bagla();
   setTimeout(bagla, 200);
   setInterval(function () { bagla(); var p = document.getElementById("mk-panel-pisagorhud"); if (p && p.style.display === "block" && !document.hidden && window.__nxHudGetir) window.__nxHudGetir(); else if (window.__nxHudCache) window.__nxHudCiz(window.__nxHudCache); }, 15000);
+})();
+
+;(function(){
+  async function _nxMt5GarantiDoldur(){
+    try {
+      const r = await fetch("/api/mt5/durum", {credentials:"same-origin"});
+      if(!r.ok) return;
+      const d = await r.json();
+      const zz = d.zz200 || d.canli_zz || d;
+      const bak = zz.bakiye_usd ?? zz.bakiye;
+      const eq = zz.ozvarlik_usd ?? zz.varlik ?? bak;
+      const kar = zz.izole_canli_kar_usd ?? zz.canli_kar ?? 0;
+      const pozs = zz.acik_pozisyonlar || [];
+      if(bak !== undefined && bak !== null){
+        const elBak = document.getElementById("mk-bakiye");
+        if(elBak && (elBak.textContent.includes("—") || elBak.textContent.trim()==="")){
+          elBak.textContent = "Bakiye: $" + Number(bak).toFixed(2);
+        }
+        const elAlt = document.getElementById("mk-bakiye-alt");
+        if(elAlt && elAlt.textContent.includes("—")){
+          elAlt.textContent = "Özvarlık: $" + Number(eq).toFixed(2) + " · Canlı K/Z: " + (Number(kar)>=0?"+":"") + Number(kar).toFixed(2) + "$";
+        }
+        const elPoz = document.getElementById("mk-acik-poz");
+        if(elPoz && elPoz.textContent.startsWith("0 Açık") && pozs.length > 0){
+          elPoz.textContent = pozs.length + " Açık · " + (Number(kar)>=0?"+":"") + Number(kar).toFixed(2) + "$";
+        }
+        const elDur = document.getElementById("mk-sistem-durum");
+        if(elDur && elDur.textContent.includes("hazırlanıyor")){
+          elDur.textContent = "CANLI · Hayalet TP/SL & Dinamik Hasat Aktif";
+        }
+      }
+    } catch(e){}
+  }
+  setTimeout(_nxMt5GarantiDoldur, 1200);
+  setInterval(_nxMt5GarantiDoldur, 5000);
 })();
