@@ -29,7 +29,7 @@ function _nxDedupeVeSirala33(liste) {
   window.__nxMt5UnchainedKokpitV116 = true;
 
   var aktifSekme = "matris";
-  var hizliFiltre = "tumu";
+  var hizliFiltre = "acik";
   var seciliDetaySembol = "";
   var sayfa = 1;
   var satirLimit = 50;
@@ -824,3 +824,5 @@ window.__nxHudGetir = function () {
   setTimeout(_nxMt5GarantiDoldur, 1200);
   setInterval(_nxMt5GarantiDoldur, 5000);
 })();
+
+(function _nxKokpitKontrastStil(){if(document.getElementById('nx-mk-fix'))return;var s=document.createElement('style');s.id='nx-mk-fix';s.textContent='html[data-theme="light"] #mk-matris-tablo,html[data-theme="light"] #mk-poz-tablo,body:not(.dark) #mk-matris-tablo{background:#fff!important;color:#0f172a!important}html[data-theme="light"] #mk-matris-tablo td,body:not(.dark) #mk-matris-tablo td{background:#f8fafc!important;color:#0f172a!important;border-bottom:1px solid #cbd5e1!important}';document.head.appendChild(s);setTimeout(function(){document.querySelectorAll('#mk-hizli-filtreler [data-mk-hizli]').forEach(function(b){b.classList.toggle('aktif',b.getAttribute('data-mk-hizli')==='acik');});},120);})();
