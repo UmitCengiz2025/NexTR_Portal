@@ -432,9 +432,10 @@ function _nxDedupeVeSirala33(liste) {
   }
 
   async function tumunuYenile() {
+  var _nxApiBase = (location.hostname.indexOf('nextr.tr') >= 0 && location.hostname !== 'api.nextr.tr') ? 'https://nextr.tr' : '';
     await Promise.allSettled([
-      fetch("/api/mt5/kokpit-paket", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) cizPaket(d); }),
-      fetch("/api/mt5/canli-denetim", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) cizDenetim(d); }),
+      fetch(_nxApiBase + "/api/mt5/kokpit-paket", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) cizPaket(d); }),
+      fetch(_nxApiBase + "/api/mt5/canli-denetim", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) cizDenetim(d); }),
     ]);
   }
 
@@ -792,7 +793,7 @@ window.__nxHudGetir = function () {
 ;(function(){
   async function _nxMt5GarantiDoldur(){
     try {
-      const r = await fetch("/api/mt5/durum", {credentials:"same-origin"});
+      const r = await fetch(_nxApiBase + "/api/mt5/durum", {credentials:"same-origin"});
       if(!r.ok) return;
       const d = await r.json();
       const zz = d.zz200 || d.canli_zz || d;
