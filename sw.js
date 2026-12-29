@@ -42,3 +42,5 @@ self.addEventListener('notificationclick', function(event) {
   const hedef = (event.notification.data && event.notification.data.url) || 'https://nextr.tr';
   event.waitUntil(clients.openWindow(hedef));
 });
+
+// v20261229_1700

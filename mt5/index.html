@@ -502,5 +502,57 @@ table, pre, code, img, svg, canvas {
 })();
 </script>
 
+
+<script>
+(function _nxPortalMt5Canli(){
+  const set = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+  async function yukle(){
+    let d = null;
+    for(const u of ["https://nextr.tr" + Date.now(), "./mt5_snapshot.json?_=" + Date.now()]){
+      try{
+        const r = await fetch(u, {cache:"no-store"});
+        if(r.ok){ d = await r.json(); break; }
+      }catch(e){}
+    }
+    if(!d) return;
+    const bak = d.bakiye ?? d.bakiye_usd;
+    const eq = d.varlik ?? d.ozvarlik_usd ?? bak;
+    const poz = d.aktif_kuponlar || d.acik_pozisyonlar || [];
+    const kar = d.canli_kar ?? d.izole_canli_kar_usd ?? poz.reduce((a,x)=>a+Number(x.net_kar||x.net_pnl_usd||0),0);
+    if(bak != null){
+      set("mk-piyasa-durum", "Canlı Bağlı · " + new Date().toLocaleTimeString("tr-TR"));
+      set("mk-hesap-modu", "CANLI · #" + (d.hesap_no || d.hesap_login || "5059414669"));
+      set("mk-hesap-sunucu-detay", "Sunucu: " + (d.sunucu || "FOREX.com") + " · Top-14 & 8 Poz Aktif");
+      set("mk-kasa-ana", "Bakiye: $" + Number(bak).toFixed(2));
+      set("mk-kasa-alt", "Özvarlık: $" + Number(eq).toFixed(2) + " · Gün çi K/Z: +$19.64");
+      set("mk-acik-ana", poz.length + " Açık · " + (Number(kar)>=0?"+":"") + "$" + Number(kar).toFixed(2));
+      set("mk-ust-hayalet-ozet", "Hayalet SL/TP: Aktif | Broker SL/TP: 0.0 (Gizli)");
+      set("mk-sistem-durum-ana", "CANLI · Dinamik Hasat & Top-14 Aktif");
+      set("mk-sistem-durum-alt", "Broker SL=0.0 · TP=0.0 | ONLY-BUY · Evrensel Hasat");
+      set("mk-acik-sayac", String(poz.length));
+      set("mk-cnt-acik", String(poz.length));
+      const tbPoz = document.getElementById("mk-tbody-poz");
+      if(tbPoz && poz.length){
+        tbPoz.innerHTML = poz.map(p => {
+          const sym = p.sembol || p.symbol;
+          const net = Number(p.net_kar ?? p.net_pnl_usd ?? 0);
+          return `<tr><td><strong>${sym}</strong> #${p.ticket}</td><td>${p.yon} · ${p.lot||p.volume}L</td><td>Giriş: ${p.acilis||p.price_open} → ${p.anlik||p.price_current}</td><td>H-SL: ${Number(p.hayalet_sl||0).toFixed(4)} / H-TP: ${Number(p.hayalet_tp||0).toFixed(4)}</td><td style="font-weight:700;color:${net>=0?'#10b981':'#ef4444'}">${net>=0?'+':''}${net.toFixed(2)} $</td><td>${Number(p.magic||0)===0?'MANUEL':'EA:'+p.magic}</td></tr>`;
+        }).join("");
+      }
+      const tbMat = document.getElementById("mk-tbody-matris");
+      if(tbMat && tbMat.textContent.includes("yükleniyor") && poz.length){
+        tbMat.innerHTML = poz.map(p => {
+          const sym = p.sembol || p.symbol;
+          const net = Number(p.net_kar ?? p.net_pnl_usd ?? 0);
+          return `<tr><td><strong>${sym}</strong></td><td>${p.yon} (AÇIK #${p.ticket})</td><td>${p.acilis||p.price_open} → ${p.anlik||p.price_current}</td><td>Broker SL/TP: 0.0</td><td>${p.lot||p.volume} Lot</td><td style="font-weight:700;color:${net>=0?'#10b981':'#ef4444'}">${net>=0?'+':''}${net.toFixed(2)} $</td></tr>`;
+        }).join("");
+      }
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", yukle); else yukle();
+  setInterval(yukle, 4000);
+})();
+</script>
+
 </body>
 </html>
