@@ -168,7 +168,7 @@ h2 { text-wrap:balance; }
 <div id="acilisKartAlani" class="nx-biz-card-stage" style="margin-top:4px;margin-bottom:10px;">
   <div class="nx-biz-card" id="nxBizCard">
     <div class="nx-biz-sheen" id="nxBizSheen"></div>
-    <img id="kartLogoFiligran" class="nx-kart-logo-filigran" src="https://nextr.tr" alt="">
+    <img id="kartLogoFiligran" class="nx-kart-logo-filigran" src="/static/img/logo_aa.png" alt="NexTR Logo">
     <div class="nx-biz-filigran" id="kartFiligran">NexTR</div>
     <div class="nx-biz-grid">
       <div style="flex:1;min-width:210px;">
@@ -259,7 +259,7 @@ h2 { text-wrap:balance; }
 <li><strong>Fotoğraflı Fiş / Fatura OCR (FRMA &amp; ÖZEL Ayrımı):</strong> Fiş veya fatura fotoğrafı gönderdiğinizde görsel sunucuda saklanmadan (Zero-Knowledge) tutar, tarih, saat ve kategori olarak okunur. Açıklamaya <strong>firma</strong> yazarsanız <strong>FRMA</strong>, yazmazsanız <strong>ÖZEL</strong> kaydedilir.</li>
 <li><strong>steğe Bağlı Firma Muhasebesine Gönderim:</strong> Firma harcamaları otomatik gönderilmez; yalnızca siz <em>"Muhasebe e-postası muhasebe@firma.com kaydet"</em> ve ardından <em>"Firma kayıtlarını muhasebeye gönder"</em> dediğinizde ilgili dönemin <strong>FRMA</strong> dökümü iletilir.</li>
 <li><strong>Kendine Mesaj Sesli Uyarı Köprüsü:</strong> WhatsApp'ın kendine gönderilen mesajlarda sesli bildirim çalmama eksiği, tarayıcı &amp; arka plan sesli uyarı kanalıyla tamamlanır.</li>
-        <li><strong>Sohbet Komutları:</strong> <code>yaz</code> (yazılı mod), <code>sesli</code> (sesli mod), <code>ai.</code> (doğrudan AI yanıtı ister), <code>ai-</code> / <code>ai+</code> (hat sahibinin sohbette AI'yı 30 dakika geçici devreden çıkarıp yeniden açma komutu), <code>RET</code> (bildirim durdurma), <code>HAFIZA SIFIRLA</code> (WhatsApp OTP onaylı kalıcı veri silme).</li>
+        <li><strong>Sohbet Komutları:</strong> <code>yaz</code> (yazılı mod), <code>sesli</code> (sesli mod), <code>Kendine Mesaj (Self-Chat)</code> (kendi hattınızdan <code>ai.</code> yazmadan doğrudan sesli &amp; yazılı yönetim), <code>Kanal Aynası</code> (sesliye sesli, yazılıya yazılı yanıt), <code>Evrensel PNG / PDF / HTML Tablo</code> (format belirtilmezse sohbete anında PNG tablo), <code>MT5 Bildirim Kontrolü</code> (sesli/yazılı komutla açma-kapatma), <code>ai-</code> / <code>ai+</code> (hat sahibinin sohbette AI'yı 30 dakika geçici devreden çıkarıp yeniden açma komutu), <code>RET</code> (bildirim durdurma), <code>HAFIZA SIFIRLA</code> (WhatsApp OTP onaylı kalıcı veri silme).</li>
       </ul>
     </div>
 
@@ -471,7 +471,7 @@ function nxCihazHesUret() {
 }
 
 async function apiReq(yol, body) {
-  const kokler = ['https://nextr.tr', 'http://127.0.0.1:5000', ''];
+  const kokler = ['https://nextr.tr', 'https://nextr.tr', 'http://127.0.0.1:5000', ''];
   for (const k of kokler) {
     try {
       const opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { method: 'GET' };
