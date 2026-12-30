@@ -444,11 +444,20 @@ let AKTIF_ETKINLIK_ID = 0;
 let YONETIM_TOKEN = '';
 
 function sekmeAc(i) {
-  const tabs = document.querySelectorAll('.tab');
-  const panels = document.querySelectorAll('.panel');
-  const zatenAktif = tabs[i] && tabs[i].classList.contains('aktif');
-  tabs.forEach((t, idx) => t.classList.toggle('aktif', !zatenAktif && idx === i));
-  panels.forEach((p, idx) => p.classList.toggle('aktif', !zatenAktif && idx === i));
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+const zatenAktif = tabs[i] && tabs[i].classList.contains('aktif');
+const hedefIdx = zatenAktif ? -1 : i;
+tabs.forEach((t, idx) => t.classList.toggle('aktif', idx === hedefIdx));
+panels.forEach((p, idx) => p.classList.toggle('aktif', idx === hedefIdx));
+const kartAlan = document.getElementById('acilisKartAlani');
+if (kartAlan) {
+const acilisIzni = localStorage.getItem('nx_acilis_kart_goster') !== '0';
+kartAlan.style.display = (hedefIdx === 5 || (hedefIdx === -1 && acilisIzni)) ? 'block' : 'none';
+}
+if (hedefIdx >= 0 && panels[hedefIdx]) {
+panels[hedefIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 }
 function acilisKartGorunumToggle(goster) {
   const alan = document.getElementById('acilisKartAlani');
