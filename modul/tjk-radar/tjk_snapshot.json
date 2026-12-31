@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-31T13:15:56Z",
+  "guncelleme_utc": "2026-12-31T14:23:14Z",
   "canli_maclar": [
     {
       "mac_kodu": "İzmir-A1-K3",
@@ -506,7 +506,7 @@
       "yatirilan_tl": 36.0,
       "kupon_tutma_pct": 1.3,
       "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 1,
       "durum": "ACIK",
       "ikramiye_tl": 0.0,
       "net_kar_tl": 0.0,
@@ -525,8 +525,8 @@
             "#6 O BİR KARACA (Benter:%15.3 | AGF:%0)"
           ],
           "benter_p": 0.3115,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAYBETTI",
+          "kazanan_at": "#1 DİSU BEY (Gny:3.90)"
         },
         {
           "ayak_no": 2,
