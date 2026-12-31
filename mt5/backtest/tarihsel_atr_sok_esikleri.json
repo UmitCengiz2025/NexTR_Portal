@@ -1,9 +1,9 @@
 {
   "surum": "v33.15",
-  "pencere": "2014-01-01..2026-12-28",
+  "pencere": "2014-01-01..2026-12-30",
   "uyari_oran": 0.75,
   "lot_carpan": 0.5,
-  "guncelleme_utc": "2026-12-28T21:15:41Z",
+  "guncelleme_utc": "2026-12-30T21:15:01Z",
   "varliklar": {
     "EURUSD": {
       "sembol": "EURUSD",
