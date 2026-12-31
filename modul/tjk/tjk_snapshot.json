@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-31T12:35:56Z",
+  "guncelleme_utc": "2026-12-31T13:12:55Z",
   "canli_maclar": [
     {
       "mac_kodu": "İzmir-A1-K3",
@@ -21,7 +21,7 @@
     },
     {
       "mac_kodu": "İzmir-A2-K4",
-      "mac": "2. Ayak • #4 MUFASA (Benter:%31.9 | AGF:%39), #1 DAUGHTER OF GODDES (Benter:%27.2 | AGF:%24), #3 FLYING DRAGON (Benter:%18.4 | AGF:%16)",
+      "mac": "2. Ayak • #4 MUFASA (Benter:%32.5 | AGF:%39), #1 DAUGHTER OF GODDES (Benter:%25.6 | AGF:%24), #3 FLYING DRAGON (Benter:%19.1 | AGF:%16)",
       "brans": "İzmir",
       "turnuva": "1200m Kum",
       "canli_mi": true,
@@ -29,9 +29,9 @@
       "mbs": 1,
       "oran": 105.0,
       "market": "İKİLİ / GEÇİŞ",
-      "konsensus_p": 31.9,
+      "konsensus_p": 32.5,
       "piyasa_p": 39.0,
-      "ev_pct": -7.1,
+      "ev_pct": -6.5,
       "karar": "İKİLİ / GEÇİŞ"
     },
     {
@@ -300,91 +300,6 @@
         }
       ],
       "kupon_baslik": "TJK · Antalya TEK_GANYAN"
-    },
-    {
-      "kupon_no": "TJK-CFT-1231-IZMI-K1",
-      "olusturma_ts": 1798697754.7982914,
-      "tarih_iso": "2026-12-31",
-      "tarih_str": "31.12.2026 09:15:54",
-      "hipodrom": "İzmir",
-      "kupon_modu": "CIFTE",
-      "kombinasyon_sayisi": 4,
-      "yatirilan_tl": 10.0,
-      "kupon_tutma_pct": 61.18,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": 0.0,
-      "ort_brier_benter": null,
-      "cozum_zamani": "",
-      "oyun_turu": "CIFTE",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 1,
-          "saat": "14:30",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#2 FOÇA (Benter:%44.3 | AGF:%44)",
-            "#4 SAVAŞÇI (Benter:%42.2 | AGF:%36)"
-          ],
-          "benter_p": 0.8651,
-          "durum": "ACIK",
-          "kazanan_at": ""
-        },
-        {
-          "ayak_no": 2,
-          "kosu_no": 2,
-          "saat": "15:00",
-          "ayak_tipi": "IKILI_DAR_AYAK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#2 SİYAH PENÇE (Benter:%54.6 | AGF:%54)",
-            "#3 AĞAM URFALI (Benter:%16.1 | AGF:%22)"
-          ],
-          "benter_p": 0.7072,
-          "durum": "ACIK",
-          "kazanan_at": ""
-        }
-      ],
-      "kupon_baslik": "TJK · İzmir CIFTE"
-    },
-    {
-      "kupon_no": "TJK-TEK-1231-IZMI-K3",
-      "olusturma_ts": 1798697754.7976427,
-      "tarih_iso": "2026-12-31",
-      "tarih_str": "31.12.2026 09:15:54",
-      "hipodrom": "İzmir",
-      "kupon_modu": "TEK_GANYAN",
-      "kombinasyon_sayisi": 1,
-      "yatirilan_tl": 5.0,
-      "kupon_tutma_pct": 27.42,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
-      "durum": "ACIK",
-      "ikramiye_tl": 0.0,
-      "net_kar_tl": 0.0,
-      "ort_brier_benter": null,
-      "cozum_zamani": "",
-      "oyun_turu": "TEK_GANYAN",
-      "ayaklar": [
-        {
-          "ayak_no": 1,
-          "kosu_no": 3,
-          "saat": "15:30",
-          "ayak_tipi": "BANKO_TEK",
-          "on_mac_gecerli": 1,
-          "secilen_atlar": [
-            "#9 PERFECT WHITE (Benter:%27.4 | AGF:%19)"
-          ],
-          "benter_p": 0.2742,
-          "durum": "ACIK",
-          "kazanan_at": ""
-        }
-      ],
-      "kupon_baslik": "TJK · İzmir TEK_GANYAN"
     },
     {
       "kupon_no": "TJK-CFT-1231-IZMI-K6",
@@ -1150,6 +1065,91 @@
   ],
   "kupon_gecmisi": [
     {
+      "kupon_no": "TJK-CFT-1231-IZMI-K1",
+      "olusturma_ts": 1798697754.7982914,
+      "tarih_iso": "2026-12-31",
+      "tarih_str": "31.12.2026 09:15:54",
+      "hipodrom": "İzmir",
+      "kupon_modu": "CIFTE",
+      "kombinasyon_sayisi": 4,
+      "yatirilan_tl": 10.0,
+      "kupon_tutma_pct": 61.18,
+      "tutulan_ayak_sayisi": 1,
+      "cozulen_ayak_sayisi": 2,
+      "durum": "KAYBETTI",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": -10.0,
+      "ort_brier_benter": 0.2592,
+      "cozum_zamani": "31.12.2026 15:36",
+      "oyun_turu": "CIFTE",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 1,
+          "saat": "14:30",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#2 FOÇA (Benter:%44.3 | AGF:%44)",
+            "#4 SAVAŞÇI (Benter:%42.2 | AGF:%36)"
+          ],
+          "benter_p": 0.8651,
+          "durum": "KAZANDI",
+          "kazanan_at": "#2 FOÇA (Gny:1.55)"
+        },
+        {
+          "ayak_no": 2,
+          "kosu_no": 2,
+          "saat": "15:00",
+          "ayak_tipi": "IKILI_DAR_AYAK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#2 SİYAH PENÇE (Benter:%54.6 | AGF:%54)",
+            "#3 AĞAM URFALI (Benter:%16.1 | AGF:%22)"
+          ],
+          "benter_p": 0.7072,
+          "durum": "KAYBETTI",
+          "kazanan_at": "#1 AKGOBAK (Gny:1.40)"
+        }
+      ],
+      "kupon_baslik": "TJK · İzmir CIFTE"
+    },
+    {
+      "kupon_no": "TJK-TEK-1231-IZMI-K3",
+      "olusturma_ts": 1798697754.7976427,
+      "tarih_iso": "2026-12-31",
+      "tarih_str": "31.12.2026 09:15:54",
+      "hipodrom": "İzmir",
+      "kupon_modu": "TEK_GANYAN",
+      "kombinasyon_sayisi": 1,
+      "yatirilan_tl": 5.0,
+      "kupon_tutma_pct": 27.42,
+      "tutulan_ayak_sayisi": 0,
+      "cozulen_ayak_sayisi": 1,
+      "durum": "KAYBETTI",
+      "ikramiye_tl": 0.0,
+      "net_kar_tl": -5.0,
+      "ort_brier_benter": 0.0752,
+      "cozum_zamani": "31.12.2026 15:39",
+      "oyun_turu": "TEK_GANYAN",
+      "ayaklar": [
+        {
+          "ayak_no": 1,
+          "kosu_no": 3,
+          "saat": "15:30",
+          "ayak_tipi": "BANKO_TEK",
+          "on_mac_gecerli": 1,
+          "secilen_atlar": [
+            "#9 PERFECT WHITE (Benter:%27.4 | AGF:%19)"
+          ],
+          "benter_p": 0.2742,
+          "durum": "KAYBETTI",
+          "kazanan_at": "#8 GULAZER (Gny:10.40)"
+        }
+      ],
+      "kupon_baslik": "TJK · İzmir TEK_GANYAN"
+    },
+    {
       "kupon_no": "TJK-CFT-1230-SANL-K1",
       "olusturma_ts": 1798612096.1644754,
       "tarih_iso": "2026-12-30",
@@ -1203,16 +1203,16 @@
   "kasa_ozeti": {
     "hesap_sahibi": "NexTR.tr",
     "bakiye_tl": 5915.3,
-    "net_kar_tl": -3759.7,
-    "beklenen_kazanc_tl": 325.0,
-    "beklenen_getiri_tl": 325.0,
+    "net_kar_tl": -3774.7,
+    "beklenen_kazanc_tl": 310.0,
+    "beklenen_getiri_tl": 310.0,
     "sonuclanan_kazanc_tl": 0,
-    "sonuclanan_kayip_tl": -10.0,
-    "sonuclanan_net_tl": -3759.7,
-    "acik_kupon_sayisi": 19,
-    "sonuclanan_sayisi": 1,
+    "sonuclanan_kayip_tl": -25.0,
+    "sonuclanan_net_tl": -3774.7,
+    "acik_kupon_sayisi": 17,
+    "sonuclanan_sayisi": 3,
     "kazanan_sayisi": 36,
-    "kaybeden_sayisi": 220,
+    "kaybeden_sayisi": 222,
     "iade_sayisi": 0
   }
 }
