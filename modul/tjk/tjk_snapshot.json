@@ -2,7 +2,7 @@
   "ok": true,
   "modul": "tjk",
   "kaynak": "snapshot",
-  "guncelleme_utc": "2026-12-31T14:23:14Z",
+  "guncelleme_utc": "2026-12-31T14:37:51Z",
   "canli_maclar": [
     {
       "mac_kodu": "İzmir-A1-K3",
@@ -311,8 +311,8 @@
       "kombinasyon_sayisi": 4,
       "yatirilan_tl": 10.0,
       "kupon_tutma_pct": 47.01,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
+      "tutulan_ayak_sayisi": 1,
+      "cozulen_ayak_sayisi": 1,
       "durum": "ACIK",
       "ikramiye_tl": 0.0,
       "net_kar_tl": 0.0,
@@ -331,8 +331,8 @@
             "#1 CERENITY CAT (Benter:%25.1 | AGF:%29)"
           ],
           "benter_p": 0.6474,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAZANDI",
+          "kazanan_at": "#1 CERENITY CAT (Gny:5.90)"
         },
         {
           "ayak_no": 2,
@@ -505,8 +505,8 @@
       "kombinasyon_sayisi": 24,
       "yatirilan_tl": 36.0,
       "kupon_tutma_pct": 1.3,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 1,
+      "tutulan_ayak_sayisi": 1,
+      "cozulen_ayak_sayisi": 2,
       "durum": "ACIK",
       "ikramiye_tl": 0.0,
       "net_kar_tl": 0.0,
@@ -539,8 +539,8 @@
             "#1 CERENITY CAT (Benter:%19.4 | AGF:%0)"
           ],
           "benter_p": 0.4042,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAZANDI",
+          "kazanan_at": "#1 CERENITY CAT (Gny:5.90)"
         },
         {
           "ayak_no": 3,
@@ -584,8 +584,8 @@
       "kombinasyon_sayisi": 12,
       "yatirilan_tl": 24.0,
       "kupon_tutma_pct": 4.18,
-      "tutulan_ayak_sayisi": 0,
-      "cozulen_ayak_sayisi": 0,
+      "tutulan_ayak_sayisi": 1,
+      "cozulen_ayak_sayisi": 1,
       "durum": "ACIK",
       "ikramiye_tl": 0.0,
       "net_kar_tl": 0.0,
@@ -604,8 +604,8 @@
             "#1 CERENITY CAT (Benter:%19.4 | AGF:%0)"
           ],
           "benter_p": 0.4042,
-          "durum": "ACIK",
-          "kazanan_at": ""
+          "durum": "KAZANDI",
+          "kazanan_at": "#1 CERENITY CAT (Gny:5.90)"
         },
         {
           "ayak_no": 2,
