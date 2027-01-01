@@ -1,10 +1,10 @@
 {
   "ok": true,
   "kaynak": "MT5_TSV_RAPOR",
-  "tick_zaman": "2027-01-01 10:12:18 TS",
-  "guncelleme_utc": "2027-01-01T07:12:18Z",
+  "tick_zaman": "2027-01-01 10:14:13 TS",
+  "guncelleme_utc": "2027-01-01T07:14:13Z",
   "tsv_sira": [
-    "# HEARTBEAT EPOCH_TS:1798787533 2027-01-01 10:12:13 | AMA50/400_MOD3_MUTABAKAT",
+    "# HEARTBEAT EPOCH_TS:1798787646 2027-01-01 10:14:06 | AMA50/400_MOD3_MUTABAKAT",
     "USDJPY",
     "USDCHF",
     "EURJPY",
