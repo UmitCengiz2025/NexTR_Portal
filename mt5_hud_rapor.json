@@ -1,10 +1,10 @@
 {
   "ok": true,
   "kaynak": "MT5_TSV_RAPOR",
-  "tick_zaman": "2027-01-02 02:59:19 TS",
-  "guncelleme_utc": "2027-01-01T23:59:19Z",
+  "tick_zaman": "2027-01-02 03:02:36 TS",
+  "guncelleme_utc": "2027-01-02T00:02:36Z",
   "tsv_sira": [
-    "# HEARTBEAT EPOCH_TS:1798847959 2027-01-02 02:59:19 | AMA50/400_MOD3_MUTABAKAT",
+    "# HEARTBEAT EPOCH_TS:1798848152 2027-01-02 03:02:32 | AMA50/400_MOD3_MUTABAKAT",
     "USDJPY",
     "USDCHF",
     "EURJPY",
@@ -247,7 +247,7 @@
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
         "Sinyal & Rejim (Trend Kilidi): BUY · Dalga %99 ilerlemiş (%78 üstü yorgun bölge); yeni giriş için düzeltme beklenir. AMA400 uzaklığı 1.30× ATR (Eşik: 4.14×).",
-        "Getiri & Maliyet Kalkanı: EV=-82.2%; Spread/H4_ATR=%1.32 (Maks %5); 10G Swap/TP=%2.1 ($-0.07) (Maks %10); 5-katman geçidi bekliyor (SEANS_ENGEL_LIKIDITE_DISI (DE40 | 02:17 TSI | Lon:23:17 NY:18:17)).",
+        "Getiri & Maliyet Kalkanı: EV=-82.2%; Spread/H4_ATR=%1.32 (Maks %5); 10G Swap/TP=%1.7 ($-0.06) (Maks %10); 5-katman geçidi bekliyor (SEANS_ENGEL_LIKIDITE_DISI (DE40 | 02:17 TSI | Lon:23:17 NY:18:17)).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12097502191)."
       ],
       "onay": false,
@@ -267,8 +267,8 @@
       "spread_h4_atr_oran": 0.0132,
       "spread_h4_atr_pct": 1.32,
       "spread_atr_izin": true,
-      "swap_10g_usd": -0.07,
-      "swap_10g_tp_pct": 2.09,
+      "swap_10g_usd": -0.056,
+      "swap_10g_tp_pct": 1.67,
       "swap_10g_izin": true,
       "ama_yon": "BUY",
       "en_iyi_carpan": "4.0x"
@@ -416,7 +416,7 @@
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
         "Sinyal & Rejim (Ekstrem Dönüş): - · Dalga %1 henüz erken safhada (<%7); teyit için %7 eşiği beklenir. AMA400 uzaklığı 4.08× ATR (Eşik: 3.79×).",
-        "Getiri & Maliyet Kalkanı: EV=-74.9%; Spread/H4_ATR=%2.21 (Maks %5); 10G Swap/TP=%2.8 ($-0.03) (Maks %10); 5-katman geçidi bekliyor (Piyasa Takip Ediliyor).",
+        "Getiri & Maliyet Kalkanı: EV=-74.9%; Spread/H4_ATR=%2.21 (Maks %5); 10G Swap/TP=%2.2 ($-0.02) (Maks %10); 5-katman geçidi bekliyor (Piyasa Takip Ediliyor).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12097502191)."
       ],
       "onay": false,
@@ -437,8 +437,8 @@
       "spread_h4_atr_oran": 0.02209,
       "spread_h4_atr_pct": 2.21,
       "spread_atr_izin": true,
-      "swap_10g_usd": -0.031,
-      "swap_10g_tp_pct": 2.79,
+      "swap_10g_usd": -0.0248,
+      "swap_10g_tp_pct": 2.24,
       "swap_10g_izin": true,
       "ama_yon": "FLAT",
       "en_iyi_carpan": "4.0x"
@@ -526,7 +526,7 @@
       "anlik_net_usd": 0.0,
       "hayalet_sl": 0.0,
       "hayalet_tp": 0.0,
-      "karar": "CUMA_KAPANIS_3S_ENGEL (2027-01-01 18:59 ET) | SL:0.88228 [PY:BEKLE|K:12.1|EV:+0.11|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
+      "karar": "CUMA_KAPANIS_3S_ENGEL (2027-01-01 19:02 ET) | SL:0.88228 [PY:BEKLE|K:12.1|EV:+0.11|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
         "Sinyal & Rejim (Ekstrem Dönüş): BUY · Dalga %99 ilerlemiş (%72 üstü yorgun bölge); yeni giriş için düzeltme beklenir. AMA400 uzaklığı 5.04× ATR (Eşik: 3.98×).",
@@ -582,7 +582,7 @@
       "anlik_net_usd": 0.0,
       "hayalet_sl": 0.0,
       "hayalet_tp": 0.0,
-      "karar": "CUMA_KAPANIS_3S_ENGEL (2027-01-01 18:59 ET) | SL:170.447 [PY:BEKLE|K:9.8|EV:+0.07|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
+      "karar": "CUMA_KAPANIS_3S_ENGEL (2027-01-01 19:02 ET) | SL:170.447 [PY:BEKLE|K:9.8|EV:+0.07|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
         "Sinyal & Rejim (Ekstrem Dönüş): BUY · Dalga %99 ilerlemiş (%72 üstü yorgun bölge); yeni giriş için düzeltme beklenir. AMA400 uzaklığı 4.39× ATR (Eşik: 4.19×).",
@@ -809,7 +809,7 @@
       "anlik_net_usd": 0.0,
       "hayalet_sl": 0.0,
       "hayalet_tp": 0.0,
-      "karar": "CUMA_KAPANIS_3S_ENGEL (2027-01-01 18:59 ET) | SL:1.25677 [PY:BEKLE|K:14.6|EV:+0.02|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
+      "karar": "CUMA_KAPANIS_3S_ENGEL (2027-01-01 19:02 ET) | SL:1.25677 [PY:BEKLE|K:14.6|EV:+0.02|REJ:EKSTREM_DONUS|MIN:7|MAX:72]",
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
         "Sinyal & Rejim (Ekstrem Dönüş): SELL · Dalga %99 ilerlemiş (%72 üstü yorgun bölge); yeni giriş için düzeltme beklenir. AMA400 uzaklığı 5.49× ATR (Eşik: 3.96×).",
@@ -982,7 +982,7 @@
       "karar_tip": "BEKLE",
       "ozet_3_madde": [
         "Sinyal & Rejim (FLAT (AMA50)): SELL · Dalga %1 henüz erken safhada (<%18); teyit için %18 eşiği beklenir. AMA400 uzaklığı 2.67× ATR (Eşik: 3.71×).",
-        "Getiri & Maliyet Kalkanı: EV=-80.3%; Spread/H4_ATR=%0.69 (Maks %5); 10G Swap/TP=%1.2 ($-0.08) (Maks %10); 5-katman geçidi bekliyor (SEANS_ENGEL_LIKIDITE_DISI (US100 | 02:17 TSI | Lon:23:17 NY:18:17)).",
+        "Getiri & Maliyet Kalkanı: EV=-80.3%; Spread/H4_ATR=%0.69 (Maks %5); 10G Swap/TP=%1.0 ($-0.07) (Maks %10); 5-katman geçidi bekliyor (SEANS_ENGEL_LIKIDITE_DISI (US100 | 02:17 TSI | Lon:23:17 NY:18:17)).",
         "Giriş Kalkanı: 4H soğuma serbest; Açık pozisyonlarda kısmi hasat + BE kilidi tamamlanmadı (12097502191)."
       ],
       "onay": false,
@@ -1003,8 +1003,8 @@
       "spread_h4_atr_oran": 0.00685,
       "spread_h4_atr_pct": 0.69,
       "spread_atr_izin": true,
-      "swap_10g_usd": -0.082,
-      "swap_10g_tp_pct": 1.24,
+      "swap_10g_usd": -0.0656,
+      "swap_10g_tp_pct": 0.99,
       "swap_10g_izin": true,
       "ama_yon": "FLAT",
       "en_iyi_carpan": "3.5x"
